@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nt-body nt-search">
+  {{ od_part("header") }}
+  <main id="main-content" class="nt-main nt-search-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"nt-search-sec","meta":{"class_name":"nt-search-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/heading {"id":"nt-search-h1","meta":{"class_name":"nt-page-title"},"props":{"level":"h1","text":"Tìm kiếm dịch vụ & bài viết"}} /-->
+    <!-- od:core/search-form {"id":"nt-search-form","props":{"placeholder":"Gõ tên dịch vụ, giặt sofa, văn phòng hoặc mẹo sạch nhà...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label":"Tìm kiếm","label_source":"theme"}} /-->
+    <!-- od:core/search-results {"id":"nt-search-results","props":{"show_facets":true,"show_excerpt":true,"pagination_style":"numbers","empty_message_source":"theme","empty_message":"Chưa tìm thấy dịch vụ hoặc bài viết phù hợp. Hãy thử từ khóa khác hoặc xem danh mục dịch vụ."}} /-->
+    <!-- od:core/button {"id":"nt-search-back","meta":{"class_name":"nt-btn nt-btn--dark"},"props":{"cta":{"label":"Xem tất cả dịch vụ","url":"/dich-vu"}}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,293 @@
+{% set cat_ui = {
+  "code_prefix": "Mã:",
+  "exp_prefix": "HSD:",
+  "cond_title": "Điều kiện áp dụng:",
+  "exp_full": "Hạn sử dụng:",
+  "products_unit": "sản phẩm",
+  "sort_price_asc": "Giá tăng dần",
+  "sort_price_desc": "Giá giảm dần",
+  "sort_best": "Bán chạy",
+  "sort_newest": "Mới nhất",
+  "prev_icon": "‹",
+  "next_icon": "›",
+  "cats_heading": "Danh mục",
+  "all_cats": "Tất cả danh mục",
+  "tags_heading": "Nhóm nổi bật",
+  "all_items": "Tất cả",
+  "price_heading": "Mức giá (VNĐ)",
+  "p_under_1m": "Giá dưới 1.000.000đ",
+  "p_1_3m": "1.000.000đ - 3.000.000đ",
+  "p_3_5m": "3.000.000đ - 5.000.000đ",
+  "p_5_15m": "5.000.000đ - 15.000.000đ",
+  "p_over_15m": "Giá trên 15.000.000đ",
+  "filter_toggle": "Bộ lọc sản phẩm"
+} %}
+{% set shop_coupons = [
+  {"code": "GOCMAY50", "exp": "31/12/2026", "desc": "Giảm 50.000₫ cho đơn phụ kiện từ 500.000₫.", "cond": "Áp dụng cho phụ kiện, lót chuột, switch và dây cáp từ 500.000₫."},
+  {"code": "GOCMAY150", "exp": "31/12/2026", "desc": "Giảm 150.000₫ cho đơn bàn phím cơ và chuột từ 2.500.000₫.", "cond": "Áp dụng cho bàn phím cơ QMK/VIA và tai nghe từ 2.500.000₫."},
+  {"code": "SETUP300", "exp": "31/12/2026", "desc": "Giảm 300.000₫ cho đơn ghế công thái học & bàn nâng hạ.", "cond": "Áp dụng cho bàn nâng hạ hoặc ghế công thái học từ 8.000.000₫."},
+  {"code": "FREESHIP4H", "exp": "31/12/2026", "desc": "Miễn phí giao hỏa tốc 4h nội thành đơn từ 1.000.000₫.", "cond": "Miễn phí giao nhanh nội thành TP.HCM & Hà Nội đơn từ 1.000.000₫."}
+] %}
+
+<div class="gm-shop-coupons">
+  <div class="gm-coupon-grid">
+    {% for cp in shop_coupons %}
+    <article class="gm-coupon-card">
+      <div class="gm-coupon-top">
+        <div class="gm-coupon-head">
+          <strong class="gm-coupon-title">{{ cat_ui.code_prefix }} {{ cp.code }}</strong>
+          <span class="gm-coupon-exp">{{ cat_ui.exp_prefix }} {{ cp.exp }}</span>
+        </div>
+        <p class="gm-coupon-desc">{{ cp.desc }}</p>
+      </div>
+      <div class="gm-coupon-foot">
+        <button type="button" class="gm-coupon-cond-btn" data-gm-coupon-open="shop-{{ loop.index0 }}">Điều kiện</button>
+        <button type="button" class="gm-coupon-copy-btn" data-gm-copy="{{ cp.code }}">Sao chép</button>
+      </div>
+      <dialog class="gm-coupon-dialog" data-gm-coupon-dialog="shop-{{ loop.index0 }}" aria-label="Điều kiện mã {{ cp.code }}">
+        <div class="gm-coupon-dialog-box">
+          <div class="gm-coupon-dialog-head">
+            <strong>{{ cat_ui.cond_title }} {{ cp.code }}</strong>
+            <button type="button" class="gm-coupon-dialog-close" data-gm-coupon-close aria-label="Đóng">×</button>
+          </div>
+          <p class="gm-coupon-dialog-exp">{{ cat_ui.exp_full }} {{ cp.exp }}</p>
+          <p class="gm-coupon-dialog-body">{{ cp.cond }}</p>
+          <div class="gm-coupon-dialog-actions">
+            <button type="button" class="gm-coupon-copy-btn" data-gm-copy="{{ cp.code }}">Sao chép mã</button>
+          </div>
+        </div>
+      </dialog>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="gm-catalog-layout">
+  <div class="gm-catalog-main">
+    <header class="gm-catalog-head">
+      <div class="gm-catalog-title-wrap">
+        <h1 class="gm-catalog-h1">{{ commerce.page_title }}</h1>
+        <span class="gm-catalog-count">{{ commerce.total }} {{ cat_ui.products_unit }}</span>
+      </div>
+
+      <div class="gm-catalog-controls">
+        <div class="gm-sort-pills" aria-label="Sắp xếp sản phẩm">
+          <a href="{{ commerce.catalog_base_url }}?sort=price_asc" class="gm-sort-link{% if commerce.filters.sort == 'price_asc' %} is-active{% endif %}">{{ cat_ui.sort_price_asc }}</a>
+          <a href="{{ commerce.catalog_base_url }}?sort=price_desc" class="gm-sort-link{% if commerce.filters.sort == 'price_desc' %} is-active{% endif %}">{{ cat_ui.sort_price_desc }}</a>
+          <a href="{{ commerce.catalog_base_url }}?sort=best_selling" class="gm-sort-link{% if commerce.filters.sort == 'best_selling' %} is-active{% endif %}">{{ cat_ui.sort_best }}</a>
+          <a href="{{ commerce.catalog_base_url }}" class="gm-sort-link{% if not commerce.filters.sort or commerce.filters.sort == 'newest' %} is-active{% endif %}">{{ cat_ui.sort_newest }}</a>
+        </div>
+        <nav class="gm-commerce-subnav" data-od-commerce-subnav>
+          <a href="{{ commerce.lookup_url }}" data-od-nav-item="lookup">{{ commerce.labels.track_order }}</a>
+          <a href="{{ commerce.account_url }}" data-od-nav-item="account">{{ commerce.labels.account }}</a>
+          <button type="button" data-od-cart-badge data-od-cart-trigger="drawer" data-href="{{ commerce.cart_url }}" data-od-nav-item="cart" class="gm-subnav-cart">
+            <span>{{ commerce.labels.cart }}</span>
+            <span data-od-cart-badge-count class="gm-subnav-count">{{ commerce.cart.item_count }}</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <nav data-od-active-filters class="gm-active-filters">
+      <a href="{{ commerce.catalog_base_url }}">{{ commerce.page_title }}</a>
+    </nav>
+
+    {% if commerce.has_active_filters %}
+    <div class="gm-active-chips">
+      {% if commerce.filters.q %}<span class="gm-filter-chip">{{ commerce.labels.search }}: {{ commerce.filters.q }}</span>{% endif %}
+      {% if commerce.filters.category and commerce.locked_taxonomy != "product_cat" %}<span class="gm-filter-chip">{{ commerce.labels.category }}: {{ commerce.filters.category }}</span>{% endif %}
+      {% if commerce.filters.tag and commerce.locked_taxonomy != "product_tag" %}<span class="gm-filter-chip">{{ commerce.labels.tag }}: {{ commerce.filters.tag }}</span>{% endif %}
+      {% if commerce.filters.in_stock == "1" %}<span class="gm-filter-chip">{{ commerce.labels.in_stock_only }}</span>{% endif %}
+      <a href="{{ commerce.catalog_base_url }}" class="gm-clear-filters">{{ commerce.labels.clear_filters }}</a>
+    </div>
+    {% endif %}
+
+    {% if commerce.products | length == 0 %}
+    <div class="gm-empty-catalog">
+      <p>{{ commerce.labels.empty_shop }}</p>
+      <a href="{{ commerce.catalog_base_url }}" class="gm-btn gm-btn--primary">{{ commerce.labels.clear_filters }}</a>
+    </div>
+    {% else %}
+    <div class="gm-pcard-grid gm-pcard-grid--4 gm-shop-grid">
+      {% for item in commerce.products %}
+      {% set full = od_product(item.entry_id) %}
+      <article class="gm-pcard od-product-card">
+        <a class="gm-pcard-media" href="{{ item.url | default('/shop', true) }}">
+          {% if item.thumbnail_url %}
+          <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">
+          {% endif %}
+        </a>
+        <div class="gm-pcard-body">
+          <h2 class="gm-pcard-title"><a href="{{ item.url | default('/shop', true) }}">{{ item.title }}</a></h2>
+          <div class="gm-pcard-prices">
+            <div class="gm-pcard-price-row">
+              <span class="gm-pcard-price tabular-nums">{{ item.price_formatted }}</span>
+              {% if item.discount_percent %}
+              <span class="gm-pcard-off">{{ '-' ~ item.discount_percent ~ '%' }}</span>
+              {% endif %}
+            </div>
+            {% if item.compare_at_formatted %}
+            <del class="gm-pcard-cmp tabular-nums">{{ item.compare_at_formatted }}</del>
+            {% endif %}
+          </div>
+          {% if full and full.gallery_urls and (full.gallery_urls | length) > 1 %}
+          <div class="gm-pcard-swatches" aria-label="Tùy chọn phiên bản">
+            {% for img_url in full.gallery_urls[:3] %}
+            <span class="gm-swatch-dot{% if loop.first %} is-active{% endif %}"><img src="{{ img_url }}" alt="" loading="eager"></span>
+            {% endfor %}
+            {% if (full.gallery_urls | length) > 3 %}
+            <span class="gm-swatch-more">{{ '+' ~ ((full.gallery_urls | length) - 3) }}</span>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if commerce.total_pages > 1 %}
+    <nav class="gm-shop-pagination" aria-label="Phân trang sản phẩm">
+      {% if commerce.prev_url %}
+      <a class="gm-page-num" href="{{ commerce.prev_url }}" aria-label="Trang trước">{{ cat_ui.prev_icon }}</a>
+      {% endif %}
+      {% for p_num in range(1, commerce.total_pages + 1) %}
+      <a class="gm-page-num{% if p_num == commerce.page %} is-current{% endif %}" href="{{ commerce.catalog_base_url }}?page={{ p_num }}{% if commerce.filters.sort %}&amp;sort={{ commerce.filters.sort }}{% endif %}{% if commerce.filters.category and commerce.locked_taxonomy != 'product_cat' %}&amp;category={{ commerce.filters.category }}{% endif %}{% if commerce.filters.tag and commerce.locked_taxonomy != 'product_tag' %}&amp;tag={{ commerce.filters.tag }}{% endif %}{% if commerce.filters.q %}&amp;q={{ commerce.filters.q }}{% endif %}"{% if p_num == commerce.page %} aria-current="page"{% endif %}>{{ p_num }}</a>
+      {% endfor %}
+      {% if commerce.next_url %}
+      <a class="gm-page-num" href="{{ commerce.next_url }}" aria-label="Trang tiếp">{{ cat_ui.next_icon }}</a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </div>
+
+  <button type="button" class="gm-filter-drawer-btn" data-gm-filter-toggle aria-expanded="false">{{ cat_ui.filter_toggle }}</button>
+
+  <aside class="gm-catalog-sidebar" data-gm-catalog-sidebar aria-label="Bộ lọc sản phẩm">
+    <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="gm-facets-open">
+      <div class="gm-facet-group">
+        <label class="gm-facet-title" for="gm-facet-q">{{ commerce.labels.search }}</label>
+        <div class="gm-facet-search-row">
+          <input id="gm-facet-q" type="search" name="q" value="{{ commerce.filters.q }}" placeholder="Tên bàn phím, chuột, ghế..." class="gm-facet-input">
+        </div>
+      </div>
+
+      {% if commerce.locked_taxonomy != "product_cat" and commerce.categories | length > 0 %}
+      <div class="gm-facet-group">
+        <h3 class="gm-facet-title">{{ cat_ui.cats_heading }}</h3>
+        <div class="gm-facet-checks">
+          <label class="gm-facet-radio">
+            <input type="radio" name="category" value=""{% if not commerce.filters.category %} checked{% endif %}>
+            <span>{{ cat_ui.all_cats }}</span>
+          </label>
+          {% for cat in commerce.categories %}
+          <label class="gm-facet-radio">
+            <input type="radio" name="category" value="{{ cat.slug }}"{% if commerce.filters.category == cat.slug %} checked{% endif %}>
+            <span>{{ cat.name }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if commerce.locked_taxonomy != "product_tag" and commerce.tags | length > 0 %}
+      <div class="gm-facet-group">
+        <h3 class="gm-facet-title">{{ cat_ui.tags_heading }}</h3>
+        <div class="gm-facet-checks">
+          <label class="gm-facet-radio">
+            <input type="radio" name="tag" value=""{% if not commerce.filters.tag %} checked{% endif %}>
+            <span>{{ cat_ui.all_items }}</span>
+          </label>
+          {% for t in commerce.tags %}
+          <label class="gm-facet-radio">
+            <input type="radio" name="tag" value="{{ t.slug }}"{% if commerce.filters.tag == t.slug %} checked{% endif %}>
+            <span>{{ t.name }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="gm-facet-group">
+        <h3 class="gm-facet-title">{{ cat_ui.price_heading }}</h3>
+        {% set p_min = commerce.filters.min_price | default('', true) | string %}
+        {% set p_max = commerce.filters.max_price | default('', true) | string %}
+        <div class="gm-facet-checks gm-facet-price-presets">
+          <label class="gm-facet-radio gm-price-radio">
+            <input type="radio" data-gm-price-preset data-min="" data-max="1000000"{% if not p_min and p_max == "1000000" %} checked{% endif %}>
+            <span>{{ cat_ui.p_under_1m }}</span>
+          </label>
+          <label class="gm-facet-radio gm-price-radio">
+            <input type="radio" data-gm-price-preset data-min="1000000" data-max="3000000"{% if p_min == "1000000" and p_max == "3000000" %} checked{% endif %}>
+            <span>{{ cat_ui.p_1_3m }}</span>
+          </label>
+          <label class="gm-facet-radio gm-price-radio">
+            <input type="radio" data-gm-price-preset data-min="3000000" data-max="5000000"{% if p_min == "3000000" and p_max == "5000000" %} checked{% endif %}>
+            <span>{{ cat_ui.p_3_5m }}</span>
+          </label>
+          <label class="gm-facet-radio gm-price-radio">
+            <input type="radio" data-gm-price-preset data-min="5000000" data-max="15000000"{% if p_min == "5000000" and p_max == "15000000" %} checked{% endif %}>
+            <span>{{ cat_ui.p_5_15m }}</span>
+          </label>
+          <label class="gm-facet-radio gm-price-radio">
+            <input type="radio" data-gm-price-preset data-min="15000000" data-max=""{% if p_min == "15000000" and not p_max %} checked{% endif %}>
+            <span>{{ cat_ui.p_over_15m }}</span>
+          </label>
+        </div>
+        <div class="gm-facet-price-inputs">
+          <input type="number" min="0" step="any" name="min_price" value="{{ commerce.filters.min_price }}" placeholder="Từ" class="gm-facet-input" aria-label="Giá tối thiểu">
+          <input type="number" min="0" step="any" name="max_price" value="{{ commerce.filters.max_price }}" placeholder="Đến" class="gm-facet-input" aria-label="Giá tối đa">
+        </div>
+      </div>
+
+      <div class="gm-facet-group">
+        <h3 class="gm-facet-title">{{ commerce.labels.sort }}</h3>
+        <select name="sort" class="gm-facet-input" aria-label="{{ commerce.labels.sort }}">
+          <option value=""{% if not commerce.filters.sort or commerce.filters.sort == "newest" %} selected{% endif %}>{{ commerce.labels.sort_newest }}</option>
+          <option value="price_asc"{% if commerce.filters.sort == "price_asc" %} selected{% endif %}>{{ commerce.labels.sort_price_asc }}</option>
+          <option value="price_desc"{% if commerce.filters.sort == "price_desc" %} selected{% endif %}>{{ commerce.labels.sort_price_desc }}</option>
+          <option value="best_selling"{% if commerce.filters.sort == "best_selling" %} selected{% endif %}>{{ commerce.labels.sort_best }}</option>
+        </select>
+      </div>
+
+      <div class="gm-facet-group">
+        <label class="gm-facet-check-inline">
+          <input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>
+          <span>{{ commerce.labels.in_stock_only }}</span>
+        </label>
+        <button type="submit" class="gm-facet-submit">{{ commerce.labels.filter }}</button>
+      </div>
+    </form>
+  </aside>
+</div>
+
+{% set bottom_cats = [
+  {"img": "cat-laptop.png", "label": "Laptop", "url": "/product-category/laptop-pc"},
+  {"img": "cat-tablet.png", "label": "Máy tính bảng", "url": "/shop"},
+  {"img": "cat-phone.png", "label": "Điện thoại", "url": "/shop"},
+  {"img": "cat-audio.png", "label": "Tai nghe", "url": "/product-category/tai-nghe-am-thanh"},
+  {"img": "cat-keyboard.png", "label": "Bàn phím cơ", "url": "/product-category/ban-phim-co"},
+  {"img": "cat-battery.png", "label": "Sạc dự phòng", "url": "/product-category/phu-kien-setup"},
+  {"img": "cat-mouse.png", "label": "Chuột - Lót chuột", "url": "/product-category/chuot-lot-chuot"},
+  {"img": "cat-charger.png", "label": "Củ sạc nhanh", "url": "/product-category/phu-kien-setup"},
+  {"img": "cat-pc.png", "label": "Mini PC - PC", "url": "/product-category/laptop-pc"},
+  {"img": "cat-desk.webp", "label": "Bàn nâng hạ", "url": "/product-category/ban-nang-ha"},
+  {"img": "cat-hires.jpg", "label": "Âm thanh Hi-Res", "url": "/product-category/tai-nghe-am-thanh"},
+  {"img": "cat-gaming.png", "label": "Máy chơi game", "url": "/product-category/may-choi-game"},
+  {"img": "cat-chair.png", "label": "Ghế công thái học", "url": "/product-category/ghe-cong-thai-hoc"},
+  {"img": "cat-backpack.png", "label": "Balo laptop", "url": "/product-category/phu-kien-setup"},
+  {"img": "cat-cable.png", "label": "Cáp - Hub USB-C", "url": "/product-category/phu-kien-setup"},
+  {"img": "cat-accessory.png", "label": "Phụ kiện setup", "url": "/product-category/phu-kien-setup"}
+] %}
+<div class="gm-shop-bottom-cats">
+  <div class="gm-cats-box">
+    <div class="gm-cats-grid">
+      {% for c in bottom_cats %}
+      <a class="gm-cat-card gm-cat-card--link" href="{{ c.url }}">
+        <img src="/themes/goc-may/assets/images/cats/{{ c.img }}" alt="{{ c.label }}" loading="eager" decoding="async">
+        <span>{{ c.label }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>

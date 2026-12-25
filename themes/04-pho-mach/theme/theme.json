@@ -1,0 +1,155 @@
+{
+  "manifest_version": 1,
+  "theme_id": "pho-mach",
+  "name": "Phố Mạch",
+  "version": "0.1.0",
+  "default_locale": "vi",
+  "description": "Thời trang đường phố, áo khoác kỹ thuật & phụ kiện đô thị phong cách Brutalist Neon.",
+  "author": "Phố Mạch",
+  "tailwind": "core",
+  "design_tokens": {
+    "colors": {
+      "primary": "#d4ff00",
+      "primary-text": "#111111",
+      "surface": "#ffffff",
+      "surface-alt": "#fdf8f8",
+      "text": "#111111",
+      "muted": "#525252",
+      "border": "#111111",
+      "contrast": "#111111",
+      "contrast-text": "#ffffff",
+      "accent": "#ff007a",
+      "signal-violet": "#8a2be2"
+    },
+    "fonts": {
+      "heading": "\"Bricolage Grotesque\", \"Be Vietnam Pro\", sans-serif",
+      "body": "\"Be Vietnam Pro\", sans-serif"
+    },
+    "radii": {
+      "card": "0px",
+      "button": "0px",
+      "input": "0px",
+      "badge": "2px"
+    },
+    "shadows": {
+      "card": "4px 4px 0 #111111",
+      "sm": "3px 3px 0 #111111"
+    },
+    "spacing": {
+      "container-boxed": "1320px",
+      "container-wide": "1320px",
+      "container-gutter": "24px"
+    }
+  },
+  "menus": [
+    {
+      "key": "main",
+      "label": "Điều hướng chính"
+    },
+    {
+      "key": "foot-about",
+      "label": "Về chúng tôi"
+    },
+    {
+      "key": "foot-shop",
+      "label": "Danh mục"
+    }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng (Trang chủ & Landing)",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    }
+  ],
+  "templates": [
+    {
+      "file": "index.html",
+      "kind": "index"
+    },
+    {
+      "file": "page.html",
+      "kind": "page"
+    },
+    {
+      "file": "single.html",
+      "kind": "single"
+    },
+    {
+      "file": "single-product.html",
+      "kind": "single",
+      "content_type": "product"
+    },
+    {
+      "file": "archive.html",
+      "kind": "archive"
+    },
+    {
+      "file": "search.html",
+      "kind": "search"
+    },
+    {
+      "file": "404.html",
+      "kind": "not_found"
+    }
+  ],
+  "styles": [
+    {
+      "handle": "pho-mach-main",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "pho-mach-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/be-vietnam-pro-latin-400.woff2",
+    "assets/fonts/be-vietnam-pro-latin-500.woff2",
+    "assets/fonts/be-vietnam-pro-latin-600.woff2",
+    "assets/fonts/be-vietnam-pro-latin-700.woff2",
+    "assets/fonts/be-vietnam-pro-latin-800.woff2",
+    "assets/fonts/be-vietnam-pro-vietnamese-400.woff2",
+    "assets/fonts/be-vietnam-pro-vietnamese-500.woff2",
+    "assets/fonts/be-vietnam-pro-vietnamese-600.woff2",
+    "assets/fonts/be-vietnam-pro-vietnamese-700.woff2",
+    "assets/fonts/be-vietnam-pro-vietnamese-800.woff2",
+    "assets/fonts/bricolage-grotesque-latin-700-800.woff2",
+    "assets/fonts/bricolage-grotesque-vietnamese-700-800.woff2",
+    "assets/site.mjs",
+    "assets/style.css"
+  ]
+}

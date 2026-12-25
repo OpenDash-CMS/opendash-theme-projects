@@ -1,0 +1,32 @@
+<section class="ge-coupons-block">
+  <div class="ge-section-head">
+    <h2 class="ge-serif-heading">{{ heading_prefix | default("Voucher", true) }} <em>{{ heading_accent | default("giảm giá", true) }}</em></h2>
+  </div>
+  <div class="ge-coupons-grid">
+    {% for c in coupons | default([], true) %}
+    <article class="ge-coupon-card">
+      <div class="ge-coupon-icon-col">
+        <div class="ge-coupon-icon-box" aria-hidden="true">
+          {% if c.icon_kind == "ship" %}
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#283455" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          {% else %}
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#283455" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="2"/><circle cx="15" cy="15" r="2"/><line x1="16" y1="8" x2="8" y2="16"/><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
+          {% endif %}
+        </div>
+      </div>
+      <div class="ge-coupon-main">
+        <h3 class="ge-coupon-title">{{ c.title }}</h3>
+        <p class="ge-coupon-desc">{{ c.description }}</p>
+        <p class="ge-coupon-exp">{{ c.expiry }}</p>
+      </div>
+      <div class="ge-coupon-side">
+        <span class="ge-coupon-code">{{ c.code }}</span>
+        <button type="button" class="ge-coupon-copy" data-ge-copy-code="{{ c.code }}">
+          <span class="ge-copy-label">Sao chép</span>
+          <span class="ge-copied-label" hidden>Đã chép</span>
+        </button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

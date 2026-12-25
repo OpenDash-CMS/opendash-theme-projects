@@ -1,0 +1,2 @@
+{% set group = entry.terms.product_cat[0].slug if entry.terms.product_cat else "" %}
+{% if group == "bo-tra" or group == "coc" %}{{ od_part("read-tea") }}{% else %}{{ od_part("read-home") }}{% endif %}

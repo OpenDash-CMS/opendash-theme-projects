@@ -1,0 +1,149 @@
+{% if mode == "top_banner" %}
+{% set top_img = theme_assets['assets/images/product-banner-top.jpg'] if (theme_assets is defined and theme_assets['assets/images/product-banner-top.jpg'] is defined and theme_assets['assets/images/product-banner-top.jpg']) else '/themes/giac-em/assets/images/product-banner-top.jpg' %}
+<a href="{{ top_banner_url | default('/khuyen-mai', true) }}" class="ge-prod-top-banner" aria-label="Ưu đãi tháng này tại Giấc Êm">
+  <img src="{{ top_img }}" alt="Ưu đãi chăn ga gối đệm Giấc Êm" loading="eager">
+</a>
+{% elif mode == "buy_box_top" %}
+<div class="ge-prod-top-wrap">
+  <div class="ge-prod-meta-strip">
+    <span>Thương hiệu: <strong>Giấc Êm</strong></span>
+    <span class="ge-meta-sep" aria-hidden="true">|</span>
+    <span>Mã sản phẩm: <strong data-ge-sku-mirror>GE-001</strong></span>
+  </div>
+  <div class="ge-prod-countdown-bar" data-ge-countdown="2026-12-31T23:59:59+07:00">
+    <span class="ge-pcd-title">Vừa mở bán</span>
+    <span class="ge-pcd-timer" aria-label="Thời gian ưu đãi còn lại">
+      <strong data-ge-hours>10</strong> : <strong data-ge-mins>55</strong> : <strong data-ge-secs>13</strong>
+    </span>
+  </div>
+</div>
+{% elif mode == "bundle_summary" %}
+<div class="ge-bundle-summary-card" data-ge-bundle-summary>
+  <ul class="ge-bundle-summary-list" data-ge-bundle-summary-list>
+    <li class="ge-bundle-empty" data-ge-bundle-empty hidden>Chọn sản phẩm muốn mua cùng</li>
+  </ul>
+  <template data-ge-bundle-line-tpl>
+    <li data-ge-bundle-line><span data-ge-line-title></span></li>
+  </template>
+  <div class="ge-bundle-summary-total">
+    <span>Tổng tiền:</span>
+    <strong data-ge-bundle-total>7.700.000₫</strong>
+  </div>
+  <button type="button" class="ge-bundle-add-btn" data-ge-bundle-cart-btn>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7a3 3 0 0 1 6 0"/></svg>
+    <span>Thêm gói vào giỏ</span>
+  </button>
+</div>
+{% elif mode == "article_font_ctrl" %}
+<div class="ge-font-scale-wrap" data-ge-font-ctrl>
+  <select class="ge-font-scale-select" data-ge-font-scale aria-label="Chọn cỡ chữ bài viết">
+    <option value="sm">Cỡ chữ nhỏ</option>
+    <option value="md" selected>Cỡ chữ vừa</option>
+    <option value="lg">Cỡ chữ lớn</option>
+  </select>
+</div>
+{% elif mode == "carousel_dots" %}
+<div class="ge-panel-dots ge-dots-dark" data-ge-carousel-dots aria-hidden="true">
+  <span class="is-active" data-ge-dot-idx="0"></span>
+  <span data-ge-dot-idx="1"></span>
+</div>
+{% elif mode == "article_prod_heading" %}
+<p class="ge-article-prod-title">{{ promo_title | default("Sản phẩm ưu đãi nổi bật", true) }}</p>
+{% else %}
+{% set info_img = theme_assets['assets/images/product-banner-info.jpg'] if (theme_assets is defined and theme_assets['assets/images/product-banner-info.jpg'] is defined and theme_assets['assets/images/product-banner-info.jpg']) else '/themes/giac-em/assets/images/product-banner-info.jpg' %}
+{% set p1_img = theme_assets['assets/images/policy-prod-1.png'] if (theme_assets is defined and theme_assets['assets/images/policy-prod-1.png'] is defined and theme_assets['assets/images/policy-prod-1.png']) else '/themes/giac-em/assets/images/policy-prod-1.png' %}
+{% set p2_img = theme_assets['assets/images/policy-prod-2.png'] if (theme_assets is defined and theme_assets['assets/images/policy-prod-2.png'] is defined and theme_assets['assets/images/policy-prod-2.png']) else '/themes/giac-em/assets/images/policy-prod-2.png' %}
+{% set p3_img = theme_assets['assets/images/policy-prod-3.png'] if (theme_assets is defined and theme_assets['assets/images/policy-prod-3.png'] is defined and theme_assets['assets/images/policy-prod-3.png']) else '/themes/giac-em/assets/images/policy-prod-3.png' %}
+<div class="ge-prod-extras">
+  <div class="ge-prod-gift-box">
+    <div class="ge-prod-gift-head">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>
+      <span>{{ promo_title | default("QUÀ TẶNG KHUYẾN MÃI", true) }}</span>
+    </div>
+    <ul class="ge-prod-gift-list">
+      {% if promo_line_1 %}<li>{{ promo_line_1 }}</li>{% endif %}
+      {% if promo_line_2 %}<li>{{ promo_line_2 }}</li>{% endif %}
+      {% if promo_line_3 %}<li>{{ promo_line_3 }}</li>{% endif %}
+    </ul>
+  </div>
+
+  <div class="ge-prod-coupon-row">
+    <span class="ge-prod-coupon-label">Mã giảm giá</span>
+    <div class="ge-prod-coupon-chips">
+      {% for c_code in [coupon_1 | default("SALE15", true), coupon_2 | default("SALE10", true), coupon_3 | default("FREESHIP", true)] %}
+        {% if c_code %}
+        <button type="button" class="ge-prod-chip" data-ge-copy-code="{{ c_code }}">
+          <span class="ge-copy-label">{{ c_code }}</span>
+          <span class="ge-copied-label" hidden>Đã chép {{ c_code }}</span>
+        </button>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  <a href="{{ installment_url | default('/chinh-sach', true) }}" class="ge-prod-info-banner" aria-label="Tìm hiểu chính sách trả góp 0% lãi suất">
+    <img src="{{ info_img }}" alt="Trả góp 0% lãi suất duyệt nhanh trong 5 phút" loading="eager">
+  </a>
+
+  <div class="ge-prod-services">
+    <div class="ge-prod-services-title">{{ service_heading | default("Dịch vụ áp dụng", true) }}</div>
+    <ul class="ge-prod-services-list">
+      <li>
+        <img src="{{ p1_img }}" alt="" width="20" height="20" loading="eager">
+        <span>{{ service_1 | default("Trả góp lãi suất 0% cho đơn từ 3.000.000₫", true) }}</span>
+      </li>
+      <li>
+        <img src="{{ p2_img }}" alt="" width="20" height="20" loading="eager">
+        <span>{{ service_2 | default("Freeship & giao nhanh trong ngày tại TP. HCM và Hà Nội", true) }}</span>
+        <span class="ge-service-pill">Có sẵn</span>
+      </li>
+      <li>
+        <img src="{{ p3_img }}" alt="" width="20" height="20" loading="eager">
+        <span>{{ service_3 | default("Trải nghiệm trực tiếp chất liệu vải tại hệ thống showroom", true) }}</span>
+        <a href="/he-thong-cua-hang" class="ge-service-link">Tìm showroom</a>
+      </li>
+    </ul>
+  </div>
+
+  <a href="/shop" class="ge-prod-tiktok-pill">
+    <span class="ge-ptk-icon" aria-hidden="true">♪</span>
+    <span class="ge-ptk-meta">
+      <strong>Giấc Êm TikTok</strong>
+      <small>Kết nối với chúng tôi</small>
+    </span>
+  </a>
+
+  <a href="#ge-prod-tabs-sec" class="ge-size-guide-link" data-ge-size-guide hidden>Hướng dẫn chọn size</a>
+
+  <template data-ge-desc-toggle-tpl>
+    <div class="ge-desc-toggle-wrap">
+      <button type="button" class="ge-desc-toggle-btn" data-ge-desc-toggle>
+        <span class="ge-copy-label">Xem thêm ▾</span>
+        <span class="ge-copied-label" hidden>Thu gọn ▴</span>
+      </button>
+    </div>
+  </template>
+
+  <template data-ge-bundle-check-tpl>
+    <label class="ge-bundle-card-check">
+      <input type="checkbox">
+      <span aria-hidden="true"></span>
+    </label>
+  </template>
+
+  <template data-ge-dots-tpl>
+    <div class="ge-panel-dots ge-dots-dark" aria-hidden="true">
+      <span class="is-active" data-ge-dot-idx="0"></span>
+      <span data-ge-dot-idx="1"></span>
+    </div>
+  </template>
+
+  <template data-ge-swatch-tpl>
+    <div class="ge-card-swatches" aria-hidden="true">
+      <span class="ge-card-swatch is-selected"></span>
+      <span class="ge-card-swatch"></span>
+      <span class="ge-card-swatch-more" hidden></span>
+    </div>
+  </template>
+</div>
+{% endif %}

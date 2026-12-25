@@ -1,0 +1,79 @@
+{% set tag_list = (tags | default("TECHWEAR|CARGO|NIGHT DROP|HARD CUT", true)) | split("|") %}
+<section class="pm-section pm-dark-band pm-lookbook" data-pm-lookbook>
+  <div class="pm-container pm-lookbook-grid">
+    <div class="pm-lookbook-copy">
+      <div class="pm-lookbook-kicker">
+        <span class="pm-eyebrow pm-eyebrow--lime">{{ eyebrow | default("SIGNAL REEL", true) }}</span>
+        <span class="pm-chip pm-chip--lime">{{ badge | default("PM / REEL", true) }}</span>
+      </div>
+      <h2 class="pm-lookbook-title">{{ heading | default("FULL KIT IN THE STREETS", true) }}</h2>
+      <p class="pm-lookbook-sub">{{ summary | default("Hard cut · vải kỹ thuật · điểm nhấn neon. Crew Phố Mạch phối outerwear + quần cargo trên nhịp phố — trọn bộ, gọn nhẹ và bền bỉ.", true) }}</p>
+
+      <div class="pm-lookbook-tags">
+        {% for t in tag_list %}
+          {% if t | trim %}
+          <span class="pm-chip pm-chip--dark">{{ t | trim }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="pm-lookbook-stats">
+        <div class="pm-stat-box">
+          <strong>{{ stat1_value | default("4K", true) }}</strong>
+          <span>{{ stat1_label | default("FRAME", true) }}</span>
+        </div>
+        <div class="pm-stat-box">
+          <strong>{{ stat2_value | default("24/7", true) }}</strong>
+          <span>{{ stat2_label | default("CITY PACE", true) }}</span>
+        </div>
+        <div class="pm-stat-box">
+          <strong>{{ stat3_value | default("KIT", true) }}</strong>
+          <span>{{ stat3_label | default("MODULAR", true) }}</span>
+        </div>
+      </div>
+
+      <div class="pm-lookbook-actions">
+        <a class="pm-btn pm-btn--lime" href="{{ cta_primary_url | default('/shop', true) }}">{{ cta_primary_label | default("SHOP THE LOOK", true) }}</a>
+        <a class="pm-btn pm-btn--dark-outline" href="{{ cta_secondary_url | default('#tin-tuc-home', true) }}">{{ cta_secondary_label | default("XEM REEL ↓", true) }}</a>
+      </div>
+    </div>
+
+    <div class="pm-lookbook-stage">
+      <div class="pm-lookbook-frame">
+        <span class="pm-lookbook-frame-badge">{{ frame_badge | default("SIGNAL", true) }}</span>
+        {% if poster_image | default(none) and poster_image.url %}
+          <img src="{{ poster_image.url }}" alt="{{ poster_image.alt | default(heading | default('', true), true) }}" class="pm-lookbook-img" decoding="async">
+        {% else %}
+          <div class="pm-media-placeholder pm-media-placeholder--reel" aria-hidden="true"><span>{{ frame_badge | default("SIGNAL", true) }}</span></div>
+        {% endif %}
+        <button type="button" class="pm-play-btn" data-pm-reel-open aria-label="Mở xem bản giới thiệu Lookbook">
+          <span class="pm-play-icon" aria-hidden="true">▶</span>
+          <span>{{ play_label | default("PLAY REEL", true) }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="pm-reel-dialog" closedby="any" data-pm-reel-dialog aria-labelledby="pm-reel-modal-title">
+    <div class="pm-reel-dialog-box">
+      <div class="pm-reel-dialog-head">
+        <h3 id="pm-reel-modal-title" class="pm-reel-dialog-title">{{ modal_title | default("PHỐ MẠCH // STREET LOOKBOOK REEL", true) }}</h3>
+        <form method="dialog">
+          <button type="submit" class="pm-dialog-close" autofocus aria-label="Đóng hộp thoại">✕</button>
+        </form>
+      </div>
+      <div class="pm-reel-dialog-body">
+        {% if poster_image | default(none) and poster_image.url %}
+          <img src="{{ poster_image.url }}" alt="{{ poster_image.alt | default(heading | default('', true), true) }}" class="pm-reel-dialog-img" decoding="async">
+        {% endif %}
+        <p>{{ modal_caption | default("Bản dựng thử nghiệm Studio — phối áo khoác shell chống gió cùng quần cargo ripstop và túi crossbody khóa kim loại.", true) }}</p>
+        <div class="pm-reel-dialog-actions">
+          <a class="pm-btn pm-btn--lime" href="{{ cta_primary_url | default('/shop', true) }}">{{ cta_primary_label | default("SHOP THE LOOK", true) }}</a>
+          <form method="dialog">
+            <button type="submit" class="pm-btn pm-btn--ghost">ĐÓNG</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>

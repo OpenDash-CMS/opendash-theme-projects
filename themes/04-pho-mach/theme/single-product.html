@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="pm-body pm-product-single">
+  {{ od_part("header") }}
+  <main id="main-content" class="pm-main pm-pdp-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"pm-pdp-sec","meta":{"class_name":"pm-pdp-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/breadcrumbs {"id":"pm-pdp-crumb","meta":{"class_name":"pm-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- od:core/row {"id":"pm-pdp-row","meta":{"class_name":"pm-pdp-grid"},"props":{"layout_mode":"grid_12","columns":2,"gap":32,"v_align":"start"}} -->
+    <!-- od:core/column {"id":"pm-pdp-gallery-col","meta":{"class_name":"pm-pdp-gallery-col"},"props":{"span":6}} -->
+    <!-- od:core/product-gallery {"id":"pm-pdp-gallery","props":{"source_mode":"current","aspect_ratio":"1_1","radius":"none","show_thumbnails":true,"enable_lightbox":true}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"pm-pdp-buy-col","meta":{"class_name":"pm-pdp-buy-card"},"props":{"span":6}} -->
+    <!-- od:core/text {"id":"pm-pdp-eyebrow","meta":{"class_name":"pm-eyebrow pm-eyebrow--violet"},"props":{"content":"<p>PHỐ MẠCH // STUDIO ARCHIVE</p>"}} /-->
+    <!-- od:core/entry-title {"id":"pm-pdp-title","meta":{"class_name":"pm-pdp-title"},"props":{"tag":"h1"}} /-->
+    <!-- od:core/product-buy-box {"id":"pm-pdp-buybox","props":{"source_mode":"current","button_label":"THÊM VÀO GIỎ","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"MUA NGAY","sticky_mobile":false}} /-->
+    <!-- od:core/stack {"id":"pm-pdp-help-links","meta":{"class_name":"pm-pdp-help-links"},"props":{"direction":"row","wrap":true,"gap":10}} -->
+    <!-- od:core/button {"id":"pm-pdp-size-btn","meta":{"class_name":"pm-btn pm-btn--outline"},"props":{"cta":{"label":"HƯỚNG DẪN CHỌN SIZE","url":"/huong-dan-chon-size"},"variant":"outline","size":"sm"}} /-->
+    <!-- od:core/button {"id":"pm-pdp-contact-btn","meta":{"class_name":"pm-btn pm-btn--outline"},"props":{"cta":{"label":"LIÊN HỆ TƯ VẤN","url":"/lien-he"},"variant":"outline","size":"sm"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/stack {"id":"pm-pdp-details-wrap","meta":{"class_name":"pm-pdp-details-wrap"},"props":{"direction":"column","gap":14}} -->
+    <!-- od:core/text {"id":"pm-pdp-det-eyebrow","meta":{"class_name":"pm-eyebrow pm-eyebrow--violet"},"props":{"content":"<p>PHÂN TÍCH CHI TIẾT</p>"}} /-->
+    <!-- od:core/heading {"id":"pm-pdp-det-h","meta":{"class_name":"pm-section-title"},"props":{"level":"h2","text":"CHI TIẾT SẢN PHẨM & CHÍNH SÁCH"}} /-->
+    <!-- od:core/accordion {"id":"pm-pdp-acc","meta":{"class_name":"pm-pdp-acc"},"props":{"source":"manual","style":"bordered","allow_multiple":true,"open_first":true}} -->
+    <!-- od:core/accordion-item {"id":"pm-pdp-desc-item","props":{"title":"Mô tả sản phẩm & Thông số vải","open_by_default":true}} -->
+    <!-- od:core/entry-content {"id":"pm-pdp-desc","meta":{"class_name":"pm-sub-prose"},"props":{"prose_style":"none"}} /-->
+    <!-- /od:core/accordion-item -->
+    <!-- od:core/accordion-item {"id":"pm-pdp-ship-item","props":{"title":"Chính sách đổi trả & Bảo hành 30 ngày"}} -->
+    <!-- od:core/text {"id":"pm-pdp-ship-txt","props":{"content":"<p>Hỗ trợ đổi size trong 7 ngày khi sản phẩm còn nguyên tem mác và chưa qua giặt tẩy. Bảo hành miễn phí khóa kéo YKK, nút bấm nam châm và đường ép seam trong 30 ngày tại hệ thống Phố Mạch.</p>"}} /-->
+    <!-- /od:core/accordion-item -->
+    <!-- od:core/accordion-item {"id":"pm-pdp-care-item","props":{"title":"Hướng dẫn giặt & giữ lớp trượt nước DWR"}} -->
+    <!-- od:core/text {"id":"pm-pdp-care-txt","props":{"content":"<p>Kéo kín toàn bộ khóa trước khi giặt nước lạnh dưới 30°C với dung dịch trung tính. Không sử dụng nước xả làm mềm vải và phơi râm thoáng gió.</p>"}} /-->
+    <!-- /od:core/accordion-item -->
+    <!-- /od:core/accordion -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pm-pdp-rel-sec","meta":{"class_name":"pm-pdp-rel-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/stack {"id":"pm-pdp-rel-head","meta":{"class_name":"pm-section-head"},"props":{"direction":"row","justify":"between","align":"end","wrap":true,"gap":16}} -->
+    <!-- od:core/stack {"id":"pm-pdp-rel-copy","props":{"direction":"column","gap":4}} -->
+    <!-- od:core/text {"id":"pm-pdp-rel-eyebrow","meta":{"class_name":"pm-eyebrow pm-eyebrow--violet"},"props":{"content":"<p>GỢI Ý CHO BẠN</p>"}} /-->
+    <!-- od:core/heading {"id":"pm-pdp-rel-h","meta":{"class_name":"pm-section-title"},"props":{"level":"h2","text":"SẢN PHẨM TƯƠNG TỰ"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/button {"id":"pm-pdp-rel-all","meta":{"class_name":"pm-btn pm-btn--ghost"},"props":{"cta":{"label":"XEM TOÀN BỘ","url":"/shop"},"variant":"outline","size":"sm"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/related-products {"id":"pm-pdp-rel","meta":{"class_name":"pm-pdp-rel-grid"},"props":{"source_mode":"current","limit":4,"columns":4,"gap":20,"aspect_ratio":"1_1","show_rating":false,"show_badges":true,"show_quick_add":true,"card_surface":"bordered"}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

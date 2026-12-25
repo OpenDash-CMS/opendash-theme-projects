@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="pm-body pm-404">
+  {{ od_part("header") }}
+  <main id="main-content" class="pm-main pm-404-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"pm-404-sec","meta":{"class_name":"pm-404-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"lg"}} -->
+    <!-- od:core/text {"id":"pm-404-eyebrow","meta":{"class_name":"pm-eyebrow pm-eyebrow--pink"},"props":{"content":"<p>404 // SIGNAL LOST</p>"}} /-->
+    <!-- od:core/heading {"id":"pm-404-h1","meta":{"class_name":"pm-page-title"},"props":{"level":"h1","text":"KHÔNG TÌM THẤY TRANG"}} /-->
+    <!-- od:core/text {"id":"pm-404-copy","props":{"content":"<p>Đường dẫn bạn truy cập không tồn tại hoặc đợt drop này đã đóng. Quay về trang chủ hoặc tìm sản phẩm khác bên dưới.</p>"}} /-->
+    <!-- od:core/search-form {"id":"pm-404-search","props":{"placeholder":"Tìm áo khoác, quần cargo, phụ kiện...","submit_label":"TÌM","preserve_type_filter":false,"label":"Tìm kiếm","label_source":"theme"}} /-->
+    <!-- od:core/stack {"id":"pm-404-actions","props":{"direction":"row","wrap":true,"gap":12}} -->
+    <!-- od:core/button {"id":"pm-404-home","meta":{"class_name":"pm-btn pm-btn--lime"},"props":{"cta":{"label":"VỀ TRANG CHỦ","url":"/"}}} /-->
+    <!-- od:core/button {"id":"pm-404-shop","meta":{"class_name":"pm-btn pm-btn--outline"},"props":{"cta":{"label":"XEM SẢN PHẨM","url":"/shop"}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

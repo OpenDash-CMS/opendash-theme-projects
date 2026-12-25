@@ -1,0 +1,64 @@
+{% set deals = [
+  {"title": d1_title | default("Cá hồi phi lê Na Uy 100%", true), "m_parts": (d1_meta | default("GreenFarm|/product/ca-hoi-phi-le-na-uy-chuan-huu-co|Chọn loại", true)) | split("|"), "p_parts": (d1_price_meta | default("127.000₫|135.000₫|−6%", true)) | split("|"), "s_parts": (d1_stock_meta | default("62|Số lượng có hạn", true)) | split("|"), "image": d1_image | default(none)},
+  {"title": d2_title | default("Cua gạch Cà Mau chắc thịt", true), "m_parts": (d2_meta | default("Biển Cà Mau|/product/cua-gach-ca-mau-chac-thit|Xem chi tiết", true)) | split("|"), "p_parts": (d2_price_meta | default("206.000₫|251.000₫|−18%", true)) | split("|"), "s_parts": (d2_stock_meta | default("84|Chỉ còn 5 phần", true)) | split("|"), "image": d2_image | default(none)},
+  {"title": d3_title | default("Tôm sú tươi sinh thái Cà Mau", true), "m_parts": (d3_meta | default("Sinh thái|/product/tom-su-tuoi-sinh-thai-ca-mau|Chọn mua", true)) | split("|"), "p_parts": (d3_price_meta | default("180.000₫|228.000₫|−21%", true)) | split("|"), "s_parts": (d3_stock_meta | default("70|Số lượng có hạn", true)) | split("|"), "image": d3_image | default(none)},
+  {"title": d4_title | default("Kiwi xanh New Zealand 500g", true), "m_parts": (d4_meta | default("Vườn Sớm|/product/kiwi-xanh-new-zealand|Chọn mua", true)) | split("|"), "p_parts": (d4_price_meta | default("125.000₫|170.000₫|−26%", true)) | split("|"), "s_parts": (d4_stock_meta | default("55|Số lượng có hạn", true)) | split("|"), "image": d4_image | default(none)},
+  {"title": d5_title | default("Dâu tây Đà Lạt hái sáng 350g", true), "m_parts": (d5_meta | default("Đà Lạt|/product/dau-tay-da-lat-hai-sang|Chọn mua", true)) | split("|"), "p_parts": (d5_price_meta | default("150.000₫|200.000₫|−25%", true)) | split("|"), "s_parts": (d5_stock_meta | default("68|Số lượng có hạn", true)) | split("|"), "image": d5_image | default(none)}
+] %}
+<section id="uu-dai-tuan" class="vs-flash-band" aria-labelledby="vs-flash-heading">
+  <div class="vs-container">
+    <div class="vs-flash-head">
+      <div class="vs-flash-copy">
+        <p class="vs-eyebrow vs-eyebrow--orange">{{ eyebrow | default("ƯU ĐÃI CUỐI TUẦN", true) }}</p>
+        <h2 id="vs-flash-heading" class="vs-flash-title">{{ heading | default("Giá tốt đến hết Chủ nhật", true) }}</h2>
+      </div>
+      <div class="vs-deal-countdown" data-vs-countdown="{{ countdown_target | default('2026-12-31T23:59:59+07:00', true) }}">
+        <span class="vs-cd-prefix">Kết thúc sau</span>
+        <span class="vs-cd-box"><b data-vs-cd="d">14</b><small>ngày</small></span>
+        <span class="vs-cd-box"><b data-vs-cd="h">15</b><small>giờ</small></span>
+        <span class="vs-cd-box"><b data-vs-cd="m">42</b><small>phút</small></span>
+        <span class="vs-cd-box"><b data-vs-cd="s">18</b><small>giây</small></span>
+      </div>
+    </div>
+
+    <div class="vs-carousel-wrap vs-deal-wrap" data-vs-carousel>
+      <div class="vs-deal-grid" data-vs-carousel-track>
+        {% for item in deals %}
+        {% set brand_txt = item.m_parts[0] | default("Vườn Sớm", true) | trim %}
+        {% set item_url = item.m_parts[1] | default("/shop", true) | trim %}
+        {% set item_cta = item.m_parts[2] | default("Chọn mua", true) | trim %}
+        {% set price_now = item.p_parts[0] | default("", true) | trim %}
+        {% set price_old = item.p_parts[1] | default("", true) | trim %}
+        {% set badge_txt = item.p_parts[2] | default("", true) | trim %}
+        {% set stock_pct = item.s_parts[0] | default("60", true) | trim %}
+        {% set stock_lbl = item.s_parts[1] | default("Số lượng có hạn", true) | trim %}
+        <article class="vs-deal-card">
+          <a href="{{ item_url }}" class="vs-deal-media" aria-label="{{ item.title }}">
+            {% if item.image and item.image.url %}
+            <img src="{{ item.image.url }}" alt="{{ item.image.alt | default(item.title, true) }}" width="480" height="480" decoding="async">
+            {% endif %}
+            {% if badge_txt %}
+            <span class="vs-deal-badge">{{ badge_txt }}</span>
+            {% endif %}
+          </a>
+          <div class="vs-deal-body">
+            <span class="vs-deal-brand">{{ brand_txt }}</span>
+            <h3 class="vs-deal-name"><a href="{{ item_url }}">{{ item.title }}</a></h3>
+            <div class="vs-deal-price">
+              <strong>{{ price_now }}</strong>
+              {% if price_old %}<del>{{ price_old }}</del>{% endif %}
+            </div>
+            <div class="vs-deal-stock">
+              <div class="vs-deal-track" aria-hidden="true">
+                <div class="vs-deal-fill" style="width: {{ stock_pct }}%;"></div>
+              </div>
+              <span>{{ stock_lbl }}</span>
+            </div>
+            <a href="{{ item_url }}" class="vs-deal-btn">{{ item_cta }}</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

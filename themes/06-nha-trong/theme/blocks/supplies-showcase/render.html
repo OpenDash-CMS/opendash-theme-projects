@@ -1,0 +1,114 @@
+{% set eye = eyebrow | default("CHUẨN VẬT TƯ SINH HỌC", true) %}
+{% set h2 = title | default("Dung dịch làm sạch trang bị trong mỗi ca", true) %}
+{% set s_badge = spot_badge | default("Trang bị chuẩn · Tiết kiệm 15%", true) %}
+{% set s_title = spot_title | default("Túi dung dịch châm thêm sả chanh sinh học 2L", true) %}
+{% set s_p = spot_price | default("145.000₫", true) %}
+{% set s_img = spot_image | default(none) %}
+{% set promo_t = promo_text | default("Toàn bộ dung dịch thực vật & máy lọc HEPA được đội ngũ Nhà Trong mang theo đầy đủ.", true) %}
+{% set promo_l = promo_cta_label | default("Xem ưu đãi đặt lịch →", true) %}
+
+{% set top_cards = [
+  {"slug": "lau-san-bac-ha-1l", "cat": "lau-san", "t": p1_title | default("Nước lau sàn hương bạc hà 1L", true), "p": p1_price | default("89.000₫", true), "old": "105.000₫", "tag": "Lau sàn", "img": p1_image | default(none)},
+  {"slug": "xit-kinh-chanh-500ml", "cat": "xit-kinh", "t": p2_title | default("Xịt kính hương chanh 500ml", true), "p": p2_price | default("65.000₫", true), "old": "79.000₫", "tag": "Xịt kính", "img": p2_image | default(none)},
+  {"slug": "dung-dich-bep-tra-xanh-750ml", "cat": "khu-bep", "t": p3_title | default("Nước rửa chén sinh học trà xanh 750ml", true), "p": p3_price | default("78.000₫", true), "old": "92.000₫", "tag": "Khu bếp", "img": p3_image | default(none)},
+  {"slug": "tui-cham-lau-kinh-2l", "cat": "xit-kinh", "t": p4_title | default("Túi châm lau kính thực vật 2L", true), "p": p4_price | default("125.000₫", true), "old": "149.000₫", "tag": "Xịt kính", "img": p4_image | default(none)}
+] %}
+
+{% set bot_cards = [
+  {"slug": "lau-san-cam-ngot-2l", "cat": "lau-san", "t": p5_title | default("Lau sàn hương cam ngọt 2L", true), "p": p5_price | default("149.000₫", true), "old": "179.000₫", "tag": "Lau sàn", "img": p5_image | default(none)},
+  {"slug": "dung-dich-bep-chanh-750ml", "cat": "khu-bep", "t": p6_title | default("Nước rửa chén hương chanh tươi 750ml", true), "p": p6_price | default("79.000₫", true), "old": "95.000₫", "tag": "Khu bếp", "img": p6_image | default(none)},
+  {"slug": "xit-kinh-bac-ha-500ml", "cat": "xit-kinh", "t": p7_title | default("Xịt kính hương bạc hà 500ml", true), "p": p7_price | default("68.000₫", true), "old": "82.000₫", "tag": "Xịt kính", "img": p7_image | default(none)},
+  {"slug": "xit-kinh-cam-ngot-750ml", "cat": "xit-kinh", "t": p8_title | default("Xịt kính hương cam ngọt 750ml", true), "p": p8_price | default("74.000₫", true), "old": "88.000₫", "tag": "Xịt kính", "img": p8_image | default(none)}
+] %}
+
+<section class="nt-pkg-band" aria-label="{{ h2 }}" data-nt-supplies>
+  <div class="nt-container">
+    <div class="nt-pkg-head">
+      {% if eye %}<p class="nt-eyebrow nt-eyebrow--green">{{ eye }}</p>{% endif %}
+      <h2 class="nt-section-title">{{ h2 }}</h2>
+      <div class="nt-sup-tabs" role="group" aria-label="Lọc nhóm dung dịch sinh học">
+        <button type="button" class="nt-sup-pill is-active" data-nt-filter="all" aria-pressed="true">Tất cả</button>
+        <button type="button" class="nt-sup-pill" data-nt-filter="lau-san" aria-pressed="false">Lau sàn</button>
+        <button type="button" class="nt-sup-pill" data-nt-filter="xit-kinh" aria-pressed="false">Xịt kính</button>
+        <button type="button" class="nt-sup-pill" data-nt-filter="khu-bep" aria-pressed="false">Khu bếp</button>
+      </div>
+    </div>
+
+    <div class="nt-sup-bento">
+      <article class="nt-sup-spot" data-nt-cat="khu-bep">
+        <div class="nt-sup-spot-media">
+          <span class="nt-sup-spot-badge">{{ s_badge }}</span>
+          {% if s_img and s_img.url %}
+          <a href="/dat-lich?vat-tu=bo-dung-dich-sinh-hoc" class="nt-sup-spot-link">
+            <img src="{{ s_img.url }}" alt="{{ s_img.alt | default(s_title, true) }}" loading="lazy" decoding="async">
+          </a>
+          {% endif %}
+        </div>
+        <div class="nt-sup-spot-body">
+          <h3><a href="/dat-lich?vat-tu=bo-dung-dich-sinh-hoc">{{ s_title }}</a></h3>
+          <div class="nt-sup-spot-row">
+            <p class="nt-sup-spot-meta">Kèm miễn phí trong gói định kỳ</p>
+            <div class="nt-sup-price-group">
+              <strong>{{ s_p }}</strong>
+              <s>175.000₫</s>
+            </div>
+          </div>
+          <div class="nt-sup-spot-foot">
+            <a href="/dat-lich?vat-tu=bo-dung-dich-sinh-hoc" class="nt-btn nt-btn--lime">Đặt lịch kèm bộ này →</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="nt-sup-right-grid">
+        {% for item in top_cards %}
+        <article class="nt-sup-card" data-nt-cat="{{ item.cat }}">
+          <a href="/dat-lich?vat-tu={{ item.slug }}" class="nt-sup-thumb">
+            <span class="nt-sup-badge">{{ item.tag }}</span>
+            {% if item.img and item.img.url %}
+            <img src="{{ item.img.url }}" alt="{{ item.img.alt | default(item.t, true) }}" loading="lazy" decoding="async">
+            {% endif %}
+          </a>
+          <div class="nt-sup-card-body">
+            <h3><a href="/dat-lich?vat-tu={{ item.slug }}">{{ item.t }}</a></h3>
+            <div class="nt-sup-card-foot">
+              <div class="nt-sup-card-price">
+                <strong>{{ item.p }}</strong>
+                <s>{{ item.old }}</s>
+              </div>
+              <a href="/dat-lich?vat-tu={{ item.slug }}" class="nt-sup-go" aria-label="Đặt lịch với {{ item.t }}">→</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="nt-sup-bottom-grid">
+      {% for item in bot_cards %}
+      <article class="nt-sup-card" data-nt-cat="{{ item.cat }}">
+        <a href="/dat-lich?vat-tu={{ item.slug }}" class="nt-sup-thumb">
+          <span class="nt-sup-badge">{{ item.tag }}</span>
+          {% if item.img and item.img.url %}
+          <img src="{{ item.img.url }}" alt="{{ item.img.alt | default(item.t, true) }}" loading="lazy" decoding="async">
+          {% endif %}
+        </a>
+        <div class="nt-sup-card-body">
+          <h3><a href="/dat-lich?vat-tu={{ item.slug }}">{{ item.t }}</a></h3>
+          <div class="nt-sup-card-foot">
+            <div class="nt-sup-card-price">
+              <strong>{{ item.p }}</strong>
+              <s>{{ item.old }}</s>
+            </div>
+            <a href="/dat-lich?vat-tu={{ item.slug }}" class="nt-sup-go" aria-label="Đặt lịch với {{ item.t }}">→</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="nt-promo-strip nt-promo-strip--clean">
+      <p>{{ promo_t }}</p>
+      <a href="/dat-lich" class="nt-promo-link">{{ promo_l }}</a>
+    </div>
+  </div>
+</section>

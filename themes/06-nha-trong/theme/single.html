@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nt-body nt-single">
+  {{ od_part("header") }}
+  <main id="main-content" class="nt-main nt-single-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"nt-single-sec","meta":{"class_name":"nt-single-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/breadcrumbs {"id":"nt-single-crumb","meta":{"class_name":"nt-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- od:core/entry-title {"id":"nt-single-title","meta":{"class_name":"nt-page-title nt-single-title"},"props":{"tag":"h1"}} /-->
+    <!-- od:core/stack {"id":"nt-single-byline-bar","meta":{"class_name":"nt-single-byline-bar"},"props":{"direction":"row","justify":"between","align":"center","wrap":true,"gap":12}} -->
+    <!-- od:core/entry-meta {"id":"nt-single-meta","meta":{"class_name":"nt-single-meta"},"props":{"items":["published_date","author","reading_time"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- od:core/text {"id":"nt-share-row","meta":{"class_name":"nt-share-pills"},"props":{"content":"<p><span>Chia sẻ:</span><a href=\"/lien-he\">Facebook</a><a href=\"/lien-he\">Zalo</a><a href=\"#copy\" class=\"nt-copy-link\">Sao chép liên kết</a></p>"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/row {"id":"nt-single-row","meta":{"class_name":"nt-single-row"},"props":{"layout_mode":"grid_12","columns":2,"gap":36,"v_align":"start"}} -->
+    <!-- od:core/column {"id":"nt-single-main-col","meta":{"class_name":"nt-single-article nt-single-prose-open"},"props":{"span":8}} -->
+    <!-- od:core/entry-featured-image {"id":"nt-single-cover","meta":{"class_name":"nt-single-cover"},"props":{"aspect_ratio":"4_3","radius":"2xl","hide_if_empty":true}} /-->
+    <!-- od:core/entry-content {"id":"nt-single-body","props":{"prose_style":"none"}} /-->
+    <!-- od:core/text {"id":"nt-single-hotline-box","meta":{"class_name":"nt-single-callout"},"props":{"content":"<p class=\"nt-eyebrow nt-eyebrow--green\">CẦN ĐỘI KỸ THUẬT HỖ TRỢ NHANH?</p><p>Gọi tổng đài <strong>1900 6868</strong> hoặc đặt lịch trực tuyến trong 60 giây để được khảo sát miễn phí và báo giá cố định trước ca làm.</p><p><a href=\"/dat-lich\" class=\"nt-btn nt-btn--dark nt-btn--sm\">Đặt lịch khảo sát →</a></p>"}} /-->
+    <!-- od:core/entry-terms {"id":"nt-single-tags","meta":{"class_name":"nt-single-tags"},"props":{"taxonomy_key":"category","style":"pill","prefix_label":"Chủ đề:","link_to_term":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-nav {"id":"nt-single-nav","meta":{"class_name":"nt-single-nav"},"props":{"same_taxonomy":false,"show_thumbnail":false,"prev_label":"Bài viết trước","next_label":"Bài viết tiếp"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"nt-single-side-col","meta":{"class_name":"nt-single-aside"},"props":{"span":4,"sticky":true}} -->
+    <!-- od:core/toc {"id":"nt-single-toc","meta":{"class_name":"nt-toc-box"},"props":{"title":"Mục lục bài viết","max_level":"h3","collapsible_mobile":true}} /-->
+    <!-- od:core/stack {"id":"nt-single-cta-card","meta":{"class_name":"nt-sub-card nt-sub-card--dark nt-single-cta-aside"},"props":{"direction":"column","gap":10}} -->
+    <!-- od:core/text {"id":"nt-single-cta-eye","meta":{"class_name":"nt-eyebrow nt-eyebrow--lime"},"props":{"content":"<p>ĐẶT LỊCH ONLINE</p>"}} /-->
+    <!-- od:core/heading {"id":"nt-single-cta-h","props":{"level":"h3","text":"Cần dọn sạch nhà hoặc văn phòng trong tuần này?"}} /-->
+    <!-- od:core/text {"id":"nt-single-cta-p","props":{"content":"<p>Báo giá cố định trước ca làm, máy hút HEPA &amp; dung dịch sinh học dịu nhẹ.</p>"}} /-->
+    <!-- od:core/button {"id":"nt-single-cta-btn","meta":{"class_name":"nt-btn nt-btn--lime"},"props":{"cta":{"label":"Đặt lịch ngay →","url":"/dat-lich"},"variant":"primary","size":"sm","full_width":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"nt-single-readmore-box","meta":{"class_name":"nt-aside-posts-open"},"props":{"direction":"column","gap":12}} -->
+    <!-- od:core/heading {"id":"nt-single-rm-h","props":{"level":"h3","text":"Đọc thêm"}} /-->
+    <!-- od:core/list {"id":"nt-single-rm-list","meta":{"class_name":"nt-other-services nt-other-services--flat"},"props":{"type_key":"post","query_mode":"dynamic","limit":3,"columns":1,"gap":10,"pagination_mode":"none","exclude_current":true,"show_image":true,"aspect_ratio":"1_1","show_date":true,"show_taxonomy":false,"show_excerpt":false,"readmore_label":""}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"nt-single-rel-sec","meta":{"class_name":"nt-single-rel-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/stack {"id":"nt-single-rel-head","meta":{"class_name":"nt-section-head"},"props":{"direction":"row","justify":"between","align":"end","wrap":true,"gap":16}} -->
+    <!-- od:core/heading {"id":"nt-single-rel-h","meta":{"class_name":"nt-section-title"},"props":{"level":"h2","text":"Bài viết liên quan"}} /-->
+    <!-- od:core/button {"id":"nt-single-rel-all","meta":{"class_name":"nt-btn nt-btn--outline nt-btn--sm"},"props":{"cta":{"label":"Tất cả bài viết →","url":"/tin-tuc"},"variant":"outline","size":"sm"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/list {"id":"nt-single-rel-list","meta":{"class_name":"nt-blog-grid nt-blog-open-grid"},"props":{"type_key":"post","query_mode":"dynamic","limit":3,"columns":3,"gap":24,"pagination_mode":"none","exclude_current":true,"show_image":true,"aspect_ratio":"4_3","show_date":true,"show_taxonomy":false,"show_excerpt":false,"readmore_label":""}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

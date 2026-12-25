@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body>
+{{ od_part("header") }}
+<main class="inside page">
+{% if commerce is defined and commerce.total_pages is defined %}{{ od_part("shop-cover") }}{% endif %}
+
+{% if commerce is defined and commerce.total_pages is defined and commerce.page == 1 and not commerce.filters.q and not commerce.filters.category and not commerce.filters.tag and not commerce.filters.min_price and not commerce.filters.max_price and commerce.filters.in_stock != "1" and not commerce.filters.sort %}
+{{ od_part("shop-picks") }}
+{% endif %}
+{% if commerce is defined and commerce.total_pages is defined %}<div hidden id="shop-pages" data-current="{{ commerce.page }}" data-total="{{ commerce.total_pages }}"></div>{% endif %}
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"section"} -->
+<!-- od:core/row {"id":"row"} -->
+<!-- od:core/column {"id":"column"} -->
+<!-- od:core/entry-title {"id":"title"} /-->
+<!-- od:core/entry-content {"id":"content","props":{"prose_style":"none"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section --><!-- /od:layout -->
+
+{% if commerce is defined and commerce.total_pages is defined %}{{ od_part("shop-promo") }}{% endif %}
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "id": "giac-em/product-extras",
+  "title": "Khối ưu đãi & dịch vụ chi tiết sản phẩm",
+  "category": "marketing",
+  "icon": "gift",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "mode",
+      "type": "select",
+      "label": "Kiểu hiển thị",
+      "default": "buy_box_perks",
+      "options": [
+        { "label": "Ưu đãi & dịch vụ trong Buy Box", "value": "buy_box_perks" },
+        { "label": "Dải thương hiệu & đếm ngược đầu Buy Box", "value": "buy_box_top" },
+        { "label": "Tổng kết gói sản phẩm mua cùng", "value": "bundle_summary" },
+        { "label": "Điều khiển cỡ chữ bài viết", "value": "article_font_ctrl" },
+        { "label": "Chấm điều hướng băng chuyền", "value": "carousel_dots" },
+        { "label": "Tiêu đề sản phẩm nổi bật bài viết", "value": "article_prod_heading" },
+        { "label": "Banner ưu đãi mỏng đầu trang", "value": "top_banner" }
+      ]
+    },
+    {
+      "key": "top_banner_url",
+      "type": "url",
+      "label": "Đường dẫn banner đầu trang",
+      "default": "/khuyen-mai"
+    },
+    {
+      "key": "promo_title",
+      "type": "text",
+      "label": "Tiêu đề hộp quà tặng",
+      "default": "QUÀ TẶNG KHUYẾN MÃI"
+    },
+    {
+      "key": "promo_line_1",
+      "type": "text",
+      "label": "Dòng ưu đãi 1",
+      "default": "Nhập mã SALE15 giảm thêm 15% cho đơn hàng từ 1.000.000₫"
+    },
+    {
+      "key": "promo_line_2",
+      "type": "text",
+      "label": "Dòng ưu đãi 2",
+      "default": "Miễn phí vận chuyển toàn quốc khi dùng mã FREESHIP"
+    },
+    {
+      "key": "promo_line_3",
+      "type": "text",
+      "label": "Dòng ưu đãi 3",
+      "default": "Hỗ trợ đổi kích thước hoặc mẫu trong 30 ngày tại showroom & online"
+    },
+    {
+      "key": "coupon_1",
+      "type": "text",
+      "label": "Mã ưu đãi 1",
+      "default": "SALE15"
+    },
+    {
+      "key": "coupon_2",
+      "type": "text",
+      "label": "Mã ưu đãi 2",
+      "default": "SALE10"
+    },
+    {
+      "key": "coupon_3",
+      "type": "text",
+      "label": "Mã ưu đãi 3",
+      "default": "FREESHIP"
+    },
+    {
+      "key": "installment_url",
+      "type": "url",
+      "label": "Đường dẫn thẻ trả góp",
+      "default": "/chinh-sach"
+    },
+    {
+      "key": "service_heading",
+      "type": "text",
+      "label": "Tiêu đề dịch vụ áp dụng",
+      "default": "Dịch vụ áp dụng"
+    },
+    {
+      "key": "service_1",
+      "type": "text",
+      "label": "Dịch vụ 1",
+      "default": "Trả góp lãi suất 0% cho đơn từ 3.000.000₫"
+    },
+    {
+      "key": "service_2",
+      "type": "text",
+      "label": "Dịch vụ 2",
+      "default": "Freeship & giao nhanh trong ngày tại TP. HCM và Hà Nội"
+    },
+    {
+      "key": "service_3",
+      "type": "text",
+      "label": "Dịch vụ 3",
+      "default": "Trải nghiệm trực tiếp chất liệu vải tại hệ thống showroom"
+    }
+  ]
+}

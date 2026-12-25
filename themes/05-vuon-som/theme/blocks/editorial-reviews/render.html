@@ -1,0 +1,37 @@
+{% set reviews = [
+  {"quote": r1_quote | default("“Rau có vị thanh hơn, để tủ lạnh được lâu và không có mùi hắc như rau trồng thông thường.”", true), "author": r1_author | default("Anh Minh Đức", true), "meta": r1_meta | default("Quận 3, TP.HCM · đặt giỏ Gia Đình từ 2024", true), "avatar": r1_avatar | default(none)},
+  {"quote": r2_quote | default("“Trước đây tôi luôn lo dư lượng thuốc khi nấu đồ ăn dặm. Giờ yên tâm hơn nhiều khi cho các con dùng bữa mỗi ngày.”", true), "author": r2_author | default("Chị Lan Anh", true), "meta": r2_meta | default("Tây Hồ, Hà Nội · khách hàng giỏ Cơ Bản", true), "avatar": r2_avatar | default(none)},
+  {"quote": r3_quote | default("“Tan làm muộn nhưng đặt trước 4 giờ chiều là tối có túi rau mát tay, cá hồi giữ lạnh kỹ lưỡng.”", true), "author": r3_author | default("Chị Thu Hà", true), "meta": r3_meta | default("Hải Châu, Đà Nẵng · thành viên gói Cao Cấp", true), "avatar": r3_avatar | default(none)}
+] %}
+<section class="vs-reviews-band" aria-label="Đánh giá khách hàng Vườn Sớm">
+  <div class="vs-container vs-review-stage" data-vs-reviews>
+    <div class="vs-review-stars" aria-label="5 trên 5 sao">★★★★★</div>
+
+    <div class="vs-review-slides">
+      {% for rev in reviews %}
+      <figure class="vs-review-slide{% if loop.index0 == 0 %} is-active{% endif %}" data-vs-rev-slide="{{ loop.index0 }}"{% if loop.index0 != 0 %} hidden{% endif %}>
+        <blockquote class="vs-review-quote">{{ rev.quote }}</blockquote>
+        {% if rev.avatar and rev.avatar.url %}
+        <div class="vs-review-avatar">
+          <img src="{{ rev.avatar.url }}" alt="{{ rev.avatar.alt | default(rev.author, true) }}" width="65" height="65" decoding="async">
+        </div>
+        {% endif %}
+        <figcaption class="vs-review-author">
+          <strong>{{ rev.author }}</strong>
+          <span>{{ rev.meta }}</span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+
+    <div class="vs-review-nav" role="group" aria-label="Điều hướng đánh giá">
+      <button type="button" class="vs-review-arrow" data-vs-rev-prev aria-label="Đánh giá trước">←</button>
+      <div class="vs-review-dots">
+        {% for rev in reviews %}
+        <button type="button" class="vs-review-dot{% if loop.index0 == 0 %} is-active{% endif %}" data-vs-rev-dot="{{ loop.index0 }}" aria-label="Xem đánh giá {{ loop.index }}" aria-pressed="{% if loop.index0 == 0 %}true{% else %}false{% endif %}"></button>
+        {% endfor %}
+      </div>
+      <button type="button" class="vs-review-arrow" data-vs-rev-next aria-label="Đánh giá tiếp theo">→</button>
+    </div>
+  </div>
+</section>

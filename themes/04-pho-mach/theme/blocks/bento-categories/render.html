@@ -1,0 +1,37 @@
+{% set cards = [
+  {"slot": 1, "num": c1_num | default("01", true), "title": c1_title | default("OUTERWEAR", true), "cta": c1_cta | default("KHÁM PHÁ NGAY", true), "url": c1_url | default("/product-category/outerwear", true), "image": c1_image | default(none), "featured": true, "sale": false},
+  {"slot": 2, "num": c2_num | default("02", true), "title": c2_title | default("BOTTOMS", true), "cta": c2_cta | default("KHÁM PHÁ NGAY", true), "url": c2_url | default("/product-category/bottoms-cargo", true), "image": c2_image | default(none), "featured": false, "sale": false},
+  {"slot": 3, "num": c3_num | default("03", true), "title": c3_title | default("ACCESSORIES", true), "cta": c3_cta | default("KHÁM PHÁ NGAY", true), "url": c3_url | default("/product-category/accessories", true), "image": c3_image | default(none), "featured": false, "sale": false},
+  {"slot": 4, "num": c4_num | default("04", true), "title": c4_title | default("FOOTWEAR", true), "cta": c4_cta | default("KHÁM PHÁ NGAY", true), "url": c4_url | default("/product-category/footwear", true), "image": c4_image | default(none), "featured": false, "sale": false},
+  {"slot": 5, "num": c5_num | default("05", true), "title": c5_title | default("FLASH SALE", true), "cta": c5_cta | default("SĂN DEAL", true), "url": c5_url | default("/product-category/flash-sale", true), "image": c5_image | default(none), "featured": false, "sale": c5_highlight | default(true)}
+] %}
+<section class="pm-section pm-bento-band">
+  <div class="pm-container">
+    <div class="pm-section-head">
+      <div class="pm-section-head-copy">
+        <p class="pm-eyebrow pm-eyebrow--violet">{{ eyebrow | default("GEAR UP", true) }}</p>
+        <h2 class="pm-section-title">{{ heading | default("CHỌN GEAR CHO NHỊP SỐNG SỐ", true) }}</h2>
+      </div>
+      <a class="pm-btn pm-btn--ghost" href="{{ view_all_url | default('/shop', true) }}">{{ view_all_label | default("XEM TẤT CẢ", true) }}</a>
+    </div>
+
+    <div class="pm-bento-grid">
+      {% for card in cards %}
+      <a class="pm-bento-card {% if card.featured %}pm-bento-card--lead{% endif %} {% if card.sale %}pm-bento-card--sale{% endif %}" href="{{ card.url }}">
+        <div class="pm-bento-media">
+          {% if card.image and card.image.url %}
+            <img src="{{ card.image.url }}" alt="{{ card.image.alt | default(card.title, true) }}" loading="lazy">
+          {% else %}
+            <div class="pm-media-placeholder pm-media-placeholder--bento" aria-hidden="true"><span>{{ card.num }}</span></div>
+          {% endif %}
+        </div>
+        <span class="pm-bento-num">{{ card.num }}</span>
+        <div class="pm-bento-foot">
+          <h3 class="pm-bento-title">{{ card.title }}</h3>
+          <span class="pm-bento-pill">{{ card.cta }}</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

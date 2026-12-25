@@ -1,0 +1,94 @@
+{% set eye = eyebrow | default("ĐÁNH GIÁ KHÁCH HÀNG", true) %}
+{% set h2 = title | default("Khách hàng nói gì về Nhà Trong", true) %}
+{% set score = rating_score | default("4,9", true) %}
+{% set sum = rating_summary | default("từ 1.200+ đánh giá", true) %}
+{% set reviews = [
+  {
+    "q": r1_quote | default("Nhân viên mang đầy đủ dụng cụ, tự chia khăn theo màu và làm rất kỹ khu vực bếp kính mà không để lại mùi hóa chất gắt.", true),
+    "a": r1_author | default("Chị Ngọc Mai", true),
+    "r": r1_role | default("Q. Cầu Giấy · Hà Nội", true),
+    "s": r1_service | default("Tổng vệ sinh", true),
+    "init": "M"
+  },
+  {
+    "q": r2_quote | default("Văn phòng 450m² chuyển sang lịch vệ sinh định kỳ của Nhà Trong 6 tháng nay luôn gọn gàng đúng giờ trước 8 giờ sáng.", true),
+    "a": r2_author | default("Anh Hoàng Nam", true),
+    "r": r2_role | default("Quận 1 · TP. Hồ Chí Minh", true),
+    "s": r2_service | default("Văn phòng", true),
+    "init": "N"
+  },
+  {
+    "q": r3_quote | default("Bộ sofa nỉ dùng hơn hai năm sau khi hút hơi nước sạch tinh tươm và khô thoáng chỉ trong buổi chiều.", true),
+    "a": r3_author | default("Chị Khánh Linh", true),
+    "r": r3_role | default("Hải Châu · Đà Nẵng", true),
+    "s": r3_service | default("Giặt sofa", true),
+    "init": "L"
+  },
+  {
+    "q": r4_quote | default("Báo giá rõ từ đầu qua tổng đài, kỹ thuật viên gửi biên bản nghiệm thu 24 điểm đầy đủ và rất lịch sự với người lớn tuổi.", true),
+    "a": r4_author | default("Anh Đức Thịnh", true),
+    "r": r4_role | default("Quận 7 · TP. Hồ Chí Minh", true),
+    "s": r4_service | default("Định kỳ tuần", true),
+    "init": "T"
+  }
+] %}
+
+<section class="nt-rev-band" aria-label="{{ h2 }}" data-nt-reviews>
+  <div class="nt-container">
+    <div class="nt-rev-top-row">
+      <div class="nt-rev-head-copy">
+        {% if eye %}<p class="nt-eyebrow nt-eyebrow--green">{{ eye }}</p>{% endif %}
+        <h2 class="nt-section-title">{{ h2 }}</h2>
+      </div>
+      <div class="nt-rev-summary">
+        <span class="nt-rev-score-num">{{ score }}</span>
+        <div class="nt-rev-score-meta">
+          <span class="nt-rev-stars" aria-label="Đánh giá 5 trên 5 sao">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2z"/></svg>
+          </span>
+          <span class="nt-rev-count">{{ sum }}</span>
+        </div>
+        <div class="nt-rev-arrows">
+          <button type="button" class="nt-rev-arrow" data-nt-rev-prev aria-label="Đánh giá trước">←</button>
+          <button type="button" class="nt-rev-arrow" data-nt-rev-next aria-label="Đánh giá tiếp">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nt-rev-track" data-nt-rev-track>
+      {% for rev in reviews %}
+      <article class="nt-rev-card{% if loop.index == 4 %} is-extra-slide{% endif %}" data-nt-rev-slide="{{ loop.index0 }}">
+        <div class="nt-rev-card-top">
+          <span class="nt-rev-stars nt-rev-stars--card" aria-label="5 sao">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2z"/></svg>
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7-3.4-3.3 4.7-.7L8 1.2z"/></svg>
+          </span>
+          <span class="nt-rv-badge">{{ rev.s }}</span>
+        </div>
+        <blockquote class="nt-rev-quote">“{{ rev.q }}”</blockquote>
+        <div class="nt-rev-author">
+          <span class="nt-rv-avatar" aria-hidden="true">{{ rev.init }}</span>
+          <div class="nt-rev-author-meta">
+            <strong>{{ rev.a }}</strong>
+            <span>{{ rev.r }}</span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="nt-rev-dots" aria-label="Chọn nhóm đánh giá">
+      <button type="button" class="nt-rev-dot is-active" data-nt-rev-dot="0" aria-label="Nhóm 1" aria-pressed="true"></button>
+      <button type="button" class="nt-rev-dot" data-nt-rev-dot="1" aria-label="Nhóm 2" aria-pressed="false"></button>
+      <button type="button" class="nt-rev-dot" data-nt-rev-dot="2" aria-label="Nhóm 3" aria-pressed="false"></button>
+      <button type="button" class="nt-rev-dot" data-nt-rev-dot="3" aria-label="Nhóm 4" aria-pressed="false"></button>
+    </div>
+  </div>
+</section>

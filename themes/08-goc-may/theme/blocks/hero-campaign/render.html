@@ -1,0 +1,119 @@
+{% set s1_e = s1_eyebrow | default("ƯU ĐÃI SETUP CÔNG NGHỆ 2026", true) %}
+{% set s1_t = s1_title | default("SẮM GEAR CHUẨN XỊN · NÂNG TẦM GÓC MÁY", true) %}
+{% set s1_d = s1_desc | default("Giảm đến 40% bàn phím cơ custom, chuột siêu nhẹ 4K và ghế công thái học chính hãng. Hỗ trợ trả góp 0%.", true) %}
+{% set s1_l = s1_cta_label | default("XEM DEAL HOT →", true) %}
+{% set s1_u = s1_cta_url | default("/shop", true) %}
+{% set s1_img = s1_image | default(none) %}
+
+{% set s2_e = s2_eyebrow | default("CHÍNH HÃNG · BẢO HÀNH 24 THÁNG", true) %}
+{% set s2_t = s2_title | default("COMBO LÀM VIỆC CÔNG THÁI HỌC", true) %}
+{% set s2_d = s2_desc | default("Lắp đặt tận nơi miễn phí tại TP.HCM & Hà Nội cho bàn nâng hạ và ghế công thái học.", true) %}
+{% set s2_l = s2_cta_label | default("KHÁM PHÁ NGAY →", true) %}
+{% set s2_u = s2_cta_url | default("/product-category/ghe-cong-thai-hoc", true) %}
+{% set s2_img = s2_image | default(none) %}
+
+{% set t1_t = t1_title | default("BÀN NÂNG HẠ & PC", true) %}
+{% set t1_s = t1_sub | default("Giảm 30% cho setup mới", true) %}
+{% set t1_p = t1_price | default("Chỉ từ 10.800.000₫", true) %}
+{% set t1_href = t1_url | default("/product-category/laptop-pc", true) %}
+{% set t1_img = t1_image | default(none) %}
+
+{% set t2_t = t2_title | default("GHẾ CÔNG THÁI HỌC", true) %}
+{% set t2_s = t2_sub | default("Giảm lên đến 20%", true) %}
+{% set t2_p = t2_price | default("Chỉ từ 16.900.000₫", true) %}
+{% set t2_href = t2_url | default("/product-category/ghe-cong-thai-hoc", true) %}
+{% set t2_img = t2_image | default(none) %}
+
+{% set t3_t = t3_title | default("BÀN PHÍM CƠ", true) %}
+{% set t3_s = t3_sub | default("Giảm đến 40% QMK/VIA", true) %}
+{% set t3_p = t3_price | default("Chỉ từ 3.290.000₫", true) %}
+{% set t3_href = t3_url | default("/product-category/ban-phim-co", true) %}
+{% set t3_img = t3_image | default(none) %}
+
+<section class="gm-hero-band" aria-label="Chiến dịch nổi bật Góc Máy">
+  <div class="gm-hero-grid">
+    <div class="gm-hero-carousel" data-gm-hero>
+      <div class="gm-hero-viewport">
+        <article class="gm-hero-slide is-active" data-gm-hero-slide="0">
+          {% if s1_img and s1_img.url %}
+          <img src="{{ s1_img.url }}" alt="{{ s1_img.alt | default(s1_t, true) }}" class="gm-hero-bg" fetchpriority="high" decoding="async">
+          {% else %}
+          <div class="gm-hero-ph" aria-hidden="true"></div>
+          {% endif %}
+          <div class="gm-hero-scrim" aria-hidden="true"></div>
+          <div class="gm-hero-copy">
+            <span class="gm-hero-badge">{{ s1_e }}</span>
+            <h1 class="gm-hero-title">{{ s1_t }}</h1>
+            <p class="gm-hero-desc">{{ s1_d }}</p>
+            <div class="gm-hero-perks">
+              <span>TRẢ GÓP 0%</span>
+              <span>BẢO HÀNH CHÍNH HÃNG</span>
+            </div>
+            <a class="gm-hero-cta" href="{{ s1_u }}">{{ s1_l }}</a>
+          </div>
+        </article>
+
+        <article class="gm-hero-slide" data-gm-hero-slide="1" hidden>
+          {% if s2_img and s2_img.url %}
+          <img src="{{ s2_img.url }}" alt="{{ s2_img.alt | default(s2_t, true) }}" class="gm-hero-bg" decoding="async">
+          {% else %}
+          <div class="gm-hero-ph" aria-hidden="true"></div>
+          {% endif %}
+          <div class="gm-hero-scrim" aria-hidden="true"></div>
+          <div class="gm-hero-copy">
+            <span class="gm-hero-badge">{{ s2_e }}</span>
+            <h2 class="gm-hero-title">{{ s2_t }}</h2>
+            <p class="gm-hero-desc">{{ s2_d }}</p>
+            <div class="gm-hero-perks">
+              <span>MIỄN PHÍ LẮP ĐẶT</span>
+              <span>ĐỔI MỚI 30 NGÀY</span>
+            </div>
+            <a class="gm-hero-cta" href="{{ s2_u }}">{{ s2_l }}</a>
+          </div>
+        </article>
+      </div>
+      <button type="button" class="gm-hero-nav is-prev" data-gm-hero-prev aria-label="Slide trước">‹</button>
+      <button type="button" class="gm-hero-nav is-next" data-gm-hero-next aria-label="Slide tiếp">›</button>
+      <div class="gm-hero-dots" role="tablist" aria-label="Chuyển slide">
+        <button type="button" class="gm-hero-dot is-active" data-gm-hero-dot="0" aria-label="Slide 1" aria-selected="true"></button>
+        <button type="button" class="gm-hero-dot" data-gm-hero-dot="1" aria-label="Slide 2" aria-selected="false"></button>
+      </div>
+    </div>
+
+    <aside class="gm-hero-side" aria-label="Danh mục ưu đãi nhanh">
+      <a class="gm-side-tile is-crimson" href="{{ t1_href }}">
+        <div class="gm-side-tile-copy">
+          <strong>{{ t1_t }}</strong>
+          <span>{{ t1_s }}</span>
+          <em>{{ t1_p }}</em>
+          <b class="gm-side-pill">XEM NGAY</b>
+        </div>
+        {% if t1_img and t1_img.url %}
+        <img src="{{ t1_img.url }}" alt="{{ t1_img.alt | default(t1_t, true) }}" class="gm-side-tile-img" decoding="async">
+        {% endif %}
+      </a>
+      <a class="gm-side-tile is-navy" href="{{ t2_href }}">
+        <div class="gm-side-tile-copy">
+          <strong>{{ t2_t }}</strong>
+          <span>{{ t2_s }}</span>
+          <em>{{ t2_p }}</em>
+          <b class="gm-side-pill">XEM NGAY</b>
+        </div>
+        {% if t2_img and t2_img.url %}
+        <img src="{{ t2_img.url }}" alt="{{ t2_img.alt | default(t2_t, true) }}" class="gm-side-tile-img" decoding="async">
+        {% endif %}
+      </a>
+      <a class="gm-side-tile is-crimson" href="{{ t3_href }}">
+        <div class="gm-side-tile-copy">
+          <strong>{{ t3_t }}</strong>
+          <span>{{ t3_s }}</span>
+          <em>{{ t3_p }}</em>
+          <b class="gm-side-pill">XEM NGAY</b>
+        </div>
+        {% if t3_img and t3_img.url %}
+        <img src="{{ t3_img.url }}" alt="{{ t3_img.alt | default(t3_t, true) }}" class="gm-side-tile-img" decoding="async">
+        {% endif %}
+      </a>
+    </aside>
+  </div>
+</section>

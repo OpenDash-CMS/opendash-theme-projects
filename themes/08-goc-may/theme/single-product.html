@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="gm-body gm-product-single">
+  {{ od_part("header") }}
+  <main id="main-content" class="gm-main gm-pdp-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"gm-pdp-crumb-sec","meta":{"class_name":"gm-crumb-band"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/breadcrumbs {"id":"gm-pdp-crumb","meta":{"class_name":"gm-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"gm-pdp-sec","meta":{"class_name":"gm-pdp-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/row {"id":"gm-pdp-row","meta":{"class_name":"gm-pdp-grid"},"props":{"layout_mode":"equal","columns":2,"gap":28,"v_align":"start"}} -->
+    <!-- od:core/column {"id":"gm-pdp-gallery-col","meta":{"class_name":"gm-pdp-gallery-col"},"props":{"sticky":true}} -->
+    <!-- od:core/stack {"id":"gm-pdp-gallery-stack","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/product-gallery {"id":"gm-pdp-gallery","props":{"source_mode":"current","aspect_ratio":"1_1","radius":"lg","show_thumbnails":true,"enable_lightbox":true}} /-->
+    <!-- od:core/social-share {"id":"gm-pdp-share","meta":{"class_name":"gm-pdp-share"},"props":{"heading":"Chia sẻ","show_facebook":true,"show_x":true,"show_telegram":true,"show_copy_link":true,"display_style":"icon_only"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"gm-pdp-buy-col","meta":{"class_name":"gm-pdp-buy-card"}} -->
+    <!-- od:core/stack {"id":"gm-pdp-buy-stack","meta":{"class_name":"gm-pdp-buy-stack"},"props":{"direction":"column","gap":14}} -->
+    <!-- od:core/text {"id":"gm-pdp-eyebrow","meta":{"class_name":"gm-eyebrow gm-eyebrow--red"},"props":{"content":"<p>GÓC MÁY // PHÂN PHỐI CHÍNH HÃNG</p>"}} /-->
+    <!-- od:core/entry-title {"id":"gm-pdp-title","meta":{"class_name":"gm-pdp-title"},"props":{"tag":"h1"}} /-->
+    <!-- od:core/countdown {"id":"gm-pdp-cd","meta":{"class_name":"gm-pdp-cd"},"props":{"target_datetime":"2026-12-31T16:59:59Z","label":"ƯU ĐÃI CHỚP NHOÁNG KẾT THÚC SAU","expired_text":"Hết ưu đãi","days_label":"Ngày","hours_label":"Giờ","minutes_label":"Phút","seconds_label":"Giây","variant":"cards","align":"left"}} /-->
+    <!-- od:core/product-buy-box {"id":"gm-pdp-buybox","props":{"source_mode":"current","button_label":"Thêm vào giỏ","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"Mua ngay","sticky_mobile":false}} /-->
+    <!-- od:core/text {"id":"gm-pdp-services","meta":{"class_name":"gm-pdp-services"},"props":{"content":"<ul><li>Giao hàng miễn phí trong 24h (áp dụng khu vực nội thành)</li><li>Trả góp lãi suất 0% qua thẻ tín dụng Visa, MasterCard, JCB</li><li>Đổi trả miễn phí trong 30 ngày nếu phát hiện lỗi nhà sản xuất</li></ul>"}} /-->
+    <!-- od:core/stack {"id":"gm-pdp-promo-box","meta":{"class_name":"gm-pdp-promo-box"},"props":{"direction":"column","gap":8}} -->
+    <!-- od:core/text {"id":"gm-pdp-promo-title","meta":{"class_name":"gm-pdp-promo-title"},"props":{"content":"<p><strong>QUÀ TẶNG KHUYẾN MÃI – ƯU ĐÃI TẠI GÓC MÁY</strong></p>"}} /-->
+    <!-- od:core/text {"id":"gm-pdp-promo-list","props":{"content":"<ul><li>Nhập mã <strong>GOCMAY50</strong> giảm thêm 50.000₫ cho đơn phụ kiện từ 500.000₫.</li><li>Miễn phí giao hỏa tốc 4h nội thành TP.HCM cho đơn hàng từ 1.000.000₫.</li><li>Bảo hành chính hãng 12–24 tháng, tư vấn kỹ thuật trực tiếp qua <strong>1900 6808</strong>.</li></ul>"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/text {"id":"gm-pdp-vouchers","meta":{"class_name":"gm-pdp-vouchers"},"props":{"content":"<p><strong>Mã giảm giá:</strong> <span>GOCMAY50</span><span>GOCMAY150</span><span>SETUP300</span><span>FREESHIP4H</span></p>"}} /-->
+    <!-- od:core/stack {"id":"gm-pdp-help-links","meta":{"class_name":"gm-pdp-help-links"},"props":{"direction":"row","wrap":true,"gap":10}} -->
+    <!-- od:core/button {"id":"gm-pdp-warr-btn","meta":{"class_name":"gm-btn gm-btn--outline gm-btn--sm"},"props":{"cta":{"label":"Chính sách bảo hành","url":"/chinh-sach-bao-hanh"},"variant":"outline","size":"sm"}} /-->
+    <!-- od:core/button {"id":"gm-pdp-ret-btn","meta":{"class_name":"gm-btn gm-btn--outline gm-btn--sm"},"props":{"cta":{"label":"Chính sách đổi trả","url":"/chinh-sach-doi-tra"},"variant":"outline","size":"sm"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/stack {"id":"gm-pdp-details-wrap","meta":{"class_name":"gm-pdp-details-wrap"},"props":{"direction":"column","gap":16}} -->
+    <!-- od:core/tabs {"id":"gm-pdp-tabs","meta":{"class_name":"gm-pdp-tabs"},"props":{"style":"underline","default_tab":1,"aria_label":"Thông tin chi tiết sản phẩm"}} -->
+    <!-- od:core/tab-panel {"id":"gm-pdp-tab-desc","props":{"title":"Đặc điểm nổi bật"}} -->
+    <!-- od:core/entry-content {"id":"gm-pdp-desc","meta":{"class_name":"gm-pdp-prose"},"props":{"prose_style":"none"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"gm-pdp-tab-specs","props":{"title":"Thông số kỹ thuật"}} -->
+    <!-- od:core/spec-list {"id":"gm-pdp-specs","meta":{"class_name":"gm-pdp-specs"},"props":{"heading":"Bảng thông số kỹ thuật chuẩn","variant":"specs","columns":1,"items":[{"label":"Thương hiệu & Xuất xứ","value":"Phân phối chính hãng tại Góc Máy","meta":"Bảo hành điện tử 12–24 tháng"},{"label":"Kết nối & Tương thích","value":"Bluetooth 5.1 / Wireless 2.4GHz / USB-C","meta":"Windows, macOS, Linux"},{"label":"Chất liệu hoàn thiện","value":"Nhôm CNC / Nhựa PBT & Kim loại gia cường","meta":"Đạt chuẩn kiểm định độ bền"},{"label":"Phụ kiện & Hậu mãi","value":"Fullbox nguyên seal + Hỗ trợ cài đặt, bảo trì trọn đời","meta":"Đổi mới 1-1 trong 30 ngày"}]}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"gm-pdp-tab-warr","props":{"title":"Chính sách bảo hành"}} -->
+    <!-- od:core/text {"id":"gm-pdp-warr-txt","props":{"content":"<p>Tất cả sản phẩm phân phối tại Góc Máy đều có tem bảo hành điện tử theo số serial của nhà sản xuất, thời hạn 12–24 tháng tùy dòng máy và linh kiện. Hỗ trợ tiếp nhận bảo hành tại toàn bộ showroom TP.HCM và Hà Nội.</p>"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"gm-pdp-tab-ret","props":{"title":"Giao hàng và Đổi trả"}} -->
+    <!-- od:core/text {"id":"gm-pdp-ret-txt","props":{"content":"<p>Giao hỏa tốc trong 4 giờ tại TP.HCM và Hà Nội, từ 1–3 ngày với các tỉnh thành khác. Hỗ trợ đổi mới 1-1 trong vòng 30 ngày đầu nếu phát hiện lỗi phần cứng từ nhà sản xuất (giữ nguyên hộp và phụ kiện đi kèm).</p>"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- /od:core/tabs -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"gm-pdp-extras-sec","meta":{"class_name":"gm-pdp-extras-sec"},"props":{"tag":"section","content_width":"full","spacing_y":"none"}} -->
+    <!-- od:goc-may/pdp-extras {"id":"gm-pdp-extras","props":{"specs_heading":"Thông số kỹ thuật nổi bật","related_heading":"Sản phẩm liên quan","segment_heading":"Sản phẩm cùng phân khúc","limit":4}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

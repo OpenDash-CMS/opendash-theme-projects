@@ -1,0 +1,113 @@
+{% set sp_head = specs_heading | default("Thông số kỹ thuật nổi bật", true) %}
+{% set rel_head = related_heading | default("Sản phẩm liên quan", true) %}
+{% set seg_head = segment_heading | default("Sản phẩm cùng phân khúc", true) %}
+{% set row_limit = limit | default(4, true) %}
+
+{% set cur_prod = od_product(entry.id) if (entry and entry.id) else none %}
+{% if cur_prod and cur_prod.gallery_urls and (cur_prod.gallery_urls | length) > 0 %}
+<section class="gm-pdp-showcase-sec od-section od-section-boxed">
+  <div class="od-section-inner">
+    <div class="gm-pdp-showcase-box">
+      <h2 class="gm-pdp-showcase-h">{{ entry.title | upper }}</h2>
+      <div class="gm-pdp-showcase-imgs">
+        {% for gurl in cur_prod.gallery_urls[:2] %}
+        <img src="{{ gurl }}" alt="{{ entry.title }}" loading="eager" decoding="async">
+        {% endfor %}
+      </div>
+      <div class="gm-pdp-specs-inline">
+        <h3>{{ sp_head }}</h3>
+        <table class="gm-spec-table">
+          <tbody>
+            <tr><th>Sản phẩm</th><td>{{ entry.title }}</td></tr>
+            <tr><th>Phân loại</th><td>{% if cur_prod.categories %}{{ cur_prod.categories[0].name }}{% else %}Thiết bị công nghệ chính hãng{% endif %}</td></tr>
+            <tr><th>Tình trạng</th><td>{% if cur_prod.in_stock %}Sẵn hàng tại hệ thống showroom Góc Máy{% else %}Tạm hết hàng{% endif %}</td></tr>
+            <tr><th>Bảo hành</th><td>Chính hãng 12–24 tháng · Đổi mới 1-1 trong 30 ngày</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% set cur_cat = cur_prod.categories[0].slug if (cur_prod and cur_prod.categories and (cur_prod.categories | length) > 0) else "" %}
+{% set rel_items = od_products({"category": cur_cat, "exclude_current": true, "sort": "newest", "limit": row_limit}) if cur_cat else od_products({"exclude_current": true, "sort": "newest", "limit": row_limit}) %}
+{% if (rel_items | length) < 2 %}
+  {% set rel_items = od_products({"exclude_current": true, "sort": "newest", "limit": row_limit}) %}
+{% endif %}
+{% set seg_items = od_products({"exclude_current": true, "sort": "best_selling", "limit": row_limit}) %}
+{% if rel_items | length > 0 %}
+<section class="gm-pdp-rel-sec od-section od-section-boxed">
+  <div class="od-section-inner">
+    <div class="gm-open-head">
+      <h2 class="gm-cobalt-title">{{ rel_head }}</h2>
+      <a class="gm-open-more" href="/shop">Xem tất cả ›</a>
+    </div>
+    <div class="gm-pcard-grid gm-pcard-grid--4">
+      {% for item in rel_items %}
+      {% set full = od_product(item.entry_id) %}
+      <article class="gm-pcard">
+        <a class="gm-pcard-media" href="{{ item.url | default('/shop', true) }}">
+          {% if item.thumbnail_url %}<img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">{% endif %}
+        </a>
+        <div class="gm-pcard-body">
+          <h3 class="gm-pcard-title"><a href="{{ item.url | default('/shop', true) }}">{{ item.title }}</a></h3>
+          <div class="gm-pcard-prices">
+            <div class="gm-pcard-price-row">
+              <span class="gm-pcard-price tabular-nums">{{ item.price_formatted }}</span>
+              {% if item.discount_percent %}<span class="gm-pcard-off">{{ '-' ~ item.discount_percent ~ '%' }}</span>{% endif %}
+            </div>
+            {% if item.compare_at_formatted %}<del class="gm-pcard-cmp tabular-nums">{{ item.compare_at_formatted }}</del>{% endif %}
+          </div>
+          {% if full and full.gallery_urls and (full.gallery_urls | length) > 1 %}
+          <div class="gm-pcard-swatches" aria-label="Tùy chọn phiên bản">
+            {% for img_url in full.gallery_urls[:3] %}
+            <span class="gm-swatch-dot{% if loop.first %} is-active{% endif %}"><img src="{{ img_url }}" alt="" loading="eager"></span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if seg_items | length > 0 %}
+<section class="gm-pdp-rel-sec od-section od-section-boxed">
+  <div class="od-section-inner">
+    <div class="gm-open-head">
+      <h2 class="gm-cobalt-title">{{ seg_head }}</h2>
+      <a class="gm-open-more" href="/shop">Xem tất cả ›</a>
+    </div>
+    <div class="gm-pcard-grid gm-pcard-grid--4">
+      {% for item in seg_items %}
+      {% set full = od_product(item.entry_id) %}
+      <article class="gm-pcard">
+        <a class="gm-pcard-media" href="{{ item.url | default('/shop', true) }}">
+          {% if item.thumbnail_url %}<img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">{% endif %}
+        </a>
+        <div class="gm-pcard-body">
+          <h3 class="gm-pcard-title"><a href="{{ item.url | default('/shop', true) }}">{{ item.title }}</a></h3>
+          <div class="gm-pcard-prices">
+            <div class="gm-pcard-price-row">
+              <span class="gm-pcard-price tabular-nums">{{ item.price_formatted }}</span>
+              {% if item.discount_percent %}<span class="gm-pcard-off">{{ '-' ~ item.discount_percent ~ '%' }}</span>{% endif %}
+            </div>
+            {% if item.compare_at_formatted %}<del class="gm-pcard-cmp tabular-nums">{{ item.compare_at_formatted }}</del>{% endif %}
+          </div>
+          {% if full and full.gallery_urls and (full.gallery_urls | length) > 1 %}
+          <div class="gm-pcard-swatches" aria-label="Tùy chọn phiên bản">
+            {% for img_url in full.gallery_urls[:3] %}
+            <span class="gm-swatch-dot{% if loop.first %} is-active{% endif %}"><img src="{{ img_url }}" alt="" loading="eager"></span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,158 @@
+{
+  "manifest_version": 1,
+  "theme_id": "goc-may",
+  "name": "Góc Máy",
+  "version": "0.1.0",
+  "default_locale": "vi",
+  "description": "Thiết bị công nghệ, bàn phím cơ, ghế công thái học và góc làm việc chuẩn kỹ thuật cho người dùng Việt.",
+  "author": "Góc Máy",
+  "tailwind": "core",
+  "options": [],
+  "design_tokens": {
+    "colors": {
+      "primary": "#ee1926",
+      "primary-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#f0f3f7",
+      "text": "#333333",
+      "muted": "#666666",
+      "border": "#ebebeb",
+      "contrast": "#001489",
+      "contrast-text": "#ffffff",
+      "accent": "#ffe711",
+      "cobalt": "#1956d2",
+      "subbar": "#c8101e",
+      "subbar-link": "#f2ff0f",
+      "sale-bg": "#fdd7d7",
+      "topbar": "#131129"
+    },
+    "fonts": {
+      "heading": "\"Bai Jamjuree\", system-ui, -apple-system, sans-serif",
+      "body": "\"Bai Jamjuree\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "10px",
+      "button": "9999px",
+      "input": "6px",
+      "badge": "9999px"
+    },
+    "shadows": {
+      "card": "0 4px 16px rgba(19, 17, 41, 0.06)",
+      "sm": "0 2px 8px rgba(19, 17, 41, 0.05)"
+    },
+    "spacing": {
+      "container-boxed": "1360px",
+      "container-wide": "1360px",
+      "container-gutter": "20px"
+    }
+  },
+  "menus": [
+    { "key": "main", "label": "Điều hướng chính" },
+    { "key": "footer_support", "label": "Hỗ trợ khách hàng" },
+    { "key": "footer_policy", "label": "Chính sách" }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": { "label": "Đầu trang", "group": "primary", "data_context": "site" },
+    "footer": { "label": "Chân trang", "group": "primary", "data_context": "site" }
+  },
+  "page_layouts": [
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng (Trang chủ & Trang nội dung)",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    }
+  ],
+  "templates": [
+    { "file": "index.html", "kind": "index" },
+    { "file": "page.html", "kind": "page" },
+    { "file": "single.html", "kind": "single" },
+    { "file": "single-product.html", "kind": "single", "content_type": "product" },
+    { "file": "archive.html", "kind": "archive" },
+    { "file": "search.html", "kind": "search" },
+    { "file": "404.html", "kind": "not_found" }
+  ],
+  "styles": [
+    { "handle": "goc-may-main", "src": "assets/style.css", "conditions": ["all"] }
+  ],
+  "scripts": [
+    {
+      "handle": "goc-may-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": ["all"]
+    }
+  ],
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/bai-jamjuree-400-latin-ext.woff2",
+    "assets/fonts/bai-jamjuree-400-latin.woff2",
+    "assets/fonts/bai-jamjuree-400-vi.woff2",
+    "assets/fonts/bai-jamjuree-500-latin-ext.woff2",
+    "assets/fonts/bai-jamjuree-500-latin.woff2",
+    "assets/fonts/bai-jamjuree-500-vi.woff2",
+    "assets/fonts/bai-jamjuree-600-latin-ext.woff2",
+    "assets/fonts/bai-jamjuree-600-latin.woff2",
+    "assets/fonts/bai-jamjuree-600-vi.woff2",
+    "assets/fonts/bai-jamjuree-700-latin-ext.woff2",
+    "assets/fonts/bai-jamjuree-700-latin.woff2",
+    "assets/fonts/bai-jamjuree-700-vi.woff2",
+    "assets/images/brands/brand-01.png",
+    "assets/images/brands/brand-02.png",
+    "assets/images/brands/brand-03.png",
+    "assets/images/brands/brand-04.png",
+    "assets/images/brands/brand-05.png",
+    "assets/images/brands/brand-06.png",
+    "assets/images/brands/brand-07.png",
+    "assets/images/brands/brand-08.png",
+    "assets/images/brands/brand-09.png",
+    "assets/images/brands/brand-10.png",
+    "assets/images/brands/brand-11.png",
+    "assets/images/brands/brand-12.png",
+    "assets/images/brands/brand-13.png",
+    "assets/images/brands/brand-14.png",
+    "assets/images/brands/brand-15.png",
+    "assets/images/brands/brand-16.png",
+    "assets/images/cats/cat-accessory.png",
+    "assets/images/cats/cat-audio.png",
+    "assets/images/cats/cat-backpack.png",
+    "assets/images/cats/cat-battery.png",
+    "assets/images/cats/cat-cable.png",
+    "assets/images/cats/cat-chair.png",
+    "assets/images/cats/cat-charger.png",
+    "assets/images/cats/cat-desk.webp",
+    "assets/images/cats/cat-gaming.png",
+    "assets/images/cats/cat-hires.jpg",
+    "assets/images/cats/cat-keyboard.png",
+    "assets/images/cats/cat-laptop.png",
+    "assets/images/cats/cat-mouse.png",
+    "assets/images/cats/cat-pc.png",
+    "assets/images/cats/cat-phone.png",
+    "assets/images/cats/cat-tablet.png",
+    "assets/images/flashsale-icon.png",
+    "assets/images/payment-trustbadge.png",
+    "assets/images/policy-1.png",
+    "assets/images/policy-2.png",
+    "assets/images/policy-3.png",
+    "assets/images/policy-4.png",
+    "assets/images/policy-5.png",
+    "assets/images/shop-banner.webp",
+    "assets/images/social-facebook.png",
+    "assets/images/social-instagram.png",
+    "assets/images/social-tiktok.png",
+    "assets/images/social-youtube.png",
+    "assets/images/social-zalo.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ]
+}

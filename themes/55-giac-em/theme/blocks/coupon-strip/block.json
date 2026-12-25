@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "giac-em/coupon-strip",
+  "title": "Dải Voucher giảm giá khía vé",
+  "category": "marketing",
+  "icon": "ticket",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading_prefix",
+      "type": "text",
+      "label": "Tiền tố tiêu đề",
+      "default": "Voucher"
+    },
+    {
+      "key": "heading_accent",
+      "type": "text",
+      "label": "Từ nhấn tiêu đề",
+      "default": "giảm giá"
+    },
+    {
+      "key": "coupons",
+      "type": "repeater",
+      "label": "Danh sách mã giảm giá",
+      "min_items": 1,
+      "max_items": 6,
+      "item_label_field": "title",
+      "default": [
+        {
+          "icon_kind": "percent",
+          "title": "Giảm 15%",
+          "description": "Đơn từ 1 triệu · tối đa 150K",
+          "expiry": "HSD: 31/12/2026 23:59",
+          "code": "SALE15",
+          "note": "Áp dụng cho toàn bộ bộ chăn ga Lanh và Cotton nguyên giá."
+        },
+        {
+          "icon_kind": "percent",
+          "title": "Giảm 10%",
+          "description": "Đơn từ 500K · tối đa 100K",
+          "expiry": "HSD: 31/12/2026 23:59",
+          "code": "SALE10",
+          "note": "Áp dụng cho đơn hàng gối trang trí và phụ kiện phòng ngủ."
+        },
+        {
+          "icon_kind": "ship",
+          "title": "Miễn phí vận chuyển",
+          "description": "Đơn từ 1 triệu · toàn quốc",
+          "expiry": "HSD: 31/12/2026 23:59",
+          "code": "FREESHIP",
+          "note": "Miễn phí giao hàng tiêu chuẩn toàn quốc cho đơn từ 1.000.000₫."
+        }
+      ],
+      "fields": [
+        {
+          "key": "icon_kind",
+          "type": "select",
+          "label": "Biểu tượng thẻ",
+          "default": "percent",
+          "options": [
+            { "label": "Giảm phần trăm (%)", "value": "percent" },
+            { "label": "Miễn phí vận chuyển", "value": "ship" }
+          ]
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Tiêu đề ưu đãi",
+          "default": "Giảm 15%"
+        },
+        {
+          "key": "description",
+          "type": "text",
+          "label": "Điều kiện ngắn",
+          "default": "Đơn từ 1 triệu · tối đa 150K"
+        },
+        {
+          "key": "expiry",
+          "type": "text",
+          "label": "Hạn sử dụng",
+          "default": "HSD: 31/12/2026 23:59"
+        },
+        {
+          "key": "code",
+          "type": "text",
+          "label": "Mã ưu đãi",
+          "default": "SALE15"
+        },
+        {
+          "key": "note",
+          "type": "textarea",
+          "label": "Chi tiết điều kiện",
+          "default": "Áp dụng cho đơn hàng đủ điều kiện tại bước thanh toán."
+        }
+      ]
+    }
+  ]
+}

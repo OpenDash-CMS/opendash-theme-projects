@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ge-body bg-od-surface-alt text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ge-main-product">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ge-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":12}},"meta":{"class_name":"ge-crumbs-bar","name":"Đường dẫn sản phẩm"}} -->
+<!-- od:core/row {"id":"ge-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ge-prod-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ge-prod-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-prod-top-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":8}},"meta":{"name":"Banner ưu đãi chi tiết"}} -->
+<!-- od:core/row {"id":"ge-prod-top-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ge-prod-top-col","props":{"span":12}} -->
+<!-- od:giac-em/product-extras {"id":"ge-prod-top-banner","props":{"mode":"top_banner","top_banner_url":"/khuyen-mai"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-prod-main-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":32}},"meta":{"class_name":"ge-product-detail-band","name":"Chi tiết sản phẩm"}} -->
+<!-- od:core/row {"id":"ge-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":36,"tablet":24,"mobile":20}}} -->
+<!-- od:core/column {"id":"ge-prod-gallery-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/product-gallery {"id":"ge-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"3_4","radius":"lg"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ge-prod-buy-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/stack {"id":"ge-prod-buy-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/entry-title {"id":"ge-prod-title","props":{"tag":"h1","size":"3xl","font_family":"heading"}} /-->
+<!-- od:giac-em/product-extras {"id":"ge-prod-buy-top","props":{"mode":"buy_box_top"}} /-->
+<!-- od:core/product-buy-box {"id":"ge-prod-buy-box","props":{"button_label":"THÊM VÀO GIỎ","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"MUA NGAY","sticky_mobile":false}} /-->
+<!-- od:giac-em/product-extras {"id":"ge-prod-buy-perks","props":{"mode":"buy_box_perks"}} /-->
+<!-- od:core/social-share {"id":"ge-prod-share","props":{"heading":"CHIA SẺ","show_facebook":true,"show_x":true,"show_copy_link":true,"display_style":"icon_only","align":"left"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-prod-bundle-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":24}},"meta":{"class_name":"ge-prod-bundle-sec","name":"Gợi ý sản phẩm mua cùng"}} -->
+<!-- od:core/row {"id":"ge-prod-bundle-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ge-prod-bundle-col","props":{"span":12},"meta":{"class_name":"ge-prod-bundle-box"}} -->
+<!-- od:core/stack {"id":"ge-prod-bundle-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/heading {"id":"ge-prod-bundle-h","props":{"level":"h2","text":"Gợi ý sản phẩm mua cùng","size":"2xl","font_family":"heading"}} /-->
+<!-- od:core/row {"id":"ge-prod-bundle-inner","props":{"layout_mode":"grid_12","gap":{"desktop":20,"tablet":16,"mobile":16},"v_align":"start"},"meta":{"class_name":"ge-prod-bundle-inner"}} -->
+<!-- od:core/column {"id":"ge-prod-bundle-cards-col","props":{"span":{"desktop":9,"mobile":12}}} -->
+<!-- od:core/product-list {"id":"ge-prod-bundle-list","props":{"query_mode":"dynamic","sort":"best_selling","limit":4,"show_pagination":false,"layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":14,"tablet":12,"mobile":10},"aspect_ratio":"3_4","card_surface":"flat","show_quick_add":false,"show_badges":false,"show_rating":false,"show_category":false},"meta":{"class_name":"ge-product-grid ge-bundle-grid"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ge-prod-bundle-sum-col","props":{"span":{"desktop":3,"mobile":12}}} -->
+<!-- od:giac-em/product-extras {"id":"ge-prod-bundle-sum","props":{"mode":"bundle_summary"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-prod-reels-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":24}},"meta":{"name":"Xem sản phẩm thực tế"}} -->
+<!-- od:core/row {"id":"ge-prod-reels-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ge-prod-reels-col","props":{"span":12}} -->
+<!-- od:giac-em/video-reels {"id":"ge-prod-reels","props":{"heading_prefix":"Xem sản phẩm","heading_accent":"thực tế","channel_name":"Giấc Êm Video","channel_sub":"Trải nghiệm chất liệu thực tế","channel_url":"/shop","reels":[{"title":"Linen mềm mịn thoáng khí","summary":"Chất liệu lanh châu Âu dịu nhẹ cho giấc ngủ sâu bốn mùa.","url":"/shop"},{"title":"Chi tiết dệt may tinh xảo","summary":"Đường may chắc chắn và khóa kéo ẩn thẩm mỹ.","url":"/shop"},{"title":"Phối bộ phòng ngủ dịu mắt","summary":"Cách kết hợp tông nâu đất và be sáng hài hòa.","url":"/product-category/chan-ga"},{"title":"Độ rủ tự nhiên của vải lanh","summary":"Cảm nhận độ mềm rủ và bề mặt mát tay ngay khi chạm.","url":"/shop"},{"title":"Gấp gọn bảo quản đúng cách","summary":"Hướng dẫn giặt sấy và bảo quản sợi tự nhiên bền màu.","url":"/tin-tuc"},{"title":"Trọn bộ chăn ga gối Giấc Êm","summary":"Trải nghiệm trọn vẹn bộ sưu tập phòng ngủ tự nhiên.","url":"/shop"}]}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-prod-tabs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":28}},"meta":{"class_name":"ge-prod-tabs-sec","name":"Thông tin chi tiết sản phẩm"}} -->
+<!-- od:core/row {"id":"ge-prod-tabs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ge-prod-tabs-col","props":{"span":12},"meta":{"class_name":"ge-prod-tabs-card"}} -->
+<!-- od:core/tabs {"id":"ge-prod-tabs","props":{"style":"pills","default_tab":1,"aria_label":"Thông tin sản phẩm"}} -->
+<!-- od:core/tab-panel {"id":"ge-prod-tab-desc","props":{"title":"Đặc điểm nổi bật"}} -->
+<!-- od:core/entry-content {"id":"ge-prod-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"ge-prod-tab-specs","props":{"title":"Thông số kỹ thuật"}} -->
+<!-- od:core/spec-list {"id":"ge-prod-specs","props":{"heading":"Thông số sản phẩm Giấc Êm","variant":"table","columns":2,"col_label":"Thuộc tính","col_value":"Chi tiết","items":[{"label":"Chất liệu chính","value":"Sợi tự nhiên chọn lọc (Linen châu Âu / Cotton / Sợi gai)"},{"label":"Quy cách kích thước","value":"Tiêu chuẩn / Full-Queen (160×200cm) / King (180×200cm)"},{"label":"Chứng nhận an toàn","value":"Bề mặt thoáng khí, dịu nhẹ cho làn da nhạy cảm"},{"label":"Hướng dẫn giặt sấy","value":"Giặt máy chế độ nhẹ dưới 30°C, phơi nơi râm mát"}]}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"ge-prod-tab-return","props":{"title":"Chính sách đổi trả"}} -->
+<!-- od:core/text {"id":"ge-prod-return-txt","props":{"content":"<p>Giấc Êm hỗ trợ đổi kích thước hoặc mẫu mã miễn phí trong vòng <strong>30 ngày</strong> kể từ ngày nhận hàng nếu sản phẩm còn nguyên tem nhãn và chưa qua giặt tẩy.</p><ul><li>Đổi miễn phí tại showroom TP. HCM &amp; Hà Nội hoặc thu hồi tận nơi</li><li>Hoàn tiền 100% trong 3–5 ngày làm việc nếu phát sinh lỗi dệt may</li></ul>","font_size":"base"}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"ge-prod-tab-ship","props":{"title":"Chính sách giao hàng"}} -->
+<!-- od:core/text {"id":"ge-prod-ship-txt","props":{"content":"<p>Miễn phí giao hàng toàn quốc với đơn hàng từ <strong>1.000.000₫</strong> hoặc khi áp dụng mã <strong>FREESHIP</strong>.</p><ul><li>Nội thành TP. HCM &amp; Hà Nội: giao nhanh trong 24 giờ</li><li>Các tỉnh thành khác: giao tiêu chuẩn 2–4 ngày làm việc, đồng kiểm khi nhận</li></ul>","font_size":"base"}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"ge-prod-tab-reviews","props":{"title":"Đánh giá sản phẩm"}} -->
+<!-- od:core/product-reviews {"id":"ge-prod-reviews","props":{"heading":"Đánh giá sản phẩm","limit":10,"show_form":true}} /-->
+<!-- /od:core/tab-panel -->
+<!-- /od:core/tabs -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-prod-social-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":56}},"meta":{"class_name":"ge-prod-social-sec","name":"Đánh giá và sản phẩm liên quan"}} -->
+<!-- od:core/row {"id":"ge-prod-social-row","props":{"columns":1,"layout_mode":"equal","gap":28}} -->
+<!-- od:core/column {"id":"ge-prod-social-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ge-prod-social-stack","props":{"direction":"column","gap":28}} -->
+<!-- od:core/related-products {"id":"ge-prod-related","props":{"source_mode":"current","limit":4,"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"3_4","show_quick_add":true,"show_badges":true,"show_rating":false},"meta":{"class_name":"ge-product-grid ge-prod-carousel-grid"}} /-->
+<!-- od:core/stack {"id":"ge-prod-more-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/heading {"id":"ge-prod-more-h","props":{"level":"h2","text":"Sản phẩm cùng phân khúc","size":"2xl","font_family":"heading"}} /-->
+<!-- od:core/product-list {"id":"ge-prod-more-list","props":{"query_mode":"dynamic","sort":"newest","offset":4,"limit":4,"show_pagination":false,"layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"3_4","card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":false,"show_category":true},"meta":{"class_name":"ge-product-grid ge-prod-carousel-grid"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

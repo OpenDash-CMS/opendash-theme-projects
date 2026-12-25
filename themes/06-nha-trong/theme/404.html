@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nt-body nt-404">
+  {{ od_part("header") }}
+  <main id="main-content" class="nt-main nt-404-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"nt-404-sec","meta":{"class_name":"nt-404-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/text {"id":"nt-404-eyebrow","meta":{"class_name":"nt-eyebrow nt-eyebrow--green"},"props":{"content":"<p>404 // KHÔNG TÌM THẤY TRANG</p>"}} /-->
+    <!-- od:core/heading {"id":"nt-404-h1","meta":{"class_name":"nt-page-title"},"props":{"level":"h1","text":"Trang bạn tìm không còn tồn tại"}} /-->
+    <!-- od:core/text {"id":"nt-404-copy","props":{"content":"<p>Liên kết có thể đã thay đổi hoặc tạm ngừng. Bạn có thể quay về trang chủ, xem danh sách dịch vụ hoặc tìm kiếm nhanh bên dưới.</p>"}} /-->
+    <!-- od:core/search-form {"id":"nt-404-search","props":{"placeholder":"Tìm tổng vệ sinh, giặt sofa, vệ sinh văn phòng...","submit_label":"Tìm kiếm","preserve_type_filter":false,"label":"Tìm kiếm","label_source":"theme"}} /-->
+    <!-- od:core/stack {"id":"nt-404-actions","props":{"direction":"row","wrap":true,"gap":12}} -->
+    <!-- od:core/button {"id":"nt-404-home","meta":{"class_name":"nt-btn nt-btn--dark"},"props":{"cta":{"label":"Về trang chủ","url":"/"}}} /-->
+    <!-- od:core/button {"id":"nt-404-svc","meta":{"class_name":"nt-btn nt-btn--lime"},"props":{"cta":{"label":"Xem tất cả dịch vụ","url":"/dich-vu"}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

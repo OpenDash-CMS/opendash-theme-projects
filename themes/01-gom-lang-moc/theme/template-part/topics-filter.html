@@ -1,0 +1,3 @@
+<nav class="wrap topics" aria-label="Danh mục tin tức"><a href="/tin-tuc"{% if not term.name %} aria-current="page"{% endif %}>Tất cả</a>
+{% for c in od_terms("category",hide_empty=true) %}<a href="{{ c.url }}"{% if c.url == term.url %} aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}</nav>
+

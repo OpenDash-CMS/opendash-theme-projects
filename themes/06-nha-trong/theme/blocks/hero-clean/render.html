@@ -1,0 +1,68 @@
+{% set h1 = headline | default("Làm sạch chuyên nghiệp cho nhà ở và doanh nghiệp", true) %}
+{% set sub = subtitle | default("Quy trình 24 điểm chuẩn hóa, dung dịch sinh học an toàn cho trẻ nhỏ cùng đội ngũ kỹ thuật viên giàu kinh nghiệm tại Hà Nội, TP.HCM và Đà Nẵng.", true) %}
+{% set s1v = stat_1_value | default("1.000+", true) %}
+{% set s1l = stat_1_label | default("Khách hàng tin dùng", true) %}
+{% set s2v = stat_2_value | default("5+", true) %}
+{% set s2l = stat_2_label | default("Năm hoạt động", true) %}
+{% set s3v = stat_3_value | default("50+", true) %}
+{% set s3l = stat_3_label | default("Nhân viên chuyên môn", true) %}
+{% set img = hero_image | default(none) %}
+{% set cta_lbl = booking_cta_label | default("Tiếp tục đặt lịch", true) %}
+{% set cta_url = booking_cta_url | default("/dat-lich", true) %}
+{% set svcs = [
+  opt_svc_1 | default("Tổng vệ sinh nhà ở", true),
+  opt_svc_2 | default("Giặt sofa, nệm, rèm", true),
+  opt_svc_3 | default("Bảo dưỡng máy lạnh", true),
+  opt_svc_4 | default("Vệ sinh văn phòng", true)
+] %}
+{% set pkgs = [
+  opt_size_1 | default("Căn hộ dưới 80m²", true),
+  opt_size_2 | default("Nhà / Căn hộ 80–150m²", true),
+  opt_size_3 | default("Văn phòng / Mặt bằng", true)
+] %}
+<section class="nt-hero" aria-label="{{ h1 }}">
+  <div class="nt-container nt-hero-top">
+    <h1 class="nt-hero-h1">{{ h1 }}</h1>
+    <div class="nt-hero-aside">
+      <p class="nt-hero-sub">{{ sub }}</p>
+      <div class="nt-hero-stats">
+        <div class="nt-stat"><strong>{{ s1v }}</strong><span>{{ s1l }}</span></div>
+        <div class="nt-stat"><strong>{{ s2v }}</strong><span>{{ s2l }}</span></div>
+        <div class="nt-stat"><strong>{{ s3v }}</strong><span>{{ s3l }}</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="nt-container nt-hero-media-wrap">
+    <div class="nt-hero-photo">
+      {% if img and img.url %}
+      <img src="{{ img.url }}" alt="{{ img.alt | default(h1, true) }}" fetchpriority="high" decoding="async">
+      {% else %}
+      <div class="nt-hero-photo-fallback" aria-hidden="true"></div>
+      {% endif %}
+    </div>
+    <form class="nt-hero-book" action="{{ cta_url }}" method="get">
+      <div class="nt-book-steps" aria-hidden="true">
+        <span class="nt-book-step is-active"><strong>01</strong> Dịch vụ</span>
+        <span class="nt-book-step"><strong>02</strong> Thời gian</span>
+        <span class="nt-book-step"><strong>03</strong> Liên hệ</span>
+      </div>
+      <div class="nt-book-fields">
+        <label class="nt-book-field">
+          <span>Dịch vụ cần đặt</span>
+          <select name="dich-vu">
+            {% for opt in svcs %}{% if opt %}<option value="{{ opt }}">{{ opt }}</option>{% endif %}{% endfor %}
+          </select>
+        </label>
+        <label class="nt-book-field">
+          <span>Gói / diện tích</span>
+          <select name="quy-mo">
+            {% for opt in pkgs %}{% if opt %}<option value="{{ opt }}">{{ opt }}</option>{% endif %}{% endfor %}
+          </select>
+        </label>
+      </div>
+      <div class="nt-book-foot">
+        <button type="submit" class="nt-btn nt-btn--lime nt-book-submit">{{ cta_lbl }} →</button>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,154 @@
+{% set eye = eyebrow | default("VỊ TRÍ ĐANG TUYỂN", true) %}
+{% set h2 = title | default("6 cơ hội nghề nghiệp tại Nhà Trong", true) %}
+{% set all_city = all_city_label | default("Tất cả chi nhánh", true) %}
+{% set all_type = all_type_label | default("Tất cả hình thức", true) %}
+
+{% set jobs = [
+  {
+    "title": "Kỹ thuật viên Tổng vệ sinh & Công trình",
+    "city": "Hà Nội · TP.HCM",
+    "city_key": "hn-hcm",
+    "type": "Toàn thời gian",
+    "type_key": "full-time",
+    "pay": "10–14 triệu/tháng",
+    "jd1": "Thực hiện tổng vệ sinh căn hộ, biệt thự theo đội 2–6 người.",
+    "jd2": "Vận hành máy hút HEPA & dung dịch sinh học đúng bảng kiểm 24 điểm.",
+    "jd3": "Nghiệm thu bàn giao sạch đẹp cùng tổ trưởng và khách hàng.",
+    "req1": "Nam/Nữ 20–45 tuổi, sức khỏe tốt, trung thực và cẩn thận.",
+    "req2": "Chủ động xe máy di chuyển khu vực nội thành.",
+    "req3": "Không yêu cầu kinh nghiệm trước, được đào tạo có hưởng lương."
+  },
+  {
+    "title": "Kỹ thuật viên Giặt sofa, nệm & Thảm",
+    "city": "TP. Hồ Chí Minh",
+    "city_key": "hcm",
+    "type": "Toàn thời gian",
+    "type_key": "full-time",
+    "pay": "11–15 triệu/tháng",
+    "jd1": "Sử dụng máy phun hút hơi nước nóng làm sạch vải nỉ, da thật.",
+    "jd2": "Pha đúng tỷ lệ enzyme sinh học theo từng chất liệu nội thất.",
+    "jd3": "Bảo quản dụng cụ trên xe cơ động cuối mỗi ca làm.",
+    "req1": "Đã từng làm kỹ thuật dịch vụ tại nhà hoặc chăm sóc nội thất 6 tháng.",
+    "req2": "Tác phong gọn gàng, giao tiếp lịch sự trong không gian gia đình.",
+    "req3": "Thưởng doanh số theo mỗi ca khách đánh giá 5 sao."
+  },
+  {
+    "title": "Thợ Bảo dưỡng & Vệ sinh máy lạnh",
+    "city": "Hà Nội",
+    "city_key": "hn",
+    "type": "Toàn thời gian",
+    "type_key": "full-time",
+    "pay": "12–16 triệu/tháng",
+    "jd1": "Vệ sinh dàn lạnh treo tường, âm trần Cassette và dàn nóng.",
+    "jd2": "Kiểm tra dòng điện, áp suất gas & thông đường ống nước ngưng.",
+    "jd3": "Bọc máng hứng kín nước tuyệt đối, đảm bảo sạch sẽ cho căn hộ.",
+    "req1": "Nắm vững cấu tạo máy lạnh dân dụng & thương mại cơ bản.",
+    "req2": "Có chứng chỉ điện lạnh hoặc kinh nghiệm thực tế từ 1 năm.",
+    "req3": "Hưởng phụ cấp xăng xe & bảo hiểm tai nạn nghề nghiệp."
+  },
+  {
+    "title": "Nhân viên Giúp việc nhà theo giờ",
+    "city": "Hà Nội · TP.HCM · Đà Nẵng",
+    "city_key": "hn-hcm-dn",
+    "type": "Ca linh hoạt",
+    "type_key": "part-time",
+    "pay": "7–11 triệu/tháng",
+    "jd1": "Nhận ca linh hoạt 2–4 giờ quanh bán kính 5km từ nhà bạn.",
+    "jd2": "Làm sạch phòng khách, khu bếp và nhà vệ sinh theo khăn phân màu.",
+    "jd3": "Nhận tiền công định kỳ mỗi 2 tuần đúng hạn.",
+    "req1": "Nữ 22–50 tuổi, lý lịch rõ ràng, ưu tiên gắn bó lâu dài.",
+    "req2": "Cẩn thận, sạch sẽ và đúng giờ hẹn với gia đình khách.",
+    "req3": "Được cấp miễn phí đồng phục & bộ dung dịch mang theo."
+  },
+  {
+    "title": "Điều phối viên Tổng đài & CSKH",
+    "city": "TP. Hồ Chí Minh",
+    "city_key": "hcm",
+    "type": "Toàn thời gian",
+    "type_key": "full-time",
+    "pay": "9–12 triệu/tháng",
+    "jd1": "Tiếp nhận yêu cầu qua tổng đài 1900 6868 và lịch đặt website.",
+    "jd2": "Sắp xếp tuyến di chuyển hợp lý cho các đội cơ động quận.",
+    "jd3": "Gọi kiểm tra độ hài lòng & hỗ trợ bảo hành 24 giờ sau ca làm.",
+    "req1": "Giọng nói rõ ràng, thành thạo tin học văn phòng & bản đồ số.",
+    "req2": "Khả năng điều phối lịch nhanh và xử lý tình huống bình tĩnh.",
+    "req3": "Làm việc xoay ca tại văn phòng Quận 1."
+  },
+  {
+    "title": "Giám sát Kiểm định chất lượng 24 điểm",
+    "city": "Đà Nẵng",
+    "city_key": "dn",
+    "type": "Toàn thời gian",
+    "type_key": "full-time",
+    "pay": "11–14 triệu/tháng",
+    "jd1": "Kiểm tra trực tiếp tiêu chuẩn an toàn hóa chất sinh học ở các ca lớn.",
+    "jd2": "Kèm cặp tuần đầu cho kỹ thuật viên mới nhận việc tại Đà Nẵng.",
+    "jd3": "Lập báo cáo chất lượng dịch vụ hằng tuần gửi ban điều hành.",
+    "req1": "Kinh nghiệm quản lý tổ đội vệ sinh hoặc vận hành khách sạn.",
+    "req2": "Kỹ tính, nắm chắc kỹ thuật xử lý vết bẩn trên gỗ, đá tự nhiên.",
+    "req3": "Chế độ phép năm & thưởng quý theo KPI chi nhánh."
+  }
+] %}
+
+<section class="nt-sub-band nt-sub-sage-band" aria-label="{{ h2 }}" data-nt-careers-board>
+  <div class="nt-container">
+    <p class="nt-eyebrow nt-eyebrow--green">{{ eye }}</p>
+    <div class="nt-cr-head-bar">
+      <h2 class="nt-section-title">{{ h2 }}</h2>
+      <div class="nt-cr-filters">
+        <select aria-label="Lọc theo chi nhánh" data-nt-job-city>
+          <option value="all">{{ all_city }}</option>
+          <option value="hn">Hà Nội</option>
+          <option value="hcm">TP. Hồ Chí Minh</option>
+          <option value="dn">Đà Nẵng</option>
+        </select>
+        <select aria-label="Lọc theo hình thức" data-nt-job-type>
+          <option value="all">{{ all_type }}</option>
+          <option value="full-time">Toàn thời gian</option>
+          <option value="part-time">Ca linh hoạt</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="nt-cr-list">
+      {% for job in jobs %}
+      <details class="nt-cr-job-card" data-nt-job-item data-city="{{ job.city_key }}" data-type="{{ job.type_key }}"{% if loop.first %} open{% endif %}>
+        <summary class="nt-cr-job-summary">
+          <div class="nt-cr-job-main">
+            <div class="nt-cr-job-tags">
+              <span>{{ job.city }}</span>
+              <span>{{ job.type }}</span>
+            </div>
+            <h3>{{ job.title }}</h3>
+          </div>
+          <div class="nt-cr-job-side">
+            <strong class="nt-cr-job-pay">{{ job.pay }}</strong>
+            <span class="nt-cr-job-toggle" aria-hidden="true"></span>
+          </div>
+        </summary>
+        <div class="nt-cr-job-panel">
+          <div class="nt-cr-job-cols">
+            <div>
+              <h4>Mô tả công việc</h4>
+              <ul>
+                <li>{{ job.jd1 }}</li>
+                <li>{{ job.jd2 }}</li>
+                <li>{{ job.jd3 }}</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Yêu cầu ứng viên</h4>
+              <ul>
+                <li>{{ job.req1 }}</li>
+                <li>{{ job.req2 }}</li>
+                <li>{{ job.req3 }}</li>
+              </ul>
+            </div>
+          </div>
+          <a href="#nt-cr-apply-band" class="nt-btn nt-btn--dark nt-btn--sm" data-nt-apply-role="{{ job.title }}">Ứng tuyển vị trí này →</a>
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

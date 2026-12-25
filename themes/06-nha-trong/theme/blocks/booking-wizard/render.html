@@ -1,0 +1,89 @@
+{% set s1t = step1_title | default("Dịch vụ & gói diện tích", true) %}
+{% set s2t = step2_title | default("Ngày & khung giờ phục vụ", true) %}
+{% set note = notice_text | default("Đã bao gồm máy hút bụi lọc HEPA, dụng cụ phân màu & dung dịch sinh học — báo giá cố định trước ca làm.", true) %}
+
+{% set svc_opts = [
+  {"name": "Tổng vệ sinh nhà ở", "price": "Từ 990.000₫"},
+  {"name": "Giặt sofa, nệm, rèm", "price": "Từ 280.000₫"},
+  {"name": "Bảo dưỡng máy lạnh", "price": "Từ 150.000₫"},
+  {"name": "Giúp việc theo giờ", "price": "Từ 75.000₫/giờ"},
+  {"name": "Vệ sinh văn phòng định kỳ", "price": "Từ 10.000₫/m²"}
+] %}
+
+{% set tiers = [
+  {"name": "Gói Tiêu chuẩn", "desc": "Dưới 75m² · 2 kỹ thuật · 3–4 giờ", "price": "990.000₫"},
+  {"name": "Gói Chuyên sâu", "desc": "75–120m² · 3 kỹ thuật · 4–5 giờ", "price": "1.390.000₫"},
+  {"name": "Gói Nhà phố / Văn phòng", "desc": "Trên 120m² · 4–6 kỹ thuật", "price": "Từ 12.000₫/m²"}
+] %}
+
+{% set days = [
+  {"dow": "T2", "date": "18/12"},
+  {"dow": "T3", "date": "19/12"},
+  {"dow": "T4", "date": "20/12"},
+  {"dow": "T5", "date": "21/12"},
+  {"dow": "T6", "date": "22/12"},
+  {"dow": "T7", "date": "23/12"},
+  {"dow": "CN", "date": "24/12"}
+] %}
+
+{% set times = ["08:00", "09:30", "11:00", "13:30", "15:00", "17:00"] %}
+
+<div class="nt-bk-wizard" data-nt-booking-wizard>
+  <section class="nt-bk-card" aria-label="{{ s1t }}">
+    <div class="nt-bk-card-head">
+      <span class="nt-bk-badge" aria-hidden="true">1</span>
+      <h2>{{ s1t }}</h2>
+    </div>
+    <label class="nt-bk-select-label">
+      <span>Chọn dịch vụ cần đặt</span>
+      <select class="nt-bk-select" data-nt-bk-service>
+        {% for opt in svc_opts %}
+        <option value="{{ opt.name }}" data-price="{{ opt.price }}">{{ opt.name }} ({{ opt.price }})</option>
+        {% endfor %}
+      </select>
+    </label>
+    <p class="nt-bk-callout">{{ note }}</p>
+    <div class="nt-bk-tiers" role="group" aria-label="Chọn gói quy mô">
+      {% for t in tiers %}
+      <button type="button" class="nt-bk-tier{% if loop.first %} is-selected{% endif %}" data-nt-bk-pkg="{{ t.name }}" data-nt-bk-price="{{ t.price }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">
+        <strong>{{ t.name }}</strong>
+        <span class="nt-bk-tier-price">{{ t.price }}</span>
+        <span class="nt-bk-tier-desc">{{ t.desc }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="nt-bk-card" aria-label="{{ s2t }}">
+    <div class="nt-bk-card-head">
+      <span class="nt-bk-badge" aria-hidden="true">2</span>
+      <h2>{{ s2t }}</h2>
+    </div>
+    <p class="nt-bk-sublabel">Chọn ngày thực hiện</p>
+    <div class="nt-bk-days" role="group" aria-label="Chọn ngày" data-nt-dow-labels="CN,T2,T3,T4,T5,T6,T7">
+      {% for d in days %}
+      <button type="button" class="nt-bk-day{% if loop.first %} is-selected{% endif %}" data-nt-bk-date="{{ d.dow }} · {{ d.date }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">
+        <span class="nt-bk-dow">{{ d.dow }}</span>
+        <strong>{{ d.date }}</strong>
+      </button>
+      {% endfor %}
+    </div>
+    <p class="nt-bk-sublabel">Chọn khung giờ bắt đầu</p>
+    <div class="nt-bk-times" role="group" aria-label="Chọn khung giờ">
+      {% for tm in times %}
+      <button type="button" class="nt-bk-time{% if loop.first %} is-selected{% endif %}" data-nt-bk-time="{{ tm }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">{{ tm }}</button>
+      {% endfor %}
+    </div>
+  </section>
+  <div class="nt-bk-sup-map" hidden aria-hidden="true">
+    <span data-sup-slug="bo-dung-dich-sinh-hoc">Túi dung dịch châm thêm sả chanh sinh học 2L</span>
+    <span data-sup-slug="lau-san-bac-ha-1l">Nước lau sàn hương bạc hà 1L</span>
+    <span data-sup-slug="xit-kinh-chanh-500ml">Xịt kính hương chanh tươi 500ml</span>
+    <span data-sup-slug="dung-dich-bep-tra-xanh-750ml">Nước rửa chén sinh học trà xanh 750ml</span>
+    <span data-sup-slug="tui-cham-lau-kinh-2l">Túi châm lau kính thực vật 2L</span>
+    <span data-sup-slug="lau-san-cam-ngot-2l">Lau sàn hương cam ngọt 2L</span>
+    <span data-sup-slug="dung-dich-bep-chanh-750ml">Nước rửa chén hương chanh tươi 750ml</span>
+    <span data-sup-slug="xit-kinh-bac-ha-500ml">Xịt kính hương bạc hà 500ml</span>
+    <span data-sup-slug="xit-kinh-cam-ngot-750ml">Xịt kính hương cam ngọt 750ml</span>
+  </div>
+</div>

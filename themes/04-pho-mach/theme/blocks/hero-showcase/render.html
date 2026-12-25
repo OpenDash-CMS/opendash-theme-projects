@@ -1,0 +1,88 @@
+{% set slides = [
+  {
+    "idx": 1,
+    "badge": s1_badge | default("01 / NEON DROP", true),
+    "eyebrow": s1_eyebrow | default("NEW SEASON DROP", true),
+    "heading": s1_heading | default("DIGITAL NATIVE PERFORMANCE", true),
+    "subtitle": s1_subtitle | default("Thiết kế kỹ thuật cho nhịp di chuyển tốc độ cao giữa lòng đô thị.", true),
+    "tags": (s1_tags | default("VẢI KỸ THUẬT|FORM DÁNG|NHỊP ĐÔ THỊ", true)) | split("|"),
+    "cta_label": s1_cta_label | default("XEM TOÀN BỘ BỘ SƯU TẬP", true),
+    "cta_url": s1_cta_url | default("/shop", true),
+    "bg": s1_bg | default("#d4ff00", true),
+    "corner": s1_corner | default("PM", true),
+    "image": s1_image | default(none)
+  },
+  {
+    "idx": 2,
+    "badge": s2_badge | default("02 / PURPLE SIGNAL", true),
+    "eyebrow": s2_eyebrow | default("STREET VELOCITY", true),
+    "heading": s2_heading | default("GEAR THAT MOVES WITH THE CITY", true),
+    "subtitle": s2_subtitle | default("Chất liệu chống gió, phom cứng cáp và điểm nhấn phản quang sắc nét.", true),
+    "tags": (s2_tags | default("VẢI KỸ THUẬT|FORM DÁNG|NHỊP ĐÔ THỊ", true)) | split("|"),
+    "cta_label": s2_cta_label | default("KHÁM PHÁ DROP MỚI NHẤT", true),
+    "cta_url": s2_cta_url | default("/product-category/new-drop", true),
+    "bg": s2_bg | default("#8a2be2", true),
+    "corner": s2_corner | default("PM", true),
+    "image": s2_image | default(none)
+  },
+  {
+    "idx": 3,
+    "badge": s3_badge | default("03 / INK SYSTEM", true),
+    "eyebrow": s3_eyebrow | default("FULL KIT", true),
+    "heading": s3_heading | default("BUILD YOUR LOADOUT", true),
+    "subtitle": s3_subtitle | default("Áo khoác, quần cargo và túi tactical phối trọn trong một hệ đồng bộ.", true),
+    "tags": (s3_tags | default("OUTERWEAR|CARGO|PHỤ KIỆN", true)) | split("|"),
+    "cta_label": s3_cta_label | default("XEM FULL KIT & LOADOUT", true),
+    "cta_url": s3_cta_url | default("/shop", true),
+    "bg": s3_bg | default("#111111", true),
+    "corner": s3_corner | default("PM", true),
+    "image": s3_image | default(none)
+  }
+] %}
+<section class="pm-hero" data-pm-slider aria-roledescription="carousel" aria-label="Bộ sưu tập nổi bật">
+  {% for slide in slides %}
+  <div class="pm-hero-slide pm-hero-slide--{{ slide.idx }}" style="--pm-hero-bg: {{ slide.bg }};" data-pm-slide="{{ slide.idx }}" {% if not loop.first %}hidden{% endif %}>
+    <div class="pm-container pm-hero-grid">
+      <div class="pm-hero-card">
+        <span class="pm-hero-badge">{{ slide.badge }}</span>
+        <p class="pm-hero-eyebrow">{{ slide.eyebrow }}</p>
+        {% if loop.first %}
+        <h1 class="pm-hero-title">{{ slide.heading }}</h1>
+        {% else %}
+        <h2 class="pm-hero-title">{{ slide.heading }}</h2>
+        {% endif %}
+        <p class="pm-hero-sub">{{ slide.subtitle }}</p>
+        <div class="pm-hero-tags">
+          {% for tag in slide.tags %}
+            {% if tag | trim %}
+            <span class="pm-hero-tag">{{ tag | trim }}</span>
+            {% endif %}
+          {% endfor %}
+        </div>
+        <a class="pm-btn pm-btn--lime pm-hero-cta" href="{{ slide.cta_url }}">{{ slide.cta_label }}</a>
+      </div>
+      <div class="pm-hero-media">
+        <span class="pm-hero-corner" aria-hidden="true">{{ slide.corner }}</span>
+        {% if slide.image and slide.image.url %}
+          <img src="{{ slide.image.url }}" alt="{{ slide.image.alt | default(slide.heading, true) }}" class="pm-hero-img" {% if loop.first %}fetchpriority="high"{% else %}decoding="async"{% endif %}>
+        {% else %}
+          <div class="pm-media-placeholder pm-media-placeholder--hero" aria-hidden="true"><span>{{ slide.corner }} // {{ slide.badge }}</span></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+
+  <button type="button" class="pm-hero-arrow pm-hero-arrow--prev" data-pm-slide-prev aria-label="Slide trước">
+    <span aria-hidden="true">‹</span>
+  </button>
+  <button type="button" class="pm-hero-arrow pm-hero-arrow--next" data-pm-slide-next aria-label="Slide tiếp theo">
+    <span aria-hidden="true">›</span>
+  </button>
+
+  <div class="pm-hero-dots" role="tablist" aria-label="Chọn slide">
+    {% for slide in slides %}
+    <button type="button" class="pm-hero-dot" data-pm-slide-to="{{ slide.idx }}" aria-label="Xem slide {{ slide.idx }}" aria-current="{% if loop.first %}true{% else %}false{% endif %}"></button>
+    {% endfor %}
+  </div>
+</section>

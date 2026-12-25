@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "giac-em/store-locator",
+  "title": "Hệ thống showroom Giấc Êm",
+  "category": "marketing",
+  "icon": "map-pin",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "title",
+      "type": "text",
+      "label": "Tiêu đề khối tìm cửa hàng",
+      "default": "Tìm cửa hàng"
+    },
+    {
+      "key": "stores",
+      "type": "repeater",
+      "label": "Danh sách showroom",
+      "min_items": 1,
+      "max_items": 10,
+      "item_label_field": "name",
+      "default": [
+        {
+          "name": "Showroom Quận 3, TP. HCM",
+          "city": "TP. Hồ Chí Minh",
+          "address": "72 Nguyễn Thị Minh Khai, Phường Võ Thị Sáu, Quận 3, TP. HCM",
+          "phone": "1900 6855",
+          "hours": "08:30 – 21:00",
+          "map_x": "54",
+          "map_y": "50"
+        },
+        {
+          "name": "Showroom Hoàn Kiếm, Hà Nội",
+          "city": "Hà Nội",
+          "address": "18 Tràng Tiền, Phường Tràng Tiền, Quận Hoàn Kiếm, Hà Nội",
+          "phone": "1900 6855",
+          "hours": "08:30 – 21:00",
+          "map_x": "34",
+          "map_y": "30"
+        },
+        {
+          "name": "Showroom Hải Châu, Đà Nẵng",
+          "city": "Đà Nẵng",
+          "address": "145 Nguyễn Văn Linh, Phường Nam Dương, Quận Hải Châu, Đà Nẵng",
+          "phone": "1900 6855",
+          "hours": "08:30 – 21:00",
+          "map_x": "74",
+          "map_y": "62"
+        }
+      ],
+      "fields": [
+        { "key": "name", "type": "text", "label": "Tên showroom", "default": "Showroom Quận 3" },
+        { "key": "city", "type": "text", "label": "Tỉnh / Thành phố", "default": "TP. Hồ Chí Minh" },
+        { "key": "address", "type": "text", "label": "Địa chỉ", "default": "72 Nguyễn Thị Minh Khai, Quận 3, TP. HCM" },
+        { "key": "phone", "type": "text", "label": "Số điện thoại", "default": "1900 6855" },
+        { "key": "hours", "type": "text", "label": "Giờ mở cửa", "default": "08:30 – 21:00" },
+        { "key": "map_x", "type": "text", "label": "Tọa độ X bản đồ (%)", "default": "54" },
+        { "key": "map_y", "type": "text", "label": "Tọa độ Y bản đồ (%)", "default": "50" }
+      ]
+    }
+  ]
+}

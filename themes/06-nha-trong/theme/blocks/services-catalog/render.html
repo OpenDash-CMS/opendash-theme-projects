@@ -1,0 +1,209 @@
+{% set ct = cta_title | default("Cần tư vấn chọn gói phù hợp?", true) %}
+{% set cs = cta_sub | default("Đội điều phối Nhà Trong khảo sát miễn phí tận nơi và gửi báo giá trọn gói trong ngày.", true) %}
+{% set cl = cta_label | default("Liên hệ tư vấn →", true) %}
+
+{% set services = [
+  {
+    "idx": "01",
+    "cat": "gia-dinh",
+    "cat_label": "Gia đình",
+    "slug": "tong-ve-sinh-nha",
+    "q": "T%E1%BB%95ng+v%E1%BB%87+sinh+nh%C3%A0",
+    "title": "Tổng vệ sinh nhà ở",
+    "dur": "3–5 giờ",
+    "crew": "2–4 kỹ thuật",
+    "price": "Từ 990.000₫",
+    "b1": "Kiểm tra 24 điểm phòng khách, bếp, ngủ",
+    "b2": "Hút bụi lọc HEPA & tẩy cặn kính tắm",
+    "b3": "Dung dịch sinh học an toàn trẻ nhỏ",
+    "img": s1_image | default(none)
+  },
+  {
+    "idx": "02",
+    "cat": "gia-dinh",
+    "cat_label": "Gia đình",
+    "slug": "giat-sofa-nem-rem",
+    "q": "Gi%E1%BA%B7t+sofa%2C+n%E1%BB%87m%2C+r%C3%A8m",
+    "title": "Giặt sofa, nệm, rèm",
+    "dur": "60–90 phút",
+    "crew": "2 kỹ thuật",
+    "price": "Từ 280.000₫",
+    "b1": "Phun hút hơi nước nóng tách bẩn sâu",
+    "b2": "Enzyme xử lý vết ố cà phê, thú cưng",
+    "b3": "Hút khô nhanh, dùng lại trong buổi",
+    "img": s2_image | default(none)
+  },
+  {
+    "idx": "03",
+    "cat": "gia-dinh",
+    "cat_label": "Gia đình",
+    "slug": "bao-duong-may-lanh",
+    "q": "B%E1%BA%A3o+d%C6%B0%E1%BB%A1ng+m%C3%A1y+l%E1%BA%A1nh",
+    "title": "Bảo dưỡng máy lạnh",
+    "dur": "45–60 phút",
+    "crew": "1–2 kỹ thuật",
+    "price": "Từ 150.000₫",
+    "b1": "Xịt rửa lưới lọc, cánh quạt lồng sóc",
+    "b2": "Thông ống thoát nước & bạt hứng kín",
+    "b3": "Kiểm tra dòng điện, áp suất gas lạnh",
+    "img": s3_image | default(none)
+  },
+  {
+    "idx": "04",
+    "cat": "dinh-ky",
+    "cat_label": "Định kỳ",
+    "slug": "giup-viec-theo-gio",
+    "q": "Gi%C3%BAp+vi%E1%BB%87c+theo+gi%E1%BB%9D",
+    "title": "Giúp việc theo giờ",
+    "dur": "2–4 giờ/ca",
+    "crew": "1 nhân sự",
+    "price": "Từ 75.000₫/giờ",
+    "b1": "Dọn bếp, sàn, phòng tắm theo checklist",
+    "b2": "Khăn microfiber phân màu từng khu vực",
+    "b3": "Linh hoạt ca lẻ hoặc lịch tuần cố định",
+    "img": s4_image | default(none)
+  },
+  {
+    "idx": "05",
+    "cat": "doanh-nghiep",
+    "cat_label": "Doanh nghiệp",
+    "slug": "ve-sinh-van-phong",
+    "q": "V%E1%BB%87+sinh+v%C4%83n+ph%C3%B2ng",
+    "title": "Vệ sinh văn phòng",
+    "dur": "Ca định kỳ",
+    "crew": "2–6 kỹ thuật",
+    "price": "Từ 10.000₫/m²",
+    "b1": "Làm sạch bàn làm việc, thảm & vách kính",
+    "b2": "Ca ngoài giờ sáng sớm, tối hoặc cuối tuần",
+    "b3": "Xuất hóa đơn VAT & nghiệm thu tháng",
+    "img": s5_image | default(none)
+  },
+  {
+    "idx": "06",
+    "cat": "doanh-nghiep",
+    "cat_label": "Doanh nghiệp",
+    "slug": "ve-sinh-cong-nghiep",
+    "q": "V%E1%BB%87+sinh+c%C3%B4ng+nghi%E1%BB%87p",
+    "title": "Vệ sinh công nghiệp",
+    "dur": "1–2 ngày",
+    "crew": "6–10 kỹ thuật",
+    "price": "Từ 9.000₫/m²",
+    "b1": "Chà sàn epoxy, tẩy dầu mỡ nhà xưởng",
+    "b2": "Đánh bóng sàn đá sảnh lớn & showroom",
+    "b3": "Khảo sát miễn phí & báo phương án ngày",
+    "img": s6_image | default(none)
+  },
+  {
+    "idx": "07",
+    "cat": "doanh-nghiep",
+    "cat_label": "Doanh nghiệp",
+    "slug": "ve-sinh-sau-xay-dung",
+    "q": "Sau+x%C3%A2y+d%E1%BB%B1ng",
+    "title": "Vệ sinh sau xây dựng",
+    "dur": "1–2 ngày",
+    "crew": "4–6 kỹ thuật",
+    "price": "Từ 15.000₫/m²",
+    "b1": "Tẩy sơn bả, vữa xi măng & keo silicon",
+    "b2": "Hút bụi mịn rãnh cửa nhôm, hộc tủ mới",
+    "b3": "Lau hoàn thiện 2 lượt bàn giao dọn vào",
+    "img": s7_image | default(none)
+  },
+  {
+    "idx": "08",
+    "cat": "dinh-ky",
+    "cat_label": "Định kỳ & khử khuẩn",
+    "slug": "diet-khuan-khu-trung",
+    "q": "Di%E1%BB%87t+khu%E1%BA%A9n",
+    "title": "Diệt khuẩn & khử trùng",
+    "dur": "60–90 phút",
+    "crew": "2 kỹ thuật",
+    "price": "Từ 650.000₫",
+    "b1": "Phun sương ULV hạt mịn phủ đều mọi góc",
+    "b2": "Lau sát khuẩn toàn bộ tay nắm & công tắc",
+    "b3": "An toàn sinh hoạt sau 60 phút thoáng khí",
+    "img": s8_image | default(none)
+  }
+] %}
+
+{% set steps = [
+  {"n": "01", "t": "Tiếp nhận & khảo sát", "d": "Xác nhận diện tích, chất liệu bề mặt và thống nhất đơn giá cố định trước ca làm."},
+  {"n": "02", "t": "Phân màu dụng cụ", "d": "Che chắn nội thất, tách riêng khăn lau cho bếp, phòng khách và khu vệ sinh."},
+  {"n": "03", "t": "HEPA & sinh học", "d": "Làm sạch theo trình tự từ trên cao xuống mặt sàn bằng dung dịch pH trung tính."},
+  {"n": "04", "t": "Nghiệm thu bảo hành 24h", "d": "Kiểm tra đủ 24 điểm cùng gia chủ và hỗ trợ làm lại miễn phí trong 24 giờ."}
+] %}
+
+<section class="nt-svc-catalog-sec" aria-label="Danh sách 8 dịch vụ Nhà Trong" data-nt-svc-catalog>
+  <div class="nt-container">
+    <div class="nt-svc-filter-bar">
+      <div class="nt-svc-filter-pills" role="group" aria-label="Lọc theo nhóm dịch vụ">
+        <button type="button" class="nt-svc-pill-btn is-active" data-nt-svc-filter="all" aria-pressed="true">Tất cả</button>
+        <button type="button" class="nt-svc-pill-btn" data-nt-svc-filter="gia-dinh" aria-pressed="false">Cho gia đình</button>
+        <button type="button" class="nt-svc-pill-btn" data-nt-svc-filter="doanh-nghiep" aria-pressed="false">Cho doanh nghiệp</button>
+        <button type="button" class="nt-svc-pill-btn" data-nt-svc-filter="dinh-ky" aria-pressed="false">Định kỳ &amp; khử khuẩn</button>
+      </div>
+      <span class="nt-svc-count" data-nt-svc-count>8 dịch vụ</span>
+    </div>
+
+    <div class="nt-svc-catalog-grid">
+      {% for item in services %}
+      <article class="nt-sc-card" data-nt-svc-cat="{{ item.cat }}">
+        <a href="/service/{{ item.slug }}" class="nt-sc-media">
+          <span class="nt-sc-cat">{{ item.cat_label }}</span>
+          {% if item.img and item.img.url %}
+          <img src="{{ item.img.url }}" alt="{{ item.img.alt | default(item.title, true) }}" loading="lazy" decoding="async">
+          {% endif %}
+        </a>
+        <div class="nt-sc-body">
+          <div class="nt-sc-top">
+            <h3><a href="/service/{{ item.slug }}">{{ item.title }}</a></h3>
+            <span class="nt-sc-idx">{{ item.idx }}</span>
+          </div>
+          <div class="nt-sc-meta">
+            <span>{{ item.dur }}</span>
+            <span aria-hidden="true">·</span>
+            <span>{{ item.crew }}</span>
+          </div>
+          <ul class="nt-sc-checks">
+            <li>{{ item.b1 }}</li>
+            <li>{{ item.b2 }}</li>
+            <li>{{ item.b3 }}</li>
+          </ul>
+          <div class="nt-sc-foot">
+            <strong class="nt-sc-price">{{ item.price }}</strong>
+            <div class="nt-sc-actions">
+              <a href="/service/{{ item.slug }}" class="nt-btn nt-btn--outline nt-btn--sm">Chi tiết</a>
+              <a href="/dat-lich?dich-vu={{ item.q }}" class="nt-btn nt-btn--dark nt-btn--sm">Đặt lịch</a>
+            </div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="nt-reasons-band nt-svc-proc-open" aria-label="Quy trình 4 bước Nhà Trong">
+  <div class="nt-container">
+    <p class="nt-eyebrow nt-eyebrow--lime">QUY TRÌNH 4 BƯỚC</p>
+    <h2 class="nt-section-title nt-section-head">Tiêu chuẩn triển khai ở mọi không gian</h2>
+    <div class="nt-proc-open-grid">
+      {% for st in steps %}
+      <div class="nt-proc-step">
+        <span class="nt-proc-num">{{ st.n }}</span>
+        <h3>{{ st.t }}</h3>
+        <p>{{ st.d }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="nt-consult-open" aria-label="{{ ct }}">
+  <div class="nt-container nt-consult-row">
+    <div class="nt-consult-copy">
+      <h2>{{ ct }}</h2>
+      <p>{{ cs }}</p>
+    </div>
+    <a href="/dat-lich" class="nt-btn nt-btn--lime">{{ cl }}</a>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body>
+{{ od_part("header") }}
+<main id="main-content" class="inside wrap glm-find">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/heading {"id": "search-heading", "props": {"level": "h1", "text": "Tìm kiếm"}} /-->
+<!-- od:core/search-form {"id": "find", "props": {"placeholder": "Tìm bài viết…", "submit_label": "Tìm", "preserve_type_filter": true, "label": "Tìm kiếm", "label_source": "theme"}} /-->
+<!-- od:core/search-results {"id": "matches", "props": {"show_facets": true, "show_excerpt": true, "pagination_style": "numbers", "empty_message_source": "theme", "empty_message": "Không tìm thấy nội dung phù hợp."}} /-->
+<!-- od:core/button {"id": "back-home", "props": {"cta": {"url": "/", "label": "Về trang chủ"}}, "meta": {"class_name": "pill"}} /-->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

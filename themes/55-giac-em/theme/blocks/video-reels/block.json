@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "giac-em/video-reels",
+  "title": "Dải Video Reel 9:16 phối chăn ga",
+  "category": "media",
+  "icon": "video",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading_prefix",
+      "type": "text",
+      "label": "Tiền tố tiêu đề",
+      "default": "Phối"
+    },
+    {
+      "key": "heading_accent",
+      "type": "text",
+      "label": "Từ nhấn tiêu đề",
+      "default": "chăn ga đẹp"
+    },
+    {
+      "key": "channel_name",
+      "type": "text",
+      "label": "Tên kênh góc phải",
+      "default": "Giấc Êm Lookbook"
+    },
+    {
+      "key": "channel_sub",
+      "type": "text",
+      "label": "Mô tả ngắn góc phải",
+      "default": "Kết nối với chúng tôi"
+    },
+    {
+      "key": "channel_url",
+      "type": "url",
+      "label": "Liên kết kênh góc phải",
+      "default": "/tin-tuc"
+    },
+    {
+      "key": "reels",
+      "type": "repeater",
+      "label": "Danh sách 5 video dọc 9:16",
+      "min_items": 1,
+      "max_items": 8,
+      "item_label_field": "title",
+      "default": [
+        { "title": "Chăn ga mới, phòng ngủ mới", "summary": "Gợi ý phối tông xanh xám dịu mắt cho phòng ngủ hiện đại.", "url": "/shop" },
+        { "title": "Cách phối màu chăn ga chuẩn", "summary": "Mẹo chọn 3 lớp gối kết hợp ga trải giường cân bằng ánh sáng.", "url": "/shop" },
+        { "title": "Chọn chăn ga theo mùa thế nào?", "summary": "So sánh vải Lanh châu Âu thoáng mát và Cotton dệt đan.", "url": "/product-category/chan-ga" },
+        { "title": "Nâng tầm phòng ngủ với chi tiết nhỏ", "summary": "Thêm khăn choàng cuối giường tạo điểm nhấn ấm áp.", "url": "/shop" },
+        { "title": "Xu hướng chăn ga 2026", "summary": "Những gam màu đất tự nhiên và chất liệu hữu cơ được ưa chuộng.", "url": "/tin-tuc" }
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Tiêu đề ngắn",
+          "default": "Chăn ga mới, phòng ngủ mới"
+        },
+        {
+          "key": "poster",
+          "type": "media",
+          "media_kind": "image",
+          "label": "Ảnh bìa dọc 9:16"
+        },
+        {
+          "key": "summary",
+          "type": "textarea",
+          "label": "Mô tả hiển thị khi mở xem",
+          "default": "Gợi ý phối màu và chất liệu chăn ga gối đệm hài hòa cho phòng ngủ."
+        },
+        {
+          "key": "url",
+          "type": "url",
+          "label": "Liên kết bộ sưu tập / sản phẩm",
+          "default": "/shop"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="vs-body vs-single">
+  {{ od_part("header") }}
+  <main id="main-content" class="vs-main vs-single-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"vs-single-sec","meta":{"class_name":"vs-single-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/breadcrumbs {"id":"vs-single-crumb","meta":{"class_name":"vs-crumb vs-single-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- od:core/stack {"id":"vs-single-sheet","meta":{"class_name":"vs-single-sheet"},"props":{"direction":"column","gap":16}} -->
+    <!-- od:core/entry-terms {"id":"vs-single-cat","meta":{"class_name":"vs-single-cat-pill"},"props":{"taxonomy_key":"category","style":"pill","prefix_label":"","link_to_term":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"vs-single-title","meta":{"class_name":"vs-page-title vs-single-title"},"props":{"tag":"h1"}} /-->
+    <!-- od:core/stack {"id":"vs-single-meta-bar","meta":{"class_name":"vs-single-meta-bar"},"props":{"direction":"row","justify":"between","align":"center","wrap":true,"gap":12}} -->
+    <!-- od:core/entry-meta {"id":"vs-single-meta","meta":{"class_name":"vs-single-meta"},"props":{"items":["author","published_date","reading_time"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- od:core/text {"id":"vs-single-share","meta":{"class_name":"vs-single-share"},"props":{"content":"<p><a href=\"#vs-single-meta-bar\" class=\"vs-share-btn\" role=\"button\" data-vs-copy-link>Sao chép liên kết</a></p>"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/entry-featured-image {"id":"vs-single-cover","meta":{"class_name":"vs-single-cover"},"props":{"aspect_ratio":"16_9","radius":"2xl","hide_if_empty":true}} /-->
+    <!-- od:core/toc {"id":"vs-single-toc","meta":{"class_name":"vs-toc-box"},"props":{"title":"Mục lục bài viết","max_level":"h3","collapsible_mobile":true}} /-->
+    <!-- od:core/entry-content {"id":"vs-single-body","meta":{"class_name":"vs-single-body"},"props":{"prose_style":"none"}} /-->
+    <!-- od:core/entry-terms {"id":"vs-single-tags","meta":{"class_name":"vs-single-tags"},"props":{"taxonomy_key":"category","style":"pill","prefix_label":"Chủ đề:","link_to_term":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-nav {"id":"vs-single-nav","meta":{"class_name":"vs-single-nav"},"props":{"same_taxonomy":false,"show_thumbnail":false,"prev_label":"← Bài trước","next_label":"Bài sau →"}} /-->
+    <!-- od:core/stack {"id":"vs-single-comment-box","meta":{"class_name":"vs-single-comment-box"},"props":{"direction":"column","gap":12}} -->
+    <!-- od:core/heading {"id":"vs-single-comment-h","meta":{"class_name":"vs-section-title"},"props":{"level":"h2","text":"Bình luận"}} /-->
+    <!-- od:core/contact-form {"id":"vs-single-comment-form","props":{"form_id":"2","submit_label":"Gửi bình luận","style":"default"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"vs-single-rel-sec","meta":{"class_name":"vs-single-rel-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/stack {"id":"vs-single-rel-head","meta":{"class_name":"vs-section-head"},"props":{"direction":"row","justify":"between","align":"end","wrap":true,"gap":16}} -->
+    <!-- od:core/heading {"id":"vs-single-rel-h","meta":{"class_name":"vs-section-title"},"props":{"level":"h2","text":"Bài viết liên quan"}} /-->
+    <!-- od:core/button {"id":"vs-single-rel-all","meta":{"class_name":"vs-btn vs-btn--outline vs-btn--sm"},"props":{"cta":{"label":"Tất cả bài viết →","url":"/tin-tuc"},"variant":"outline","size":"sm"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/list {"id":"vs-single-rel-list","meta":{"class_name":"vs-blog-rel-list"},"props":{"type_key":"post","query_mode":"dynamic","limit":3,"columns":3,"gap":24,"pagination_mode":"none","exclude_current":true,"show_image":true,"aspect_ratio":"16_9","show_date":true,"show_taxonomy":false,"show_excerpt":false,"excerpt_lines":"2","readmore_label":""}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ge-body bg-od-surface-alt text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ge-main-page">
+{% if commerce is defined and commerce.taxonomy_url is defined %}
+{{ od_part("commerce-tax-top") }}
+{% endif %}
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ge-page-crumbs-sec","props":{"tag":"section","content_width":"wide","padding":{"top":12,"bottom":12}},"meta":{"class_name":"ge-crumbs-bar ge-page-head","name":"Đường dẫn trang"}} -->
+<!-- od:core/row {"id":"ge-page-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ge-page-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ge-page-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-page-title-sec","props":{"tag":"section","content_width":"wide","padding":{"top":28,"bottom":0}},"meta":{"class_name":"ge-page-title-bar","name":"Tiêu đề trang"}} -->
+<!-- od:core/row {"id":"ge-page-title-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ge-page-title-col","props":{"span":12}} -->
+<!-- od:core/entry-title {"id":"ge-page-title","props":{"tag":"h1","size":"3xl","font_family":"heading"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-page-body-sec","props":{"tag":"section","content_width":"wide","padding":{"top":20,"bottom":56}},"meta":{"class_name":"ge-page-body","name":"Nội dung trang"}} -->
+<!-- od:core/row {"id":"ge-page-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ge-page-body-col","props":{"span":12}} -->
+<!-- od:core/entry-content {"id":"ge-page-content","props":{"prose_style":"none"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+{% if commerce is defined and commerce.taxonomy_url is defined %}
+{{ od_part("commerce-tax-bottom") }}
+{% endif %}
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

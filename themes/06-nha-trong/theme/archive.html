@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nt-body nt-archive">
+  {{ od_part("header") }}
+  <main id="main-content" class="nt-main nt-archive-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"nt-archive-head","meta":{"class_name":"nt-page-head nt-page-head--split"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/row {"id":"nt-archive-head-row","props":{"layout_mode":"grid_12","columns":2,"gap":24,"v_align":"end"}} -->
+    <!-- od:core/column {"id":"nt-archive-head-l","props":{"span":7}} -->
+    <!-- od:core/breadcrumbs {"id":"nt-archive-crumb","meta":{"class_name":"nt-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- od:core/archive-title {"id":"nt-archive-title","meta":{"class_name":"nt-page-title"},"props":{"tag":"h1","show_prefix":false,"show_total_count":false}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"nt-archive-head-r","props":{"span":5}} -->
+    <!-- od:core/text {"id":"nt-archive-sub","meta":{"class_name":"nt-page-sub"},"props":{"content":"<p>Cẩm nang giữ nhà sạch, kinh nghiệm vệ sinh chuẩn chuyên gia và các dự án bàn giao thực tế từ Nhà Trong.</p>"}} /-->
+    <!-- od:core/archive-description {"id":"nt-archive-desc","meta":{"class_name":"nt-page-sub"},"props":{"hide_if_empty":true}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"nt-archive-body","meta":{"class_name":"nt-archive-band"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/archive-loop {"id":"nt-archive-loop","meta":{"class_name":"nt-archive-loop"},"props":{"columns":3,"gap":24,"empty_message":"Chưa có bài viết trong chuyên mục này.","show_taxonomy_filter":true,"filter_taxonomy":"category","filter_all_label":"Tất cả","filter_all_url":"/tin-tuc"}} -->
+    <!-- od:core/loop-item {"id":"nt-archive-card","meta":{"class_name":"nt-post-card"},"props":{"surface":"none","radius":"lg","card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"nt-archive-img","props":{"aspect_ratio":"4_3","radius":"xl","link_to_entry":false}} /-->
+    <!-- od:core/stack {"id":"nt-archive-card-body","meta":{"class_name":"nt-post-card-body"},"props":{"gap":6}} -->
+    <!-- od:core/entry-meta {"id":"nt-archive-meta","props":{"items":["published_date","reading_time"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- od:core/entry-title {"id":"nt-archive-item-title","props":{"tag":"h2","link_to_entry":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"nt-archive-excerpt","props":{"max_lines":"2","max_chars":150}} /-->
+    <!-- od:core/text {"id":"nt-archive-readon","meta":{"class_name":"nt-read-more-tag"},"props":{"content":"<p>Đọc tiếp →</p>"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"nt-archive-pager","meta":{"class_name":"nt-archive-pager"},"props":{"pagination_mode":"numbers","prev_label":"←","next_label":"→","align":"center"}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

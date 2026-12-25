@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body>
+{{ od_part("header") }}
+<main class="inside single">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/banner {"id": "post-head", "meta": {"class_name": "mast glm-post-head"}, "props": {}} -->
+<!-- od:core/stack {"id": "post-mast", "meta": {"class_name": "wrap post-mast"}, "props": {"gap": 0}} -->
+<!-- od:core/text {"id": "trail", "meta": {"class_name": "trail"}, "props": {"content": "<p><a href=\"/\">Trang chủ</a>　/　<a href=\"/tin-tuc\">Tin tức</a></p>"}} /-->
+<!-- od:core/heading {"id": "post-title", "props": {"level": "h2", "text": "Chuyện gốm"}} /-->
+<!-- od:core/text {"id": "post-intro", "props": {"content": "<p>Ghi chép từ xưởng và những góc nhỏ trong nhà.</p>"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/banner -->
+<!-- od:core/row {"id": "row", "meta": {"class_name": "wrap reading"}, "props": {"columns": 2}} -->
+<!-- od:core/column {"id": "column", "meta": {"class_name": "post-body"}} -->
+<!-- od:core/entry-title {"id": "title"} /-->
+<!-- od:core/template-part {"id": "byline", "props": {"part_key": "byline"}} /-->
+<!-- od:core/entry-content {"id": "content", "props": {"prose_style": "none"}} /-->
+<!-- od:core/template-part {"id": "post-end", "props": {"part_key": "post-end"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id": "side", "meta": {"class_name": "post-side"}} -->
+<!-- od:core/toc {"id": "contents", "meta": {"class_name": "contents"}, "props": {"title": "Mục lục", "max_level": "h2", "collapsible_mobile": true}} /-->
+<!-- od:core/image {"id": "offer", "props": {"alt": "Xem bình hoa", "image": "88ef6e553c0c55b33e4b1f46fce91a419d2120be435c42481eefb5b4a493222b", "link": {"label": "Xem bình hoa", "url": "/shop?category=binh-hoa"}}, "meta": {"class_name": "offer"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/stack {"id": "more", "meta": {"class_name": "wrap related"}, "props": {"gap": 0}} -->
+<!-- od:core/heading {"id": "more-heading", "props": {"level": "h2", "text": "Bài viết khác"}} /-->
+<!-- od:core/list {"id": "related-posts", "props": {"type_key": "post", "query_mode": "dynamic", "limit": 4, "pagination_mode": "none", "exclude_current": true, "layout": "grid", "columns": {"desktop": 4, "tablet": 2, "mobile": 1}}, "meta": {"class_name": "glm-read"}} -->
+<!-- od:core/loop-item {"id": "news-card", "meta": {"class_name": "story-card"}, "props": {"surface": "none", "card_link_to_entry": true}} -->
+<!-- od:core/entry-featured-image {"id": "news-img", "props": {"link_to_entry": false, "radius": "none"}} /-->
+<!-- od:core/stack {"id": "card-body", "meta": {"class_name": "card-body"}, "props": {"gap": 0}} -->
+<!-- od:core/stack {"id": "metadata", "meta": {"class_name": "card-meta"}, "props": {"direction": "row"}} -->
+<!-- od:core/entry-terms {"id": "topics", "props": {"taxonomy_key": "category", "style": "text", "link_to_term": false}} /-->
+<!-- od:core/entry-meta {"id": "date", "props": {"items": ["published_date"], "date_format": "dmy_slash", "show_icons": false}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/entry-title {"id": "headline", "props": {"tag": "h2", "link_to_entry": true, "max_lines": "none"}} /-->
+<!-- od:core/entry-excerpt {"id": "summary", "props": {"max_lines": "none", "max_chars": 500}} /-->
+<!-- od:core/text {"id": "read-on", "meta": {"class_name": "read-on"}, "props": {"content": "<p>Đọc tiếp　→</p>"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "giac-em/collection-strip",
+  "title": "Dải bộ sưu tập ảnh đứng",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading_prefix",
+      "type": "text",
+      "label": "Tiền tố tiêu đề",
+      "default": "Khám phá các"
+    },
+    {
+      "key": "heading_accent",
+      "type": "text",
+      "label": "Từ nhấn tiêu đề (nghiêng gạch chân)",
+      "default": "bộ sưu tập"
+    },
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Danh sách bộ sưu tập (6 thẻ đứng 3:4)",
+      "min_items": 1,
+      "max_items": 12,
+      "item_label_field": "title",
+      "default": [
+        { "title": "Nệm cao cấp", "url": "/product-category/nem-cao-cap", "cat_slug": "nem-cao-cap" },
+        { "title": "Bộ chăn ga", "url": "/product-category/chan-ga", "cat_slug": "chan-ga" },
+        { "title": "Gối trang trí", "url": "/product-category/goi-trang-tri", "cat_slug": "goi-trang-tri" },
+        { "title": "Tấm bảo vệ nệm", "url": "/product-category/tam-bao-ve-nem", "cat_slug": "tam-bao-ve-nem" },
+        { "title": "Quà tặng gia đình", "url": "/product-category/qua-tang-gia-dinh", "cat_slug": "qua-tang-gia-dinh" },
+        { "title": "Phụ kiện giấc ngủ", "url": "/product-category/phu-kien-giac-ngu", "cat_slug": "phu-kien-giac-ngu" }
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Tên bộ sưu tập",
+          "default": "Bộ chăn ga"
+        },
+        {
+          "key": "url",
+          "type": "url",
+          "label": "Đường dẫn danh mục",
+          "default": "/product-category/chan-ga"
+        },
+        {
+          "key": "cat_slug",
+          "type": "text",
+          "label": "Slug danh mục sản phẩm (tùy chọn lấy ảnh đại diện)",
+          "default": ""
+        },
+        {
+          "key": "image",
+          "type": "media",
+          "media_kind": "image",
+          "label": "Ảnh đại diện (tỷ lệ 3:4)"
+        }
+      ]
+    }
+  ]
+}

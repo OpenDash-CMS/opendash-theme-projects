@@ -1,0 +1,71 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Góc Máy",
+    "content_language": "vi"
+  },
+  "field_groups": [
+    {
+      "key": "post_guide_extras",
+      "title": "Ảnh minh họa & Hướng dẫn theo bước",
+      "description": "Hình ảnh sơ đồ kỹ thuật và các phần hướng dẫn chi tiết theo từng bước trong bài viết.",
+      "location_rules": [
+        [
+          {
+            "param": "content_type",
+            "op": "eq",
+            "value": "post"
+          }
+        ]
+      ],
+      "fields": [
+        {
+          "key": "guide_diagram",
+          "label": "Sơ đồ cổng kết nối",
+          "type": "media"
+        },
+        {
+          "key": "guide_cables_img",
+          "label": "Sơ đồ dây cáp & Hub",
+          "type": "media"
+        },
+        {
+          "key": "guide_win_body",
+          "label": "Hướng dẫn Windows",
+          "type": "richtext"
+        },
+        {
+          "key": "guide_win_img",
+          "label": "Minh họa Windows",
+          "type": "media"
+        },
+        {
+          "key": "guide_mac_body",
+          "label": "Hướng dẫn macOS",
+          "type": "richtext"
+        },
+        {
+          "key": "guide_mac_img",
+          "label": "Minh họa macOS",
+          "type": "media"
+        },
+        {
+          "key": "guide_outro_body",
+          "label": "Bảng đối chiếu & Xử lý lỗi",
+          "type": "richtext"
+        },
+        {
+          "key": "guide_gallery",
+          "label": "Thư viện ảnh bổ sung",
+          "type": "gallery"
+        }
+      ]
+    }
+  ],
+  "theme": {
+    "activate": "folder:goc-may"
+  },
+  "commerce": {
+    "enabled": true
+  }
+}

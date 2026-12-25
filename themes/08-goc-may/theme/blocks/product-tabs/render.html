@@ -1,0 +1,87 @@
+{% set sec_h = heading | default("Gợi ý hôm nay", true) %}
+{% set more_lbl = view_all_label | default("Xem thêm", true) %}
+{% set more_url = view_all_url | default("/shop", true) %}
+{% set max_items = limit | default(4, true) | int %}
+{% set raw_tabs = [
+  {"title": tab1_title | default("Nổi bật nhất", true), "cat": tab1_category | default("", true), "tag": tab1_tag | default("", true)},
+  {"title": tab2_title | default("Bàn phím cơ", true), "cat": tab2_category | default("", true), "tag": tab2_tag | default("", true)},
+  {"title": tab3_title | default("", false), "cat": tab3_category | default("", true), "tag": tab3_tag | default("", true)}
+] %}
+
+<section class="gm-tabs-band od-section od-section-boxed" data-gm-tabs-root>
+  <div class="od-section-inner">
+    <div class="gm-open-head">
+      <div class="gm-open-head-left">
+        <h2 class="gm-cobalt-title">{{ sec_h }}</h2>
+        <div class="gm-inline-tablist" role="tablist" aria-label="{{ sec_h }}">
+          {% for tb in raw_tabs %}
+          {% if tb.title %}
+          <button type="button"
+            class="gm-inline-tab{% if loop.first %} is-active{% endif %}"
+            role="tab"
+            aria-selected="{% if loop.first %}true{% else %}false{% endif %}"
+            data-gm-tab-btn="{{ loop.index0 }}">{{ tb.title }}</button>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+      <a class="gm-open-more" href="{{ more_url }}">{{ more_lbl }} ›</a>
+    </div>
+
+    {% for tb in raw_tabs %}
+    {% if tb.title %}
+    {% if tb.cat and tb.tag %}
+      {% set items = od_products({"category": tb.cat, "tag": tb.tag, "limit": max_items}) %}
+    {% elif tb.cat %}
+      {% set items = od_products({"category": tb.cat, "limit": max_items}) %}
+    {% elif tb.tag %}
+      {% set items = od_products({"tag": tb.tag, "limit": max_items}) %}
+    {% else %}
+      {% set items = od_products({"limit": max_items}) %}
+    {% endif %}
+    <div class="gm-tab-grid-panel" role="tabpanel" data-gm-tab-panel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+      {% if items | length == 0 %}
+      <p class="gm-empty-note">Chưa có sản phẩm phù hợp.</p>
+      {% else %}
+      <div class="gm-pcard-grid gm-pcard-grid--4">
+        {% for item in items %}
+        {% set full = od_product(item.entry_id) %}
+        <article class="gm-pcard">
+          <a class="gm-pcard-media" href="{{ item.url | default('/shop', true) }}">
+            {% if item.thumbnail_url %}
+            <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">
+            {% endif %}
+          </a>
+          <div class="gm-pcard-body">
+            <h3 class="gm-pcard-title"><a href="{{ item.url | default('/shop', true) }}">{{ item.title }}</a></h3>
+            <div class="gm-pcard-prices">
+              <div class="gm-pcard-price-row">
+                <span class="gm-pcard-price tabular-nums">{{ item.price_formatted }}</span>
+                {% if item.discount_percent %}
+                <span class="gm-pcard-off">-{{ item.discount_percent }}%</span>
+                {% endif %}
+              </div>
+              {% if item.compare_at_formatted %}
+              <del class="gm-pcard-cmp tabular-nums">{{ item.compare_at_formatted }}</del>
+              {% endif %}
+            </div>
+            {% if full and full.gallery_urls and (full.gallery_urls | length) > 1 %}
+            <div class="gm-pcard-swatches" aria-label="Tùy chọn phiên bản">
+              {% for img_url in full.gallery_urls[:3] %}
+              <span class="gm-swatch-dot{% if loop.first %} is-active{% endif %}"><img src="{{ img_url }}" alt="" loading="eager"></span>
+              {% endfor %}
+              {% if (full.gallery_urls | length) > 3 %}
+              <span class="gm-swatch-more">+{{ (full.gallery_urls | length) - 3 }}</span>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>

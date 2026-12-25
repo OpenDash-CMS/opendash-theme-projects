@@ -1,0 +1,90 @@
+{% set plans = [
+  (p1_meta | default("Cơ Bản|249.000₫|/ tuần|6 loại rau củ tươi theo mùa|Gia đình 2–3 người|", true)) | split("|"),
+  (p2_meta | default("Gia Đình|399.000₫|/ tuần|10 loại rau củ & trái cây|Gia đình 4–5 người|Phổ biến", true)) | split("|"),
+  (p3_meta | default("Cao Cấp|599.000₫|/ tuần|14 loại chọn lọc + thực đơn|Gia đình 5–6 người|", true)) | split("|")
+] %}
+{% set freqs = (freq_options | default("Hàng tuần|2 tuần / lần", true)) | split("|") %}
+{% set weekdays = (weekday_options | default("Thứ 3|Thứ 5|Thứ 7|Chủ nhật", true)) | split("|") %}
+{% set timeslots = (timeslot_options | default("Sáng 08:00 – 11:30|Chiều 14:00 – 17:00|Tối 18:00 – 21:00", true)) | split("|") %}
+{% set payments = (payment_options | default("Tiền mặt (COD)|Chuyển khoản|Ví VNPAY / MoMo", true)) | split("|") %}
+<div class="vs-box-config" data-vs-box-config>
+  <p class="vs-eyebrow vs-eyebrow--green">{{ eyebrow | default("CẤU HÌNH GIỎ RAU", true) }}</p>
+  <h2 class="vs-section-title vs-box-config-h2">{{ heading | default("Chọn gói & lịch giao phù hợp", true) }}</h2>
+
+  <div class="vs-box-plan-grid" role="radiogroup" aria-label="Chọn gói giỏ rau định kỳ">
+    {% for p in plans %}
+    {% set pname = p[0] | default("", true) | trim %}
+    {% set pprice = p[1] | default("", true) | trim %}
+    {% set punit = p[2] | default("/ tuần", true) | trim %}
+    {% set pitems = p[3] | default("", true) | trim %}
+    {% set psize = p[4] | default("", true) | trim %}
+    {% set pbadge = p[5] | default("", true) | trim %}
+    <button type="button" class="vs-box-plan-card{% if loop.index0 == 1 %} is-active{% endif %}" data-vs-plan-card data-plan-value="{{ pname }} ({{ pprice }} {{ punit }})" aria-pressed="{% if loop.index0 == 1 %}true{% else %}false{% endif %}">
+      {% if pbadge %}
+      <span class="vs-box-plan-badge">{{ pbadge }}</span>
+      {% endif %}
+      <span class="vs-box-plan-check" aria-hidden="true">✓</span>
+      <strong class="vs-box-plan-name">{{ pname }}</strong>
+      <span class="vs-box-plan-price"><b>{{ pprice }}</b> <small>{{ punit }}</small></span>
+      <span class="vs-box-plan-desc">{{ pitems }}</span>
+      <span class="vs-box-plan-size">{{ psize }}</span>
+    </button>
+    {% endfor %}
+  </div>
+
+  <div class="vs-box-groups">
+    <div class="vs-box-group">
+      <span class="vs-box-label">Tần suất giao</span>
+      <div class="vs-box-pills" data-vs-pill-group="freq" role="group" aria-label="Tần suất giao">
+        {% for f in freqs %}
+        {% set f_trim = f | trim %}
+        <button type="button" class="vs-box-pill{% if loop.index0 == 0 %} is-active{% endif %}" data-vs-pill-val="{{ f_trim }}" aria-pressed="{% if loop.index0 == 0 %}true{% else %}false{% endif %}">{{ f_trim }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="vs-box-group">
+      <span class="vs-box-label">Ngày giao trong tuần</span>
+      <div class="vs-box-pills" data-vs-pill-group="weekday" role="group" aria-label="Ngày giao trong tuần">
+        {% for w in weekdays %}
+        {% set w_trim = w | trim %}
+        <button type="button" class="vs-box-pill{% if loop.index0 == 0 %} is-active{% endif %}" data-vs-pill-val="{{ w_trim }}" aria-pressed="{% if loop.index0 == 0 %}true{% else %}false{% endif %}">{{ w_trim }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="vs-box-group">
+      <span class="vs-box-label">Khung giờ nhận</span>
+      <div class="vs-box-pills" data-vs-pill-group="timeslot" role="group" aria-label="Khung giờ nhận hàng">
+        {% for ts in timeslots %}
+        {% set ts_trim = ts | trim %}
+        <button type="button" class="vs-box-pill{% if loop.index0 == 0 %} is-active{% endif %}" data-vs-pill-val="{{ ts_trim }}" aria-pressed="{% if loop.index0 == 0 %}true{% else %}false{% endif %}">{{ ts_trim }}</button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="vs-box-split-row">
+      <label class="vs-box-date-field">
+        <span class="vs-box-label">{{ start_date_label | default("Ngày giao đầu tiên", true) }}</span>
+        <input type="date" class="vs-box-date-input" data-vs-start-date value="2026-12-20">
+      </label>
+
+      <div class="vs-box-group">
+        <span class="vs-box-label">Hình thức thanh toán</span>
+        <div class="vs-box-pills" data-vs-pill-group="payment" role="group" aria-label="Hình thức thanh toán">
+          {% for pay in payments %}
+          {% set pay_trim = pay | trim %}
+          <button type="button" class="vs-box-pill{% if loop.index0 == 0 %} is-active{% endif %}" data-vs-pill-val="{{ pay_trim }}" aria-pressed="{% if loop.index0 == 0 %}true{% else %}false{% endif %}">{{ pay_trim }}</button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="vs-box-summary" data-vs-box-summary data-prefix="{{ summary_prefix | default('Gói đã chọn:', true) }}">Gói đã chọn: Gia Đình (399.000₫ / tuần) · Hàng tuần · Thứ 3 · Sáng 08:00 – 11:30 · Từ 2026-12-20 · Tiền mặt (COD)</div>
+
+  <label class="vs-box-consent">
+    <input type="checkbox" checked>
+    <span>{{ consent_label | default("Tôi đồng ý nhận nhắc lịch giao định kỳ và có thể tạm dừng hoặc đổi món bất cứ lúc nào.", true) }}</span>
+  </label>
+</div>

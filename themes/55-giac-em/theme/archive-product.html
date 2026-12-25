@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ge-body bg-od-surface-alt text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ge-main-shop">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ge-shop-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":12}},"meta":{"class_name":"ge-crumbs-bar","name":"Đường dẫn Cửa hàng"}} -->
+<!-- od:core/row {"id":"ge-shop-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ge-shop-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ge-shop-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-shop-banner-sec","props":{"tag":"section","content_width":"full","spacing_y":"none","padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"ge-mid-banner ge-shop-promo-sec","name":"Banner ưu đãi Cửa hàng"}} -->
+<!-- od:core/row {"id":"ge-shop-banner-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ge-shop-banner-col","props":{"span":12}} -->
+<!-- od:giac-em/promo-banner {"id":"ge-shop-promo-banner","props":{"eyebrow":"MỪNG SINH NHẬT GIẤC ÊM","title":"ƯU ĐÃI ĐẾN 50%","subtitle":"Chăn ga gối đệm cao cấp · Quà tặng hấp dẫn & số lượng có hạn","cta_label":"MUA NGAY","cta_url":"/khuyen-mai","heading_tag":"h2"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-shop-coupon-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":16}},"meta":{"class_name":"ge-shop-coupon-band","name":"Voucher giảm giá Cửa hàng"}} -->
+<!-- od:core/row {"id":"ge-shop-coupon-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ge-shop-coupon-col","props":{"span":12}} -->
+<!-- od:giac-em/coupon-strip {"id":"ge-shop-coupons","props":{}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-shop-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":36}},"meta":{"class_name":"ge-shop-catalog","name":"Danh mục Cửa hàng"}} -->
+<!-- od:core/row {"id":"ge-shop-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":16}}} -->
+<!-- od:core/column {"id":"ge-shop-sidebar-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"ge-shop-sidebar"}} -->
+<!-- od:core/stack {"id":"ge-shop-sidebar-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:giac-em/shop-facets {"id":"ge-shop-facets","props":{"mode":"sidebar"}} /-->
+<!-- od:core/product-filters {"id":"ge-shop-filters","props":{}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ge-shop-main-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"ge-shop-main"}} -->
+<!-- od:core/stack {"id":"ge-shop-main-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/stack {"id":"ge-shop-toolbar","props":{"direction":"row","wrap":true,"justify":"between","align":"center","gap":12},"meta":{"class_name":"ge-shop-toolbar"}} -->
+<!-- od:core/archive-title {"id":"ge-shop-title","props":{"size":"3xl","font_family":"heading"}} /-->
+<!-- od:core/product-sort {"id":"ge-shop-sort","props":{}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/product-active-filters {"id":"ge-shop-active-filters","props":{}} /-->
+<!-- od:core/product-list {"id":"ge-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":12,"show_pagination":true,"layout":"grid","columns":{"desktop":3,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"3_4","card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":false,"show_category":true,"empty_message":"Không tìm thấy sản phẩm phù hợp."},"meta":{"class_name":"ge-product-grid"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/template-part {"id":"ge-shop-bottom-part","props":{"part_key":"commerce-tax-bottom"}} /-->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

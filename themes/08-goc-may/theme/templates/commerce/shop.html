@@ -1,0 +1,26 @@
+{% set shop_ui = {
+  "home": "Trang chủ",
+  "sep": "/",
+  "badge": "BỘ SƯU TẬP CHÍNH HÃNG 2026",
+  "title": "SẮM GEAR CHUẨN CHẤT · ƯU ĐÃI ĐẾN 45%",
+  "sub": "Bàn phím cơ QMK/VIA · Chuột siêu nhẹ 4KHz · Ghế công thái học Herman Miller · Giao nhanh 4h"
+} %}
+<section class="od-commerce-shop gm-shop-shell" data-od-shop-page>
+  <nav class="gm-shop-crumb" aria-label="Breadcrumb">
+    <a href="/">{{ shop_ui.home }}</a>
+    <span aria-hidden="true">{{ shop_ui.sep }}</span>
+    <span>{{ commerce.page_title }}</span>
+  </nav>
+
+  <div class="gm-shop-hero-banner">
+    <img src="/themes/goc-may/assets/images/shop-banner.webp" alt="{{ shop_ui.title }}" class="gm-shop-hero-img" decoding="async">
+    <div class="gm-shop-hero-scrim" aria-hidden="true"></div>
+    <div class="gm-shop-hero-copy">
+      <span class="gm-hero-badge">{{ shop_ui.badge }}</span>
+      <h2 class="gm-shop-hero-title">{{ shop_ui.title }}</h2>
+      <p class="gm-shop-hero-sub">{{ shop_ui.sub }}</p>
+    </div>
+  </div>
+
+  {% include "commerce/_catalog-body.html" %}
+</section>

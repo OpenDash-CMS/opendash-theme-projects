@@ -1,0 +1,103 @@
+{% set h2_text = heading | default("Combo siêu tiết kiệm", true) %}
+{% set cat_slug = category_slug | default("combo-tiet-kiem", true) %}
+{% set max_items = limit | default(6, true) | int %}
+{% set gift_copy = gift_note | default("Tặng túi vải canvas & bông tẩy trang", true) %}
+{% set tag_copy = deal_tag | default("% COMBO ƯU ĐÃI", true) %}
+{% set btn_label = cta_label | default("XEM THÊM", true) %}
+{% set btn_url = cta_url | default("/product-category/combo-tiet-kiem", true) %}
+
+{% set primary_items = od_products({"category": cat_slug, "limit": max_items, "sort": "newest"}) %}
+{% set fallback_items = od_products({"on_sale_only": true, "limit": max_items, "sort": "popular"}) %}
+{% set ns = namespace(items=[], seen=[]) %}
+{% for p in primary_items %}
+  {% set ns.items = ns.items + [p] %}
+  {% set ns.seen = ns.seen + [p.entry_id] %}
+{% endfor %}
+{% for p in fallback_items %}
+  {% if ns.items | length < max_items and p.entry_id not in ns.seen %}
+    {% set ns.items = ns.items + [p] %}
+    {% set ns.seen = ns.seen + [p.entry_id] %}
+  {% endif %}
+{% endfor %}
+
+<section class="an-combo-band" aria-label="{{ h2_text }}" data-an-combo-root>
+  <div class="an-container">
+    <div class="an-combo-box">
+      <h2 class="an-section-title an-center">{{ h2_text }}</h2>
+
+      <div class="an-shelf-stage" data-an-shelf data-per-page="3">
+        <button type="button" class="an-shelf-arrow is-prev" data-an-shelf-prev aria-label="Xem combo trước">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="an-cb-grid" data-an-shelf-track>
+          {% for p in ns.items %}
+          {% set idx = loop.index0 %}
+          <article class="an-deal-card an-deal-card--combo{% if idx >= 3 %} is-page-hidden{% endif %}" data-an-shelf-item>
+            <div class="an-deal-media">
+              {% if idx % 2 == 0 %}
+              <span class="an-deal-new">NEW</span>
+              {% endif %}
+              {% if p.default_variant_id %}
+              <button type="button" class="an-deal-qadd" data-od-quick-add="{{ p.default_variant_id }}" aria-label="Thêm {{ p.title }} vào giỏ" title="Thêm nhanh vào giỏ">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 6.5h9l.8 9.5H4.7l.8-9.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </button>
+              {% endif %}
+              <a class="an-deal-thumb" href="{{ p.url }}">
+                {% if p.thumbnail_url %}
+                <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" loading="lazy" decoding="async">
+                {% endif %}
+              </a>
+            </div>
+
+            <div class="an-deal-body">
+              <p class="an-deal-brand">AN NHIÊN BEAUTY</p>
+              <h3 class="an-deal-title"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+              <div class="an-deal-stars" aria-label="Đánh giá 5 trên 5 sao">★★★★★</div>
+
+              <div class="an-deal-price-row">
+                <strong class="an-deal-price">{{ p.price_formatted }}</strong>
+                {% if p.compare_at_formatted %}
+                <del class="an-deal-compare">{{ p.compare_at_formatted }}</del>
+                {% endif %}
+                {% if p.discount_percent %}
+                <span class="an-deal-off">-{{ p.discount_percent }}%</span>
+                {% endif %}
+              </div>
+
+              <div class="an-deal-swatches" aria-hidden="true">
+                <span class="an-sw is-1"></span>
+                <span class="an-sw is-2"></span>
+                {% if p.variant_count and p.variant_count > 1 %}
+                <span class="an-sw-more">+{{ p.variant_count - 1 }}</span>
+                {% else %}
+                <span class="an-sw-more">+1</span>
+                {% endif %}
+              </div>
+
+              <div class="an-deal-gift">
+                <span class="an-deal-gift-text">{{ gift_copy }}</span>
+              </div>
+
+              <div class="an-deal-tag-row">
+                <span class="an-deal-tag">{{ tag_copy }}</span>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+
+        <button type="button" class="an-shelf-arrow is-next" data-an-shelf-next aria-label="Xem combo tiếp theo">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="an-circle-cta-wrap an-circle-cta-wrap--flush">
+      <a class="an-circle-cta" href="{{ btn_url }}">
+        <span class="an-circle-label">{% if btn_label == "XEM THÊM" %}XEM<br>THÊM{% else %}{{ btn_label }}{% endif %}</span>
+        <svg viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M1 8h24M19 2l6 6-6 6" fill="none" stroke="#ffc06d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>

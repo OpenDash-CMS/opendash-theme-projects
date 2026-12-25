@@ -1,0 +1,38 @@
+{% set show_h = show_heading | default(false) %}
+{% set sec_h = heading | default("Thương hiệu đối tác chính hãng", true) %}
+{% set brands = [
+  {"img": "brand-01.png", "name": "Sony"},
+  {"img": "brand-02.png", "name": "Xiaomi"},
+  {"img": "brand-03.png", "name": "ASUS"},
+  {"img": "brand-04.png", "name": "OPPO"},
+  {"img": "brand-05.png", "name": "Samsung"},
+  {"img": "brand-06.png", "name": "LG"},
+  {"img": "brand-07.png", "name": "realme"},
+  {"img": "brand-08.png", "name": "Huawei"},
+  {"img": "brand-09.png", "name": "Nokia"},
+  {"img": "brand-10.png", "name": "MSI"},
+  {"img": "brand-11.png", "name": "Dell"},
+  {"img": "brand-12.png", "name": "Apple"},
+  {"img": "brand-13.png", "name": "NVIDIA GeForce RTX"},
+  {"img": "brand-14.png", "name": "Lenovo"},
+  {"img": "brand-15.png", "name": "Acer"},
+  {"img": "brand-16.png", "name": "ThinkPad"}
+] %}
+<section class="gm-brands-sec od-section od-section-boxed" aria-label="{{ sec_h }}">
+  <div class="od-section-inner">
+    {% if show_h %}
+    <div class="gm-open-head">
+      <h2 class="gm-cobalt-title">{{ sec_h }}</h2>
+    </div>
+    {% endif %}
+    <div class="gm-brands-box">
+      <div class="gm-brands-grid">
+        {% for b in brands %}
+        <a class="gm-brand-logo" href="/shop" title="{{ b.name }}">
+          <img src="/themes/goc-may/assets/images/brands/{{ b.img }}" alt="{{ b.name }}" loading="eager" decoding="async">
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "giac-em/footer-trust-strip",
+  "title": "Dải phương thức thanh toán chân trang",
+  "category": "content",
+  "icon": "credit-card",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "kind",
+      "type": "select",
+      "label": "Loại hiển thị",
+      "default": "payment",
+      "options": [
+        {"value": "payment", "label": "Phương thức thanh toán"},
+        {"value": "social", "label": "Mạng xã hội"}
+      ]
+    },
+    {
+      "key": "heading",
+      "type": "text",
+      "label": "Tiêu đề nhóm",
+      "default": "PHƯƠNG THỨC THANH TOÁN"
+    },
+    {
+      "key": "note",
+      "type": "text",
+      "label": "Ghi chú ngắn",
+      "default": "Thanh toán an toàn qua thẻ, chuyển khoản VietQR & COD"
+    }
+  ]
+}

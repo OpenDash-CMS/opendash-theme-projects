@@ -1,0 +1,116 @@
+{% set sec_h = heading | default("Tiêu điểm thiết bị nổi bật", true) %}
+{% set more_lbl = view_all_label | default("Xem tất cả", true) %}
+{% set more_url = view_all_url | default("/shop", true) %}
+{% set l_tag = left_tag | default("flash-sale", true) %}
+{% set c_slug = center_slug | default("tai-nghe-corsair-virtuoso-pro", true) %}
+{% set r_tag = right_tag | default("chinh-hang", true) %}
+
+{% set left_items = od_products({"tag": l_tag, "limit": 4}) %}
+{% set right_items = od_products({"tag": r_tag, "limit": 4}) %}
+{% set center = od_product(c_slug) %}
+{% if not center %}
+  {% set fallback_list = od_products({"limit": 1}) %}
+  {% if fallback_list | length > 0 %}
+    {% set center = od_product(fallback_list[0].entry_id) %}
+  {% endif %}
+{% endif %}
+
+<section class="gm-hot-sec od-section od-section-boxed">
+  <div class="od-section-inner">
+    <div class="gm-open-head">
+      <h2 class="gm-cobalt-title">{{ sec_h }}</h2>
+      <a class="gm-open-more" href="{{ more_url }}">{{ more_lbl }} ›</a>
+    </div>
+
+    <div class="gm-hot-matrix">
+      <div class="gm-hot-side-grid">
+        {% for item in left_items %}
+        {% set full = od_product(item.entry_id) %}
+        <article class="gm-pcard gm-pcard--compact">
+          <a class="gm-pcard-media" href="{{ item.url | default('/shop', true) }}">
+            {% if item.thumbnail_url %}<img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">{% endif %}
+          </a>
+          <div class="gm-pcard-body">
+            <h3 class="gm-pcard-title"><a href="{{ item.url | default('/shop', true) }}">{{ item.title }}</a></h3>
+            <div class="gm-pcard-prices">
+              <div class="gm-pcard-price-row">
+                <span class="gm-pcard-price tabular-nums">{{ item.price_formatted }}</span>
+                {% if item.discount_percent %}<span class="gm-pcard-off">-{{ item.discount_percent }}%</span>{% endif %}
+              </div>
+              {% if item.compare_at_formatted %}<del class="gm-pcard-cmp tabular-nums">{{ item.compare_at_formatted }}</del>{% endif %}
+            </div>
+            {% if full and full.gallery_urls and (full.gallery_urls | length) > 1 %}
+            <div class="gm-pcard-swatches" aria-label="Tùy chọn phiên bản">
+              {% for img_url in full.gallery_urls[:3] %}
+              <span class="gm-swatch-dot{% if loop.first %} is-active{% endif %}"><img src="{{ img_url }}" alt="" loading="eager"></span>
+              {% endfor %}
+              {% if (full.gallery_urls | length) > 3 %}<span class="gm-swatch-more">+{{ (full.gallery_urls | length) - 3 }}</span>{% endif %}
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      {% if center %}
+      {% set def_var = center.variants | selectattr("is_default") | first | default(center.variants[0] if center.variants else none) %}
+      <article class="gm-hot-spotlight">
+        <a class="gm-spotlight-media" href="{{ center.url | default('/shop', true) }}">
+          {% if center.thumbnail_url %}<img src="{{ center.thumbnail_url }}" alt="{{ center.title }}" loading="eager" decoding="async">{% endif %}
+        </a>
+        <div class="gm-spotlight-body">
+          <h3 class="gm-spotlight-title"><a href="{{ center.url | default('/shop', true) }}">{{ center.title }}</a></h3>
+          <div class="gm-spotlight-price-row">
+            <div>
+              <span class="gm-pcard-price tabular-nums">{{ center.price_formatted }}</span>
+              {% if center.compare_at_formatted %}<del class="gm-pcard-cmp tabular-nums">{{ center.compare_at_formatted }}</del>{% endif %}
+            </div>
+            {% if center.discount_percent %}<span class="gm-pcard-off">-{{ center.discount_percent }}%</span>{% endif %}
+          </div>
+          {% if center.gallery_urls and (center.gallery_urls | length) > 1 %}
+          <div class="gm-pcard-swatches" aria-label="Tùy chọn phiên bản">
+            {% for img_url in center.gallery_urls[:3] %}
+            <span class="gm-swatch-dot{% if loop.first %} is-active{% endif %}"><img src="{{ img_url }}" alt="" loading="eager"></span>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% if center.product_kind == "simple" and def_var %}
+          <button type="button" class="gm-spotlight-cta" data-od-quick-add="{{ def_var.id }}">Thêm vào giỏ</button>
+          {% else %}
+          <a class="gm-spotlight-cta" href="{{ center.url | default('/shop', true) }}">Chọn phân loại</a>
+          {% endif %}
+        </div>
+      </article>
+      {% endif %}
+
+      <div class="gm-hot-side-grid">
+        {% for item in right_items %}
+        {% set full = od_product(item.entry_id) %}
+        <article class="gm-pcard gm-pcard--compact">
+          <a class="gm-pcard-media" href="{{ item.url | default('/shop', true) }}">
+            {% if item.thumbnail_url %}<img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">{% endif %}
+          </a>
+          <div class="gm-pcard-body">
+            <h3 class="gm-pcard-title"><a href="{{ item.url | default('/shop', true) }}">{{ item.title }}</a></h3>
+            <div class="gm-pcard-prices">
+              <div class="gm-pcard-price-row">
+                <span class="gm-pcard-price tabular-nums">{{ item.price_formatted }}</span>
+                {% if item.discount_percent %}<span class="gm-pcard-off">-{{ item.discount_percent }}%</span>{% endif %}
+              </div>
+              {% if item.compare_at_formatted %}<del class="gm-pcard-cmp tabular-nums">{{ item.compare_at_formatted }}</del>{% endif %}
+            </div>
+            {% if full and full.gallery_urls and (full.gallery_urls | length) > 1 %}
+            <div class="gm-pcard-swatches" aria-label="Tùy chọn phiên bản">
+              {% for img_url in full.gallery_urls[:3] %}
+              <span class="gm-swatch-dot{% if loop.first %} is-active{% endif %}"><img src="{{ img_url }}" alt="" loading="eager"></span>
+              {% endfor %}
+              {% if (full.gallery_urls | length) > 3 %}<span class="gm-swatch-more">+{{ (full.gallery_urls | length) - 3 }}</span>{% endif %}
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

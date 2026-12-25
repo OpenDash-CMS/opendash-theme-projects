@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="pm-body pm-index">
+  {{ od_part("header") }}
+  <main id="main-content" class="pm-main pm-index-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:pho-mach/hero-showcase {"id":"pm-fallback-hero"} /-->
+    <!-- od:pho-mach/marquee {"id":"pm-fallback-marquee"} /-->
+    <!-- od:core/section {"id":"pm-index-list-sec","meta":{"class_name":"pm-journal-band"},"props":{"tag":"section","content_width":"boxed","spacing_y":"lg"}} -->
+    <!-- od:core/heading {"id":"pm-index-sec-heading","meta":{"class_name":"pm-section-title"},"props":{"level":"h2","text":"TÍN HIỆU MỚI NHẤT"}} /-->
+    <!-- od:core/archive-loop {"id":"pm-index-loop","props":{"columns":3,"empty_message":"Chưa có bài viết nào được xuất bản."}} -->
+    <!-- od:core/loop-item {"id":"pm-index-card","meta":{"class_name":"pm-post-card"},"props":{"surface":"bordered","card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"pm-index-img","props":{"aspect_ratio":"1_1","radius":"none","link_to_entry":false}} /-->
+    <!-- od:core/entry-meta {"id":"pm-index-meta","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- od:core/entry-title {"id":"pm-index-title","props":{"tag":"h3","link_to_entry":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"pm-index-excerpt","props":{"max_lines":"3"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

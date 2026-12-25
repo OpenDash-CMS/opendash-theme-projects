@@ -1,0 +1,91 @@
+{% set m = mode | default("locator", true) %}
+{% set h_title = heading | default("Tìm cửa hàng", true) %}
+{% set stores = [
+  {"id": "thu-duc", "city": "TP. Hồ Chí Minh", "name": "Showroom Thủ Đức (Flagship)", "addr": "185 Võ Văn Ngân, P. Linh Chiểu, TP. Thủ Đức, TP.HCM", "phone": "1900 6808", "hours": "08:30 – 21:30", "x": 380, "y": 150},
+  {"id": "quan-1", "city": "TP. Hồ Chí Minh", "name": "Showroom Quận 1", "addr": "26 Nguyễn Bỉnh Khiêm, P. Đa Kao, Quận 1, TP.HCM", "phone": "1900 6808", "hours": "09:00 – 21:00", "x": 270, "y": 235},
+  {"id": "quan-10", "city": "TP. Hồ Chí Minh", "name": "Showroom Quận 10", "addr": "222 Đường 3/2, P. 12, Quận 10, TP.HCM", "phone": "1900 6808", "hours": "09:00 – 21:00", "x": 185, "y": 280},
+  {"id": "phu-nhuan", "city": "TP. Hồ Chí Minh", "name": "Showroom Phú Nhuận", "addr": "123 Phan Đình Phùng, P. 17, Q. Phú Nhuận, TP.HCM", "phone": "1900 6808", "hours": "09:00 – 21:00", "x": 230, "y": 175},
+  {"id": "ba-dinh", "city": "Hà Nội", "name": "Showroom Ba Đình", "addr": "35 Điện Biên Phủ, P. Điện Biên, Q. Ba Đình, Hà Nội", "phone": "1900 6809", "hours": "09:00 – 21:00", "x": 455, "y": 115},
+  {"id": "cau-giay", "city": "Hà Nội", "name": "Showroom Cầu Giấy", "addr": "222 Trần Duy Hưng, P. Trung Hòa, Q. Cầu Giấy, Hà Nội", "phone": "1900 6809", "hours": "09:00 – 21:00", "x": 420, "y": 265}
+] %}
+
+<div class="gm-locator-wrap{% if m == 'map_only' %} is-map-only{% endif %}" data-gm-locator>
+  {% if m != "map_only" %}
+  <aside class="gm-locator-sidebar" aria-label="{{ h_title }}">
+    <h2 class="gm-locator-title">{{ h_title }}</h2>
+    <div class="gm-locator-field">
+      <label for="gm-city-select">Chọn tỉnh thành</label>
+      <select id="gm-city-select" data-gm-city-filter>
+        <option value="all">Tất cả</option>
+        <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+        <option value="Hà Nội">Hà Nội</option>
+      </select>
+    </div>
+    <div class="gm-locator-field">
+      <label for="gm-store-select">Chọn cửa hàng</label>
+      <select id="gm-store-select" data-gm-store-filter>
+        <option value="all">Tìm nhanh chi nhánh Góc Máy</option>
+        {% for st in stores %}
+        <option value="{{ st.id }}">{{ st.name }} ({{ st.city }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="gm-locator-list" data-gm-store-list>
+      {% for st in stores %}
+      <button type="button"
+        class="gm-store-card{% if loop.first %} is-active{% endif %}"
+        data-gm-store-item="{{ st.id }}"
+        data-gm-store-city="{{ st.city }}"
+        data-gm-store-name="{{ st.name }}"
+        data-gm-store-addr="{{ st.addr }}"
+        data-gm-store-phone="{{ st.phone }}">
+        <strong class="gm-store-card-name">{{ st.name }}</strong>
+        <span class="gm-store-card-line">
+          <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path fill="#ee1926" d="M10 1.8a5.8 5.8 0 0 0-5.8 5.8c0 4.3 5.8 10.6 5.8 10.6s5.8-6.3 5.8-10.6A5.8 5.8 0 0 0 10 1.8zm0 8a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/></svg>
+          <span>{{ st.addr }}</span>
+        </span>
+        <span class="gm-store-card-line">
+          <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path fill="#1956d2" d="M4.5 2.5h3l1.3 3.4-1.8 1.4a10.4 10.4 0 0 0 5.7 5.7l1.4-1.8 3.4 1.3v3a1.5 1.5 0 0 1-1.6 1.5A13.5 13.5 0 0 1 3 4.1 1.5 1.5 0 0 1 4.5 2.5z"/></svg>
+          <strong>{{ st.phone }}</strong>
+        </span>
+      </button>
+      {% endfor %}
+    </div>
+  </aside>
+  {% endif %}
+
+  <div class="gm-map-canvas" role="region" aria-label="Bản đồ showroom Góc Máy">
+    <svg class="gm-map-svg" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="600" height="400" fill="#e9eef5"/>
+      <path d="M0 70 H600 M0 155 H600 M0 245 H600 M0 330 H600 M95 0 V400 M215 0 V400 M340 0 V400 M470 0 V400" stroke="#ffffff" stroke-width="10"/>
+      <path d="M0 112 L600 205 M60 0 L420 400 M520 0 L280 400" stroke="#f7f9fc" stroke-width="6"/>
+      <path d="M0 290 Q 170 250 320 305 T 600 270" fill="none" stroke="#c3defa" stroke-width="16"/>
+      <rect x="28" y="20" width="58" height="40" rx="6" fill="#d9ead3"/>
+      <rect x="360" y="90" width="90" height="54" rx="6" fill="#d9ead3"/>
+      <rect x="115" y="175" width="84" height="58" rx="6" fill="#dfe7f2"/>
+      <rect x="240" y="260" width="76" height="55" rx="6" fill="#d9ead3"/>
+      <text x="112" y="148" font-size="11" fill="#6b7280" font-family="sans-serif">Đ. Võ Văn Ngân</text>
+      <text x="235" y="238" font-size="11" fill="#6b7280" font-family="sans-serif">Q.1 · Nguyễn Bỉnh Khiêm</text>
+      <text x="415" y="102" font-size="11" fill="#6b7280" font-family="sans-serif">Hà Nội · Ba Đình</text>
+      {% for st in stores %}
+      <g class="gm-map-pin-g{% if loop.first %} is-active{% endif %}" transform="translate({{ st.x }}, {{ st.y }})">
+        <circle r="14" fill="rgba(238, 25, 38, 0.16)"/>
+        <path d="M0-16c-6 0-10.8 4.8-10.8 10.8C-10.8 3.2 0 14 0 14s10.8-10.8 10.8-19.2C10.8-11.2 6-16 0-16z" fill="#ee1926" stroke="#ffffff" stroke-width="2"/>
+        <circle cy="-5.2" r="3.6" fill="#ffffff"/>
+      </g>
+      {% endfor %}
+    </svg>
+
+    <div class="gm-map-overlay-card" data-gm-map-card>
+      <span class="gm-map-badge">GÓC MÁY FLAGSHIP</span>
+      <strong class="gm-map-store-title" data-gm-map-title>Showroom Thủ Đức (Flagship)</strong>
+      <p class="gm-map-store-addr" data-gm-map-addr>185 Võ Văn Ngân, P. Linh Chiểu, TP. Thủ Đức, TP.HCM</p>
+      <p class="gm-map-store-meta">Hotline: <strong data-gm-map-phone>1900 6808</strong> · Mở cửa: 08:30 – 21:30 hàng ngày</p>
+    </div>
+
+    <div class="gm-map-zoom" aria-hidden="true">
+      <span>+</span>
+      <span>−</span>
+    </div>
+  </div>
+</div>

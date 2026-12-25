@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="vs-body vs-search">
+  {{ od_part("header") }}
+  <main id="main-content" class="vs-main vs-search-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"vs-search-sec","meta":{"class_name":"vs-search-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"md"}} -->
+    <!-- od:core/heading {"id":"vs-search-h1","meta":{"class_name":"vs-page-title"},"props":{"level":"h1","text":"Tìm kiếm nông sản & bài viết"}} /-->
+    <!-- od:core/search-form {"id":"vs-search-form","props":{"placeholder":"Gõ tên rau củ, trái cây, hải sản hoặc mẹo bếp...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label":"Tìm kiếm","label_source":"theme"}} /-->
+    <!-- od:core/search-results {"id":"vs-search-results","props":{"show_facets":true,"show_excerpt":true,"pagination_style":"numbers","empty_message_source":"theme","empty_message":"Chưa tìm thấy sản phẩm hoặc bài viết phù hợp. Thử từ khóa khác hoặc xem toàn bộ cửa hàng."}} /-->
+    <!-- od:core/button {"id":"vs-search-back","meta":{"class_name":"vs-btn vs-btn--green"},"props":{"cta":{"label":"Xem tất cả sản phẩm","url":"/shop"}}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

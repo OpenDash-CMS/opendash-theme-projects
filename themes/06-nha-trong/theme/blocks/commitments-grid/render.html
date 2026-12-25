@@ -1,0 +1,89 @@
+{% set eye = eyebrow | default("VÌ SAO CHỌN NHÀ TRONG", true) %}
+{% set h2 = title | default("Sáu cam kết cho mỗi lần làm sạch", true) %}
+{% set items = [
+  {
+    "icon": "users",
+    "t": item_1_title | default("Đào tạo bài bản, rõ lý lịch", true),
+    "d": item_1_desc | default("100% nhân sự xác minh hồ sơ và thực hành trên gỗ, đá, kính thật.", true)
+  },
+  {
+    "icon": "leaf",
+    "t": item_2_title | default("Dung dịch sinh học dịu nhẹ", true),
+    "d": item_2_desc | default("Không mùi clo gắt, an toàn cho trẻ nhỏ, thú cưng và sàn gỗ tự nhiên.", true)
+  },
+  {
+    "icon": "clock",
+    "t": item_3_title | default("Xác nhận nhanh trong 30 phút", true),
+    "d": item_3_desc | default("Điều phối lịch trong ngày và khảo sát miễn phí tận nơi mặt bằng lớn.", true)
+  },
+  {
+    "icon": "check",
+    "t": item_4_title | default("Checklist 24 điểm từng phòng", true),
+    "d": item_4_desc | default("Phân màu khăn tách biệt khu bếp, phòng khách và khu vệ sinh.", true)
+  },
+  {
+    "icon": "shield",
+    "t": item_5_title | default("Làm lại miễn phí trong 24h", true),
+    "d": item_5_desc | default("Hỗ trợ xử lý lại ngay hôm sau nếu hạng mục chưa đạt nghiệm thu.", true)
+  },
+  {
+    "icon": "tag",
+    "t": item_6_title | default("Báo giá cố định không phát sinh", true),
+    "d": item_6_desc | default("Thống nhất đơn giá trọn gói trước ca làm, không phụ thu cuối buổi.", true)
+  }
+] %}
+{% set p1 = photo_1 | default(none) %}
+{% set p2 = photo_2 | default(none) %}
+{% set p3 = photo_3 | default(none) %}
+<section class="nt-reasons-band" aria-label="{{ h2 }}">
+  <div class="nt-container">
+    <div class="nt-section-head">
+      {% if eye %}<p class="nt-eyebrow nt-eyebrow--lime">{{ eye }}</p>{% endif %}
+      <h2 class="nt-section-title">{{ h2 }}</h2>
+    </div>
+    <div class="nt-commit-grid">
+      {% for item in items %}
+      <div class="nt-commit-item">
+        <span class="nt-commit-ico" aria-hidden="true">
+          {% if item.icon == "users" %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          {% elif item.icon == "leaf" %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          {% elif item.icon == "clock" %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+          {% elif item.icon == "check" %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          {% elif item.icon == "shield" %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          {% else %}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          {% endif %}
+        </span>
+        <div class="nt-commit-copy">
+          <h3>{{ item.t }}</h3>
+          <p>{{ item.d }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if (p1 and p1.url) or (p2 and p2.url) or (p3 and p3.url) %}
+    <div class="nt-commit-gallery">
+      {% if p1 and p1.url %}
+      <figure class="nt-commit-photo nt-commit-photo--wide">
+        <img src="{{ p1.url }}" alt="{{ p1.alt | default('Dụng cụ và máy hút bụi lọc HEPA Nhà Trong', true) }}" loading="lazy" decoding="async">
+      </figure>
+      {% endif %}
+      {% if p2 and p2.url %}
+      <figure class="nt-commit-photo">
+        <img src="{{ p2.url }}" alt="{{ p2.alt | default('Dung dịch sinh học an toàn từng bề mặt', true) }}" loading="lazy" decoding="async">
+      </figure>
+      {% endif %}
+      {% if p3 and p3.url %}
+      <figure class="nt-commit-photo">
+        <img src="{{ p3.url }}" alt="{{ p3.alt | default('Không gian phòng khách đạt nghiệm thu 24 điểm', true) }}" loading="lazy" decoding="async">
+      </figure>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>

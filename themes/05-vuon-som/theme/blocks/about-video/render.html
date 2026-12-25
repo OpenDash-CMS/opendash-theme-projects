@@ -1,0 +1,53 @@
+{% set p_img = poster_image | default(none) %}
+{% set ttl = heading | default("Siêu thị nông sản sạch", true) %}
+<section class="vs-about-band" aria-labelledby="vs-about-heading" data-vs-video-wrap>
+  <div class="vs-container vs-about-grid">
+    <div class="vs-about-media-col">
+      <button type="button" class="vs-video-card" data-vs-video-open aria-label="{{ video_aria | default('Xem video quy trình chọn nông sản', true) }}">
+        {% if p_img and p_img.url %}
+        <img src="{{ p_img.url }}" alt="{{ p_img.alt | default(ttl, true) }}" width="640" height="640" decoding="async">
+        {% endif %}
+        <span class="vs-video-play" aria-hidden="true">
+          <span>
+            <svg width="22" height="26" viewBox="0 0 10 12" fill="none">
+              <path d="M1 0l9 6-9 6z" fill="currentColor"></path>
+            </svg>
+          </span>
+        </span>
+      </button>
+    </div>
+
+    <div class="vs-about-copy-col">
+      <p class="vs-eyebrow vs-eyebrow--green">{{ eyebrow | default("VỀ VƯỜN SỚM", true) }}</p>
+      <h2 id="vs-about-heading" class="vs-section-title">{{ ttl }}</h2>
+      <div class="vs-about-copy">
+        <p>{{ paragraph_1 | default("Vườn Sớm tuyển chọn hơn 500 mặt hàng rau củ, trái cây, thịt cá, trứng sữa và đồ khô, thu mua trực tiếp từ hơn 50 nông trại đạt chuẩn VietGAP, GlobalGAP và hữu cơ.", true) }}</p>
+        <p>{{ paragraph_2 | default("Mỗi ngày hàng mới về kho lúc 5 giờ sáng được kiểm định, đóng gói và giao bằng xe lạnh ngay trong ngày. Bạn có thể mua trực tiếp tại cửa hàng hoặc đặt online, giao tận nhà.", true) }}</p>
+      </div>
+      <a href="{{ cta_url | default('/gioi-thieu', true) }}" class="vs-btn vs-btn--outline">{{ cta_label | default("Câu chuyện của chúng tôi →", true) }}</a>
+    </div>
+  </div>
+
+  <dialog class="vs-video-dialog" closedby="any" data-vs-video-dialog aria-labelledby="vs-video-dialog-title">
+    <div class="vs-video-dialog-box">
+      <div class="vs-video-dialog-head">
+        <h3 id="vs-video-dialog-title">{{ modal_title | default("Một buổi sáng tại kho lạnh & cửa hàng Vườn Sớm", true) }}</h3>
+        <form method="dialog">
+          <button type="submit" class="vs-dialog-close" autofocus aria-label="Đóng hộp thoại">✕</button>
+        </form>
+      </div>
+      <div class="vs-video-dialog-body">
+        {% if p_img and p_img.url %}
+        <img src="{{ p_img.url }}" alt="{{ p_img.alt | default(ttl, true) }}" decoding="async">
+        {% endif %}
+        <p>{{ modal_caption | default("Nông sản thu hoạch từ 5 giờ sáng tại Đà Lạt, Mộc Châu, Bến Tre được test nhanh dư lượng và chia lô đóng gói lạnh trước khi giao tới bếp gia đình.", true) }}</p>
+        <div class="vs-video-dialog-actions">
+          <a href="{{ cta_url | default('/gioi-thieu', true) }}" class="vs-btn vs-btn--green">{{ cta_label | default("Câu chuyện của chúng tôi →", true) }}</a>
+          <form method="dialog">
+            <button type="submit" class="vs-btn vs-btn--outline">Đóng</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>

@@ -1,0 +1,16 @@
+{% set tax_ui = {
+  "home": "Trang chủ",
+  "sep": "/",
+  "all_products": "Tất cả sản phẩm"
+} %}
+<section class="od-commerce-taxonomy-archive gm-shop-shell" data-od-shop-page>
+  <nav class="gm-shop-crumb" aria-label="Breadcrumb">
+    <a href="/">{{ tax_ui.home }}</a>
+    <span aria-hidden="true">{{ tax_ui.sep }}</span>
+    <a href="{{ commerce.shop_url }}">{{ tax_ui.all_products }}</a>
+    <span aria-hidden="true">{{ tax_ui.sep }}</span>
+    <span>{{ commerce.page_title }}</span>
+  </nav>
+
+  {% include "commerce/_catalog-body.html" %}
+</section>

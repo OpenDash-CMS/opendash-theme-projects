@@ -1,0 +1,341 @@
+{% set f_cat = commerce.filters.category | default("", true) %}
+{% set f_tag = commerce.filters.tag | default("", true) %}
+{% set f_q = commerce.filters.q | default("", true) %}
+{% set f_min = commerce.filters.min_price | default("", true) %}
+{% set f_max = commerce.filters.max_price | default("", true) %}
+{% set f_stock = commerce.filters.in_stock | default("0", true) %}
+{% set f_sort = commerce.filters.sort | default("", true) %}
+{% set is_tax = commerce.locked_taxonomy != "" %}
+{% set ui = {
+  "home": "Trang chủ",
+  "all_products": "Tất cả sản phẩm",
+  "promo_kicker": "QUÀ TẶNG 0Đ",
+  "promo_title": "Nước hoa hồng Xương Rồng 120ml",
+  "promo_desc": "Với đơn hàng từ 499k, bạn sẽ được tặng ngay 01 Nước hoa hồng Chiết xuất Xương Rồng An Nhiên 120ml.",
+  "save_btn": "Lưu mã",
+  "sort_prefix": "Sắp xếp:",
+  "facet_cat": "LOẠI SẢN PHẨM",
+  "facet_price": "MỨC GIÁ",
+  "facet_tag": "CÔNG DỤNG & ĐẶC TÍNH",
+  "facet_stock": "KHO HÀNG & TÌM NHANH",
+  "price_lt_250": "Giá dưới 250.000₫",
+  "price_250_500": "250.000₫ - 500.000₫",
+  "price_500_800": "500.000₫ - 800.000₫",
+  "price_gt_800": "Giá trên 800.000₫",
+  "brand": "AN NHIÊN BEAUTY",
+  "badge_new": "NEW",
+  "ribbon_cyan_1": "MUA LÀ CÓ QUÀ",
+  "ribbon_cyan_2": "MIỄN PHÍ TRẢ HÀNG",
+  "ribbon_pink_tag": "TẶNG",
+  "ribbon_pink_copy": "Bông tẩy trang hữu cơ",
+  "gift_note": "Tặng gói chăm sóc da trị giá 150.000₫",
+  "deal_tag": "% DEAL SỐC",
+  "af_q": "Tìm:",
+  "af_cat": "Danh mục:",
+  "af_tag": "Nhãn:",
+  "af_price": "Giá:",
+  "af_stock": "Còn hàng",
+  "sep": "/",
+  "prev": "‹",
+  "next": "›"
+} %}
+{% set vouchers = [
+  {"exp": "HSD: 31/12/2026", "title": "FREESHIP 499K", "desc": "Cho đơn hàng từ 499k toàn quốc", "code": "ANNHIENSHIP"},
+  {"exp": "HSD: 31/12/2026", "title": "GIẢM 100K", "desc": "Áp dụng cho đơn hàng từ 899k", "code": "ANNHIEN100"},
+  {"exp": "ƯU ĐÃI MỚI", "title": "GIẢM 15%", "desc": "Cho thành viên đơn đầu tiên", "code": "GIAM15"},
+  {"exp": "HSD: 31/12/2026", "title": "GIẢM 40%", "desc": "Cho các sản phẩm trong Set combo", "code": "COMBO40"}
+] %}
+{% set coll_title = ui.all_products if not is_tax else commerce.page_title %}
+
+<div class="an-coll-crumb">
+  <div class="an-coll-crumb-inner">
+    <nav class="an-crumb" aria-label="Điều hướng đường dẫn">
+      <ol>
+        <li><a href="/">{{ ui.home }}</a></li>
+        <li aria-hidden="true">{{ ui.sep }}</li>
+        {% if is_tax %}
+        <li><a href="{{ commerce.shop_url }}">{{ ui.all_products }}</a></li>
+        <li aria-hidden="true">{{ ui.sep }}</li>
+        <li aria-current="page">{{ commerce.page_title }}</li>
+        {% else %}
+        <li aria-current="page">{{ ui.all_products }}</li>
+        {% endif %}
+      </ol>
+    </nav>
+  </div>
+</div>
+
+{% if not is_tax %}
+<div class="an-coll-promo-wrap">
+  <div class="an-coll-promo-banner">
+    <div class="an-coll-promo-copy">
+      <p class="an-coll-promo-kicker">{{ ui.promo_kicker }}</p>
+      <p class="an-coll-promo-title">{{ ui.promo_title }}</p>
+      <p class="an-coll-promo-desc">{{ ui.promo_desc }}</p>
+    </div>
+    <div class="an-coll-promo-media">
+      {% if theme_assets and theme_assets['assets/images/shop-promo-banner.jpg'] %}
+      <img src="{{ theme_assets['assets/images/shop-promo-banner.jpg'] }}" alt="Quà tặng Nước hoa hồng Xương Rồng An Nhiên 120ml" decoding="async">
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<div class="an-coll-coupons-wrap">
+  <div class="an-coupon-grid an-coll-coupon-grid">
+    {% for v in vouchers %}
+    <article class="an-coupon-card an-coupon-card--split">
+      <div class="an-coupon-top">
+        <div class="an-coupon-head-col">
+          <em>{{ v.exp }}</em>
+          <span class="an-coupon-title">{{ v.title }}</span>
+        </div>
+        <div class="an-coupon-desc-col">
+          <p>{{ v.desc }}</p>
+        </div>
+      </div>
+      <div class="an-coupon-foot">
+        <div class="an-coupon-code"><p>{{ v.code }}</p></div>
+        <a class="an-coupon-btn" href="#{{ v.code }}">{{ ui.save_btn }}</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="an-coll-main-wrap">
+  <header class="an-coll-head">
+    <h1 class="an-coll-title">{{ coll_title }}</h1>
+    <div class="an-coll-controls">
+      <label class="an-coll-sort">
+        <span>{{ ui.sort_prefix }}</span>
+        <select name="sort_proxy" aria-label="Sắp xếp sản phẩm" data-an-sort-select>
+          <option value=""{% if not f_sort or f_sort == "newest" %} selected{% endif %}>{{ commerce.labels.sort_newest }}</option>
+          <option value="price_asc"{% if f_sort == "price_asc" %} selected{% endif %}>{{ commerce.labels.sort_price_asc }}</option>
+          <option value="price_desc"{% if f_sort == "price_desc" %} selected{% endif %}>{{ commerce.labels.sort_price_desc }}</option>
+          <option value="best_selling"{% if f_sort == "best_selling" %} selected{% endif %}>{{ commerce.labels.sort_best }}</option>
+        </select>
+      </label>
+      <button type="button" class="an-coll-filter-toggle" data-an-filter-toggle aria-expanded="false">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8 15h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>{{ commerce.labels.filter }}</span>
+      </button>
+    </div>
+  </header>
+
+  <nav data-od-active-filters class="an-coll-active-filters"{% if not commerce.has_active_filters %} hidden{% endif %}>
+    <a href="{{ commerce.catalog_base_url }}">{{ coll_title }}</a>
+    {% if f_q %}<span class="an-af-chip">{{ ui.af_q }} {{ f_q }}</span>{% endif %}
+    {% if f_cat and commerce.locked_taxonomy != "product_cat" %}<span class="an-af-chip">{{ ui.af_cat }} {{ f_cat }}</span>{% endif %}
+    {% if f_tag and commerce.locked_taxonomy != "product_tag" %}<span class="an-af-chip">{{ ui.af_tag }} {{ f_tag }}</span>{% endif %}
+    {% if f_min or f_max %}<span class="an-af-chip">{{ ui.af_price }} {{ f_min | default("0", true) }}₫ – {{ f_max | default("∞", true) }}₫</span>{% endif %}
+    {% if f_stock == "1" %}<span class="an-af-chip">{{ ui.af_stock }}</span>{% endif %}
+    {% if commerce.has_active_filters %}<a class="an-af-clear" href="{{ commerce.catalog_base_url }}">{{ commerce.labels.clear_filters }}</a>{% endif %}
+  </nav>
+
+  <div class="an-coll-split">
+    <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="an-coll-facets">
+      <input type="hidden" name="sort" value="{{ f_sort }}">
+      {% if f_tag and commerce.locked_taxonomy != "product_tag" %}
+      <input type="hidden" name="tag" value="{{ f_tag }}">
+      {% endif %}
+
+      <div class="an-facet-group">
+        <h2 class="an-facet-heading">{{ ui.facet_cat }}</h2>
+        <ul class="an-facet-list">
+          <li{% if not is_tax and not f_cat %} class="is-checked"{% endif %}>
+            <a href="{{ commerce.shop_url }}">
+              <span class="an-chk-box" aria-hidden="true"></span>
+              <span>{{ ui.all_products }}</span>
+            </a>
+          </li>
+          {% for cat in commerce.categories %}
+          <li{% if f_cat == cat.slug %} class="is-checked"{% endif %}>
+            <a href="/product-category/{{ cat.slug }}">
+              <span class="an-chk-box" aria-hidden="true"></span>
+              <span>{{ cat.name }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="an-facet-group">
+        <h2 class="an-facet-heading">{{ ui.facet_price }}</h2>
+        <ul class="an-facet-list">
+          <li{% if f_min == "0" and f_max == "250000" %} class="is-checked"{% endif %}>
+            <a href="{{ commerce.catalog_base_url }}?min_price=0&amp;max_price=250000{% if f_sort %}&amp;sort={{ f_sort }}{% endif %}">
+              <span class="an-chk-box" aria-hidden="true"></span>
+              <span>{{ ui.price_lt_250 }}</span>
+            </a>
+          </li>
+          <li{% if f_min == "250000" and f_max == "500000" %} class="is-checked"{% endif %}>
+            <a href="{{ commerce.catalog_base_url }}?min_price=250000&amp;max_price=500000{% if f_sort %}&amp;sort={{ f_sort }}{% endif %}">
+              <span class="an-chk-box" aria-hidden="true"></span>
+              <span>{{ ui.price_250_500 }}</span>
+            </a>
+          </li>
+          <li{% if f_min == "500000" and f_max == "800000" %} class="is-checked"{% endif %}>
+            <a href="{{ commerce.catalog_base_url }}?min_price=500000&amp;max_price=800000{% if f_sort %}&amp;sort={{ f_sort }}{% endif %}">
+              <span class="an-chk-box" aria-hidden="true"></span>
+              <span>{{ ui.price_500_800 }}</span>
+            </a>
+          </li>
+          <li{% if f_min == "800000" and not f_max %} class="is-checked"{% endif %}>
+            <a href="{{ commerce.catalog_base_url }}?min_price=800000{% if f_sort %}&amp;sort={{ f_sort }}{% endif %}">
+              <span class="an-chk-box" aria-hidden="true"></span>
+              <span>{{ ui.price_gt_800 }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      {% if commerce.locked_taxonomy != "product_tag" and commerce.tags | length > 0 %}
+      <div class="an-facet-group">
+        <h2 class="an-facet-heading">{{ ui.facet_tag }}</h2>
+        <ul class="an-facet-list">
+          {% for t in commerce.tags %}
+          <li{% if f_tag == t.slug %} class="is-checked"{% endif %}>
+            <a href="{{ commerce.catalog_base_url }}?tag={{ t.slug }}{% if f_sort %}&amp;sort={{ f_sort }}{% endif %}">
+              <span class="an-chk-box" aria-hidden="true"></span>
+              <span>{{ t.name }}</span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      {% if commerce.facets | length > 0 %}
+      {% for facet in commerce.facets %}
+      {% set facet_choices = facet["options"] %}
+      <div class="an-facet-group">
+        <h2 class="an-facet-heading">{{ facet.label }}</h2>
+        <div class="an-facet-checks">
+          {% for choice in facet_choices %}
+          <label class="an-facet-check">
+            <input type="checkbox" name="{{ facet.key }}" value="{{ choice.code }}"{% if choice.selected %} checked{% endif %}>
+            <span>{{ choice.label }} ({{ choice.count }})</span>
+          </label>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+      {% endif %}
+
+      <div class="an-facet-group an-facet-group--compact">
+        <h2 class="an-facet-heading">{{ ui.facet_stock }}</h2>
+        <label class="an-facet-check">
+          <input type="checkbox" name="in_stock" value="1"{% if f_stock == "1" %} checked{% endif %}>
+          <span>{{ commerce.labels.in_stock_only }}</span>
+        </label>
+        <div class="an-facet-price-row">
+          <input type="number" min="0" step="1000" name="min_price" value="{{ f_min }}" placeholder="Giá từ (₫)" aria-label="Giá tối thiểu">
+          <input type="number" min="0" step="1000" name="max_price" value="{{ f_max }}" placeholder="Đến (₫)" aria-label="Giá tối đa">
+        </div>
+        <div class="an-facet-search-row">
+          <input type="search" name="q" value="{{ f_q }}" placeholder="Tìm tên sản phẩm..." aria-label="Tìm kiếm trong cửa hàng">
+          <button type="submit" class="an-facet-submit">{{ commerce.labels.filter }}</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="an-coll-results">
+      {% if commerce.products | length == 0 %}
+      <div class="an-coll-empty">
+        <p>{{ commerce.labels.empty_shop }}</p>
+        <a href="{{ commerce.catalog_base_url }}" class="an-btn an-btn--orange an-btn--sm">{{ commerce.labels.clear_filters }}</a>
+      </div>
+      {% else %}
+      <div class="an-coll-grid">
+        {% for item in commerce.products %}
+        {% set idx = loop.index0 %}
+        <article class="od-product-card an-deal-card an-coll-card">
+          <div class="an-deal-media">
+            {% if not item.in_stock %}
+            <span class="an-deal-new is-soldout">{{ commerce.labels.sold_out }}</span>
+            {% else %}
+            <span class="an-deal-new">{{ ui.badge_new }}</span>
+            {% endif %}
+            {% if item.in_stock and item.product_kind == "simple" and item.default_variant_id %}
+            <button type="button" class="an-deal-qadd an-coll-qadd" data-od-quick-add="{{ item.default_variant_id }}" aria-label="Thêm {{ item.title }} vào giỏ" title="Thêm nhanh vào giỏ">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 6.5h9l.8 9.5H4.7l.8-9.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+            {% endif %}
+            <a class="an-deal-thumb" href="{{ item.url }}">
+              {% if item.thumbnail_url %}
+              <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" decoding="async">
+              {% endif %}
+            </a>
+            {% if idx % 2 == 0 %}
+            <div class="an-deal-ribbon is-cyan">
+              <span class="is-strong">{{ ui.ribbon_cyan_1 }}</span>
+              <span class="is-sub">{{ ui.ribbon_cyan_2 }}</span>
+            </div>
+            {% else %}
+            <div class="an-deal-ribbon is-pink">
+              <span class="is-tag">{{ ui.ribbon_pink_tag }}</span>
+              <span class="is-copy">{{ ui.ribbon_pink_copy }}</span>
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="an-deal-body">
+            <p class="an-deal-brand">{{ ui.brand }}</p>
+            <h2 class="an-deal-title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+            <div class="an-deal-stars" aria-label="Đánh giá 5 trên 5 sao">★★★★★</div>
+
+            <div class="an-deal-price-row">
+              <strong class="an-deal-price">{{ item.price_formatted | replace(" ₫", "₫") }}</strong>
+              {% if item.compare_at_formatted %}
+              <del class="an-deal-compare">{{ item.compare_at_formatted | replace(" ₫", "₫") }}</del>
+              {% endif %}
+              {% if item.discount_percent %}
+              <span class="an-deal-off">{{ "-" ~ item.discount_percent ~ "%" }}</span>
+              {% endif %}
+            </div>
+
+            {% if item.variant_count and item.variant_count > 1 %}
+            <div class="an-deal-swatches" aria-hidden="true">
+              <span class="an-sw is-1"></span>
+              <span class="an-sw is-2"></span>
+              <span class="an-sw-more">{{ "+" ~ (item.variant_count - 1) }}</span>
+            </div>
+            {% endif %}
+
+            <div class="an-deal-gift">
+              <span class="an-deal-gift-text">{{ ui.gift_note }}</span>
+            </div>
+
+            {% if item.discount_percent %}
+            <div class="an-deal-tag-row">
+              <span class="an-deal-tag">{{ ui.deal_tag }}</span>
+            </div>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if commerce.total_pages > 1 %}
+      <nav class="an-pager an-coll-pager" aria-label="Phân trang sản phẩm">
+        {% if commerce.prev_url %}
+        <a href="{{ commerce.prev_url }}" aria-label="Trang trước">{{ ui.prev }}</a>
+        {% endif %}
+        {% for p in range(1, commerce.total_pages + 1) %}
+        {% if p == commerce.page %}
+        <span aria-current="page">{{ p }}</span>
+        {% else %}
+        <a href="{{ commerce.catalog_base_url }}?page={{ p }}{% if f_cat and not is_tax %}&amp;category={{ f_cat }}{% endif %}{% if f_tag and commerce.locked_taxonomy != 'product_tag' %}&amp;tag={{ f_tag }}{% endif %}{% if f_min %}&amp;min_price={{ f_min }}{% endif %}{% if f_max %}&amp;max_price={{ f_max }}{% endif %}{% if f_stock == '1' %}&amp;in_stock=1{% endif %}{% if f_sort %}&amp;sort={{ f_sort }}{% endif %}">{{ p }}</a>
+        {% endif %}
+        {% endfor %}
+        {% if commerce.next_url %}
+        <a href="{{ commerce.next_url }}" aria-label="Trang sau">{{ ui.next }}</a>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</div>

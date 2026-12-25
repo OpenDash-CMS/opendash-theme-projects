@@ -1,0 +1,173 @@
+{
+  "manifest_version": 1,
+  "theme_id": "vuon-som",
+  "name": "Vườn Sớm",
+  "version": "0.1.0",
+  "default_locale": "vi",
+  "description": "Nông sản sạch, thực phẩm hữu cơ tươi mỗi ngày & giỏ rau định kỳ từ vườn tới bếp.",
+  "author": "Vườn Sớm",
+  "tailwind": "core",
+  "options": [],
+  "design_tokens": {
+    "colors": {
+      "primary": "#256b40",
+      "primary-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#f6f2e9",
+      "text": "#1c2a21",
+      "muted": "#5c675f",
+      "border": "#ece8de",
+      "contrast": "#16301f",
+      "contrast-text": "#ffffff",
+      "accent": "#c2410c",
+      "mint": "#cfe6bf",
+      "sand": "#e9e2d0",
+      "lime-soft": "#8fd47a"
+    },
+    "fonts": {
+      "heading": "\"Lora\", Georgia, serif",
+      "body": "\"Be Vietnam Pro\", system-ui, sans-serif"
+    },
+    "radii": {
+      "card": "20px",
+      "button": "999px",
+      "input": "12px",
+      "badge": "999px"
+    },
+    "shadows": {
+      "card": "0 8px 24px rgba(22, 48, 31, 0.06)",
+      "sm": "0 2px 10px rgba(22, 48, 31, 0.05)"
+    },
+    "spacing": {
+      "container-boxed": "1280px",
+      "container-wide": "1280px",
+      "container-gutter": "32px"
+    }
+  },
+  "menus": [
+    {
+      "key": "main",
+      "label": "Điều hướng chính"
+    },
+    {
+      "key": "footer_about",
+      "label": "Về chúng tôi"
+    },
+    {
+      "key": "footer_policy",
+      "label": "Chính sách & Hỗ trợ"
+    }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng (Trang chủ & Trang nội dung)",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    }
+  ],
+  "templates": [
+    {
+      "file": "index.html",
+      "kind": "index"
+    },
+    {
+      "file": "page.html",
+      "kind": "page"
+    },
+    {
+      "file": "single.html",
+      "kind": "single"
+    },
+    {
+      "file": "single-product.html",
+      "kind": "single",
+      "content_type": "product"
+    },
+    {
+      "file": "archive.html",
+      "kind": "archive"
+    },
+    {
+      "file": "search.html",
+      "kind": "search"
+    },
+    {
+      "file": "404.html",
+      "kind": "not_found"
+    }
+  ],
+  "styles": [
+    {
+      "handle": "vuon-som-main",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "vuon-som-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/be-vietnam-pro-latin-normal-400.woff2",
+    "assets/fonts/be-vietnam-pro-latin-normal-500.woff2",
+    "assets/fonts/be-vietnam-pro-latin-normal-600.woff2",
+    "assets/fonts/be-vietnam-pro-latin-normal-700.woff2",
+    "assets/fonts/be-vietnam-pro-vietnamese-normal-400.woff2",
+    "assets/fonts/be-vietnam-pro-vietnamese-normal-500.woff2",
+    "assets/fonts/be-vietnam-pro-vietnamese-normal-600.woff2",
+    "assets/fonts/be-vietnam-pro-vietnamese-normal-700.woff2",
+    "assets/fonts/lora-latin-italic-400.woff2",
+    "assets/fonts/lora-latin-normal-400.woff2",
+    "assets/fonts/lora-vietnamese-italic-400.woff2",
+    "assets/fonts/lora-vietnamese-normal-400.woff2",
+    "assets/images/brand-logo.svg",
+    "assets/images/cert-globalgap.svg",
+    "assets/images/cert-organic.svg",
+    "assets/images/cert-vietgap.svg",
+    "assets/images/footer-bg.jpg",
+    "assets/images/pay-1.svg",
+    "assets/images/pay-2.svg",
+    "assets/images/pay-3.svg",
+    "assets/images/pay-4.svg",
+    "assets/images/pay-5.svg",
+    "assets/images/social-facebook.svg",
+    "assets/images/social-tiktok.svg",
+    "assets/images/social-youtube.svg",
+    "assets/images/social-zalo.svg",
+    "assets/images/weekly-box-badge.svg",
+    "assets/site.mjs",
+    "assets/style.css"
+  ]
+}

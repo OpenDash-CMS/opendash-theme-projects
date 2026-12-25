@@ -1,0 +1,91 @@
+{
+  "assets": [
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/files/inter-latin-ext-wght-normal.woff2",
+    "assets/files/inter-latin-wght-normal.woff2",
+    "assets/files/inter-vietnamese-wght-normal.woff2",
+    "assets/files/philosopher-latin-700-normal.woff2",
+    "assets/files/philosopher-latin-ext-700-normal.woff2",
+    "assets/files/philosopher-vietnamese-700-normal.woff2"
+  ],
+  "author": "Elia Silk",
+  "description": "Nội y, đồ ngủ và đồ bơi nữ",
+  "design_tokens": {
+    "colors": {
+      "primary": "#b64f56",
+      "ink": "#191919",
+      "surface": "#fbf7f3",
+      "border": "#eee4df",
+      "text": "#1b1919"
+    },
+    "fonts": {
+      "body": "\"Inter Variable\",sans-serif",
+      "heading": "\"Philosopher\",serif"
+    },
+    "radii": {
+      "md": "0.5rem"
+    }
+  },
+  "manifest_version": 1,
+  "name": "Elia Silk",
+  "parts": {
+    "footer": "template-part/footer.html",
+    "header": "template-part/header.html"
+  },
+  "styles": [
+    {
+      "handle": "main",
+      "src": "assets/style.css"
+    }
+  ],
+  "templates": [
+    {
+      "file": "index.html",
+      "kind": "index"
+    },
+    {
+      "file": "page.html",
+      "kind": "page"
+    },
+    {
+      "file": "single.html",
+      "kind": "single"
+    }
+  ],
+  "theme_id": "elia-silk",
+  "version": "0.1.0",
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "scripts": [
+    {
+      "handle": "elia",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "module": true
+    }
+  ],
+  "page_layouts": [
+    {
+      "key": "landing",
+      "label": "Trang chủ",
+      "file": "page-layouts/landing.html"
+    }
+  ],
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  }
+}

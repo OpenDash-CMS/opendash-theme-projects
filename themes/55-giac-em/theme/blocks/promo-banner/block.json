@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "giac-em/promo-banner",
+  "title": "Banner khuyến mãi toàn dải Giấc Êm",
+  "category": "marketing",
+  "icon": "image",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "eyebrow",
+      "type": "text",
+      "label": "Nhãn phụ phía trên",
+      "default": "MỪNG SINH NHẬT GIẤC ÊM"
+    },
+    {
+      "key": "title",
+      "type": "text",
+      "label": "Tiêu đề chính",
+      "default": "ƯU ĐÃI ĐẾN 50%"
+    },
+    {
+      "key": "subtitle",
+      "type": "text",
+      "label": "Mô tả ngắn",
+      "default": "Chăn ga gối đệm cao cấp · Quà tặng hấp dẫn & số lượng có hạn"
+    },
+    {
+      "key": "cta_label",
+      "type": "text",
+      "label": "Nhãn nút kêu gọi",
+      "default": "MUA NGAY"
+    },
+    {
+      "key": "cta_url",
+      "type": "url",
+      "label": "Đường dẫn nút kêu gọi",
+      "default": "/khuyen-mai"
+    },
+    {
+      "key": "heading_tag",
+      "type": "select",
+      "label": "Cấp thẻ tiêu đề",
+      "default": "h2",
+      "options": [
+        { "label": "H2 (Phụ)", "value": "h2" },
+        { "label": "H1 (Chính)", "value": "h1" }
+      ]
+    },
+    {
+      "key": "bg_image",
+      "type": "media",
+      "media_kind": "image",
+      "label": "Ảnh nền banner (tùy chọn)"
+    }
+  ]
+}

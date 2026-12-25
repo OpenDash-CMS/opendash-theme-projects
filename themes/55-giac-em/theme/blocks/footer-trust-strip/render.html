@@ -1,0 +1,31 @@
+{% if kind == 'social' %}
+<div class="ge-footer-social-wrap">
+  {% if heading %}<h3 class="ge-footer-social-title">{{ heading }}</h3>{% endif %}
+  <nav class="ge-footer-social" aria-label="Mạng xã hội Giấc Êm">
+    {% set fb_url = theme_assets['assets/images/social-fb.png'] if (theme_assets is defined and theme_assets['assets/images/social-fb.png'] is defined and theme_assets['assets/images/social-fb.png']) else '/themes/giac-em/assets/images/social-fb.png' %}
+    {% set yt_url = theme_assets['assets/images/social-yt.png'] if (theme_assets is defined and theme_assets['assets/images/social-yt.png'] is defined and theme_assets['assets/images/social-yt.png']) else '/themes/giac-em/assets/images/social-yt.png' %}
+    {% set tt_url = theme_assets['assets/images/social-tt.png'] if (theme_assets is defined and theme_assets['assets/images/social-tt.png'] is defined and theme_assets['assets/images/social-tt.png']) else '/themes/giac-em/assets/images/social-tt.png' %}
+    {% set ig_url = theme_assets['assets/images/social-ig.png'] if (theme_assets is defined and theme_assets['assets/images/social-ig.png'] is defined and theme_assets['assets/images/social-ig.png']) else '/themes/giac-em/assets/images/social-ig.png' %}
+    {% set zl_url = theme_assets['assets/images/social-zalo.png'] if (theme_assets is defined and theme_assets['assets/images/social-zalo.png'] is defined and theme_assets['assets/images/social-zalo.png']) else '/themes/giac-em/assets/images/social-zalo.png' %}
+    <a href="/lien-he" class="ge-social-icon-link" aria-label="Facebook Giấc Êm"><img src="{{ fb_url }}" alt="Facebook" width="32" height="32" loading="eager"></a>
+    <a href="/tin-tuc" class="ge-social-icon-link" aria-label="YouTube Giấc Êm"><img src="{{ yt_url }}" alt="YouTube" width="32" height="32" loading="eager"></a>
+    <a href="/shop" class="ge-social-icon-link" aria-label="TikTok Giấc Êm"><img src="{{ tt_url }}" alt="TikTok" width="32" height="32" loading="eager"></a>
+    <a href="/product-category/chan-ga" class="ge-social-icon-link" aria-label="Instagram Giấc Êm"><img src="{{ ig_url }}" alt="Instagram" width="32" height="32" loading="eager"></a>
+    <a href="/lien-he" class="ge-social-icon-link" aria-label="Zalo Giấc Êm"><img src="{{ zl_url }}" alt="Zalo" width="32" height="32" loading="eager"></a>
+  </nav>
+</div>
+{% else %}
+<div class="ge-footer-trust">
+  <h3 class="ge-footer-trust-title">{{ heading | default("PHƯƠNG THỨC THANH TOÁN", true) }}</h3>
+  {% set badge_url = theme_assets['assets/images/footer-trustbadge.png'] if (theme_assets is defined and theme_assets['assets/images/footer-trustbadge.png'] is defined and theme_assets['assets/images/footer-trustbadge.png']) else '/themes/giac-em/assets/images/footer-trustbadge.png' %}
+  {% set qr_url = theme_assets['assets/images/footer-qr.png'] if (theme_assets is defined and theme_assets['assets/images/footer-qr.png'] is defined and theme_assets['assets/images/footer-qr.png']) else '/themes/giac-em/assets/images/footer-qr.png' %}
+  <img class="ge-footer-trust-img" src="{{ badge_url }}" alt="{{ note | default('Phương thức thanh toán được chấp nhận', true) }}" loading="eager">
+  <a href="/khuyen-mai" class="ge-footer-qr-row">
+    <img class="ge-footer-qr-img" src="{{ qr_url }}" alt="Mã QR Zalo Mini Apps Giấc Êm" width="58" height="58" loading="eager">
+    <span class="ge-footer-qr-meta">
+      <strong>ZALO MINI APPS</strong>
+      <small>Quét mã QR xem ưu đãi nhanh chóng</small>
+    </span>
+  </a>
+</div>
+{% endif %}

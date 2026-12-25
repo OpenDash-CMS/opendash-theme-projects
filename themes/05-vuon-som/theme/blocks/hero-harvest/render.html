@@ -1,0 +1,27 @@
+{% set t1 = title_line_1 | default("Đi chợ sạch", true) %}
+{% set t2 = title_italic | default("ngay tại nhà.", true) %}
+{% set sub = subtitle | default("Rau củ, trái cây, thịt cá, trứng sữa và đồ khô từ nông trại đạt chuẩn. Đặt trước 16:00, nhận hàng trong ngày.", true) %}
+{% set p_lbl = primary_label | default("Mua sắm ngay", true) %}
+{% set p_url = primary_url | default("/shop", true) %}
+{% set s_lbl = secondary_label | default("Xem khuyến mãi tuần này", true) %}
+{% set s_url = secondary_url | default("#uu-dai-tuan", true) %}
+{% set img = bg_image | default(none) %}
+<section class="vs-hero" aria-label="Giới thiệu Vườn Sớm">
+  {% if img and img.url %}
+  <img src="{{ img.url }}" alt="{{ img.alt | default(t1 ~ ' ' ~ t2, true) }}" class="vs-hero-bg" fetchpriority="high" decoding="async">
+  {% endif %}
+  <div class="vs-hero-scrim" aria-hidden="true"></div>
+  <div class="vs-container vs-hero-inner">
+    <h1 class="vs-hero-title">
+      <span class="vs-hero-line1">{{ t1 }}</span>
+      <em class="vs-hero-em">{{ t2 }}</em>
+    </h1>
+    <div class="vs-hero-bottom">
+      <p class="vs-hero-sub">{{ sub }}</p>
+      <div class="vs-hero-actions">
+        <a class="vs-btn vs-btn--white vs-btn--lg" href="{{ p_url }}">{{ p_lbl }}</a>
+        <a class="vs-btn vs-btn--ghost-white vs-btn--lg" href="{{ s_url }}">{{ s_lbl }}</a>
+      </div>
+    </div>
+  </div>
+</section>

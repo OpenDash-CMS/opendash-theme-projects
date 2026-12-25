@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="gm-body gm-search">
+  {{ od_part("header") }}
+  <main id="main-content" class="gm-main gm-search-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"gm-search-crumb-sec","meta":{"class_name":"gm-crumb-band"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/breadcrumbs {"id":"gm-search-crumb","meta":{"class_name":"gm-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"gm-search-sec","meta":{"class_name":"gm-search-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/heading {"id":"gm-search-h1","meta":{"class_name":"gm-page-title gm-cobalt-title"},"props":{"level":"h1","text":"Tìm kiếm sản phẩm & tin công nghệ"}} /-->
+    <!-- od:core/search-form {"id":"gm-search-form","props":{"placeholder":"Gõ tên bàn phím cơ, chuột không dây, ghế công thái học...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label":"Tìm kiếm","label_source":"theme"}} /-->
+    <!-- od:core/search-results {"id":"gm-search-results","props":{"show_facets":true,"show_excerpt":true,"pagination_style":"numbers","empty_message_source":"theme","empty_message":"Chưa tìm thấy sản phẩm hoặc bài viết phù hợp. Hãy thử từ khóa khác hoặc xem toàn bộ cửa hàng Góc Máy."}} /-->
+    <!-- od:core/button {"id":"gm-search-back","meta":{"class_name":"gm-btn gm-btn--primary"},"props":{"cta":{"label":"Xem tất cả sản phẩm","url":"/shop"}}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

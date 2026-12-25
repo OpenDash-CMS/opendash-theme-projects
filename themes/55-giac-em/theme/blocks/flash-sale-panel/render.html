@@ -1,0 +1,92 @@
+{% set max_items = limit | default(4, true) %}
+{% set prods = od_products(query_mode="dynamic", tag=product_tag | default("flash-sale", true), limit=max_items) %}
+{% if not prods %}
+  {% set prods = od_products(query_mode="dynamic", on_sale_only=true, limit=max_items) %}
+{% endif %}
+{% if not prods %}
+  {% set prods = od_products(query_mode="dynamic", sort="newest", limit=max_items) %}
+{% endif %}
+<section class="ge-flash-panel">
+  <div class="ge-flash-head">
+    <div class="ge-flash-brand">
+      <span class="ge-flash-bolt" aria-hidden="true">✦</span>
+      <div class="ge-flash-brand-text">
+        <span class="ge-flash-eyebrow">{{ eyebrow | default("ƯU ĐÃI CÓ THỜI HẠN", true) }}</span>
+        <h2 class="ge-flash-title">{{ title | default("Flash Sale", true) }}</h2>
+      </div>
+    </div>
+    <div class="ge-flash-timer-wrap">
+      <span class="ge-flash-timer-label">{{ countdown_label | default("Ưu đãi sẽ kết thúc sau:", true) }}</span>
+      <div class="ge-flash-timer" data-ge-countdown="{{ end_datetime | default('2027-12-31T23:59:59+07:00', true) }}" aria-live="off">
+        <div class="ge-timer-unit"><strong data-ge-hours>11</strong><span>Giờ</span></div>
+        <span class="ge-timer-sep" aria-hidden="true">:</span>
+        <div class="ge-timer-unit"><strong data-ge-mins>02</strong><span>Phút</span></div>
+        <span class="ge-timer-sep" aria-hidden="true">:</span>
+        <div class="ge-timer-unit"><strong data-ge-secs>12</strong><span>Giây</span></div>
+      </div>
+    </div>
+  </div>
+  {% if prods %}
+  <div class="ge-flash-grid{% if grid_mobile_vertical %} ge-flash-grid--vertical{% endif %}">
+    {% for p in prods %}
+    <article class="ge-flash-card">
+      <div class="ge-flash-media">
+        <a href="{{ p.url | default('/shop', true) }}" class="ge-flash-img-link">
+          {% if p.thumbnail_url %}
+            <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" loading="eager">
+          {% else %}
+            <div class="ge-flash-img-empty" aria-hidden="true"></div>
+          {% endif %}
+        </a>
+        {% if p.discount_percent %}
+          <span class="ge-flash-discount">-{{ p.discount_percent }}%</span>
+        {% endif %}
+        {% if p.in_stock and p.product_kind == "simple" and p.default_variant_id %}
+          <button type="button" class="ge-card-bag-btn" data-od-quick-add="{{ p.default_variant_id }}" aria-label="Thêm {{ p.title }} vào giỏ hàng">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7a3 3 0 0 1 6 0"/></svg>
+          </button>
+        {% else %}
+          <a href="{{ p.url | default('/shop', true) }}" class="ge-card-bag-btn" aria-label="Xem tùy chọn {{ p.title }}">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 12H5L6 7Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 7a3 3 0 0 1 6 0"/></svg>
+          </a>
+        {% endif %}
+      </div>
+      <div class="ge-flash-body">
+        <div class="ge-card-brand">{{ p.primary_category.name if p.primary_category else "Giấc Êm" }}</div>
+        <h3 class="ge-card-title"><a href="{{ p.url | default('/shop', true) }}">{{ p.title }}</a></h3>
+        <div class="ge-card-prices">
+          <span class="ge-price-now">{{ p.price_formatted }}</span>
+          {% if p.compare_at_formatted %}
+            <del class="ge-price-old">{{ p.compare_at_formatted }}</del>
+          {% endif %}
+        </div>
+        <div class="ge-card-swatches" aria-hidden="true">
+          <span class="ge-swatch" style="background-color:#d8c8b6;"></span>
+          <span class="ge-swatch" style="background-color:#5a697f;"></span>
+          <span class="ge-swatch" style="background-color:#6b4c3b;"></span>
+        </div>
+        <div class="ge-sold-bar-wrap">
+          <div class="ge-sold-meta">
+            {% if p.sales_count and p.sales_count > 0 %}
+              <span>Đã bán {{ p.sales_count }}</span>
+            {% else %}
+              <span>Vừa mở bán</span>
+            {% endif %}
+          </div>
+          <div class="ge-sold-track" aria-hidden="true">
+            {% set pct = 28 + ((loop.index0 * 17) % 52) %}
+            <span class="ge-sold-fill" style="width: {{ pct }}%;"></span>
+          </div>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="ge-panel-dots ge-dots-light" aria-hidden="true">
+    <span class="is-active"></span>
+    <span></span>
+  </div>
+  {% else %}
+    <p class="ge-flash-empty">Đang cập nhật danh sách sản phẩm Flash Sale.</p>
+  {% endif %}
+</section>

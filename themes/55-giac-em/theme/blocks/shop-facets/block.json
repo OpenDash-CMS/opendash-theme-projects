@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "giac-em/shop-facets",
+  "title": "Bộ lọc thuộc tính cửa hàng Giấc Êm",
+  "category": "interactive",
+  "icon": "sliders",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "mode",
+      "type": "select",
+      "label": "Chế độ hiển thị",
+      "default": "sidebar",
+      "options": [
+        { "label": "Thanh bên cửa hàng (/shop)", "value": "sidebar" },
+        { "label": "Mẫu danh mục sản phẩm (/product-category/*)", "value": "tax_templates" }
+      ]
+    }
+  ]
+}

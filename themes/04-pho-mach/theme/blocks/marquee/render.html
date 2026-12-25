@@ -1,0 +1,15 @@
+{% set copy = text | default("PHỐ MẠCH — PHONG CÁCH SỐ, HIỆU NĂNG THẬT // STREET LAB // FULL KIT // TECHWEAR //", true) %}
+{% set theme_variant = variant | default("dark_lime", true) %}
+<div class="pm-marquee pm-marquee--{{ theme_variant }}" data-pm-marquee aria-label="{{ aria_label | default('Dải chữ chạy', true) }}">
+  <div class="pm-marquee-viewport">
+    <div class="pm-marquee-track">
+      {% for _ in range(6) %}
+      <span class="pm-marquee-item">{{ copy }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  <button type="button" class="pm-marquee-toggle" data-pm-marquee-toggle aria-label="Tạm dừng hiệu ứng chạy ngang">
+    <span class="pm-marquee-pause-label">❚❚</span>
+    <span class="pm-marquee-play-label" hidden>▶</span>
+  </button>
+</div>

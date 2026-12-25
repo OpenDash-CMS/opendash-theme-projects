@@ -1,0 +1,7 @@
+{% set tagged = term.url and "/tag/" in term.url %}
+<nav><a href="/">Trang chủ</a>　/　{% if term.name %}<a href="/tin-tuc">Tin tức</a>　/　{{ term.name }}{% else %}Tin tức{% endif %}</nav>
+{% if term.name %}
+{{ od_part("term-heading") }}
+{% if term.description %}{{ od_part("term-description") }}{% elif tagged %}<p>Bài viết gắn thẻ {{ term.name }}</p>{% else %}<p>Bài viết trong danh mục {{ term.name }}</p>{% endif %}
+{% else %}
+{{ od_part("news-intro") }}{% endif %}

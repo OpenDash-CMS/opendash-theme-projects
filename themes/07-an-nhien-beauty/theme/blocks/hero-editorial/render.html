@@ -1,0 +1,106 @@
+{% set s1_e = s1_eyebrow | default("VỪA RA MẮT", true) %}
+{% set s1_t = s1_title | default("Bộ đôi dưỡng ẩm xương rồng", true) %}
+{% set s1_d = s1_desc | default("Dòng sản phẩm mới với công thức chiết xuất hạt xương rồng Sahara ép lạnh giúp phục hồi màng ẩm tự nhiên.", true) %}
+{% set s1_l = s1_cta_label | default("XEM THÊM", true) %}
+{% set s1_u = s1_cta_url | default("/shop", true) %}
+{% set s1_img = s1_image | default(none) %}
+
+{% set s2_e = s2_eyebrow | default("SẢN PHẨM MỚI", true) %}
+{% set s2_t = s2_title | default("Dầu dưỡng sáng da phục hồi", true) %}
+{% set s2_d = s2_desc | default("Kết cấu dầu nhẹ thấm nhanh không bết dính, tăng độ rạng rỡ và dịu da nhạy cảm mỗi sáng tối.", true) %}
+{% set s2_l = s2_cta_label | default("XEM THÊM", true) %}
+{% set s2_u = s2_cta_url | default("/shop", true) %}
+{% set s2_img = s2_image | default(none) %}
+
+{% set s3_e = s3_eyebrow | default("ƯU ĐÃI ĐẶC BIỆT", true) %}
+{% set s3_t = s3_title | default("Nước hoa hồng cấp ẩm dịu nhẹ", true) %}
+{% set s3_d = s3_desc | default("Cân bằng pH tức thì sau bước rửa mặt, miễn phí vận chuyển toàn quốc cho đơn từ 499.000₫.", true) %}
+{% set s3_l = s3_cta_label | default("XEM THÊM", true) %}
+{% set s3_u = s3_cta_url | default("/shop", true) %}
+{% set s3_img = s3_image | default(none) %}
+
+<section class="an-hero hero" aria-label="Giới thiệu sản phẩm nổi bật An Nhiên Beauty" data-an-hero>
+  <div class="an-hero-viewport">
+    <article class="an-hero-slide is-active is-peach" data-an-hero-slide="0">
+      <div class="an-hero-split">
+        <div class="an-hero-copy">
+          <div class="an-hero-copy-inner">
+            <p class="an-hero-eyebrow">{{ s1_e }}</p>
+            <h1 class="an-hero-title">{{ s1_t }}</h1>
+            <p class="an-hero-desc">{{ s1_d }}</p>
+          </div>
+        </div>
+        <div class="an-hero-media">
+          {% if s1_img and s1_img.url %}
+          <img src="{{ s1_img.url }}" alt="{{ s1_img.alt | default(s1_t, true) }}" class="an-hero-photo" fetchpriority="high" decoding="async">
+          {% else %}
+          <div class="an-hero-placeholder" aria-hidden="true"></div>
+          {% endif %}
+        </div>
+      </div>
+      <a class="an-circle-cta an-hero-cta" href="{{ s1_u }}">
+        <span class="an-circle-label">{% if s1_l == "XEM THÊM" %}XEM<br>THÊM{% else %}{{ s1_l }}{% endif %}</span>
+        <svg viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M1 8h24M19 2l6 6-6 6" fill="none" stroke="#ffc06d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </article>
+
+    <article class="an-hero-slide is-mint" data-an-hero-slide="1" hidden>
+      <div class="an-hero-split">
+        <div class="an-hero-copy">
+          <div class="an-hero-copy-inner">
+            <p class="an-hero-eyebrow">{{ s2_e }}</p>
+            <h2 class="an-hero-title">{{ s2_t }}</h2>
+            <p class="an-hero-desc">{{ s2_d }}</p>
+          </div>
+        </div>
+        <div class="an-hero-media">
+          {% if s2_img and s2_img.url %}
+          <img src="{{ s2_img.url }}" alt="{{ s2_img.alt | default(s2_t, true) }}" class="an-hero-photo" decoding="async">
+          {% else %}
+          <div class="an-hero-placeholder is-mint" aria-hidden="true"></div>
+          {% endif %}
+        </div>
+      </div>
+      <a class="an-circle-cta an-hero-cta" href="{{ s2_u }}">
+        <span class="an-circle-label">{% if s2_l == "XEM THÊM" %}XEM<br>THÊM{% else %}{{ s2_l }}{% endif %}</span>
+        <svg viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M1 8h24M19 2l6 6-6 6" fill="none" stroke="#ffc06d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </article>
+
+    <article class="an-hero-slide is-lavender" data-an-hero-slide="2" hidden>
+      <div class="an-hero-split">
+        <div class="an-hero-copy">
+          <div class="an-hero-copy-inner">
+            <p class="an-hero-eyebrow">{{ s3_e }}</p>
+            <h2 class="an-hero-title">{{ s3_t }}</h2>
+            <p class="an-hero-desc">{{ s3_d }}</p>
+          </div>
+        </div>
+        <div class="an-hero-media">
+          {% if s3_img and s3_img.url %}
+          <img src="{{ s3_img.url }}" alt="{{ s3_img.alt | default(s3_t, true) }}" class="an-hero-photo" decoding="async">
+          {% else %}
+          <div class="an-hero-placeholder is-lavender" aria-hidden="true"></div>
+          {% endif %}
+        </div>
+      </div>
+      <a class="an-circle-cta an-hero-cta" href="{{ s3_u }}">
+        <span class="an-circle-label">{% if s3_l == "XEM THÊM" %}XEM<br>THÊM{% else %}{{ s3_l }}{% endif %}</span>
+        <svg viewBox="0 0 28 16" aria-hidden="true" focusable="false"><path d="M1 8h24M19 2l6 6-6 6" fill="none" stroke="#ffc06d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </article>
+  </div>
+
+  <button type="button" class="an-hero-nav is-prev" data-an-hero-prev aria-label="Slide trước">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <button type="button" class="an-hero-nav is-next" data-an-hero-next aria-label="Slide tiếp theo">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+
+  <div class="an-hero-dots" role="tablist" aria-label="Chọn slide giới thiệu">
+    <button type="button" class="an-hero-dot is-active" data-an-hero-dot="0" aria-label="Slide 1" aria-selected="true"></button>
+    <button type="button" class="an-hero-dot" data-an-hero-dot="1" aria-label="Slide 2" aria-selected="false"></button>
+    <button type="button" class="an-hero-dot" data-an-hero-dot="2" aria-label="Slide 3" aria-selected="false"></button>
+  </div>
+</section>

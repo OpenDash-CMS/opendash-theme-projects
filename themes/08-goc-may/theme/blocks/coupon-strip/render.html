@@ -1,0 +1,40 @@
+{% set coupons = [
+  {"code": c1_code | default("GOCMAY50", true), "exp": c1_exp | default("31/12/2026", true), "desc": c1_desc | default("Giảm 50.000₫ cho đơn phụ kiện từ 500.000₫.", true), "cond": c1_cond | default("Áp dụng cho đơn từ 500.000₫ tại Góc Máy.", true)},
+  {"code": c2_code | default("GOCMAY150", true), "exp": c2_exp | default("31/12/2026", true), "desc": c2_desc | default("Giảm 150.000₫ cho đơn bàn phím & chuột từ 2.500.000₫.", true), "cond": c2_cond | default("Áp dụng cho đơn bàn phím cơ và chuột từ 2.500.000₫.", true)},
+  {"code": c3_code | default("SETUP300", true), "exp": c3_exp | default("31/12/2026", true), "desc": c3_desc | default("Giảm 300.000₫ cho đơn ghế công thái học & bàn nâng hạ.", true), "cond": c3_cond | default("Áp dụng cho đơn ghế công thái học và bàn nâng hạ từ 8.000.000₫.", true)},
+  {"code": c4_code | default("FREESHIP4H", true), "exp": c4_exp | default("31/12/2026", true), "desc": c4_desc | default("Miễn phí giao hỏa tốc 4h nội thành đơn từ 1.000.000₫.", true), "cond": c4_cond | default("Áp dụng giao hỏa tốc nội thành TP.HCM & Hà Nội cho đơn từ 1.000.000₫.", true)}
+] %}
+<section class="gm-coupon-band od-section od-section-boxed" aria-label="Mã giảm giá hôm nay">
+  <div class="od-section-inner">
+    <div class="gm-coupon-grid">
+      {% for cp in coupons %}
+      <article class="gm-coupon-card">
+        <div class="gm-coupon-top">
+          <div class="gm-coupon-head">
+            <strong class="gm-coupon-title">Mã: {{ cp.code }}</strong>
+            <span class="gm-coupon-exp">HSD: {{ cp.exp }}</span>
+          </div>
+          <p class="gm-coupon-desc">{{ cp.desc }}</p>
+        </div>
+        <div class="gm-coupon-foot">
+          <button type="button" class="gm-coupon-cond-btn" data-gm-coupon-open="{{ loop.index0 }}">Điều kiện</button>
+          <button type="button" class="gm-coupon-copy-btn" data-gm-copy="{{ cp.code }}">Sao chép</button>
+        </div>
+        <dialog class="gm-coupon-dialog" data-gm-coupon-dialog="{{ loop.index0 }}" aria-label="Điều kiện mã {{ cp.code }}">
+          <div class="gm-coupon-dialog-box">
+            <div class="gm-coupon-dialog-head">
+              <strong>Điều kiện áp dụng: {{ cp.code }}</strong>
+              <button type="button" class="gm-coupon-dialog-close" data-gm-coupon-close aria-label="Đóng">×</button>
+            </div>
+            <p class="gm-coupon-dialog-exp">Hạn sử dụng: {{ cp.exp }}</p>
+            <p class="gm-coupon-dialog-body">{{ cp.cond }}</p>
+            <div class="gm-coupon-dialog-actions">
+              <button type="button" class="gm-coupon-copy-btn" data-gm-copy="{{ cp.code }}">Sao chép mã</button>
+            </div>
+          </div>
+        </dialog>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

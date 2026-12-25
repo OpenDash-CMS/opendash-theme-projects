@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="pm-body pm-archive">
+  {{ od_part("header") }}
+  <main id="main-content" class="pm-main pm-archive-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"pm-archive-head","meta":{"class_name":"pm-sub-hero"},"props":{"tag":"section","content_width":"full","spacing_y":"none","text_scheme":"light"}} -->
+    <!-- od:core/breadcrumbs {"id":"pm-archive-crumb","meta":{"class_name":"pm-sub-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- od:core/text {"id":"pm-archive-eyebrow","meta":{"class_name":"pm-eyebrow pm-eyebrow--lime"},"props":{"content":"<p>EDITORIAL // JOURNAL</p>"}} /-->
+    <!-- od:core/archive-title {"id":"pm-archive-title","meta":{"class_name":"pm-page-title pm-sub-hero-title"},"props":{"tag":"h1","show_prefix":false,"show_total_count":false}} /-->
+    <!-- od:core/text {"id":"pm-archive-sub","meta":{"class_name":"pm-sub-hero-desc"},"props":{"content":"<p>Tín hiệu chất liệu kỹ thuật, phối lớp công năng và ghi chép hậu trường mỗi đợt drop từ Phố Mạch.</p>"}} /-->
+    <!-- od:core/archive-description {"id":"pm-archive-desc","meta":{"class_name":"pm-sub-hero-desc"},"props":{"hide_if_empty":true}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pm-archive-body","meta":{"class_name":"pm-journal-band pm-archive-band"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/archive-loop {"id":"pm-archive-loop","meta":{"class_name":"pm-archive-loop"},"props":{"columns":3,"gap":24,"empty_message":"Chưa có bài viết trong chuyên mục này.","show_taxonomy_filter":true,"filter_taxonomy":"category","filter_all_label":"Tất cả","filter_all_url":"/tin-tuc"}} -->
+    <!-- od:core/loop-item {"id":"pm-archive-card","meta":{"class_name":"pm-post-card"},"props":{"surface":"bordered","radius":"none","card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"pm-archive-img","props":{"aspect_ratio":"1_1","radius":"none","link_to_entry":false}} /-->
+    <!-- od:core/stack {"id":"pm-archive-card-body","meta":{"class_name":"pm-post-card-body"},"props":{"gap":8}} -->
+    <!-- od:core/entry-meta {"id":"pm-archive-meta","props":{"items":["published_date","author"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- od:core/entry-title {"id":"pm-archive-item-title","props":{"tag":"h2","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"pm-archive-excerpt","props":{"max_lines":"3","max_chars":200}} /-->
+    <!-- od:core/text {"id":"pm-archive-readon","meta":{"class_name":"pm-read-more-tag"},"props":{"content":"<p>ĐỌC BÀI →</p>"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"pm-archive-pager","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau","align":"center"}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

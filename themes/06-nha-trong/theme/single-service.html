@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nt-body nt-single-service">
+  {{ od_part("header") }}
+  <main id="main-content" class="nt-main nt-single-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"nt-svc-head","meta":{"class_name":"nt-page-head nt-page-head--open"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/breadcrumbs {"id":"nt-svc-crumb","meta":{"class_name":"nt-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- od:core/entry-title {"id":"nt-svc-title","meta":{"class_name":"nt-page-title"},"props":{"tag":"h1"}} /-->
+    <!-- od:core/text {"id":"nt-svc-badge-meta","meta":{"class_name":"nt-svc-detail-pills"},"props":{"content":"<p><span class=\"nt-svc-pill\">Quy trình 24 điểm</span><span class=\"nt-svc-pill\">Dung dịch sinh học</span><span class=\"nt-svc-pill\">Bảo hành 24 giờ</span></p>"}} /-->
+    <!-- od:core/entry-excerpt {"id":"nt-svc-excerpt","meta":{"class_name":"nt-page-sub"},"props":{"max_lines":"3","max_chars":260}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"nt-svc-body-sec","meta":{"class_name":"nt-sub-band nt-sub-band--tight"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/row {"id":"nt-svc-row","meta":{"class_name":"nt-single-row"},"props":{"layout_mode":"grid_12","columns":2,"gap":36,"v_align":"start"}} -->
+    <!-- od:core/column {"id":"nt-svc-main-col","meta":{"class_name":"nt-svc-main-col"},"props":{"span":8}} -->
+    <!-- od:core/stack {"id":"nt-svc-gal","meta":{"class_name":"nt-svc-gallery"},"props":{"direction":"row","gap":14,"align":"stretch"}} -->
+    <!-- od:core/text {"id":"nt-svc-gthumbs","meta":{"class_name":"nt-svc-thumbs"},"props":{"content":"<p><a href=\"#g0\" class=\"nt-svc-gthumb nt-svc-gthumb--0 is-active\">Ảnh chính</a><a href=\"#g1\" class=\"nt-svc-gthumb nt-svc-gthumb--1\">Dụng cụ HEPA</a><a href=\"#g2\" class=\"nt-svc-gthumb nt-svc-gthumb--2\">Sinh học</a><a href=\"#g3\" class=\"nt-svc-gthumb nt-svc-gthumb--3\">Nghiệm thu</a></p>"}} /-->
+    <!-- od:core/entry-featured-image {"id":"nt-svc-cover","meta":{"class_name":"nt-single-cover nt-svc-stage"},"props":{"aspect_ratio":"4_3","radius":"2xl","hide_if_empty":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/text {"id":"nt-svc-mbar","meta":{"class_name":"nt-svc-mobile-bar"},"props":{"content":"<div class=\"nt-svc-mbar-info\"><span class=\"nt-svc-mbar-eye\">BÁO GIÁ TRỌN GÓI</span><strong class=\"nt-svc-mobile-price\">Khảo sát miễn phí · Giá cố định</strong></div><a href=\"/dat-lich\" class=\"nt-btn nt-btn--lime nt-btn--sm nt-svc-mobile-cta\">Đặt lịch ngay →</a>"}} /-->
+    <!-- od:core/entry-content {"id":"nt-svc-content","meta":{"class_name":"nt-single-prose-open nt-sub-prose"},"props":{"prose_style":"none"}} /-->
+    <!-- od:core/heading {"id":"nt-ba-h2","meta":{"class_name":"nt-ba-heading"},"props":{"level":"h2","text":"Kết quả trước & sau ca làm"}} /-->
+    <!-- od:core/row {"id":"nt-ba-row","meta":{"class_name":"nt-ba-grid"},"props":{"layout_mode":"equal","columns":2,"gap":16}} -->
+    <!-- od:core/column {"id":"nt-ba-c1","meta":{"class_name":"nt-ba-card nt-ba-card--before"},"props":{}} -->
+    <!-- od:core/text {"id":"nt-ba-p1","meta":{"class_name":"nt-ba-pill"},"props":{"content":"<p>Trước</p>"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"nt-ba-c2","meta":{"class_name":"nt-ba-card nt-ba-card--after"},"props":{}} -->
+    <!-- od:core/text {"id":"nt-ba-p2","meta":{"class_name":"nt-ba-pill nt-ba-pill--lime"},"props":{"content":"<p>Sau khi làm</p>"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/stack {"id":"nt-svc-bcta","meta":{"class_name":"nt-svc-bottom-cta"},"props":{"direction":"row","justify":"between","align":"center","wrap":true,"gap":14}} -->
+    <!-- od:core/text {"id":"nt-svc-bcta-t","props":{"content":"<p><strong>Sẵn sàng đặt lịch?</strong> Báo giá cố định theo diện tích trước khi làm · bảo hành miễn phí 24 giờ.</p>"}} /-->
+    <!-- od:core/button {"id":"nt-svc-bcta-b","meta":{"class_name":"nt-btn nt-btn--dark nt-btn--sm"},"props":{"cta":{"label":"Đặt lịch ngay →","url":"/dat-lich"},"variant":"primary","size":"sm"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/entry-nav {"id":"nt-svc-nav","meta":{"class_name":"nt-single-nav"},"props":{"same_taxonomy":false,"show_thumbnail":false,"prev_label":"Dịch vụ trước","next_label":"Dịch vụ tiếp"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"nt-svc-side-col","meta":{"class_name":"nt-single-aside"},"props":{"span":4,"sticky":true}} -->
+    <!-- od:core/stack {"id":"nt-svc-book-card","meta":{"class_name":"nt-sub-card nt-sub-card--dark"},"props":{"direction":"column","gap":12}} -->
+    <!-- od:core/text {"id":"nt-svc-book-eye","meta":{"class_name":"nt-eyebrow nt-eyebrow--lime"},"props":{"content":"<p>BÁO GIÁ TRỌN GÓI</p>"}} /-->
+    <!-- od:core/text {"id":"nt-svc-book-sum","meta":{"class_name":"nt-book-sum-price"},"props":{"content":"<p>Báo giá cố định theo hạng mục</p>"}} /-->
+    <!-- od:core/heading {"id":"nt-svc-book-h","props":{"level":"h2","text":"Khảo sát miễn phí & báo giá cố định"}} /-->
+    <!-- od:core/text {"id":"nt-svc-book-price","meta":{"class_name":"nt-svc-side-price"},"props":{"content":"<p>Không phát sinh phụ phí ẩn sau khi nghiệm thu</p>"}} /-->
+    <!-- od:core/text {"id":"nt-svc-book-meta","props":{"content":"<p>✓ Máy hút bụi HEPA &amp; dung dịch sinh học<br>✓ Đội kỹ thuật 2–6 người đúng giờ<br>✓ Bảo hành xử lý lại miễn phí trong 24h</p>"}} /-->
+    <!-- od:core/button {"id":"nt-svc-book-btn","meta":{"class_name":"nt-btn nt-btn--lime"},"props":{"cta":{"label":"Đặt lịch dịch vụ này →","url":"/dat-lich"},"variant":"primary","size":"md","full_width":true}} /-->
+    <!-- od:core/button {"id":"nt-svc-call-btn","meta":{"class_name":"nt-btn nt-btn--ghost-white"},"props":{"cta":{"label":"Tư vấn ngay: 1900 6868","url":"/lien-he"},"variant":"outline","size":"sm","full_width":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"nt-svc-other-card","meta":{"class_name":"nt-other-services-open"},"props":{"direction":"column","gap":12}} -->
+    <!-- od:core/heading {"id":"nt-svc-other-h","props":{"level":"h3","text":"Dịch vụ khác tại Nhà Trong"}} /-->
+    <!-- od:core/list {"id":"nt-svc-other-list","meta":{"class_name":"nt-other-services nt-other-services--flat"},"props":{"type_key":"service","query_mode":"dynamic","limit":4,"columns":1,"gap":10,"pagination_mode":"none","exclude_current":true,"show_image":true,"aspect_ratio":"1_1","show_date":false,"show_taxonomy":false,"show_excerpt":false,"readmore_label":"Xem dịch vụ →"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

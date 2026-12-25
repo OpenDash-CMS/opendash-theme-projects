@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body>
+{{ od_part("header") }}
+{% set tagged = term.url and "/tag/" in term.url %}
+<main class="inside archive{% if tagged %} tag-page{% endif %}">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/banner {"id": "news-cover", "meta": {"class_name": "mast glm-news-cover"}, "props": {}} -->
+<!-- od:core/stack {"id": "archive-mast", "meta": {"class_name": "wrap post-mast"}, "props": {"gap": 0}} -->
+<!-- od:core/template-part {"id": "news-head", "props": {"part_key": "news-head"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/banner -->
+<!-- od:core/template-part {"id": "topics-filter", "props": {"part_key": "topics-filter"}} /-->
+<!-- od:core/archive-loop {"id": "articles", "meta": {"class_name": "wrap feed"}, "props": {"columns": 3, "empty_message": "Chưa có bài viết."}} -->
+<!-- od:core/loop-item {"id": "news-card", "meta": {"class_name": "story-card"}, "props": {"surface": "none", "card_link_to_entry": true}} -->
+<!-- od:core/entry-featured-image {"id": "news-img", "props": {"link_to_entry": false, "radius": "none"}} /-->
+<!-- od:core/stack {"id": "card-body", "meta": {"class_name": "card-body"}, "props": {"gap": 0}} -->
+<!-- od:core/stack {"id": "metadata", "meta": {"class_name": "card-meta"}, "props": {"direction": "row"}} -->
+<!-- od:core/entry-terms {"id": "topics", "props": {"taxonomy_key": "category", "style": "text", "link_to_term": false}} /-->
+<!-- od:core/entry-meta {"id": "date", "props": {"items": ["published_date"], "date_format": "dmy_slash", "show_icons": false}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/entry-title {"id": "headline", "props": {"tag": "h2", "link_to_entry": true, "max_lines": "none"}} /-->
+<!-- od:core/entry-excerpt {"id": "summary", "props": {"max_lines": "none", "max_chars": 500}} /-->
+<!-- od:core/text {"id": "read-on", "meta": {"class_name": "read-on"}, "props": {"content": "<p>Đọc tiếp　→</p>"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/template-part {"id": "news-tags", "props": {"part_key": "news-tags"}} /-->
+<!-- od:core/banner {"id": "journal", "meta": {"class_name": "wrap journal glm-journal"}, "props": {}} -->
+<!-- od:core/text {"id": "journal-intro", "props": {"content": "<p>Một ấm trà, vài chiếc chén và một buổi chiều bên nhau.</p>"}} /-->
+<!-- od:core/button {"id": "journal-btn", "meta": {"class_name": "pill"}, "props": {"cta": {"label": "Xem cách bày bàn trà", "url": "/bay-ban-tra"}}} /-->
+<!-- /od:core/banner -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

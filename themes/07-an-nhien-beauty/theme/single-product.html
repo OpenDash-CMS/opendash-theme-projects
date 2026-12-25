@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="an-body an-product-single">
+  {{ od_part("header") }}
+  <main id="main-content" class="an-main an-pdp-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"an-pdp-crumb-sec","meta":{"class_name":"an-crumb-band"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/breadcrumbs {"id":"an-pdp-crumb","meta":{"class_name":"an-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"an-pdp-sec","meta":{"class_name":"an-pdp-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/row {"id":"an-pdp-row","meta":{"class_name":"an-pdp-grid"},"props":{"layout_mode":"grid_12","columns":2,"gap":36,"v_align":"start"}} -->
+    <!-- od:core/column {"id":"an-pdp-gallery-col","meta":{"class_name":"an-pdp-gallery-col"},"props":{"span":6}} -->
+    <!-- od:core/product-gallery {"id":"an-pdp-gallery","props":{"source_mode":"current","aspect_ratio":"1_1","radius":"lg","show_thumbnails":true,"enable_lightbox":true}} /-->
+    <!-- od:core/text {"id":"an-pdp-gallery-ribbon","meta":{"class_name":"an-pdp-gallery-ribbon"},"props":{"content":"<p><strong>MUA LÀ CÓ QUÀ</strong> · MIỄN PHÍ TRẢ HÀNG</p>"}} /-->
+    <!-- od:core/text {"id":"an-pdp-share","meta":{"class_name":"an-pdp-share"},"props":{"content":"<p>Chia sẻ: <a href=\"#share-facebook\">Facebook</a> <a href=\"#share-pinterest\">Pinterest</a> <a href=\"#share-twitter\">Twitter</a></p>"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"an-pdp-buy-col","meta":{"class_name":"an-pdp-buy-card"},"props":{"span":6}} -->
+    <!-- od:core/entry-title {"id":"an-pdp-title","meta":{"class_name":"an-pdp-title"},"props":{"tag":"h1"}} /-->
+    <!-- od:core/text {"id":"an-pdp-meta-line","meta":{"class_name":"an-pdp-meta-line"},"props":{"content":"<p>★★★★★ · Thương hiệu: <strong>An Nhiên Beauty</strong></p>"}} /-->
+    <!-- od:core/text {"id":"an-pdp-flash-strip","meta":{"class_name":"an-pdp-flash-strip"},"props":{"content":"<p><strong>Giảm sốc 50%</strong> · Kết thúc sau 05 : 15 : 14</p><p><em>Sắp cháy hàng</em></p>"}} /-->
+    <!-- od:core/product-buy-box {"id":"an-pdp-buybox","props":{"source_mode":"current","button_label":"THÊM VÀO GIỎ","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"MUA NGAY","sticky_mobile":false}} /-->
+    <!-- od:core/text {"id":"an-pdp-hotline","meta":{"class_name":"an-pdp-hotline"},"props":{"content":"<p>Gọi đặt mua <strong>1900 6807</strong> (08:30 – 21:00)</p>"}} /-->
+    <!-- od:core/text {"id":"an-pdp-trust","meta":{"class_name":"an-pdp-trust"},"props":{"content":"<ul><li>Giao hàng toàn quốc</li><li>Tích điểm tất cả sản phẩm</li><li>Giảm 5% khi thanh toán online</li></ul>"}} /-->
+    <!-- od:core/stack {"id":"an-pdp-promo-box","meta":{"class_name":"an-pdp-promo-box"},"props":{"direction":"column","gap":8}} -->
+    <!-- od:core/text {"id":"an-pdp-promo-title","meta":{"class_name":"an-pdp-promo-title"},"props":{"content":"<p><strong>KHUYẾN MÃI – ƯU ĐÃI TẠI AN NHIÊN BEAUTY</strong></p>"}} /-->
+    <!-- od:core/text {"id":"an-pdp-promo-list","props":{"content":"<ul><li><strong>Miễn phí vận chuyển toàn quốc</strong> cho đơn hàng từ 499.000₫.</li><li><strong>Tặng bông tẩy trang hữu cơ</strong> cho đơn hàng mỹ phẩm dưỡng da bất kỳ.</li><li><strong>Đổi trả miễn phí trong 7 ngày</strong> nếu sản phẩm lỗi bao bì hoặc chưa mở seal.</li><li>Tư vấn chu trình chăm sóc da trực tiếp qua hotline <strong>1900 6807</strong> (08:30 – 21:00).</li></ul>"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/text {"id":"an-pdp-coupons","meta":{"class_name":"an-pdp-coupons"},"props":{"content":"<p><strong>Mã giảm giá:</strong> <a href=\"#ANNHIENSHIP\">ANNHIENSHIP</a> <a href=\"#ANNHIEN100\">ANNHIEN100</a> <a href=\"#GIAM15\">GIAM15</a> <a href=\"#COMBO40\">COMBO40</a></p>"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/stack {"id":"an-pdp-details-wrap","meta":{"class_name":"an-pdp-details-wrap"},"props":{"direction":"column","gap":16}} -->
+    <!-- od:core/tabs {"id":"an-pdp-tabs","meta":{"class_name":"an-pdp-tabs"},"props":{"style":"underline","default_tab":1,"aria_label":"Thông tin chi tiết sản phẩm"}} -->
+    <!-- od:core/tab-panel {"id":"an-pdp-tab-desc","props":{"title":"Mô tả sản phẩm"}} -->
+    <!-- od:core/entry-content {"id":"an-pdp-desc","meta":{"class_name":"an-pdp-prose"},"props":{"prose_style":"none"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"an-pdp-tab-ship","props":{"title":"Chính sách giao hàng"}} -->
+    <!-- od:core/text {"id":"an-pdp-ship-txt","props":{"content":"<p>An Nhiên Beauty đóng gói chống sốc hai lớp và giao nhanh trong ngày tại TP.HCM &amp; Hà Nội (đặt trước 15:00), từ 2–3 ngày với các tỉnh thành khác. Miễn phí vận chuyển toàn quốc cho đơn hàng từ 499.000₫.</p>"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"an-pdp-tab-ret","props":{"title":"Chính sách đổi trả"}} -->
+    <!-- od:core/text {"id":"an-pdp-ret-txt","props":{"content":"<p>Hỗ trợ đổi mới 1-1 hoặc hoàn tiền trong vòng 7 ngày kể từ khi nhận hàng nếu bao bì vỡ móp, sai dung tích/phân loại hoặc phát hiện lỗi từ nhà sản xuất. Sản phẩm đổi trả cần giữ nguyên tem niêm phong và hóa đơn.</p>"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- /od:core/tabs -->
+    <!-- od:core/text {"id":"an-pdp-rv-cta","meta":{"class_name":"an-pdp-rv-cta-bar"},"props":{"content":"<p>Hiện tại sản phẩm đã sẵn sàng nhận phản hồi, hãy chia sẻ cảm nhận sử dụng của bạn nhé.</p><p><a href=\"#an-pdp-reviews\">Gửi đánh giá của bạn</a></p>"}} /-->
+    <!-- od:core/product-reviews {"id":"an-pdp-reviews","meta":{"class_name":"an-pdp-reviews"},"props":{"source_mode":"current","heading":"Đánh giá sản phẩm","limit":6,"show_form":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"an-pdp-rel-sec","meta":{"class_name":"an-pdp-rel-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/stack {"id":"an-pdp-rel-head","meta":{"class_name":"an-section-head an-pdp-rel-head"},"props":{"direction":"row","justify":"between","align":"center","wrap":true,"gap":16}} -->
+    <!-- od:core/heading {"id":"an-pdp-rel-h","meta":{"class_name":"an-pdp-rel-title"},"props":{"level":"h2","text":"Sản phẩm cùng phân khúc"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/related-products {"id":"an-pdp-rel","meta":{"class_name":"an-pdp-rel-grid"},"props":{"source_mode":"current","limit":4,"columns":4,"gap":20,"aspect_ratio":"1_1","show_rating":true,"show_badges":true,"show_quick_add":true,"card_surface":"bordered"}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"an-pdp-cat-sec","meta":{"class_name":"an-pdp-rel-sec an-pdp-cat-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/stack {"id":"an-pdp-cat-head","meta":{"class_name":"an-section-head an-pdp-rel-head"},"props":{"direction":"row","justify":"between","align":"center","wrap":true,"gap":16}} -->
+    <!-- od:core/heading {"id":"an-pdp-cat-h","meta":{"class_name":"an-pdp-rel-title"},"props":{"level":"h2","text":"Sản phẩm cùng loại"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/product-list {"id":"an-pdp-cat","meta":{"class_name":"an-pdp-rel-grid"},"props":{"limit":4,"columns":4,"gap":20,"aspect_ratio":"1_1","show_rating":true,"show_badges":true,"show_quick_add":true,"card_surface":"bordered"}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

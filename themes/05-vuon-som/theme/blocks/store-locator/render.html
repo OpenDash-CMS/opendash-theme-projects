@@ -1,0 +1,113 @@
+{% set cities = (cities_csv | default("Tất cả|TP. Hồ Chí Minh|Hà Nội|Đà Nẵng", true)) | split("|") %}
+{% set stores = [
+  {
+    "name": s1_name | default("Vườn Sớm Pasteur (mẫu thử)", true),
+    "m": (s1_meta | default("TP. Hồ Chí Minh|142 Pasteur (mẫu thử), Q.3, TP. Hồ Chí Minh|07:00 – 21:00|028 0000 0505", true)) | split("|"),
+    "t": (s1_tags | default("Đang mở cửa|Quầy thịt cá mát|Nhận giỏ tuần|28|82", true)) | split("|")
+  },
+  {
+    "name": s2_name | default("Vườn Sớm Thảo Điền (mẫu thử)", true),
+    "m": (s2_meta | default("TP. Hồ Chí Minh|36 Xuân Thủy (mẫu thử), Thảo Điền, TP. Thủ Đức|07:00 – 21:00|028 0000 0508", true)) | split("|"),
+    "t": (s2_tags | default("Đang mở cửa|Đậu xe ô tô|Khu rau thủy canh|72|68", true)) | split("|")
+  },
+  {
+    "name": s3_name | default("Vườn Sớm Xuân Diệu (mẫu thử)", true),
+    "m": (s3_meta | default("Hà Nội|88 Xuân Diệu (mẫu thử), Tây Hồ, Hà Nội|07:00 – 21:00|028 0000 0506", true)) | split("|"),
+    "t": (s3_tags | default("Đang mở cửa|Trạm giỏ định kỳ|Nông sản Mộc Châu|48|32", true)) | split("|")
+  },
+  {
+    "name": s4_name | default("Vườn Sớm Hải Châu (mẫu thử)", true),
+    "m": (s4_meta | default("Đà Nẵng|24 Phan Chu Trinh (mẫu thử), Hải Châu, Đà Nẵng|07:00 – 20:30|028 0000 0507", true)) | split("|"),
+    "t": (s4_tags | default("Đang mở cửa|Đậu xe rộng|Giao lạnh nội thành|62|52", true)) | split("|")
+  }
+] %}
+{% set s0 = stores[0] %}
+<div class="vs-store-locator" data-vs-store-locator>
+  <div class="vs-store-toolbar">
+    <div class="vs-store-pills" role="group" aria-label="Lọc cửa hàng theo thành phố">
+      {% for city in cities %}
+      {% set city_trim = city | trim %}
+      <button type="button" class="vs-store-pill{% if loop.index0 == 0 %} is-active{% endif %}" data-vs-store-city="{{ city_trim }}" aria-pressed="{% if loop.index0 == 0 %}true{% else %}false{% endif %}">{{ city_trim }}</button>
+      {% endfor %}
+    </div>
+    <div class="vs-store-search-wrap">
+      <input type="search" class="vs-store-search" data-vs-store-search placeholder="{{ search_placeholder | default('Tìm theo tên đường, quận hoặc thành phố...', true) }}" aria-label="Tìm cửa hàng Vườn Sớm">
+      <span class="vs-store-count" data-vs-store-count>{{ stores | length }} cửa hàng</span>
+    </div>
+  </div>
+
+  <div class="vs-store-grid">
+    <div class="vs-store-list" role="region" aria-label="Danh sách cửa hàng Vườn Sớm">
+      {% for st in stores %}
+      {% set city = st.m[0] | default("", true) | trim %}
+      {% set addr = st.m[1] | default("", true) | trim %}
+      {% set hrs = st.m[2] | default("07:00 – 21:00", true) | trim %}
+      {% set phone = st.m[3] | default("028 0000 0505", true) | trim %}
+      {% set status_txt = st.t[0] | default("Đang mở cửa", true) | trim %}
+      {% set tag1 = st.t[1] | default("", true) | trim %}
+      {% set tag2 = st.t[2] | default("", true) | trim %}
+      <article class="vs-store-card{% if loop.index0 == 0 %} is-active{% endif %}" data-vs-store-card data-idx="{{ loop.index0 }}" data-city="{{ city }}" data-name="{{ st.name }}" data-address="{{ addr }}" data-hours="{{ hrs }}" data-phone="{{ phone }}" data-status="{{ status_txt }}" tabindex="0">
+        <div class="vs-store-card-top">
+          <span class="vs-eyebrow vs-eyebrow--green">{{ city }}</span>
+          <span class="vs-store-status">{{ status_txt }}</span>
+        </div>
+        <h3 class="vs-store-name">{{ st.name }}</h3>
+        <p class="vs-store-addr">{{ addr }}</p>
+        <p class="vs-store-meta-line">Giờ mở cửa: <strong class="vs-nowrap">{{ hrs }}</strong> · ĐT: <strong class="vs-nowrap">{{ phone }}</strong></p>
+        <div class="vs-store-tags">
+          {% if tag1 %}<span>{{ tag1 }}</span>{% endif %}
+          {% if tag2 %}<span>{{ tag2 }}</span>{% endif %}
+        </div>
+        <button type="button" class="vs-store-select-btn" data-vs-store-select="{{ loop.index0 }}">Xem vị trí bản đồ →</button>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="vs-store-map-panel" aria-label="Bản đồ vị trí chi nhánh mẫu">
+      <div class="vs-store-map-canvas">
+        <svg class="vs-store-map-svg" viewBox="0 0 600 520" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+          <rect width="600" height="520" fill="#E6EFE1"/>
+          <path d="M0 90 Q 180 40 340 120 T 600 85" stroke="#D3E2CB" stroke-width="2"/>
+          <path d="M0 210 Q 190 165 360 230 T 600 190" stroke="#D3E2CB" stroke-width="1.5"/>
+          <path d="M0 340 Q 220 295 390 365 T 600 320" stroke="#D3E2CB" stroke-width="2"/>
+          <path d="M0 440 Q 210 410 410 455 T 600 430" stroke="#D3E2CB" stroke-width="1.5"/>
+          <path d="M120 0 Q 150 200 110 520" stroke="#D5E3CE" stroke-width="1.5"/>
+          <path d="M290 0 Q 320 240 275 520" stroke="#C7DABF" stroke-width="2.5"/>
+          <path d="M460 0 Q 430 220 480 520" stroke="#D5E3CE" stroke-width="1.5"/>
+          <path d="M250 38 C 290 48, 335 72, 345 128 C 352 170, 325 220, 365 272 C 395 312, 435 352, 438 410 C 440 458, 395 492, 342 496 C 305 499, 275 470, 295 426 C 315 384, 332 342, 305 292 C 278 242, 245 204, 248 152 C 250 108, 220 72, 250 38 Z" fill="#F4F8F0" stroke="#BCD3B1" stroke-width="2"/>
+          <circle cx="536" cy="64" r="24" fill="#FFFFFF" fill-opacity="0.72" stroke="#C7DABF"/>
+          <path d="M536 48 L541 64 L536 60 L531 64 Z" fill="#256B40"/>
+          <text x="536" y="79" text-anchor="middle" fill="#16301F" font-family="Be Vietnam Pro, system-ui, sans-serif" font-weight="700" font-size="9">BẮC</text>
+        </svg>
+
+        <div class="vs-store-map-badge">Bản đồ mạng lưới mẫu · Dữ liệu demo Studio</div>
+
+        {% for st in stores %}
+        {% set city = st.m[0] | default("", true) | trim %}
+        {% set x_pct = st.t[3] | default("55", true) | trim %}
+        {% set y_pct = st.t[4] | default("55", true) | trim %}
+        <button type="button" class="vs-store-pin{% if loop.index0 == 0 %} is-active{% endif %}" data-vs-store-pin data-idx="{{ loop.index0 }}" style="left: {{ x_pct }}%; top: {{ y_pct }}%;" aria-label="{{ st.name }} — {{ city }}">
+          <span class="vs-store-pin-dot"></span>
+          <span class="vs-store-pin-label">{{ st.name | replace(" (mẫu thử)", "") }}</span>
+        </button>
+        {% endfor %}
+      </div>
+
+      <div class="vs-store-detail-card" data-vs-store-detail>
+        <div class="vs-store-detail-head">
+          <div>
+            <span class="vs-eyebrow vs-eyebrow--green" data-vs-detail-city>{{ s0.m[0] | default("TP. Hồ Chí Minh", true) | trim }}</span>
+            <h3 class="vs-store-detail-name" data-vs-detail-name>{{ s0.name }}</h3>
+          </div>
+          <span class="vs-store-status" data-vs-detail-status>{{ s0.t[0] | default("Đang mở cửa", true) | trim }}</span>
+        </div>
+        <p class="vs-store-detail-addr" data-vs-detail-addr>{{ s0.m[1] | default("", true) | trim }}</p>
+        <p class="vs-store-detail-hours">Giờ phục vụ: <strong data-vs-detail-hours>{{ s0.m[2] | default("07:00 – 21:00", true) | trim }}</strong></p>
+        <div class="vs-store-detail-actions">
+          <a href="tel:02800000505" class="vs-btn vs-btn--outline vs-btn--sm" data-vs-detail-tel>Gọi {{ s0.m[3] | default("028 0000 0505", true) | trim }}</a>
+          <a href="/lien-he" class="vs-btn vs-btn--green vs-btn--sm">Đặt lịch ghé lấy →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+{% set fallback_bg = theme_assets['assets/images/shop-promo-banner.jpg'] if (theme_assets is defined and theme_assets['assets/images/shop-promo-banner.jpg'] is defined and theme_assets['assets/images/shop-promo-banner.jpg']) else '/themes/giac-em/assets/images/shop-promo-banner.jpg' %}
+{% set bg_src = bg_image.url if (bg_image and bg_image.url is defined) else (bg_image if (bg_image is string and bg_image) else fallback_bg) %}
+{% set h_tag = "h1" if heading_tag == "h1" else "h2" %}
+<div class="ge-shop-promo-banner hero od-block-banner relative flex items-center" style="background-image:url('{{ bg_src }}');">
+  <div class="od-banner-inner">
+    <div class="ge-mid-banner-copy">
+      {% if eyebrow %}<span class="ge-promo-eyebrow">{{ eyebrow }}</span>{% endif %}
+      <{{ h_tag }} class="od-heading">{{ title | default("ƯU ĐÃI ĐẾN 50%", true) }}</{{ h_tag }}>
+      {% if subtitle %}<div class="od-rich-text od-prose"><p>{{ subtitle }}</p></div>{% endif %}
+      {% if cta_label %}
+        <a href="{{ cta_url | default('/khuyen-mai', true) }}" class="od-btn ge-promo-cta">{{ cta_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+</div>

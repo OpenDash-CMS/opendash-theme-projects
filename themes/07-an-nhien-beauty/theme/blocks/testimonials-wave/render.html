@@ -1,0 +1,63 @@
+{% set eye = eyebrow | default("KHÁCH HÀNG NÓI GÌ VỀ CHÚNG TÔI", true) %}
+{% set slides = [
+  {
+    "quote": r1_quote | default("Mình biết đến dòng xương rồng của An Nhiên qua bạn bè giới thiệu. Kem dưỡng ẩm sâu thấm rất nhanh, dùng ban đêm sáng dậy da căng mịn rõ rệt dù ngủ phòng điều hòa.", true),
+    "name": r1_name | default("Trần Mai Bích Chi", true),
+    "role": r1_role | default("Trưởng phòng kinh doanh", true),
+    "avatar": r1_avatar | default(none)
+  },
+  {
+    "quote": r2_quote | default("Nước hoa hồng pH 5.5 dịu nhẹ hoàn toàn không cồn khô, kết hợp cùng mặt nạ tẩy tế bào chết đường nâu giúp nền da bớt xỉn màu rất nhanh.", true),
+    "name": r2_name | default("Nguyễn Thảo Vy", true),
+    "role": r2_role | default("Biên tập viên làm đẹp", true),
+    "avatar": r2_avatar | default(none)
+  },
+  {
+    "quote": r3_quote | default("Đặt bộ 3 món dưỡng sáng vừa tiết kiệm vừa đóng gói cực kỳ chỉn chu bằng hộp giấy bảo vệ môi trường. Mình đã mua lại lọ thứ ba rồi.", true),
+    "name": r3_name | default("Lê Khánh Linh", true),
+    "role": r3_role | default("Kiến trúc sư nội thất", true),
+    "avatar": r3_avatar | default(none)
+  }
+] %}
+
+<section class="an-reviews-band an-reviews-open" aria-label="{{ eye }}" data-an-rv-root>
+  <div class="an-container">
+    <div class="an-eyebrow--ruled">
+      <p>{{ eye }}</p>
+    </div>
+  </div>
+
+  <div class="an-rv-stage">
+    {% for item in slides %}
+    <article class="an-rv-slide{% if loop.index0 == 0 %} is-active{% endif %}" data-an-rv-slide="{{ loop.index0 }}"{% if loop.index0 != 0 %} hidden{% endif %}>
+      <div class="an-container">
+        <blockquote class="an-rv-quote">“{{ item.quote }}”</blockquote>
+      </div>
+
+      <div class="an-rv-wave-band">
+        <div class="an-rv-wave-inner">
+          <button type="button" class="an-rv-arrow is-prev" data-an-rv-prev aria-label="Nhận xét trước">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <div class="an-rv-avatar">
+            {% if item.avatar and item.avatar.url %}
+            <img src="{{ item.avatar.url }}" alt="{{ item.name }}" loading="lazy" decoding="async">
+            {% endif %}
+          </div>
+
+          <button type="button" class="an-rv-arrow is-next" data-an-rv-next aria-label="Nhận xét tiếp theo">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="an-container an-rv-meta">
+        <p class="an-rv-name">{{ item.name }}</p>
+        <p class="an-rv-role">{{ item.role }}</p>
+        <p class="an-rv-stars" aria-label="5 trên 5 sao">★★★★★</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>

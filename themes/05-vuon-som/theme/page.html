@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="vs-body vs-page">
+  {{ od_part("header") }}
+  <main id="main-content" class="vs-main vs-page-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"vs-page-section","meta":{"class_name":"vs-page-section"},"props":{"tag":"section","content_width":"boxed","spacing_y":"md"}} -->
+    <!-- od:core/row {"id":"vs-page-row","props":{"columns":1,"gap":24}} -->
+    <!-- od:core/column {"id":"vs-page-col","props":{"span":12}} -->
+    <!-- od:core/entry-title {"id":"vs-page-title","meta":{"class_name":"vs-page-title"},"props":{"tag":"h1"}} /-->
+    <!-- od:core/entry-content {"id":"vs-page-content","props":{"prose_style":"none"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

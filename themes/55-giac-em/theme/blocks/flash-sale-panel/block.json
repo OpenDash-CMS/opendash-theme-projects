@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "giac-em/flash-sale-panel",
+  "title": "Khung Flash Sale Navy kèm đếm ngược",
+  "category": "marketing",
+  "icon": "zap",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "eyebrow",
+      "type": "text",
+      "label": "Nhãn phụ phía trên",
+      "default": "ƯU ĐÃI CÓ THỜI HẠN"
+    },
+    {
+      "key": "title",
+      "type": "text",
+      "label": "Tiêu đề khu vực",
+      "default": "Flash Sale"
+    },
+    {
+      "key": "countdown_label",
+      "type": "text",
+      "label": "Nhãn đếm ngược",
+      "default": "Ưu đãi sẽ kết thúc sau:"
+    },
+    {
+      "key": "end_datetime",
+      "type": "text",
+      "label": "Thời điểm kết thúc (ISO 8601)",
+      "default": "2027-12-31T23:59:59+07:00"
+    },
+    {
+      "key": "product_tag",
+      "type": "text",
+      "label": "Slug thẻ lọc sản phẩm (tùy chọn)",
+      "default": "flash-sale"
+    },
+    {
+      "key": "limit",
+      "type": "number",
+      "label": "Số sản phẩm hiển thị",
+      "default": 4
+    },
+    {
+      "key": "grid_mobile_vertical",
+      "type": "boolean",
+      "label": "Hiển thị lưới 2 cột dọc trên di động",
+      "default": false
+    }
+  ]
+}

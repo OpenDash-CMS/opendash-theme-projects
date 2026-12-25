@@ -1,0 +1,162 @@
+{
+  "manifest_version": 1,
+  "theme_id": "nha-trong",
+  "name": "Nhà Trong",
+  "version": "0.1.0",
+  "default_locale": "vi",
+  "description": "Dịch vụ vệ sinh nhà ở, văn phòng định kỳ, giặt sofa nệm rèm & vật tư sinh học an toàn tại Việt Nam.",
+  "author": "Nhà Trong",
+  "tailwind": "core",
+  "options": [],
+  "design_tokens": {
+    "colors": {
+      "primary": "#7bc043",
+      "primary-text": "#0f2420",
+      "surface": "#ffffff",
+      "surface-alt": "#fbfcfa",
+      "text": "#0f2420",
+      "muted": "#52645d",
+      "border": "#e1e8e4",
+      "contrast": "#0f2e26",
+      "contrast-text": "#ffffff",
+      "accent": "#2f6b1f",
+      "sage": "#f1f6ee",
+      "mint": "#edf6e5"
+    },
+    "fonts": {
+      "heading": "\"Lexend\", system-ui, -apple-system, sans-serif",
+      "body": "\"Lexend\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "12px",
+      "button": "8px",
+      "input": "8px",
+      "badge": "9999px"
+    },
+    "shadows": {
+      "card": "0 4px 16px rgba(15, 46, 38, 0.05)",
+      "sm": "0 1px 4px rgba(15, 46, 38, 0.04)"
+    },
+    "spacing": {
+      "container-boxed": "1152px",
+      "container-wide": "1152px",
+      "container-gutter": "24px"
+    }
+  },
+  "menus": [
+    {
+      "key": "main",
+      "label": "Điều hướng chính"
+    },
+    {
+      "key": "footer_services",
+      "label": "Dịch vụ Nhà Trong"
+    },
+    {
+      "key": "footer_company",
+      "label": "Về Nhà Trong"
+    }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng (Trang chủ & Landing dịch vụ)",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    }
+  ],
+  "templates": [
+    {
+      "file": "index.html",
+      "kind": "index"
+    },
+    {
+      "file": "page.html",
+      "kind": "page"
+    },
+    {
+      "file": "single.html",
+      "kind": "single"
+    },
+    {
+      "file": "single-service.html",
+      "kind": "single",
+      "content_type": "service"
+    },
+    {
+      "file": "archive.html",
+      "kind": "archive"
+    },
+    {
+      "file": "search.html",
+      "kind": "search"
+    },
+    {
+      "file": "404.html",
+      "kind": "not_found"
+    }
+  ],
+  "styles": [
+    {
+      "handle": "nha-trong-main",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "nha-trong-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/lexend-latin-normal-300.woff2",
+    "assets/fonts/lexend-latin-normal-400.woff2",
+    "assets/fonts/lexend-latin-normal-500.woff2",
+    "assets/fonts/lexend-latin-normal-600.woff2",
+    "assets/fonts/lexend-latin-normal-700.woff2",
+    "assets/fonts/lexend-vietnamese-normal-300.woff2",
+    "assets/fonts/lexend-vietnamese-normal-400.woff2",
+    "assets/fonts/lexend-vietnamese-normal-500.woff2",
+    "assets/fonts/lexend-vietnamese-normal-600.woff2",
+    "assets/fonts/lexend-vietnamese-normal-700.woff2",
+    "assets/images/ba-after.jpg",
+    "assets/images/ba-before.jpg",
+    "assets/images/brand-mark-light.svg",
+    "assets/images/brand-mark.svg",
+    "assets/images/svc-gal-1.jpg",
+    "assets/images/svc-gal-2.jpg",
+    "assets/images/svc-gal-3.jpg",
+    "assets/site.mjs",
+    "assets/style.css"
+  ]
+}

@@ -1,0 +1,55 @@
+<section class="ge-reels-block" data-ge-reels>
+  <div class="ge-section-head">
+    <h2 class="ge-serif-heading">{{ heading_prefix | default("Phối", true) }} <em>{{ heading_accent | default("chăn ga đẹp", true) }}</em></h2>
+    <a class="ge-channel-badge" href="{{ channel_url | default('/tin-tuc', true) }}">
+      <span class="ge-channel-icon" aria-hidden="true">♪</span>
+      <span class="ge-channel-meta">
+        <strong>{{ channel_name | default("Giấc Êm Lookbook", true) }}</strong>
+        <small>{{ channel_sub | default("Kết nối với chúng tôi", true) }}</small>
+      </span>
+    </a>
+  </div>
+  <div class="ge-reels-grid{% if (reels | default([], true) | length) >= 6 %} ge-reels-grid--6{% endif %}">
+    {% set fallback_prods = od_products(query_mode="dynamic", limit=8) %}
+    {% for r in reels | default([], true) %}
+    {% set fallback_img = fallback_prods[loop.index0].thumbnail_url if (fallback_prods and loop.index0 < (fallback_prods | length) and fallback_prods[loop.index0].thumbnail_url) else "" %}
+    <article class="ge-reel-card">
+      <button type="button"
+              class="ge-reel-trigger"
+              data-ge-reel-open
+              aria-label="Xem {{ r.title }}">
+        {% if r.poster and r.poster.url is defined %}
+          {{ od_image(r.poster, alt=r.title, class="ge-reel-img", loading="eager") }}
+        {% elif r.poster is string and r.poster %}
+          <img class="ge-reel-img" src="{{ r.poster }}" alt="{{ r.title }}" loading="eager">
+        {% elif fallback_img %}
+          <img class="ge-reel-img" src="{{ fallback_img }}" alt="{{ r.title }}" loading="eager">
+        {% else %}
+          <div class="ge-reel-placeholder" aria-hidden="true"></div>
+        {% endif %}
+        <span class="ge-reel-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="8,5 19,12 8,19"/></svg>
+        </span>
+      </button>
+      <div class="ge-reel-pill">
+        <span class="ge-reel-title">{{ r.title }}</span>
+        <a href="{{ r.url | default('/shop', true) }}" class="ge-reel-go" aria-label="Mở {{ r.title }}">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+      <dialog class="ge-reel-dialog" data-ge-reel-dialog aria-label="{{ r.title }}">
+        <div class="ge-reel-dialog-box">
+          <button type="button" class="ge-reel-close" data-ge-reel-close aria-label="Đóng">✕</button>
+          <h3 class="ge-reel-dialog-title">{{ r.title }}</h3>
+          <p class="ge-reel-dialog-summary">{{ r.summary }}</p>
+          <a href="{{ r.url | default('/shop', true) }}" class="ge-reel-dialog-cta">Xem sản phẩm gợi ý →</a>
+        </div>
+      </dialog>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="ge-panel-dots ge-dots-dark" aria-hidden="true">
+    <span class="is-active"></span>
+    <span></span>
+  </div>
+</section>

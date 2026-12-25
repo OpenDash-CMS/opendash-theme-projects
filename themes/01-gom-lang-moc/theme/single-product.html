@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">{{ od_head() }}</head>
+<body>{{ od_part("header") }}
+<main class="inside product-page">
+<nav class="wrap product-path" aria-label="Đường dẫn"><a href="/">Trang chủ</a> / <a href="/shop">Cửa hàng</a> / <span>{{ entry.title }}</span></nav>
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id": "product"} -->
+<!-- od:core/row {"id": "product-row"} -->
+<!-- od:core/column {"id": "photos"} -->
+<!-- od:core/product-gallery {"id": "gallery", "props": {"aspect_ratio": "4_5"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id": "purchase"} -->
+<!-- od:core/entry-title {"id": "title"} /-->
+<!-- od:core/product-buy-box {"id": "buy", "props": {"button_label": "Thêm vào giỏ", "buy_now_label": "Mua ngay"}} /-->
+<!-- od:core/accordion {"id": "care", "meta": {"class_name": "product-care"}, "props": {"style": "minimal", "allow_multiple": true, "open_first": true}} -->
+<!-- od:core/accordion-item {"id": "product-spec", "props": {"title": "Mô tả sản phẩm"}} -->
+<!-- od:core/entry-content {"id": "description", "props": {"prose_style": "none"}} /-->
+<!-- /od:core/accordion-item -->
+<!-- od:core/accordion-item {"id": "clean", "props": {"title": "Hướng dẫn bảo quản"}} -->
+<!-- od:core/text {"id": "washing", "props": {"content": "<p>Đợi gốm nguội trước khi rửa. Dùng miếng bọt biển mềm, tránh chà xát bằng vật liệu cứng.</p>"}} /-->
+<!-- od:core/text {"id": "storage", "props": {"content": "<p>Để khô trước khi cất. Lót khăn mỏng giữa các đĩa khi xếp chồng và tránh để vật nặng lên quai hoặc nắp ấm.</p>"}} /-->
+<!-- od:core/button {"id": "guide", "meta": {"class_name": "care-link"}, "props": {"cta": {"label": "Đọc thêm về chăm sóc gốm →", "url": "/cham-gom"}}} /-->
+<!-- /od:core/accordion-item -->
+<!-- od:core/accordion-item {"id": "shipping", "props": {"title": "Giao hàng và đổi trả"}} -->
+<!-- od:core/text {"id": "help", "props": {"content": "<p>Bạn có thể xem phương thức và phí vận chuyển tại bước thanh toán trước khi đặt hàng. Nếu cần nhận vào một ngày cụ thể, hãy gửi tên mẫu, số lượng và nơi nhận để xưởng kiểm tra. Với yêu cầu đổi trả, vui lòng giữ bao bì, ghi lại mã đơn và mô tả tình trạng món gốm trong lời nhắn.</p>"}} /-->
+<!-- od:core/text {"id": "links", "props": {"content": "<p><a href=\"/lien-he\">Liên hệ xưởng</a>　·　<a href=\"/orders/lookup\">Tra cứu đơn hàng</a></p>"}} /-->
+<!-- /od:core/accordion-item -->
+<!-- /od:core/accordion -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/tabs {"id": "product-story", "meta": {"class_name": "product-story"}, "props": {"aria_label": "Chuyện xưởng gốm", "style": "underline"}} -->
+<!-- od:core/tab-panel {"id": "tab1", "props": {"title": "Dấu tay người thợ"}} -->
+<!-- od:core/banner {"id": "story-1", "meta": {"class_name": "scene glm-story-1"}, "props": {}} -->
+<!-- od:core/heading {"id": "scene-heading1", "props": {"level": "h2", "text": "Từ bàn xoay đến căn bếp Việt"}} /-->
+<!-- od:core/text {"id": "scene-copy1", "props": {"content": "<p>Một tay đỡ lòng, một tay chuốt thành. Từ những chuyển động nhỏ ấy, dáng gốm dần hiện ra.</p>"}} /-->
+<!-- od:core/button {"id": "scene-link1", "meta": {"class_name": "pill"}, "props": {"cta": {"label": "Gặp người làm gốm", "url": "/gioi-thieu#con-nguoi"}}} /-->
+<!-- /od:core/banner -->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id": "tab2", "props": {"title": "Đất và lửa"}} -->
+<!-- od:core/banner {"id": "story-2", "meta": {"class_name": "scene glm-story-2"}, "props": {}} -->
+<!-- od:core/heading {"id": "scene-heading2", "props": {"level": "h2", "text": "Hành trình qua lửa lò"}} /-->
+<!-- od:core/text {"id": "scene-copy2", "props": {"content": "<p>Sau khi đất se mặt, người thợ sửa chân, phủ men rồi xếp từng món vào lò.</p>"}} /-->
+<!-- od:core/button {"id": "scene-link2", "meta": {"class_name": "pill"}, "props": {"cta": {"label": "Xem quy trình", "url": "/gioi-thieu#quy-trinh"}}} /-->
+<!-- /od:core/banner -->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id": "tab3", "props": {"title": "Gốm trong nhà"}} -->
+<!-- od:core/banner {"id": "story-3", "meta": {"class_name": "scene glm-story-3"}, "props": {}} -->
+<!-- od:core/heading {"id": "scene-heading3", "props": {"level": "h2", "text": "Một góc dành cho trà"}} /-->
+<!-- od:core/text {"id": "scene-copy3", "props": {"content": "<p>Chọn một chiếc ấm vừa tay, vài chiếc chén và khoảng bàn đón nắng bên cửa sổ.</p>"}} /-->
+<!-- od:core/button {"id": "scene-link3", "meta": {"class_name": "pill"}, "props": {"cta": {"label": "Xem cách bày bàn trà", "url": "/bay-ban-tra"}}} /-->
+<!-- /od:core/banner -->
+<!-- /od:core/tab-panel -->
+<!-- /od:core/tabs -->
+<!-- od:core/related-products {"id": "similar", "props": {"aspect_ratio": "4_5", "card_surface": "flat", "gap": 20, "limit": 8}} /-->
+<!-- od:core/row {"id": "product-help", "meta": {"class_name": "product-help"}, "props": {"columns": 2}} -->
+<!-- od:core/column {"id": "support", "meta": {"class_name": "support-panel"}} -->
+<!-- od:core/banner {"id": "consult", "meta": {"class_name": "consult glm-consult"}, "props": {}} -->
+<!-- od:core/text {"id": "support-label", "meta": {"class_name": "support-label"}, "props": {"content": "<p>GỐM LÀNG MỘC</p>"}} /-->
+<!-- od:core/heading {"id": "support-title", "props": {"level": "h2", "text": "Bạn cần thêm thông tin?"}} /-->
+<!-- od:core/entry-title {"id": "support-product", "props": {"tag": "h3"}, "meta": {"class_name": "support-name"}} /-->
+<!-- od:core/text {"id": "support-guidance", "props": {"content": "<p>Gửi tên hoặc mã sản phẩm cùng câu hỏi để xưởng tư vấn đúng mẫu.</p>"}} /-->
+<!-- od:core/button {"id": "consult-link", "meta": {"class_name": "pill"}, "props": {"cta": {"label": "Liên hệ với chúng tôi", "url": "/lien-he"}}} /-->
+<!-- /od:core/banner -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id": "faq", "meta": {"class_name": "qa-panel"}} -->
+<!-- od:core/heading {"id": "faq-label", "props": {"level": "h2", "text": "Câu hỏi thường gặp"}} /-->
+<!-- od:core/accordion {"id": "questions", "props": {"source": "term_repeater", "taxonomy_key": "product_cat", "field_key": "faq", "title_key": "question", "body_key": "answer", "link_key": "cta", "style": "minimal", "allow_multiple": true, "open_first": true}} -->
+<!-- /od:core/accordion -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/stack {"id": "read-next", "meta": {"class_name": "related product-reading"}, "props": {"gap": 0}} -->
+<!-- od:core/stack {"id": "news-title", "meta": {"class_name": "news-title"}, "props": {"direction": "row", "justify": "between"}} -->
+<!-- od:core/heading {"id": "see-more", "props": {"level": "h2", "text": "Góc sử dụng gốm"}} /-->
+<!-- od:core/button {"id": "all-posts", "meta": {"class_name": "more-link"}, "props": {"cta": {"label": "Xem tất cả tin tức →", "url": "/tin-tuc"}}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/template-part {"id": "advice", "props": {"part_key": "advice"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:layout -->
+</main>{{ od_part("footer") }}{{ od_footer() }}</body></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ge-body bg-od-surface-alt text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ge-main-taxonomy">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ge-tax-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":12}},"meta":{"class_name":"ge-crumbs-bar","name":"Đường dẫn chuyên mục"}} -->
+<!-- od:core/row {"id":"ge-tax-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ge-tax-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ge-tax-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ge-tax-loop-sec","props":{"tag":"section","content_width":"wide","padding":{"top":20,"bottom":56}},"meta":{"class_name":"ge-blog-archive-layout","name":"Danh sách bài viết chuyên mục"}} -->
+<!-- od:core/row {"id":"ge-tax-loop-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":20}}} -->
+<!-- od:core/column {"id":"ge-tax-main-col","props":{"span":{"desktop":9,"mobile":12}}} -->
+<!-- od:core/stack {"id":"ge-tax-loop-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/archive-title {"id":"ge-tax-title","props":{"size":"3xl","font_family":"heading"}} /-->
+<!-- od:core/archive-description {"id":"ge-tax-desc","props":{"hide_if_empty":true}} /-->
+<!-- od:core/archive-loop {"id":"ge-tax-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"empty_message":"Chưa có bài viết trong chuyên mục này."}} -->
+<!-- od:core/loop-item {"id":"ge-tax-item","props":{"surface":"none","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"ge-tax-img","props":{"aspect_ratio":"1_1","radius":"lg","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-meta {"id":"ge-tax-meta","props":{"items":["published_date"],"show_icons":false}} /-->
+<!-- od:core/entry-title {"id":"ge-tax-item-title","props":{"tag":"h2","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"ge-tax-item-excerpt","props":{"max_chars":110,"max_lines":"2","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"ge-tax-pag","props":{"pagination_mode":"numbers","prev_label":"‹","next_label":"›","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ge-tax-side-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"ge-blog-sidebar"}} -->
+<!-- od:core/stack {"id":"ge-tax-side-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/stack {"id":"ge-tax-cat-box","props":{"direction":"column","gap":10},"meta":{"class_name":"ge-sidebar-box"}} -->
+<!-- od:core/heading {"id":"ge-tax-cat-h","props":{"level":"h2","text":"DANH MỤC","size":"sm","weight":"bold"}} /-->
+<!-- od:core/term-list {"id":"ge-tax-cat-list","props":{"taxonomy_key":"category","hide_empty":true,"limit":10,"show_count":true}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"ge-tax-feat-box","props":{"direction":"column","gap":12},"meta":{"class_name":"ge-sidebar-box"}} -->
+<!-- od:core/heading {"id":"ge-tax-feat-h","props":{"level":"h2","text":"TIN TỨC NỔI BẬT","size":"sm","weight":"bold"}} /-->
+<!-- od:core/list {"id":"ge-tax-feat-list","props":{"type_key":"post","query_mode":"dynamic","sort":"published_at_desc","limit":3,"pagination_mode":"none","layout":"list","columns":{"desktop":1,"tablet":1,"mobile":1},"gap":{"desktop":12,"tablet":12,"mobile":12},"empty_state":{"empty_message":"Chưa có bài viết."}}} -->
+<!-- od:core/loop-item {"id":"ge-tax-feat-item","props":{"layout":"horizontal","surface":"none","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"ge-tax-feat-img","props":{"aspect_ratio":"4_3","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ge-tax-feat-t","props":{"tag":"h3","size":"sm","link_to_entry":true,"max_lines":"3"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"ge-tax-tag-box","props":{"direction":"column","gap":10},"meta":{"class_name":"ge-sidebar-box ge-sidebar-tags"}} -->
+<!-- od:core/heading {"id":"ge-tax-tag-h","props":{"level":"h2","text":"Tags","size":"md","font_family":"heading"}} /-->
+<!-- od:core/term-list {"id":"ge-tax-tag-list","props":{"taxonomy_key":"tag","hide_empty":false,"limit":30,"show_count":false}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

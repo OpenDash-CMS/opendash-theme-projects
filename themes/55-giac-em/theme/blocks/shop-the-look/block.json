@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "giac-em/shop-the-look",
+  "title": "Bộ quà tặng Lookbook Shop-the-Look",
+  "category": "marketing",
+  "icon": "layers",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "lookbook_image",
+      "type": "media",
+      "media_kind": "image",
+      "label": "Ảnh bộ quà tặng bên trái (1:1)"
+    },
+    {
+      "key": "lookbook_alt",
+      "type": "text",
+      "label": "Mô tả ảnh bộ quà tặng",
+      "default": "Bộ quà tặng chăn ga gối cao cấp Giấc Êm"
+    },
+    {
+      "key": "cta_label",
+      "type": "text",
+      "label": "Nhãn nút thêm trọn bộ",
+      "default": "Thêm tất cả vào giỏ hàng"
+    },
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Danh sách 3 sản phẩm trong bộ",
+      "min_items": 1,
+      "max_items": 4,
+      "item_label_field": "product_slug",
+      "default": [
+        { "product_slug": "vo-goi-cotton-det-dan-basketweave", "hotspot_x": 30, "hotspot_y": 66 },
+        { "product_slug": "drap-phu-giuong-cotton-alaia", "hotspot_x": 64, "hotspot_y": 54 },
+        { "product_slug": "vo-chan-lanh-chau-au-poiret", "hotspot_x": 70, "hotspot_y": 80 }
+      ],
+      "fields": [
+        {
+          "key": "product_slug",
+          "type": "text",
+          "label": "Slug sản phẩm trong CMS",
+          "default": "vo-goi-cotton-det-dan-basketweave"
+        },
+        {
+          "key": "hotspot_x",
+          "type": "number",
+          "label": "Tọa độ X (%)",
+          "default": 50
+        },
+        {
+          "key": "hotspot_y",
+          "type": "number",
+          "label": "Tọa độ Y (%)",
+          "default": 50
+        }
+      ]
+    }
+  ]
+}

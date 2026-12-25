@@ -1,0 +1,4 @@
+<div class="post-end">
+<div class="topic-tags"><strong>Thẻ</strong>{% for term in entry.terms.tag %}<a href="{{ term.url }}">#{{ term.name }}</a>{% endfor %}</div>
+<div class="share-post"><strong>Chia sẻ</strong><button type="button" hidden data-share>Chia sẻ…</button><a href="https://www.facebook.com/sharer/sharer.php?u={{ entry.url }}" target="_blank" rel="noopener noreferrer" data-facebook>Facebook</a><button type="button" data-copy>Sao chép liên kết</button><span role="status"></span></div>
+</div>

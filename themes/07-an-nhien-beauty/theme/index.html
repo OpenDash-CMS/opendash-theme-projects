@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="an-body an-index">
+  {{ od_part("header") }}
+  <main id="main-content" class="an-main an-index-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:an-nhien-beauty/hero-editorial {"id":"an-fallback-hero"} /-->
+    <!-- od:core/section {"id":"an-index-list-sec","meta":{"class_name":"an-blog-band"},"props":{"tag":"section","content_width":"boxed","spacing_y":"lg"}} -->
+    <!-- od:core/heading {"id":"an-index-sec-heading","meta":{"class_name":"an-section-title an-center"},"props":{"level":"h2","text":"Cẩm nang làm đẹp"}} /-->
+    <!-- od:core/archive-loop {"id":"an-index-loop","meta":{"class_name":"an-archive-loop an-arch-grid"},"props":{"columns":4,"gap":22,"empty_message":"Chưa có bài viết nào được xuất bản."}} -->
+    <!-- od:core/loop-item {"id":"an-index-card","meta":{"class_name":"an-arch-post-card"},"props":{"surface":"none","radius":"md","card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"an-index-img","meta":{"class_name":"an-ogival-thumb"},"props":{"aspect_ratio":"3_4","radius":"none","link_to_entry":false}} /-->
+    <!-- od:core/entry-meta {"id":"an-index-meta","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- od:core/entry-title {"id":"an-index-title","props":{"tag":"h3","link_to_entry":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"an-index-excerpt","props":{"max_lines":"2"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

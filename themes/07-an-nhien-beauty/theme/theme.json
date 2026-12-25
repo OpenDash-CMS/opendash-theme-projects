@@ -1,0 +1,184 @@
+{
+  "manifest_version": 1,
+  "theme_id": "an-nhien-beauty",
+  "name": "An Nhiên Beauty",
+  "version": "0.1.0",
+  "default_locale": "vi",
+  "description": "Mỹ phẩm thiên nhiên chiết xuất xương rồng sa mạc và hoạt chất thuần chay dịu nhẹ cho làn da Việt.",
+  "author": "An Nhiên Beauty",
+  "tailwind": "core",
+  "options": [],
+  "design_tokens": {
+    "colors": {
+      "primary": "#ea6b1a",
+      "primary-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#fde9d8",
+      "text": "#1f1f1f",
+      "muted": "#666666",
+      "border": "#ece4da",
+      "contrast": "#de7423",
+      "contrast-text": "#ffffff",
+      "accent": "#f6903b",
+      "peach": "#fbd292",
+      "cream": "#fff5e4"
+    },
+    "fonts": {
+      "heading": "\"Libre Bodoni\", Georgia, serif",
+      "body": "\"Mulish\", system-ui, sans-serif"
+    },
+    "radii": {
+      "card": "12px",
+      "button": "999px",
+      "input": "8px",
+      "badge": "999px"
+    },
+    "shadows": {
+      "card": "0 8px 24px rgba(31, 31, 31, 0.06)",
+      "sm": "0 2px 10px rgba(31, 31, 31, 0.05)"
+    },
+    "spacing": {
+      "container-boxed": "1280px",
+      "container-wide": "1280px",
+      "container-gutter": "24px"
+    }
+  },
+  "menus": [
+    {
+      "key": "main",
+      "label": "Điều hướng chính"
+    },
+    {
+      "key": "footer_support",
+      "label": "Hỗ trợ khách hàng"
+    },
+    {
+      "key": "footer_policy",
+      "label": "Chính sách"
+    }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng (Trang chủ & Trang nội dung)",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    }
+  ],
+  "templates": [
+    {
+      "file": "index.html",
+      "kind": "index"
+    },
+    {
+      "file": "page.html",
+      "kind": "page"
+    },
+    {
+      "file": "single.html",
+      "kind": "single"
+    },
+    {
+      "file": "single-product.html",
+      "kind": "single",
+      "content_type": "product"
+    },
+    {
+      "file": "archive.html",
+      "kind": "archive"
+    },
+    {
+      "file": "search.html",
+      "kind": "search"
+    },
+    {
+      "file": "404.html",
+      "kind": "not_found"
+    }
+  ],
+  "styles": [
+    {
+      "handle": "an-nhien-beauty-main",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "an-nhien-beauty-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/libre-bodoni-latin-normal-400.woff2",
+    "assets/fonts/libre-bodoni-latin-normal-500.woff2",
+    "assets/fonts/libre-bodoni-latin-normal-600.woff2",
+    "assets/fonts/libre-bodoni-latin-normal-700.woff2",
+    "assets/fonts/libre-bodoni-vietnamese-normal-400.woff2",
+    "assets/fonts/libre-bodoni-vietnamese-normal-500.woff2",
+    "assets/fonts/libre-bodoni-vietnamese-normal-600.woff2",
+    "assets/fonts/libre-bodoni-vietnamese-normal-700.woff2",
+    "assets/fonts/mulish-latin-normal-400.woff2",
+    "assets/fonts/mulish-latin-normal-500.woff2",
+    "assets/fonts/mulish-latin-normal-600.woff2",
+    "assets/fonts/mulish-latin-normal-700.woff2",
+    "assets/fonts/mulish-vietnamese-normal-400.woff2",
+    "assets/fonts/mulish-vietnamese-normal-500.woff2",
+    "assets/fonts/mulish-vietnamese-normal-600.woff2",
+    "assets/fonts/mulish-vietnamese-normal-700.woff2",
+    "assets/images/brand-mark-orange.svg",
+    "assets/images/brand-mark-white.svg",
+    "assets/images/coupon-bg.jpg",
+    "assets/images/icon-mail-white.svg",
+    "assets/images/icon-phone-white.svg",
+    "assets/images/icon-pin-white.svg",
+    "assets/images/ogee-border.svg",
+    "assets/images/ogee-mask.svg",
+    "assets/images/pay-cod.svg",
+    "assets/images/pay-mastercard.svg",
+    "assets/images/pay-momo.svg",
+    "assets/images/pay-visa.svg",
+    "assets/images/pay-zalopay.svg",
+    "assets/images/policy-1.png",
+    "assets/images/policy-2.png",
+    "assets/images/policy-3.png",
+    "assets/images/policy-4.png",
+    "assets/images/shop-promo-banner.jpg",
+    "assets/images/soc-facebook.svg",
+    "assets/images/soc-instagram.svg",
+    "assets/images/soc-tiktok.svg",
+    "assets/images/soc-youtube.svg",
+    "assets/images/wave-peach.svg",
+    "assets/site.mjs",
+    "assets/style.css"
+  ]
+}

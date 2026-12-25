@@ -189,7 +189,7 @@ def validate_manifest_doc(doc: Any, path: Path) -> None:
     if not isinstance(files, list):
         raise ValidationError(f"{path}: files must be a list")
     seen_keys: set[tuple[str, str]] = set()
-    seen_paths: set[tuple[str, str]] = set()
+    seen_paths: dict[tuple[str, str], tuple[str, str]] = {}
     for i, entry in enumerate(files):
         if not isinstance(entry, dict) or set(entry) != ALLOWED_MEDIA_ENTRY_KEYS:
             raise ValidationError(f"{path}: invalid media-manifest entry at index {i}")
@@ -206,11 +206,17 @@ def validate_manifest_doc(doc: Any, path: Path) -> None:
         if type(entry["size"]) is not int or entry["size"] <= 0:
             raise ValidationError(f"{path}: invalid size at index {i}")
         k_id = (scope, key)
+        if k_id in seen_keys:
+            raise ValidationError(f"{path}: duplicate key at index {i}")
         p_id = (scope, unicodedata.normalize("NFC", rel).casefold())
-        if k_id in seen_keys or p_id in seen_paths:
-            raise ValidationError(f"{path}: duplicate key or path at index {i}")
+        prev = seen_paths.get(p_id)
+        if prev is not None:
+            prev_rel, prev_sha = prev
+            if scope != "demo" or prev_rel != rel or prev_sha != entry["sha256"]:
+                raise ValidationError(f"{path}: duplicate or colliding path at index {i}")
+        else:
+            seen_paths[p_id] = (rel, entry["sha256"])
         seen_keys.add(k_id)
-        seen_paths.add(p_id)
 
 
 def validate_repo(repo_root: Path = ROOT) -> dict[str, Any]:

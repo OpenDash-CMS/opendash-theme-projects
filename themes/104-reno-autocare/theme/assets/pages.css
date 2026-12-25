@@ -1,0 +1,495 @@
+.rx-main{background:white;color:#191b21;font-size:16px;line-height:1.65;min-height:48vh}
+.rx-main :is(p,h1,h2,h3,figure){margin:0}
+.rx-main a{color:inherit;text-decoration:none}
+.rx-main a:hover,.rx-main [aria-current=page]{color:#a05b00}
+.rx-main .rx>.od-section-inner{width:calc(100% - 40px);max-width:1320px;margin:auto;padding:26px 0;display:block}
+.rx-main .rx-wrap>.od-section-inner{max-width:none;width:100%;padding:0}
+.rx-main .rx-crumb{background:#f6f6f6}
+.rx-main .rx-crumb>.od-section-inner{padding-block:12px;font-size:14px}
+.rx-main h1,.rx-main .rx-heading h2,.rx-main .rx-editorial>.od-column:last-child h2,.rx-main .rx-related h2{font:700 clamp(25px,2vw,34px)/1.3 var(--display)}
+.rx-main h2{font:600 21px/1.4 "Be Vietnam Pro",sans-serif}
+.rx-main .rx-title>.od-section-inner{padding:34px 0 4px}
+.rx-main .rx .od-column{gap:16px;grid-column:auto;min-width:0}
+.rx-main :is(.rx-pair,.rx-editorial,.rx-layout,.rx-grid){display:grid;gap:32px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rx-main .rx-layout{grid-template-columns:255px minmax(0,1fr)}
+.rx-main .rx-editorial{grid-template-columns:minmax(0,1fr) 290px}
+.rx-main .rx-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px;align-items:stretch}
+.rx-main .rx-grid .rx-cell{gap:10px}
+.rx-main .rx-grid .rx-desc{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:space-between}
+.rx-main .rx-desc h3,.rx-main .rx-item h2{font:600 16px/1.5 "Be Vietnam Pro",sans-serif}
+.rx-main .rx-desc p{color:#c32f36;font-weight:600}
+.rx-main .rx-pic img,.rx-main .rx-post img,.rx-main .rx-item img{display:block;width:100%;height:auto;border-radius:10px}
+.rx-main .rx-banner>.od-section-inner{max-width:none;width:100%;padding:0}
+.rx-main .rx-banner img{border-radius:0}
+.rx-main .ra-offers .ra-four{margin-top:25px}
+.rx-main .ra-offers .od-column{min-width:0}
+.rx-main :is(.rx-btn,.rx-pick) a,.rx-main form button[type=submit]{display:inline-flex;justify-content:center;padding:11px 23px;border-radius:30px;font-weight:600;background:var(--gold);color:#15171a;font-size:14px}
+.rx-main .rx-pick a{width:100%;padding:8px}
+.rx-main :is(.rx-more,.rx-post .rx-copy a){color:#995500;font-weight:600}
+.rx-main :is(.rx-links,.rx-side) a,.rx-main .rx-cats a{display:block;padding:10px 0;border-bottom:1px solid #eee;font-size:15px}
+.rx-main .rx-cats a{display:flex;justify-content:space-between;gap:8px}
+.rx-main .rx-cats a span:last-child{white-space:nowrap}
+.rx-main .rx-reach{background:#faf8f3;margin-top:36px}
+.rx-main .rx-reach p{display:flex;gap:12px 32px;justify-content:center;flex-wrap:wrap}
+.rx-main .rx-reach a{border:0;font-weight:600}
+.rx-main .rx-form,.rx-main .rx-layout>.od-column:first-child form{padding:22px;background:#f7f7f7;border-radius:14px}
+.rx-main :is(.rx-form,.rx-layout) :is(select,input:not([type=checkbox],[type=hidden]),textarea){padding:10px 12px;background:white;color:#17181c;border:1px solid #dedede;border-radius:9px;min-width:0;width:100%}
+.rx-main .rx-layout form{font-size:14px}
+.rx-main .rx-layout form button[type=submit]{margin:0}
+.rx-main .rx-layout>.od-column:first-child form>*+*{margin-top:14px}
+.rx-main .rx-layout>.od-column:last-child>form,.rx-main .rx-filter{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.rx-main .rx-layout>.od-column:last-child>form select,.rx-main .rx-filter select{width:auto;max-width:65%}
+.rx-main .rx-filter{padding:0;border:none;font-size:14px}
+.rx-main .rx-filter span{margin-right:auto}
+.rx-main .rx-form button{margin-top:16px}
+.rx-main .rx-book>.od-section-inner{max-width:920px}
+.rx-main .rx-book p{margin:12px 0 22px}
+.rx-main .rx-options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.rx-options label:first-child{grid-column:1/-1}
+.rx-options label{font-size:14px;font-weight:500}
+.rx-options :is(input,select){display:block;margin-top:6px}
+.rx-main .rx-costrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #e9e9e9}
+.rx-main .rx-costrow a{display:block;color:inherit;padding:22px 14px;font-size:15px;text-align:center}
+.rx-main .rx-costrow p:first-child{background:#15171c;color:white;text-align:left}
+.rx-main .rx-costrow p:nth-child(3){background:#fff7e7}
+.rx-main .rx-costrow a:hover{background:var(--gold);color:black}
+.rx-main .rx-cost>.od-section-inner>div:first-child{margin-bottom:24px}
+.rx-main .rx-detail .rx-links a{padding:16px;border-radius:12px;background:#fff7e7;margin-bottom:9px;font-weight:600}
+.rx-main .rx-process,.rx-main .ra-process{margin-top:32px}
+.rx-main .ra-process>.od-section-inner,.rx-main .ra-results>.od-section-inner{padding-block:48px}
+.rx-main .ra-results .ra-cell{gap:0}
+.rx-main .rx-shop .od-cols-grid,.rx-main .rx-related .od-cols-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px;overflow:visible}
+.rx-main .ra-list .od-product-card{border-radius:10px}
+.rx-main .ra-list h3{font-size:15px}
+.rx-main .ra-list .p-4{padding:12px}
+.rx-main .rx-related h2{margin-bottom:24px}
+.rx-main .od-pagination,.rx-main .od-pagination :is(ul,ol){display:flex;align-items:center;justify-content:center;gap:8px}
+.rx-main .od-pagination{margin-top:34px;padding-top:24px}
+.rx-main .od-pagination :is(a,[aria-current]){padding:9px 14px;border:1px solid #ddd;border-radius:30px}
+.rx-main .od-pagination [aria-current]{background:var(--gold);color:black}
+.rx-main .rx-item{display:flex;flex-direction:column;gap:9px}
+.rx-main .rx-item p,.rx-main .rx-item .od-entry-excerpt{color:#606269;font-size:14px;line-height:1.55}
+.rx-main .rx-post .rx-copy,.rx-main .rx-tabs .rx-copy{max-width:860px;line-height:1.9}
+.rx-main .rx-copy>p,.rx-main .rx-copy>h2,.rx-main .rx-copy>h3{margin:16px 0}
+.rx-main .rx-editorial .rx-side a{padding:14px 0}
+.rx-main .rx-buy .rx-pair{gap:54px}
+.rx-main .rx-buy button,.rx-main .rx-tabs button{border-radius:30px}
+.rx-main .rx-buy .rx-pair>.od-column:last-child{padding-top:22px}
+.rx-main [hidden]{display:none!important}
+@media(max-width:1100px){
+.rx-main .rx-layout{grid-template-columns:210px minmax(0,1fr)}
+.rx-main .rx-grid,.rx-main .rx-shop .od-cols-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rx-main .rx-editorial{grid-template-columns:minmax(0,1fr) 220px}
+}
+@media(max-width:800px){
+.rx-main{font-size:15px}
+.rx-main :is(.rx-layout,.rx-editorial,.rx-pair,.rx-options){grid-template-columns:minmax(0,1fr);gap:20px}
+.rx-main .rx-grid,.rx-main .rx-shop .od-cols-grid,.rx-main .rx-related .od-cols-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+.rx-main .rx-desc h3,.rx-main .ra-list h3{font-size:13px}
+.rx-main .rx-desc p,.rx-main .ra-list .tabular-nums{font-size:13px}
+.rx-main .rx-costrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rx-main .rx-costrow p:first-child{grid-column:1/-1;text-align:center}
+.rx-main .rx-costrow a{font-size:13px;padding:12px 3px}
+.rx-main .rx-costrow{margin:12px 0}
+.rx-main .rx>.od-section-inner{padding-block:19px}
+.rx-main .rx-crumb>.od-section-inner{padding-block:10px}
+.rx-main .rx-form{padding:16px}
+.rx-main .rx-reach p{justify-content:flex-start;gap:4px 20px}
+.rx-main .rx-layout>.od-column:first-child .rx-links p{display:flex;gap:8px;flex-wrap:wrap}
+.rx-main .rx-layout>.od-column:first-child .rx-links a{font-size:12px;background:#f4f4f4;border-radius:18px;padding:7px 12px}
+.rx-main .rx-layout>.od-column:first-child form{padding:14px}
+.rx-main .ra-offers .ra-four>.od-column{flex-basis:80%}
+.rx-main .rx-buy .rx-pair{gap:12px}
+.rx-main .rx-book input{max-width:100%}
+}
+.rx-main .rx-cats .od-cols-grid{display:flex;flex-direction:column;gap:0}
+.rx-main .rx-cats a.od-cat-card{flex-direction:row;align-items:center;border:0;border-bottom:1px solid #eee;border-radius:0}
+.rx-main .rx-cats a span:last-child{margin:0;font-size:13px}
+.rx-main .rx-cats a .font-semibold{font-size:15px;font-weight:500}
+.rx-main .od-buy-box [data-od-add-to-cart],.rx-main .od-buy-box [data-od-buy-now]{min-height:48px;flex:1 0 145px;font-weight:600;background:#17191e;color:white;border:1px solid #17191e}
+.rx-main .od-buy-box [data-od-buy-now]{background:var(--gold);border-color:var(--gold);color:#17191e}
+.rx-main .od-buy-box [data-od-qty-step]{width:40px;height:40px;padding:0}
+.rx-main .od-buy-box [data-od-qty-step]+input{height:40px}
+.rx-main .rx-tabs .od-tablist{overflow-x:auto;display:flex;gap:8px}
+.rx-main .rx-tabs .od-tab{padding:10px 17px;white-space:nowrap;font-size:14px}
+.rx-main .rx-tabs .od-tab[aria-selected=true]{background:#17191e;color:white}
+.rx-main .rx-tabs .od-tab:after{display:none}
+.rx-main .rx-tabs [role=tabpanel]{padding-top:18px}
+.rx-main .ra-results .ra-cell:after{pointer-events:none}
+.rx-main .rx-branches .rx-pic img{aspect-ratio:16/9;object-fit:cover}
+.rx-main .rx-book{scroll-margin-top:16px}
+.rx-main .rx-tools{display:none}
+@media(max-width:800px){
+.rx-main .rx-tools{display:block;border:1px solid #d7d7d7;border-radius:10px;padding:12px 16px;cursor:pointer}
+.rx-main .rx-tools summary{font-size:15px;font-weight:600}
+.rx-main .rx-tools[open] summary{margin-bottom:15px}
+.rx-main .rx-tools form{margin-top:14px}
+.rx-main .rx-cats .mb-6{margin-bottom:6px}
+.rx-main .rx-cats h2{font-size:17px}
+.rx-main .rx-shop .od-cols-grid{gap:14px 9px}
+.rx-main .ra-list .p-4{padding:9px}
+.rx-main .rx-tabs .od-tab{padding:8px 11px;font-size:13px}
+.rx-main .rx-crumb .od-section-inner{overflow-wrap:anywhere}
+}
+.rx-tabs .od-tab-panel ul{padding:0;margin:16px 0;list-style:none}
+.rx-tabs .od-tab-panel li{padding:12px;background:#f7f7f7;border-bottom:1px solid white}
+.rx-tabs .od-tab-panel li strong{display:inline-block;min-width:135px}
+.rx-main .od-buy-box [data-od-price]{font-size:26px;color:#cf3038}
+
+.rx-main .rx-costrow p{margin:0}
+.rx-main .rx-costrow p:first-child a{color:white;text-align:inherit}
+.rx-main .rx-costrow p:first-child a:hover{color:#111}
+.rx-main .rx-post .rx-copy{width:100%;min-width:0;overflow-wrap:anywhere}
+.rx-main .rx-post .rx-copy :is(figure,img,iframe,video){max-width:100%;margin-inline:0}
+.rx-main .rx-post a:has(> .min-w-0){min-width:0}
+.rx-main .rx-post a .min-w-0{min-width:0;flex:1}
+.rx-main .rx-post a .truncate{white-space:normal;overflow-wrap:anywhere;line-height:1.45}
+.rx-main .rx-gallery,.rx-main .rx-suggest .od-cols-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.rx-main .rx-gallery img{aspect-ratio:1.45;object-fit:cover;object-position:top}
+.rx-main .rx-costrow p:first-child a{display:flex;height:100%;align-items:center;background:#16171c}
+.rx-main .rx-costrow p:first-child a:hover{background:var(--gold)}
+@media(max-width:800px){
+.rx-main .rx-gallery,.rx-main .rx-suggest .od-cols-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rx-main .rx-costrow p:first-child a{justify-content:center}
+}
+.rx-main .rx-post [data-block-id="core/entry-nav"] img{width:48px;height:48px;object-fit:cover}
+.rx-main :is(.rx-about,.rx-contact)>.od-section-inner{display:grid;gap:18px}
+.rx-main .rx-contact .rx-form{max-width:630px}
+.rx-main .rx-explore h2{margin-bottom:22px}
+.rx-main .rx-grid .rx-cell{border:1px solid #eee;border-radius:12px;overflow:hidden;padding-bottom:12px}
+.rx-main .rx-grid :is(.rx-desc,.rx-pick){margin-inline:10px}
+.rx-main .rx-plans .od-tablist{justify-content:safe center}
+.rx-main .rx-plans [role=tabpanel]{overflow-x:auto;padding-bottom:16px}
+.rx-main .rx-line{display:grid;grid-template-columns:1.4fr repeat(4,1fr);min-width:760px;text-align:center;border-bottom:1px solid #eee}
+.rx-main .rx-line p{padding:16px 8px}
+.rx-main .rx-line p:first-child{text-align:left;font-weight:600}
+.rx-main .rx-line p:nth-child(4),.rx-main .rx-promises{background:#fffaef}
+.rx-main .rx-line:first-of-type p{font-weight:700}
+.rx-main .rx-line:first-of-type p:is(:first-child,:nth-child(4)){background:#15171c;color:white;border-radius:12px 12px 0 0}
+.rx-main .rx-line:nth-of-type(2){color:#995500;font-weight:700}
+.rx-main .rx-line a{border:1px solid #eea429;border-radius:28px;padding:9px 18px;display:inline-block}
+.rx-main .rx-line a:hover,.rx-main .rx-line p:nth-child(4) a{background:#ffad14;color:#171717}
+.rx-main .rx-promises{padding:18px;font-size:14px;border-radius:12px}
+.rx-main .rx-buy .rx-tabs .od-section-inner{width:100%;padding:0}
+.rx-main .rx-buy .rx-tabs .od-tablist{max-width:100%}
+.rx-main .rx-post .rx-suggest img{height:auto}
+@media(max-width:800px){
+.rx-main .rx-loop{gap:12px}
+.rx-main .rx-item h2{font-size:14px}
+.rx-main .rx-item p{font-size:13px}
+.rx-main .rx-line p:first-child{position:sticky;left:0;background:white}
+.rx-main .rx-line{min-width:660px;font-size:13px}
+.rx-main .rx-line p{padding:12px 6px}
+}
+.rx-main .rx-line+.rx-line,.rx-main .rx-costrow+.rx-costrow{margin-top:4px}
+.rx-main .rx-cost .rx-heading{margin-bottom:12px}
+.rx-main .rx-costrow{margin-top:10px}
+.rx-main .rx-costrow p:first-child a{border-radius:6px}
+.rx-main .rx-buy .rx-tabs{min-width:0;max-width:100%}
+
+/* Service gallery and estimate */
+.rx-main .rs-booking{width:min(720px,94vw);max-height:90dvh;margin:auto;border:0;border-radius:20px;padding:0;color:inherit}
+.rs-booking::backdrop{background:#111a}
+.rx-main .rs-booking>button{position:absolute;right:12px;top:12px;font-size:24px;width:44px;height:44px;background:#eee;border-radius:50%;z-index:2}
+.rx-main .rs-thumbs,.rx-main .rs-real,.rx-main .rs-six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rx-main .rs-thumbs{max-width:330px;margin:auto;width:80%}
+.rx-main .rs-thumbs button{display:block;padding:3px;border:2px solid transparent;border-radius:9px}
+.rx-main .rs-thumbs button[aria-pressed=true]{border-color:#ffaa16}
+.rx-main :is(.rs-real,.rs-thumbs) img{aspect-ratio:1;object-fit:cover}
+.rx-main .rx-detail .rx-pair>.od-column:first-child>.rx-pic img{aspect-ratio:1;object-fit:contain}
+.rx-main .rx-detail h1{font:700 29px/1.25 "Be Vietnam Pro",sans-serif}
+.rx-main .rs-mark{width:fit-content;color:#fff;background:#138959;font-size:13px;border-radius:99px;padding:4px 14px}
+.rx-main .rs-price{font-size:25px;color:#dc2727;font-weight:700}
+.rx-main .rs-perks{padding:20px;border:1px dashed #ffa819;border-radius:12px}
+.rx-main .rs-perks h3{color:#a35a00;font-size:16px;text-transform:uppercase;font-weight:700}
+.rx-main .rs-perks ul{list-style:disc;padding-left:22px;margin-top:12px}
+.rx-main .rs-perks li::marker{color:#ffab17}
+.rx-main :is(.rs-codes,.rx-detail .rx-links) p{display:flex;gap:10px;flex-wrap:wrap}
+.rx-main .rs-codes a{background:#fff6e5;color:#915200;padding:10px;border-radius:8px;font-size:14px}
+.rx-main .rx-detail .rx-links a{margin:0;padding:0;background:none;border:none}
+.rx-main .rx-detail .rx-links button{padding:10px 17px;border-radius:30px;background:#f4f4f4;font-weight:600}
+.rx-main .rx-detail .rx-links a[aria-pressed=true] button,.rx-main .rx-detail .rx-btn a{background:#141519;color:white}
+.rx-main :is(.rs-consult,.rx-detail .rx-btn) a{display:block;text-align:center;padding:15px;width:100%;border:1px solid #151515;border-radius:32px;font-weight:700}
+.rx-main .rs-policy p{background:#f7f7f7;padding:16px;border-bottom:1px solid white}
+.rx-main .rs-policy h3,.rx-main .rs-real{margin-block:10px}
+.rx-main :is(.rs-steps,.ra-results,.rx-explore) .rx-heading h2{text-align:center;text-transform:uppercase;margin-bottom:24px}
+.rx-main .rs-step,.rx-main .rs-note{background:#f5f5f5;text-align:center;border-radius:12px;padding:18px;font-size:14px}
+.rx-main .rs-step p:first-child{color:#f29b00;font-size:29px;font-weight:700}
+.rx-main .rs-step h3{font-size:17px;font-weight:600;margin-block:6px}
+.rx-main .rs-note{background:#fff9ed;margin-top:18px}
+.rx-main .ra-results .ra-half{display:block;max-width:620px;margin:auto}
+.rx-main .ra-results .ra-cell{width:100%}
+.rx-main .rx-recs{grid-template-columns:repeat(2,minmax(0,1fr));max-width:580px}
+.rx-main .rx-grid .rx-cell{position:relative;box-shadow:0 3px 14px #1717170a}
+.rx-main .rx-grid .rx-cell:before{content:'Dịch vụ';position:absolute;top:8px;left:8px;border-radius:12px;padding:3px 10px;background:#ffab15;color:#141414;font-size:12px;z-index:1}
+.rx-main .rx-grid .rx-desc h3:before{content:'Reno Autocare';display:block;font-size:12px;color:#666;margin-bottom:6px}
+.rx-main .rx-grid .rx-desc p{color:#d62727;padding-right:35px;min-height:38px;display:flex;align-items:center}
+.rx-main .rx-grid .rx-pick{position:absolute;bottom:10px;right:0}
+.rx-main .rx-grid .rx-pick a{font-size:0;display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%}
+.rx-main .rx-grid .rx-pick a:before{content:'';width:20px;height:20px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%23111' stroke-width='1.6'%3E%3Crect x='2' y='4' width='16' height='14' rx='3'/%3E%3Cpath d='M2 8h16M6 1v5m8-5v5m-7 7 2 2 4-4'/%3E%3C/svg%3E")}
+.rx-main .rx-grid .rx-pick a:hover{background:#ffce64}
+.rx-main .rx-gallery img{aspect-ratio:4/5}
+
+/* Editorial content */
+.rx-main .rx-editorial>.od-column:last-child{gap:12px}
+.rx-main .rx-editorial>.od-column:last-child h2{font:700 16px/1.45 "Be Vietnam Pro",sans-serif;text-transform:uppercase;margin:14px 0}
+.rx-main .rs-menu a{display:flex;padding:9px 0;justify-content:space-between}
+.rx-main .rs-menu a:after{content:'›'}
+.rx-main .rs-tags p,.rx-main .rs-share{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rx-main .rs-tags a{border:1px solid #999;padding:4px 9px;border-radius:5px;font-size:14px}
+.rx-main .rs-mini{display:grid;grid-template-columns:30% minmax(0,1fr);gap:12px;align-items:center}
+.rx-main .rs-mini img{width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:8px}
+.rx-main .rs-mini a{font-size:14px;font-weight:600;line-height:1.45}
+.rx-main .rs-share{padding:14px 0;font-size:13px;font-weight:600}
+.rx-main .rs-share p{text-transform:uppercase}
+.rx-main .rs-share :is(a,button){border-radius:18px;padding:7px 10px;background:#f4f6fa;color:#245299}
+.rx-main .rs-share a:nth-child(3){color:#151515}
+.rx-main .rs-share a:nth-child(4){color:#b53622}
+.rx-main .rx-post .rx-copy{max-width:none;line-height:1.65}
+.rx-main .rx-post .rx-copy :is(p,h2,h3){margin-block:14px}
+.rx-main .rx-post [data-block-id="core/entry-meta"]{display:flex;justify-content:space-between;align-items:center}
+.rx-main .rx-post select{font-size:14px;width:auto;border:1px solid #ddd;padding:9px;border-radius:8px}
+.rx-main .rs-about ul{padding-left:18px;list-style:disc;margin-top:12px}
+.rx-main .rx-about .od-section-inner>*{max-width:940px}
+.rx-main .rx-contact .rx-form{background:none;padding:0}
+.rx-main .rx-contact :is(input,textarea){background:#fafafa;border:1px solid #eee}
+/* Plan selection */
+.rx-main:has(.rx-plans) .rx-title{text-align:center;text-transform:uppercase;padding-top:20px}
+.rx-main .rs-lead{text-align:center;color:#666;margin-bottom:30px}
+.rx-main .rx-plans .od-tab{border-radius:30px;padding:13px 22px;border:1px solid #eee;font-weight:700;text-transform:uppercase}
+.rx-main .rx-plans .od-tablist{padding-bottom:16px}
+.rx-main .rs-choice{display:none}
+.rx-main .rx-plans .od-tab-panel-inner{border-radius:16px;box-shadow:0 8px 22px #1717170d;overflow:hidden;padding:0}
+.rx-main .rx-plans .rx-line{margin:0}
+.rx-main .rx-plans .rx-line p{padding:20px 12px}
+.rx-main .rx-line em{font-size:13px;font-style:normal;color:#777;display:block;font-weight:400}
+.rx-main .rx-line:nth-of-type(2) p{font-size:20px;font-weight:700}
+.rx-main .rx-line:nth-of-type(2) :is(p:first-child,p.rs-chosen){background:#141519;color:#ffb221}
+.rx-main .rx-line:first-of-type p{border-radius:0}
+.rx-main .rx-line:last-child a{white-space:nowrap}
+.rx-main .rs-extra{margin-bottom:46px}
+.rx-main .rs-extra .rs-fold{border:0;background:transparent}
+@media(max-width:800px){
+ .rx-main .rs-six{grid-template-columns:1fr}
+ .rx-main .rs-step{padding:12px}
+ .rx-main .rx-detail h1{font-size:24px}
+ .rx-main .rx-detail .rx-links button{padding:10px 13px}
+ .rx-main .rx-detail .rx-pair{gap:24px}
+ .rx-main .rx-detail .rx-tabs{max-width:100%}
+ .rx-main .rx-tabs .od-tablist{max-width:100%;scrollbar-width:none}
+ .rx-main .rx-post .rx-suggest .od-cols-grid{display:flex;overflow:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:14px}
+ .rx-main .rx-post .rx-suggest .od-cols-grid>*{flex:0 0 46%;scroll-snap-align:start}
+ .rx-main .rx-editorial>.od-column:last-child{border:1px solid #eee;border-radius:14px;padding:18px}
+ .rx-main .rx-plans .rs-choice{display:block;padding:12px 18px;border:1px solid #eee;border-radius:10px;width:100%;margin-bottom:15px;font-weight:600;background:#fff9ef}
+ .rx-main .rx-plans .rx-line{grid-template-columns:42% 58%;min-width:0}
+ .rx-main .rx-plans .rx-line p{display:none;position:static;padding:16px 10px;font-size:14px}
+ .rx-main .rx-plans .rx-line :is(p:first-child,p.rs-chosen){display:block}
+ .rx-main .rx-plans .rx-line:first-of-type p{background:#15171c;color:white}
+ .rx-main .rx-plans .rx-line:nth-of-type(2) p{font-size:17px}
+ .rx-main .rx-plans .rx-line .rs-chosen{background:#fffaf0}
+ .rx-main .rx-plans .rx-line .rs-chosen a{background:#ffaa16}
+ .rx-main .rx-plans .od-tablist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .rx-main .rx-plans .od-tab{font-size:11px;padding:12px 3px;white-space:normal}
+ .rx-main .rx-grid .rx-pick a{width:34px;height:34px}
+ .rx-main .rs-extra .od-section-inner{padding:0 0 8px}
+}
+.rx-main:has(.rx-about,.rx-contact) :is(.rx-title,.rx-about,.rx-contact)>.od-section-inner{max-width:1000px}
+.rx-main .rx-contact .rx-form{max-width:520px}
+.rx-main .rx-contact form>div{grid-template-columns:1fr}
+.rx-main .rx-contact .rx-btn a{background:none;padding:0;text-decoration:underline}
+.rx-main .rs-collections .rx-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:14px}
+.rx-main .rs-collections .rx-gallery .od-column{flex:0 0 18%;position:relative;scroll-snap-align:start}
+.rx-main .rs-collections .rx-gallery img{aspect-ratio:3/4}
+.rx-main .rs-caption{position:absolute;inset:auto 6px 8px;color:white;background:#131519c9;border-radius:6px;font-size:14px;text-align:center}
+.rx-main .rs-caption a{display:block;padding:8px 3px}
+.rx-main .rs-collections .rx-heading h2{text-align:left}
+.rs-collections em{color:#d68700;font-style:normal}
+.rx-main .rx-plans .rs-star{display:block;background:#ffad14;color:#151515;font-size:12px;width:fit-content;padding:4px 14px;border-radius:20px;margin:0 auto 6px}
+.rx-main:has(.rx-plans) .rx-title h1{text-align:center;font-size:36px}
+.rx-main .rs-steps>.od-section-inner{max-width:1040px}
+.rx-main .rx-detail .rs-label{color:#666;font-size:14px}
+.rx-main .rx-detail .rs-codes a{display:inline-block}
+.rx-main .rx-buy .rs-promises,.rx-main .rx-buy .rx-promises{background:white;padding:0}
+.rx-main .rx-buy .od-buy-box .pt-2{flex-direction:column;align-items:stretch}
+.rx-main .rx-buy .od-buy-box .pt-2>div{align-self:flex-start}
+.rx-main .rx-buy [data-od-buy-now]{background:white;color:#111;border:1px solid #111;order:1}
+.rx-main .rx-buy [data-od-add-to-cart]{background:#111;color:white;order:2}
+.rx-main .rx-buy :is([data-od-buy-now],[data-od-add-to-cart]){width:100%;min-height:48px}
+.rx-main .rx-buy .od-buy-box .pt-2{display:flex;flex-direction:row;flex-wrap:wrap}
+.rx-main .rx-related h2{text-align:center;text-transform:uppercase}
+.rx-main .rx-post .rx-copy p{line-height:1.55}
+.rx-main .rx-editorial .rx-item h2{font-size:16px}
+@media(min-width:801px){
+ .rx-main .rx-post .rx-suggest .od-cols-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+ .rx-main .rx-buy [data-block-id="core/product-gallery"]{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px}
+ .rx-main .rx-buy [data-block-id="core/product-gallery"]>.aspect-square{grid-column:2;grid-row:1}
+ .rx-main .rx-buy [data-block-id="core/product-gallery"]>.flex{grid-column:1;grid-row:1;flex-direction:column;margin:0}
+ .rx-main .rx-buy .rx-pair{grid-template-columns:1.18fr 1fr}
+ .rx-main .rx-buy .rx-pair>.od-column:first-child,.rx-main .rx-detail .rx-pair>.od-column:first-child{position:sticky;top:16px}
+ .rx-main .rx-related .od-cols-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .rx-main .rx-detail .rx-pair>.od-column:last-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rx-main .rx-detail .rx-pair>.od-column:last-child>*{grid-column:1/-1}
+ .rx-main .rx-detail .rx-pair>.od-column:last-child :is(.rs-consult,.rx-btn){grid-column:auto}
+}
+@media(max-width:800px){
+ .rx-main .rs-collections .rx-gallery .od-column{flex-basis:57%}
+ .rx-main .rs-collections .rx-heading h2{font-size:23px}
+ .rx-main .rx-plans .od-tablist{display:flex;flex-wrap:nowrap;gap:9px}
+ .rx-main .rx-plans .od-tab{white-space:nowrap;padding-inline:16px;font-size:12px}
+ .rx-main .rx-plans .rx-line p{padding:14px 8px}
+ .rx-main .rx-plans .rx-line:last-child a{padding:10px 14px}
+ .rx-main:has(.rx-plans) .rx-title h1{font-size:28px}
+ .rx-main .rx-post .rx-copy{line-height:1.55}
+ .rx-main .rx-post .rx-copy :is(p,h2){margin:9px 0}
+ .rx-main .rx-post .rx-copy h2{font-size:17px}
+ .rx-main .rx-post .rx-suggest .od-cols-grid>*{flex-basis:54%}
+ .rx-main .rx-buy .rx-pair h1{font:700 24px/1.35 "Be Vietnam Pro",sans-serif}
+ .rx-main .rx-layout>.od-column:first-child:has(.rx-cats){padding:0}
+}
+.rx-main .rs-dots{display:flex;justify-content:center;gap:4px}
+.rx-main .rs-dots button{padding:10px 2px}
+.rx-main .rs-dots button:after{content:'';display:block;width:16px;height:4px;background:#ddd;border-radius:9px}
+.rx-main .rs-dots button[aria-pressed=true]:after{background:#f3a315}
+.rx-main .rx-contact .builder-contact-field{grid-column:1/-1}
+.rx-main .rx-contact form{padding-bottom:42px}
+.rx-main:has(.rx-contact) :is(.rx-title,.rx-contact)>.od-section-inner{max-width:1160px}
+.rx-main .rx-contact .rx-form{max-width:580px}
+.rx-main .rx-contact .rx-btn a{font-size:14px}
+.rx-main .rx-contact .rx-btn{margin-bottom:8px}
+.rx-main .rx-related .od-cols-grid img,.rx-main .rx-suggest .od-cols-grid img{object-fit:contain}
+.rx-main .rx-side{min-width:0}
+@media(max-width:800px){
+ .rx-main .rs-actions a:last-child{background:#16171a;color:#fff;border-radius:40px;min-height:46px;min-width:68%;font-size:15px;flex-direction:row;gap:12px}
+ .rx-main .ra-dock{z-index:35}
+ body:has(.rx-main .ra-dock){padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .rx-main:has(input:focus,textarea:focus) .ra-dock{display:none}
+ .rx-main .rx-related .od-cols-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px}
+ .rx-main .rx-related .od-cols-grid>*{flex:0 0 48%;scroll-snap-align:start}
+ .rx-main .rx-related .od-cols-grid img{max-width:100%}
+ .rx-main .rx-editorial>.od-column:last-child{border:0;padding:0;gap:14px}
+ .rx-main .rx-editorial .rs-menu,.rx-main .rx-editorial .rs-tags{padding:10px 18px 16px;border:1px solid #eee;border-radius:14px}
+ .rx-main .rx-editorial .rs-mini{padding:0 16px}
+ .rx-main .rx-editorial .rx-heading{padding-inline:16px}
+ .rx-main .rx-about>.od-section-inner{padding-bottom:64px}
+ .rx-main .rx-contact>.od-section-inner{gap:12px;padding-bottom:56px}
+ .rx-main .rs-collections .rx-gallery .od-column{flex-basis:62%}
+ .rx-main .rx-services .rx-layout>.od-column:first-child{flex-direction:row;overflow-x:auto}
+ .rx-main .rx-services .rx-layout>.od-column:first-child .rx-heading{display:none}
+ .rx-main .rx-services .rx-layout>.od-column:first-child .rx-links p{flex-wrap:nowrap;white-space:nowrap}
+}
+
+.rx-main:has(.rx-contact) :is(.rx-title,.rx-contact)>.od-section-inner{max-width:1320px}
+.rx-main:has(.rx-contact) .rx-title>.od-section-inner{padding-top:56px}
+.rx-main .rx-contact>.od-section-inner{gap:10px;padding:14px 0 58px}
+.rx-main .rx-contact .rs-point{padding-left:22px;position:relative;line-height:1.45}
+.rx-main .rs-point:before{content:'';position:absolute;left:1px;top:5px;width:12px;height:12px;border:1.5px solid #656565;border-radius:50%}
+.rx-main .rs-address:before{border-radius:50% 50% 0;transform:rotate(45deg)}
+.rx-main .rs-hours:after{content:'';position:absolute;left:6px;top:8px;width:4px;height:5px;border-left:1px solid;border-bottom:1px solid}
+.rx-main .rs-email:before{border-radius:2px;width:15px;height:11px;background:linear-gradient(35deg,transparent 48%,#777 50%,transparent 57%) left top/50% 8px no-repeat,linear-gradient(-35deg,transparent 48%,#777 50%,transparent 57%) right top/50% 8px no-repeat}
+.rx-main .rs-point p:first-child{color:#555}
+.rx-main .rs-point p:last-child{font-weight:600;font-size:15px}
+.rx-main .rs-address a{color:#9f5700}
+.rx-main .rx-contact .rx-heading h2{font-size:21px;margin-top:10px}
+.rx-main .rx-contact .rx-form{max-width:630px}
+.rx-main .rx-contact .builder-contact-field label{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.rx-main .rx-contact .builder-contact-field :is(input,textarea){background:white;border:1px solid #e5e5e5;border-radius:9px;padding:12px 15px}
+.rx-main .rx-contact .builder-contact-field textarea{min-height:142px}
+.rx-main .rx-buy .rs-perks{margin-block:18px}
+.rx-main .rx-buy .rs-codes p{gap:8px;align-items:center}
+.rx-main .rx-buy .rs-codes :is(button,a){background:#fff6e4;color:#904b00;border-radius:8px;padding:10px;font-size:13px}
+.rx-main .rx-buy .rs-unit{margin-block:16px;font-size:14px}
+.rx-main .rx-buy .rs-unit strong{display:inline-block;border-radius:26px;background:#171717;color:white;padding:7px 14px}
+.rx-main .rs-preview h3{font:600 19px var(--display);margin-top:14px}
+.rx-main .rx-buy .rs-real{margin:0}
+.rx-main .rs-summary{max-height:272px;overflow:hidden;mask-image:linear-gradient(black 75%,transparent)}
+.rx-main .rx-buy button.rs-read{display:block;margin:-5px auto 16px;border:1px solid #ddd;color:#995200;background:white;padding:9px 38px}
+.rx-main .rx-buy .rs-policy{margin-block:14px}
+.rx-main .rx-buy .rs-policy p{margin-top:5px;border-radius:8px}
+.rx-main .rx-buy .rs-share{border-radius:10px;background:#fafafa;padding:15px}
+@media(max-width:800px){
+ .rx-main .rx-contact>.od-section-inner{padding-bottom:85px}
+ .rx-main .rx-buy .od-buy-box :is([data-od-add-to-cart],[data-od-buy-now]){flex:1 0 100%;width:100%;font-weight:700;text-transform:uppercase}
+ .rx-main .rx-buy .od-buy-box .pt-2>div:first-child{margin-right:auto}
+ .rx-main .rx-buy [data-block-id="core/product-gallery"]>.flex{justify-content:center}
+ .rx-main .rx-buy .rx-pair{gap:26px}
+ .rx-main .rx-buy .rs-real{grid-template-columns:2fr 1fr 1fr;gap:6px}
+ .rx-main .rx-buy .rs-real img{height:122px;object-fit:cover}
+}
+.rx-main .rx-buy .rs-videos{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rx-main .rs-videos>.od-column{flex:0 0 30%;scroll-snap-align:start}
+.rx-main .rs-video a{position:relative;display:block}
+.rx-main .rs-video img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.rx-main .rs-video a:after{content:'▶';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:white;border:2px solid white;background:#0006;padding-left:2px}
+.rx-main .rx-buy .rs-policy p{display:flex;align-items:center;gap:14px;min-height:62px}
+.rx-main .rx-buy .rs-policy p:before{content:'';flex-shrink:0;width:24px;height:24px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23272727' stroke-width='1.6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M12 2L3 6v6q1 7 9 10 8-3 9-10V6Z M8 12l3 3 5-6'/%3E%3C/svg%3E")}
+.rx-main .rx-buy .rs-policy p:last-child:before{background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='%23272727' stroke-width='1.6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 10v11h16V10M2 10l2-7h16l2 7H2M9 21v-7h6v7'/%3E%3C/svg%3E")}
+.rx-main .rx-buy .od-buy-box .pt-2>div:first-child:before{content:'Số lượng';padding:0 10px;font-size:14px}
+.rx-main .rx-buy .od-buy-box .pt-2>div:first-child{margin-right:auto}
+.rx-main .rx-buy .od-buy-box .pt-2>button:is([data-od-add-to-cart],[data-od-buy-now]){flex:1 0 46%;min-width:44%}
+.rx-main .rx-buy .od-buy-box .pt-2>[data-od-buy-now]{margin-left:0}
+.rx-main .rx-buy .od-buy-box .pt-2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
+.rx-main .rx-buy .od-buy-box .pt-2>div:first-child{grid-column:1/3}
+.rx-main .rx-buy .od-buy-box .pt-2>[data-od-buy-now]{grid-column:1/3}
+.rx-main .rx-buy .od-buy-box .pt-2>[data-od-add-to-cart]{grid-column:3/5}
+.rx-main .rx-buy .od-buy-box .pt-2>div:first-child{overflow:visible;border:none}
+.rx-main .rx-buy .od-buy-box .pt-2>div:first-child:before{white-space:nowrap}
+.rx-main .rx-buy .rs-unit strong{display:block;width:fit-content;margin-top:12px}
+.rx-main .rx-buy .rs-codes:before{content:'Thông tin phụ kiện';display:block;color:#555;margin:12px 0}
+.rx-main .rx-related h2{text-align:center;margin-bottom:32px}
+@media(max-width:800px){
+ .rx-main .rx-buy .od-buy-box .pt-2{grid-template-columns:minmax(0,1fr) 40px 40px}
+ .rx-main .rx-buy .od-buy-box .pt-2>div:first-child{grid-column:1;max-width:100%}
+ .rx-main .rx-buy .od-buy-box .pt-2>div:first-child:before{padding:0 6px 0 0;font-size:12px}
+ .rx-main .rx-buy .od-buy-box .pt-2>div:first-child button{padding-inline:7px}
+ .rx-main .rx-buy .od-buy-box .pt-2>button:is([data-od-add-to-cart],[data-od-buy-now]){grid-column:1/-1}
+ .rx-main .rx-buy .rs-videos>.od-column{flex-basis:72%}
+ .rx-main .rs-video img{aspect-ratio:1.42}
+ .rx-main .rx-buy .rx-pair>.od-column:last-child{gap:20px}
+ .rx-main .rx-buy .rx-pair h1{font-size:27px}
+ .rx-main .rx-buy .rs-policy p{padding:15px 12px;min-height:70px}
+ .rx-main .rx-related .od-cols-grid>*{flex-basis:51%}
+ .rx-main .rx-related h2{font-size:29px;max-width:260px;margin:10px auto 28px}
+ .rx-main:has(.rx-contact) .rx-title>.od-section-inner{padding-top:32px}
+ .rx-main .rx-contact>.od-section-inner{padding:10px 0 92px;gap:8px}
+ .rx-main .rx-contact .builder-contact-field :is(input,textarea){padding:10px 14px}
+ .rx-main .rx-contact .builder-contact-field textarea{min-height:108px}
+ .rx-main .rx-contact .rx-form{padding-bottom:24px}
+ .rx-main .rx-contact form{padding-bottom:0}
+ .rx-main .rx-contact .rx-heading h2{margin:6px 0}
+ .rx-main .rx-contact .builder-contact-field{margin:0}
+}
+.rx-main .rs-compare{display:flex;align-items:center;gap:14px}
+.rx-main .rs-compare button{width:auto;height:34px;display:inline-flex;align-items:center;gap:8px;padding:5px 8px;border:none;font-size:13px}
+.rx-main .rx-buy .od-buy-box .pt-2>div:first-child{grid-column:1/-1}
+.rx-main .rx-buy .rs-codes{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.rx-main .rx-buy .rs-codes:before{margin:0;font-size:13px}
+.rx-main .rx-buy .rs-codes p{gap:5px}
+.rx-main .rx-buy .rs-codes :is(a,button){padding:8px 12px}
+.rx-main .rx-buy .rs-unit{display:grid;gap:5px}
+.rx-main .rx-buy .rs-unit strong{margin-top:6px}
+.rx-main .rx-buy :is([data-od-add-to-cart],[data-od-buy-now]):before{content:'';display:inline-block;width:16px;height:16px;margin-right:8px;vertical-align:middle;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 3h4l4 13h11l2-9H7M10 20h2m5 0h2'/%3E%3C/svg%3E")}
+.rx-main .rx-buy [data-od-buy-now]:before{filter:invert(1)}
+.rx-main .rx-related .ra-list>h2,.rx-main .rx-related h2{width:100%;text-align:center;text-transform:uppercase;margin:20px auto 36px}
+.rx-main .rx-related .od-cols-grid{padding-bottom:12px}
+.rx-main .rx-buy .rs-videos>.od-column{flex-basis:23%}
+.rx-main .rx-buy .rs-video img{aspect-ratio:1.65}
+.rx-main .rx-buy .rx-tabs .od-tablist{background:#f4f5f6;padding:6px;border-radius:12px}
+.rx-main .rx-buy .rx-tabs .od-tab[aria-selected=true]{color:#995200;background:white;border-radius:10px;box-shadow:0 1px 5px #0001}
+@media(min-width:801px){
+ .rx-main .rx-buy .rx-pair>.od-column:last-child{gap:11px}
+ .rx-main .rx-buy .rx-pair h1{font:700 26px/1.32 "Be Vietnam Pro",sans-serif}
+ .rx-main .rx-buy .rx-pair{grid-template-columns:1.15fr 1fr}
+ .rx-main .rx-buy .rs-policy p{min-height:55px;padding:12px}
+ .rx-main .rx-buy .rs-perks{margin-block:14px;padding:16px}
+ .rx-main .rx-buy .rs-summary{max-height:240px}
+ .rx-main .rx-buy .rs-video a:after{width:30px;height:30px}
+}
+@media(max-width:800px){
+ .rx-main .rx-buy .rs-videos>.od-column{flex-basis:72%}
+ .rx-main .rx-buy .rs-video img{aspect-ratio:1.52}
+ .rx-main .rx-buy .rx-pair h1{font-size:28px}
+ .rx-main .rx-buy .rs-codes p{gap:8px}
+ .rx-main .rx-buy .rs-codes :is(a,button){font-size:12px;padding:9px 7px}
+ .rx-main .rx-contact{min-height:clamp(830px,125svh,1060px)}
+ .rx-main .rx-contact>.od-section-inner{padding-bottom:16px}
+}

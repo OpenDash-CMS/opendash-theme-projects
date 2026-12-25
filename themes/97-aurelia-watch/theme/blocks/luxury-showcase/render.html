@@ -1,0 +1,34 @@
+<div class="aw-luxury-showcase">
+  <div class="aw-luxury-hero">
+    {% if bg_image %}
+      {{ od_image(bg_image, alt=heading, class="aw-luxury-hero-bg", sizes="100vw", loading="eager") }}
+    {% endif %}
+    <div class="aw-luxury-hero-scrim" aria-hidden="true"></div>
+    <div class="od-section od-section-boxed aw-luxury-hero-inner">
+      <div class="od-section-inner">
+        <div class="aw-luxury-hero-copy">
+          <h2 class="aw-luxury-heading">{{ heading | default('BỘ SƯU TẬP CAO CẤP', true) }}</h2>
+          <a class="aw-luxury-cta" href="{{ cta_url | default('/shop', true) }}">{{ cta_label | default('Xem tất cả', true) }} <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="od-section od-section-boxed aw-luxury-cards-wrap">
+    <div class="od-section-inner">
+      <div class="aw-luxury-cards-grid">
+        {% for card in cards or [] %}
+          <a class="aw-luxury-brand-card" href="{{ card.url | default('/shop', true) }}">
+            {% if card.image %}
+              {{ od_image(card.image, alt=card.title, class="aw-luxury-brand-img", sizes="(max-width:767px) 46vw, 270px", loading="eager") }}
+            {% else %}
+              <span class="aw-luxury-brand-fallback">{{ card.title }}</span>
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+      <div class="aw-mobile-dots aw-mobile-dots--light" aria-hidden="true">
+        <span class="is-active"></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</div>

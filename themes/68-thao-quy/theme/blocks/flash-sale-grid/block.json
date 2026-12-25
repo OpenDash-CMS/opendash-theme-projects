@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "id": "thao-quy/flash-sale-grid",
+  "title": "Lưới sản phẩm Flash Sale",
+  "category": "marketing",
+  "icon": "zap",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "query_mode",
+      "type": "radio_buttons",
+      "label": "Nguồn sản phẩm",
+      "default": "dynamic",
+      "options": [
+        { "value": "dynamic", "label": "Tự động theo khuyến mãi" },
+        { "value": "manual", "label": "Chọn thủ công" }
+      ],
+      "instructions": "Tự động lấy sản phẩm đang giảm giá hoặc chọn danh sách sản phẩm cố định."
+    },
+    {
+      "key": "include_ids",
+      "type": "entry_ref",
+      "label": "Sản phẩm Flash Sale",
+      "target_types": ["product"],
+      "multiple": true,
+      "conditions": [[{"field": "query_mode", "op": "eq", "value": "manual"}]],
+      "instructions": "Chọn tối đa 12 sản phẩm hiển thị trong khung Flash Sale."
+    },
+    {
+      "key": "limit",
+      "type": "number",
+      "label": "Số sản phẩm tối đa",
+      "default": 6,
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "instructions": "Số lượng thẻ hiển thị trong thanh trượt Flash Sale."
+    },
+    {
+      "key": "show_wishlist",
+      "type": "boolean",
+      "label": "Hiện nút yêu thích",
+      "default": true,
+      "instructions": "Hiển thị nút tim lưu sản phẩm yêu thích ở góc phải ảnh."
+    },
+    {
+      "key": "show_arrows",
+      "type": "boolean",
+      "label": "Hiện nút mũi tên trượt",
+      "default": true,
+      "instructions": "Hiển thị mũi tên trái/phải để trượt ngang trên máy tính."
+    },
+    {
+      "key": "view_all_label",
+      "type": "text",
+      "label": "Nhãn nút Xem tất cả trên di động",
+      "default": "Xem tất cả →",
+      "instructions": "Hiển thị nút vàng bên dưới lưới Flash Sale trên màn hình di động."
+    },
+    {
+      "key": "view_all_url",
+      "type": "url",
+      "label": "Đường dẫn nút Xem tất cả trên di động",
+      "default": "/khuyen-mai-hot",
+      "instructions": "Đích liên kết cho nút Xem tất cả trên màn hình di động."
+    },
+    {
+      "key": "sold_items",
+      "type": "repeater",
+      "label": "Nhãn & tiến độ đã bán từng thẻ",
+      "fields": [
+        {
+          "key": "tag_1",
+          "type": "text",
+          "label": "Nhãn phụ 1",
+          "default": "Hàng mới"
+        },
+        {
+          "key": "tag_2",
+          "type": "text",
+          "label": "Nhãn phụ 2",
+          "default": "Bán chạy"
+        },
+        {
+          "key": "sold_count",
+          "type": "number",
+          "label": "Số lượng đã bán minh họa",
+          "default": 242,
+          "min": 1,
+          "max": 9999
+        },
+        {
+          "key": "progress_pct",
+          "type": "number",
+          "label": "Tỉ lệ thanh tiến độ (%)",
+          "default": 78,
+          "min": 10,
+          "max": 100
+        }
+      ],
+      "default": [
+        { "tag_1": "Hàng mới", "tag_2": "Bán chạy", "sold_count": 242, "progress_pct": 76 },
+        { "tag_1": "Hàng mới", "tag_2": "Bán chạy", "sold_count": 245, "progress_pct": 78 },
+        { "tag_1": "", "tag_2": "Bán chạy", "sold_count": 387, "progress_pct": 88 },
+        { "tag_1": "Hàng mới", "tag_2": "", "sold_count": 222, "progress_pct": 72 },
+        { "tag_1": "Hàng mới", "tag_2": "Bán chạy", "sold_count": 380, "progress_pct": 86 },
+        { "tag_1": "", "tag_2": "Bán chạy", "sold_count": 196, "progress_pct": 68 }
+      ],
+      "instructions": "Tự ưu tiên số bán thực tế nếu sản phẩm đã phát sinh đơn hàng."
+    }
+  ]
+}

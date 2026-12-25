@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bl-body min-h-screen flex flex-col">
+<a class="od-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "bua-lanh") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="bl-main flex-1" tabindex="-1">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bl-search-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"od-route-section bl-search-sec","name":"Tìm kiếm"}} -->
+<!-- od:core/stack {"id":"bl-search-stack","props":{"direction":"column","gap":20,"surface":"flat","radius":"lg","padding":{"top":24,"right":24,"bottom":24,"left":24}},"meta":{"class_name":"bl-surface-card"}} -->
+<!-- od:core/heading {"id":"bl-search-h1","props":{"level":"h1","text":"Tìm kiếm món ăn & bài viết","size":"3xl","weight":"bold"},"meta":{"class_name":"od-route-title"}} /-->
+<!-- od:core/search-form {"id":"bl-search-form","props":{"placeholder":"Nhập tên pizza, gà rán, combo...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label":"Tìm kiếm trên Bữa Lành","label_source":"custom"}} /-->
+<!-- od:core/search-results {"id":"bl-search-results","props":{"show_facets":true,"show_excerpt":true,"pagination_style":"numbers","empty_message_source":"custom","empty_message":"Chưa tìm thấy nội dung phù hợp."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

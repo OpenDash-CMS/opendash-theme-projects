@@ -1,0 +1,50 @@
+{% set lim = limit | default(2, true) | int %}
+{% set cat = category_slug | default('chau-cay', true) %}
+{% set title_txt = heading | default('Sản phẩm mua kèm', true) %}
+{% set btn_txt = cta_label | default('Thêm vào giỏ', true) %}
+{% if od_products is defined %}
+  {% if cat %}
+    {% set xs_items = od_products(category=cat, limit=lim) %}
+  {% else %}
+    {% set xs_items = od_products(limit=lim) %}
+  {% endif %}
+{% else %}
+  {% set xs_items = [] %}
+{% endif %}
+{% if xs_items and xs_items|length > 0 %}
+<div class="tl-xsell-box" data-tl-cross-sell>
+  <h2 class="tl-xsell-heading">{{ title_txt }}</h2>
+  <div class="tl-xsell-layout">
+    <div class="tl-xsell-items">
+      {% for p in xs_items %}
+      {% set p_slug = p.slug | default(p.url | default('', true) | replace('/product/', '') | replace('/', ''), true) %}
+      <article class="tl-xsell-card" data-tl-xsell-item data-slug="{{ p_slug }}" data-kind="{{ p.product_kind | default('simple', true) }}" data-variant-id="{{ p.default_variant_id | default('', true) }}" data-price-minor="{{ p.price_minor | default('', true) }}" data-price-text="{{ p.price_formatted | default('', true) }}" data-in-stock="{{ '1' if p.in_stock else '0' }}">
+        <label class="tl-xsell-check-wrap" aria-label="Chọn mua kèm {{ p.title }}">
+          <input type="checkbox" class="tl-xsell-check" data-tl-xsell-check{% if p.in_stock %} checked{% else %} disabled{% endif %}>
+        </label>
+        <a href="{{ p.url | default('/shop', true) }}" class="tl-xsell-thumb">
+          {% if p.thumbnail_url %}
+          <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" loading="eager">
+          {% else %}
+          <span class="tl-pcard-placeholder" aria-hidden="true"></span>
+          {% endif %}
+        </a>
+        <div class="tl-xsell-meta">
+          <a href="{{ p.url | default('/shop', true) }}" class="tl-xsell-title">{{ p.title }}</a>
+          <div class="tl-xsell-price" data-tl-xsell-price>{{ p.price_formatted }}</div>
+          {% if p.product_kind == 'variable' %}
+          <select class="tl-xsell-variant-select" data-tl-xsell-variant aria-label="Chọn phân loại {{ p.title }}" hidden></select>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="tl-xsell-summary">
+      <div class="tl-xsell-total-label">Tạm tính:</div>
+      <div class="tl-xsell-total-val" data-tl-xsell-total>—</div>
+      <button type="button" class="tl-xsell-add-btn" data-tl-xsell-add>{{ btn_txt }}</button>
+      <p class="tl-xsell-msg" data-tl-xsell-msg role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+{% endif %}

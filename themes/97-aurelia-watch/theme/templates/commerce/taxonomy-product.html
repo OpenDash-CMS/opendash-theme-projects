@@ -1,0 +1,174 @@
+<section class="od-commerce-taxonomy-archive aw-shop-shell subpage-main" data-od-shop-page>
+  <div class="od-section od-section-boxed aw-page-crumbs-wrap">
+    <div class="od-section-inner">
+      <nav class="od-breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Trang chủ</a>
+        <span class="aw-crumb-sep" aria-hidden="true">»</span>
+        <a href="{{ commerce.shop_url }}">Sản phẩm</a>
+        <span class="aw-crumb-sep" aria-hidden="true">»</span>
+        <span aria-current="page">{{ commerce.page_title }}</span>
+      </nav>
+    </div>
+  </div>
+
+  <div class="od-section od-section-boxed aw-tax-body-wrap">
+    <div class="od-section-inner">
+      <div class="aw-tax-layout">
+        <aside class="aw-shop-sidebar" aria-label="Bộ lọc sản phẩm">
+          <h2 class="text-base font-bold uppercase tracking-tight m-0">BỘ LỌC SẢN PHẨM</h2>
+          <p class="text-sm text-od-muted m-0">Giúp lọc nhanh sản phẩm tìm kiếm</p>
+
+          {% if not commerce.locked_taxonomy and commerce.categories | length > 0 %}
+            <div class="aw-tax-cat-links">
+              <h3 class="text-sm font-bold uppercase m-0">{{ commerce.labels.category }}</h3>
+              <ul class="aw-tax-cat-list">
+                <li>
+                  <a href="{{ commerce.shop_url }}"{% if not commerce.filters.category %} class="is-active"{% endif %}>{{ commerce.labels.all }}</a>
+                </li>
+                {% for cat in commerce.categories %}
+                  <li>
+                    <a href="{{ commerce.shop_url }}?category={{ cat.slug }}"{% if commerce.filters.category == cat.slug %} class="is-active"{% endif %}>{{ cat.name }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          <details class="aw-tax-filter-drawer" open>
+            <summary class="aw-tax-filter-summary">Bộ lọc sản phẩm ▾</summary>
+            <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="aw-tax-facet-form">
+            <label class="aw-tax-field">
+              <span>{{ commerce.labels.search }}</span>
+              <input type="search" name="q" value="{{ commerce.filters.q }}" placeholder="Tìm đồng hồ..." class="w-full h-10 rounded border border-od-border bg-od-surface px-3 text-sm">
+            </label>
+
+            <label class="aw-tax-field">
+              <span>{{ commerce.labels.sort }}</span>
+              <select name="sort" class="w-full h-10 rounded border border-od-border bg-od-surface px-3 text-sm">
+                <option value=""{% if not commerce.filters.sort or commerce.filters.sort == "newest" %} selected{% endif %}>{{ commerce.labels.sort_newest }}</option>
+                <option value="price_asc"{% if commerce.filters.sort == "price_asc" %} selected{% endif %}>{{ commerce.labels.sort_price_asc }}</option>
+                <option value="price_desc"{% if commerce.filters.sort == "price_desc" %} selected{% endif %}>{{ commerce.labels.sort_price_desc }}</option>
+                <option value="best_selling"{% if commerce.filters.sort == "best_selling" %} selected{% endif %}>{{ commerce.labels.sort_best }}</option>
+              </select>
+            </label>
+
+            {% for facet in commerce.facets %}
+              <fieldset class="aw-tax-fieldset">
+                <legend class="text-xs font-bold uppercase text-od-text">{{ facet.label }}</legend>
+                {% if facet.single %}
+                  <select name="{{ facet.key }}" class="w-full h-10 rounded border border-od-border bg-od-surface px-3 text-sm">
+                    <option value="">Tất cả</option>
+                    {% for option in facet.options %}
+                      <option value="{{ option.code }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+                    {% endfor %}
+                  </select>
+                {% else %}
+                  <div class="aw-tax-check-list">
+                    {% for option in facet.options %}
+                      <label class="aw-tax-check-item">
+                        <input type="checkbox" name="{{ facet.key }}" value="{{ option.code }}"{% if option.selected %} checked{% endif %}>
+                        <span>{{ option.label }} ({{ option.count }})</span>
+                      </label>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+              </fieldset>
+            {% endfor %}
+
+            <div class="aw-tax-price-pair">
+              <label class="aw-tax-field">
+                <span>{{ commerce.labels.min_price }}</span>
+                <input type="number" min="0" step="any" name="min_price" value="{{ commerce.filters.min_price }}" class="w-full h-9 rounded border border-od-border bg-od-surface px-2.5 text-sm">
+              </label>
+              <label class="aw-tax-field">
+                <span>{{ commerce.labels.max_price }}</span>
+                <input type="number" min="0" step="any" name="max_price" value="{{ commerce.filters.max_price }}" class="w-full h-9 rounded border border-od-border bg-od-surface px-2.5 text-sm">
+              </label>
+            </div>
+
+            <label class="aw-tax-check-item">
+              <input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>
+              <span>{{ commerce.labels.in_stock_only }}</span>
+            </label>
+
+            <button type="submit" class="w-full h-10 rounded bg-od-primary text-od-primary-text text-sm font-medium cursor-pointer border-0">{{ commerce.labels.filter }}</button>
+            </form>
+          </details>
+        </aside>
+
+        <div class="aw-shop-main">
+          <div class="aw-tax-top-banner">
+            <img src="{{ theme_assets['assets/images/banner-category-top.png'] | default('/themes/aurelia-watch/assets/images/banner-category-top.png', true) }}" alt="{{ commerce.page_title }}" loading="eager">
+          </div>
+          <div class="aw-tax-head-bar">
+            <h1 class="text-2xl font-bold m-0">{{ commerce.page_title }}</h1>
+            <span class="text-sm text-od-muted">{{ commerce.labels.total_prefix }} <strong class="text-od-text tabular-nums">{{ commerce.total }}</strong></span>
+          </div>
+
+          {% if commerce.has_active_filters %}
+            <nav data-od-active-filters class="flex flex-wrap items-center gap-2 text-xs mb-4">
+              {% if commerce.filters.q %}<span class="rounded-full bg-od-surface-alt border border-od-border px-2.5 py-1">{{ commerce.labels.search }}: {{ commerce.filters.q }}</span>{% endif %}
+              {% if commerce.filters.in_stock == "1" %}<span class="rounded-full bg-od-surface-alt border border-od-border px-2.5 py-1">{{ commerce.labels.in_stock_only }}</span>{% endif %}
+              <a href="{{ commerce.catalog_base_url }}" class="underline text-od-muted hover:text-od-text">{{ commerce.labels.clear_filters }}</a>
+            </nav>
+          {% endif %}
+
+          {% if commerce.products | length == 0 %}
+            <div class="rounded-lg border border-od-border p-10 text-center space-y-3">
+              <p class="text-od-muted">{{ commerce.labels.empty_shop }}</p>
+              <a href="{{ commerce.catalog_base_url }}" class="inline-block rounded border border-od-border px-4 py-2 text-xs font-medium no-underline">{{ commerce.labels.clear_filters }}</a>
+            </div>
+          {% else %}
+            <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 md:gap-4">
+              {% for item in commerce.products %}
+                <article class="od-product-card group">
+                  <div class="od-card-media">
+                    {% if item.url %}<a href="{{ item.url }}" class="block w-full h-full">{% endif %}
+                      {% if item.thumbnail_url %}
+                        <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager">
+                      {% endif %}
+                    {% if item.url %}</a>{% endif %}
+                    <div class="od-card-badges">
+                      {% if not item.in_stock %}
+                        <span class="od-status-badge od-badge-soldout">{{ commerce.labels.sold_out }}</span>
+                      {% elif item.discount_percent %}
+                        <span class="od-status-badge od-badge-sale">-{{ item.discount_percent }}%</span>
+                      {% endif %}
+                    </div>
+                  </div>
+                  <div class="od-card-body">
+                    <h2 class="od-card-title">
+                      {% if item.url %}<a href="{{ item.url }}" class="text-inherit no-underline hover:text-od-primary">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+                    </h2>
+                    <div class="od-price-group">
+                      {% if item.compare_at_formatted %}<del>{{ item.compare_at_formatted }}</del>{% endif %}
+                      <span class="od-price-current">{{ item.price_formatted }}</span>
+                    </div>
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if commerce.total_pages > 1 %}
+            <nav class="od-commerce-pagination aw-tax-pagination" aria-label="Phân trang sản phẩm">
+              <ol>
+                {% if commerce.prev_url %}<li><a href="{{ commerce.prev_url }}">{{ commerce.labels.prev }}</a></li>{% endif %}
+                {% for p in range(1, commerce.total_pages + 1) %}
+                  <li>
+                    {% if p == commerce.page %}
+                      <span aria-current="page">{{ p }}</span>
+                    {% else %}
+                      <a href="{{ commerce.catalog_base_url }}?page={{ p }}{% if commerce.filters.sort %}&amp;sort={{ commerce.filters.sort }}{% endif %}{% if commerce.filters.q %}&amp;q={{ commerce.filters.q }}{% endif %}{% if commerce.filters.min_price %}&amp;min_price={{ commerce.filters.min_price }}{% endif %}{% if commerce.filters.max_price %}&amp;max_price={{ commerce.filters.max_price }}{% endif %}{% if commerce.filters.in_stock == '1' %}&amp;in_stock=1{% endif %}">{{ p }}</a>
+                    {% endif %}
+                  </li>
+                {% endfor %}
+                {% if commerce.next_url %}<li><a href="{{ commerce.next_url }}">{{ commerce.labels.next }}</a></li>{% endif %}
+              </ol>
+            </nav>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

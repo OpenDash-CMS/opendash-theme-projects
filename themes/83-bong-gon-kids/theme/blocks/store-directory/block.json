@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "id": "bong-gon-kids/store-directory",
+  "title": "Hệ thống cửa hàng & Chỉ số chi nhánh",
+  "category": "marketing",
+  "icon": "map-pin",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Khu vực hiển thị",
+      "type": "select",
+      "default": "list",
+      "options": [
+        { "label": "4 thẻ chỉ số có icon", "value": "kpis" },
+        { "label": "Bộ lọc & danh sách cửa hàng", "value": "list" }
+      ]
+    },
+    {
+      "key": "kpis",
+      "label": "Danh sách chỉ số nổi bật",
+      "type": "repeater",
+      "default": [
+        { "label": "Cửa hàng", "value": "8+", "icon": "store" },
+        { "label": "Tỉnh thành", "value": "5+", "icon": "building" },
+        { "label": "Khu trải nghiệm", "value": "8", "icon": "map-pin" },
+        { "label": "Tư vấn viên", "value": "60+", "icon": "users" }
+      ],
+      "fields": [
+        { "key": "label", "label": "Nhãn chỉ số", "type": "text" },
+        { "key": "value", "label": "Giá trị", "type": "text" },
+        { "key": "icon", "label": "Tên icon", "type": "text" }
+      ]
+    },
+    {
+      "key": "stores",
+      "label": "Danh sách chi nhánh",
+      "type": "repeater",
+      "default": [
+        {
+          "name": "Bông Gòn Kids — Quận 11 (Flagship)",
+          "province": "TP. Hồ Chí Minh",
+          "address": "70 Lữ Gia, Phường 15, Quận 11, TP. Hồ Chí Minh",
+          "phone": "1900 6750 (Nhánh 1)",
+          "hours": "08:30 – 21:30",
+          "map_url": "https://www.google.com/maps/search/?api=1&query=70+Lu+Gia+Phuong+15+Quan+11+Ho+Chi+Minh"
+        },
+        {
+          "name": "Bông Gòn Kids — Quận 7",
+          "province": "TP. Hồ Chí Minh",
+          "address": "148 Nguyễn Thị Thập, Phường Bình Thuận, Quận 7, TP. Hồ Chí Minh",
+          "phone": "1900 6750 (Nhánh 2)",
+          "hours": "08:30 – 21:30",
+          "map_url": "https://www.google.com/maps/search/?api=1&query=148+Nguyen+Thi+Thap+Quan+7+Ho+Chi+Minh"
+        },
+        {
+          "name": "Bông Gòn Kids — TP. Thủ Đức",
+          "province": "TP. Hồ Chí Minh",
+          "address": "260 Võ Văn Ngân, Phường Bình Thọ, TP. Thủ Đức, TP. Hồ Chí Minh",
+          "phone": "1900 6750 (Nhánh 3)",
+          "hours": "08:30 – 21:30",
+          "map_url": "https://www.google.com/maps/search/?api=1&query=260+Vo+Van+Ngan+Thu+Duc+Ho+Chi+Minh"
+        },
+        {
+          "name": "Bông Gòn Kids — Cầu Giấy",
+          "province": "Hà Nội",
+          "address": "216 Trần Duy Hưng, Phường Trung Hòa, Cầu Giấy, Hà Nội",
+          "phone": "1900 6750 (Nhánh 4)",
+          "hours": "08:30 – 21:30",
+          "map_url": "https://www.google.com/maps/search/?api=1&query=216+Tran+Duy+Hung+Cau+Giay+Ha+Noi"
+        },
+        {
+          "name": "Bông Gòn Kids — Đống Đa",
+          "province": "Hà Nội",
+          "address": "112 Chùa Bộc, Phường Quang Trung, Đống Đa, Hà Nội",
+          "phone": "1900 6750 (Nhánh 5)",
+          "hours": "08:30 – 21:30",
+          "map_url": "https://www.google.com/maps/search/?api=1&query=112+Chua+Boc+Dong+Da+Ha+Noi"
+        },
+        {
+          "name": "Bông Gòn Kids — Hải Châu",
+          "province": "Đà Nẵng",
+          "address": "84 Nguyễn Văn Linh, Phường Nam Dương, Hải Châu, Đà Nẵng",
+          "phone": "1900 6750 (Nhánh 6)",
+          "hours": "08:30 – 21:30",
+          "map_url": "https://www.google.com/maps/search/?api=1&query=84+Nguyen+Van+Linh+Hai+Chau+Da+Nang"
+        },
+        {
+          "name": "Bông Gòn Kids — Thủ Dầu Một",
+          "province": "Bình Dương",
+          "address": "169 Đại lộ Bình Dương, Phường Phú Thọ, Thủ Dầu Một, Bình Dương",
+          "phone": "1900 6750 (Nhánh 7)",
+          "hours": "08:30 – 21:30",
+          "map_url": "https://www.google.com/maps/search/?api=1&query=169+Dai+lo+Binh+Duong+Thu+Dau+Mot+Binh+Duong"
+        },
+        {
+          "name": "Bông Gòn Kids — Ninh Kiều",
+          "province": "Cần Thơ",
+          "address": "81 Phan Huy Chú, Phường An Khánh, Ninh Kiều, Cần Thơ",
+          "phone": "1900 6750 (Nhánh 8)",
+          "hours": "08:30 – 21:30",
+          "map_url": "https://www.google.com/maps/search/?api=1&query=81+Phan+Huy+Chu+Ninh+Kieu+Can+Tho"
+        }
+      ],
+      "fields": [
+        { "key": "name", "label": "Tên chi nhánh", "type": "text" },
+        { "key": "province", "label": "Tỉnh / Thành phố", "type": "text" },
+        { "key": "address", "label": "Địa chỉ", "type": "text" },
+        { "key": "phone", "label": "Điện thoại", "type": "text" },
+        { "key": "hours", "label": "Giờ mở cửa", "type": "text" },
+        { "key": "map_url", "label": "Link chỉ đường", "type": "text" }
+      ]
+    }
+  ]
+}

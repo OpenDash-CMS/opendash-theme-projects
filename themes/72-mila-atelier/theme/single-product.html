@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mila-body mila-product-page bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="mila-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mila-prod-crumb-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"bottom":8}},"meta":{"class_name":"mila-route-crumbs"}} -->
+<!-- od:core/row {"id":"mila-prod-crumb-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-prod-crumb-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"mila-prod-crumbs","props":{"separator":"slash","hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"mila-prod-main-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":10,"bottom":28}},"meta":{"class_name":"mila-product-hero"}} -->
+<!-- od:core/row {"id":"mila-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":18},"v_align":"start"},"meta":{"class_name":"mila-prod-main-row"}} -->
+<!-- od:core/column {"id":"mila-prod-gal-col","props":{"span":{"desktop":6,"tablet":6,"mobile":12}},"meta":{"class_name":"mila-prod-gal-col"}} -->
+<!-- od:core/product-gallery {"id":"mila-prod-gallery","props":{"source_mode":"current","aspect_ratio":"3_4","radius":"xl","show_thumbnails":true,"enable_lightbox":true}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"mila-prod-buy-col","props":{"span":{"desktop":6,"tablet":6,"mobile":12}},"meta":{"class_name":"mila-prod-buy-col"}} -->
+<!-- od:core/stack {"id":"mila-prod-buy-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/entry-title {"id":"mila-prod-title","props":{"tag":"h1","size":"2xl","weight":"semibold"}} /-->
+<!-- od:core/product-buy-box {"id":"mila-prod-buybox","props":{"source_mode":"current","button_label":"Thêm vào giỏ","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"MUA NGAY","show_wishlist":true,"show_compare":true,"show_sold_count":true,"sticky_mobile":true}} /-->
+<!-- od:core/stack {"id":"mila-prod-promo-box","props":{"direction":"column","gap":6,"surface":"subtle","radius":"lg","padding":{"top":14,"right":16,"bottom":14,"left":16}},"meta":{"class_name":"mila-prod-promo-card"}} -->
+<!-- od:core/badge {"id":"mila-prod-promo-badge","props":{"text":"Khuyến mãi đặc biệt","variant":"solid","tone":"primary","size":"sm"}} /-->
+<!-- od:core/text {"id":"mila-prod-promo-list","props":{"content":"<ul><li>Giảm ngay <strong>10%</strong> cho đơn hàng từ 3 sản phẩm trở lên.</li><li><strong>Miễn phí giao hàng</strong> toàn quốc cho đơn từ 500.000₫.</li><li>Hỗ trợ đổi size tận nơi trong vòng <strong>15 ngày</strong>.</li></ul>","font_size":"sm"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/button {"id":"mila-prod-store-link","props":{"link_source":"custom","variant":"link","size":"sm","icon":"map-pin","icon_pos":"left","cta":{"url":"/he-thong-cua-hang","label":"Tìm cửa hàng gần nhất","new_tab":false,"nofollow":false}},"meta":{"class_name":"mila-prod-store-btn"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"mila-prod-trust-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":24}},"meta":{"class_name":"mila-prod-trust-sec"}} -->
+<!-- od:core/row {"id":"mila-prod-trust-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-prod-trust-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mila-prod-trust-wrap","props":{"direction":"column","gap":12}} -->
+<!-- od:core/heading {"id":"mila-prod-trust-h","props":{"level":"h2","text":"MILA ATELIER cam kết","size":"md","weight":"semibold"}} /-->
+<!-- od:core/feature-list {"id":"mila-prod-trust-list","props":{"columns":4,"icon_default":"check-circle","variant":"cards","items":[{"icon":"shield-check","title":"Chất liệu tuyển chọn","description":"Cam kết đúng mô tả, đường may tinh xảo."},{"icon":"truck","title":"Giao hàng nhanh 2–4 ngày","description":"Freeship toàn quốc đơn từ 500.000₫."},{"icon":"refresh-cw","title":"Đổi size trong 15 ngày","description":"Hỗ trợ đổi mẫu linh hoạt tại nhà."},{"icon":"headphones","title":"Tư vấn tận tâm","description":"Đội ngũ hỗ trợ 1800 6750 mỗi ngày."}]},"meta":{"class_name":"mila-prod-trust-grid"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"mila-prod-bundle-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":6,"bottom":24}},"meta":{"class_name":"mila-prod-bundle-sec"}} -->
+<!-- od:core/row {"id":"mila-prod-bundle-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-prod-bundle-col","props":{"span":12}} -->
+<!-- od:mila-atelier/product-shelf {"id":"mila-prod-bundle-shelf","props":{"query":{"query_mode":"dynamic","sort":"best_selling","limit":5},"category_from_entry":true,"layout_mode":"bundle","cols_desktop":5,"cols_mobile":2,"show_track_bar":false,"show_dots":false}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"mila-prod-tabs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"bottom":28}},"meta":{"class_name":"mila-prod-tabs-sec"}} -->
+<!-- od:core/row {"id":"mila-prod-tabs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-prod-tabs-col","props":{"span":12}} -->
+<!-- od:core/tabs {"id":"mila-prod-tabs","props":{"style":"underline","default_tab":1,"aria_label":"Chi tiết thông tin sản phẩm"}} -->
+<!-- od:core/tab-panel {"id":"mila-prod-tab-info","props":{"title":"THÔNG TIN SẢN PHẨM"}} -->
+<!-- od:core/stack {"id":"mila-prod-info-stack","props":{"direction":"column","gap":24}} -->
+<!-- od:core/entry-content {"id":"mila-prod-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+<!-- od:core/product-reviews {"id":"mila-prod-reviews","props":{"source_mode":"current","heading":"Đánh giá từ khách hàng","limit":10,"show_form":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"mila-prod-tab-care","props":{"title":"BẢO QUẢN"}} -->
+<!-- od:core/text {"id":"mila-prod-care-txt","props":{"content":"<ul><li>Giặt nhẹ ở nhiệt độ dưới 30°C với nước giặt trung tính, hạn chế ngâm tẩy quá lâu.</li><li>Lộn trái sản phẩm trước khi giặt máy và phơi trong bóng râm để giữ bền màu vải.</li><li>Ủi ở nhiệt độ trung bình (110°C–150°C) hoặc dùng bàn ủi hơi nước để giữ phom dáng phẳng phiu.</li></ul>","font_size":"base"}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"mila-prod-tab-ship","props":{"title":"GIAO HÀNG & ĐỔI TRẢ"}} -->
+<!-- od:core/text {"id":"mila-prod-ship-txt","props":{"content":"<ul><li>Giao hàng toàn quốc trong 2–4 ngày làm việc; hỗ trợ kiểm tra sản phẩm trước khi thanh toán.</li><li>Miễn phí vận chuyển cho đơn hàng từ 500.000₫ hoặc thành viên Mila Atelier.</li><li>Đổi size/đổi mẫu miễn phí trong vòng 15 ngày nếu sản phẩm còn nguyên tem mác và chưa qua sử dụng.</li></ul>","font_size":"base"}} /-->
+<!-- /od:core/tab-panel -->
+<!-- /od:core/tabs -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"mila-prod-rel-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"bottom":24}},"meta":{"class_name":"mila-product-related"}} -->
+<!-- od:core/row {"id":"mila-prod-rel-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-prod-rel-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mila-prod-rel-stack","props":{"direction":"column","gap":18}} -->
+<!-- od:core/heading {"id":"mila-prod-rel-heading","props":{"level":"h2","text":"CÙNG DANH MỤC","size":"xl","weight":"semibold"}} /-->
+<!-- od:mila-atelier/product-shelf {"id":"mila-prod-related","props":{"query":{"query_mode":"dynamic","sort":"best_selling","limit":5},"category_from_entry":true,"offset":0,"layout_mode":"grid","cols_desktop":5,"cols_mobile":2,"show_track_bar":false,"show_dots":false}} /-->
+<!-- od:core/button {"id":"mila-prod-more-btn","props":{"link_source":"custom","variant":"primary","size":"md","radius":"md","align":"center","cta":{"url":"/shop","label":"Xem thêm sản phẩm","new_tab":false,"nofollow":false}},"meta":{"class_name":"mila-prod-more-btn"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"mila-prod-best-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"bottom":40}},"meta":{"class_name":"mila-product-best"}} -->
+<!-- od:core/row {"id":"mila-prod-best-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-prod-best-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mila-prod-best-stack","props":{"direction":"column","gap":18}} -->
+<!-- od:core/heading {"id":"mila-prod-best-heading","props":{"level":"h2","text":"GỢI Ý CHO BẠN","size":"xl","weight":"semibold"}} /-->
+<!-- od:mila-atelier/product-shelf {"id":"mila-prod-best-shelf","props":{"query":{"query_mode":"dynamic","sort":"best_selling","limit":5},"category_from_entry":true,"offset":5,"layout_mode":"grid","cols_desktop":5,"cols_mobile":2,"show_track_bar":false,"show_dots":false}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

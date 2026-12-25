@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "gian-song/room-mosaic",
+  "title": "Lưới danh mục phòng (Mosaic 1+4)",
+  "category": "marketing",
+  "icon": "layout",
+  "render": "render.html",
+  "fields": [
+    { "key": "featured_title", "label": "Tiêu đề ô nổi bật (trái)", "type": "text", "default": "SẢN PHẨM MỚI" },
+    { "key": "featured_subtitle", "label": "Mô tả ô nổi bật", "type": "text", "default": "20+ sản phẩm mới giá khuyến mãi" },
+    { "key": "featured_cta", "label": "Nhãn nút ô nổi bật", "type": "text", "default": "Xem tất cả" },
+    { "key": "featured_url", "label": "Liên kết ô nổi bật", "type": "text", "default": "/shop" },
+    { "key": "featured_image", "label": "Ảnh ô nổi bật", "type": "media" },
+    {
+      "key": "rooms",
+      "label": "4 ô không gian phòng (phải)",
+      "type": "repeater",
+      "max_items": 4,
+      "fields": [
+        { "key": "title", "label": "Tên phòng", "type": "text", "default": "VĂN PHÒNG" },
+        { "key": "subtitle", "label": "Danh mục sản phẩm", "type": "text", "default": "Ghế, bàn làm việc, tủ sách, đèn..." },
+        { "key": "cta", "label": "Nhãn xem thêm", "type": "text", "default": "Xem tất cả" },
+        { "key": "url", "label": "Đường dẫn danh mục", "type": "text", "default": "/shop" },
+        { "key": "image", "label": "Ảnh nền thẻ phòng", "type": "media" },
+        {
+          "key": "text_side",
+          "label": "Vị trí chữ",
+          "type": "select",
+          "default": "left",
+          "options": [
+            { "label": "Canh trái", "value": "left" },
+            { "label": "Canh phải", "value": "right" }
+          ]
+        }
+      ],
+      "default": [
+        { "title": "VĂN PHÒNG", "subtitle": "Ghế, bàn làm việc, tủ sách, đèn...", "cta": "Xem tất cả", "url": "/product-category/van-phong-tai-nha", "text_side": "left" },
+        { "title": "PHÒNG KHÁCH", "subtitle": "Bàn, sofa, ghế đôn, đèn, tủ tivi, bàn bên...", "cta": "Xem tất cả", "url": "/product-category/phong-khach", "text_side": "right" },
+        { "title": "PHÒNG NGỦ", "subtitle": "Giường, tủ quần áo, gương, tủ đầu giường...", "cta": "Xem tất cả", "url": "/product-category/phong-ngu", "text_side": "left" },
+        { "title": "PHÒNG BẾP", "subtitle": "Bàn ăn, ghế, kệ, phụ kiện bếp...", "cta": "Xem tất cả", "url": "/product-category/phong-an", "text_side": "right" }
+      ]
+    }
+  ]
+}

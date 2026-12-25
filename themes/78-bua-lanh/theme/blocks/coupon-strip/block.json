@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "bua-lanh/coupon-strip",
+  "title": "Dải mã giảm giá (Vé ưu đãi)",
+  "category": "marketing",
+  "icon": "bl-ticket",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "type": "repeater",
+      "key": "items",
+      "label": "Danh sách mã giảm giá",
+      "item_label_field": "code",
+      "min_items": 1,
+      "max_items": 8,
+      "button_label": "Thêm mã ưu đãi",
+      "default": [
+        {
+          "code": "BL15",
+          "badge": "GIẢM 15%",
+          "title": "Giảm 15% tối đa 35k",
+          "desc": "Áp dụng cho đơn từ 99.000₫ mọi món lẻ",
+          "expiry": "HSD: 31/12/2026",
+          "condition": "Áp dụng cho đơn hàng trực tuyến từ 99.000₫ tại Bữa Lành.",
+          "copy_label": "Sao chép"
+        },
+        {
+          "code": "BL30",
+          "badge": "GIẢM 30K",
+          "title": "Giảm 30.000₫ đơn vừa",
+          "desc": "Áp dụng cho hóa đơn từ 199.000₫",
+          "expiry": "HSD: 31/12/2026",
+          "condition": "Áp dụng cho mọi Pizza, Gà rán và Mì Ý từ 199.000₫.",
+          "copy_label": "Sao chép"
+        },
+        {
+          "code": "FSHIP",
+          "badge": "FREESHIP",
+          "title": "Miễn phí vận chuyển",
+          "desc": "Giao siêu tốc bán kính 5km đơn từ 150k",
+          "expiry": "HSD: 31/12/2026",
+          "condition": "Hỗ trợ tối đa 25.000₫ phí giao hàng cho đơn từ 150.000₫.",
+          "copy_label": "Sao chép"
+        },
+        {
+          "code": "BL50",
+          "badge": "GIẢM 50K",
+          "title": "Ưu đãi Combo nhóm",
+          "desc": "Giảm 50.000₫ cho đơn từ 349.000₫",
+          "expiry": "HSD: 31/12/2026",
+          "condition": "Không áp dụng đồng thời với các chương trình Flash Sale.",
+          "copy_label": "Sao chép"
+        }
+      ],
+      "fields": [
+        { "type": "text", "key": "code", "label": "Mã ưu đãi", "required": true, "max_chars": 20, "default": "BL15" },
+        { "type": "text", "key": "badge", "label": "Nhãn nổi bật", "max_chars": 20, "default": "GIẢM 15%" },
+        { "type": "text", "key": "title", "label": "Tiêu đề ngắn", "required": true, "max_chars": 64, "default": "Ưu đãi thành viên" },
+        { "type": "text", "key": "desc", "label": "Mô tả điều kiện ngắn", "max_chars": 120, "default": "Đơn hàng tối thiểu 99.000₫" },
+        { "type": "text", "key": "expiry", "label": "Hạn sử dụng", "max_chars": 40, "default": "HSD: 31/12/2026" },
+        { "type": "text", "key": "condition", "label": "Chi tiết điều kiện", "max_chars": 220, "default": "Áp dụng tại toàn hệ thống Bữa Lành." },
+        { "type": "text", "key": "copy_label", "label": "Nhãn nút sao chép", "max_chars": 24, "default": "Sao chép" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{% set item = entry if entry is defined and entry else {} %}
+{% set f = item.fields if item.fields is defined and item.fields else {} %}
+<div class="mss-sdetail-price-box">
+  <div class="mss-sdetail-price-row">
+    <strong class="mss-sdetail-price">{{ f.price_label or "1.200.000đ" }}</strong>
+    {% if f.compare_price_label %}<del class="mss-sdetail-compare">{{ f.compare_price_label }}</del>{% endif %}
+    {% if f.discount_badge %}<span class="mss-service-discount">{{ f.discount_badge }}</span>{% endif %}
+  </div>
+  <h2 class="mss-sdetail-booking-title">{{ booking_title or "Đặt lịch hẹn" }}</h2>
+  <p class="mss-sdetail-booking-note">{{ booking_note or "Chuyên viên Mộc Sắc Spa sẽ liên hệ xác nhận khung giờ phù hợp." }}</p>
+</div>

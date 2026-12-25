@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ml-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="ml-main py-16">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ml-404-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":40,"bottom":40}},"meta":{"name":"Không tìm thấy trang"}} -->
+    <!-- od:core/row {"id":"ml-404-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"ml-404-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ml-404-stack","props":{"direction":"column","gap":14,"align":"start"}} -->
+    <!-- od:core/heading {"id":"ml-404-h1","props":{"level":"h1","text":"Không tìm thấy trang yêu cầu","size":"3xl"}} /-->
+    <!-- od:core/text {"id":"ml-404-text","props":{"content":"<p>Đường dẫn bạn truy cập không tồn tại hoặc sản phẩm đã được chuyển sang bộ sưu tập mới.</p>","font_size":"base"}} /-->
+    <!-- od:core/stack {"id":"ml-404-btns","props":{"direction":"row","gap":12,"wrap":true}} -->
+    <!-- od:core/button {"id":"ml-404-home","props":{"link_source":"custom","variant":"primary","cta":{"url":"/","label":"Về trang chủ","new_tab":false,"nofollow":false}}} /-->
+    <!-- od:core/button {"id":"ml-404-shop","props":{"link_source":"custom","variant":"outline","cta":{"url":"/shop","label":"Xem cửa hàng","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

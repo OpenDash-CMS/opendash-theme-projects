@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text aw-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="site-main aw-main subpage-main">
+    {% if term %}
+      <div class="od-section od-section-boxed aw-page-crumbs-wrap">
+        <div class="od-section-inner">
+          <nav class="od-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Trang chủ</a>
+            <span class="aw-crumb-sep" aria-hidden="true">»</span>
+            <span aria-current="page">{{ term.name }}</span>
+          </nav>
+        </div>
+      </div>
+    {% endif %}
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"aw-tax-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":44}},"meta":{"class_name":"aw-blog-shell","name":"Danh sách theo chuyên mục"}} -->
+    <!-- od:core/row {"id":"aw-tax-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":20},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"aw-tax-sidebar-col","props":{"span":{"desktop":3,"tablet":4,"mobile":12}},"meta":{"class_name":"aw-blog-sidebar"}} -->
+    <!-- od:core/heading {"id":"aw-tax-sb-cat-h","props":{"level":"h2","text":"Danh mục tin tức","size":"xl"}} /-->
+    <!-- od:core/menu {"id":"aw-tax-sb-menu","props":{"source_mode":"slot","slot_key":"primary","layout":"vertical","max_depth":1,"mobile_drawer":false}} /-->
+    <!-- od:core/heading {"id":"aw-tax-sb-new-h","props":{"level":"h2","text":"Tin tức mới","size":"xl","margin":{"top":24,"bottom":12}}} /-->
+    <!-- od:core/list {"id":"aw-tax-sb-posts","props":{"type_key":"post","query_mode":"dynamic","sort":"published_at_desc","limit":4,"pagination_mode":"none","layout":"list","columns":1,"gap":12,"show_image":true,"aspect_ratio":"4_3","show_date":false,"show_author":false,"show_reading_time":false,"show_excerpt":false}} -->
+    <!-- od:core/loop-item {"id":"aw-tax-sb-item","props":{"layout":"horizontal","surface":"none","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"aw-tax-sb-img","props":{"aspect_ratio":"4_3","radius":"sm","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"aw-tax-sb-title","props":{"tag":"h3","size":"sm","weight":"medium","max_lines":"2","link_to_entry":true}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"aw-tax-main-col","props":{"span":{"desktop":9,"tablet":8,"mobile":12}},"meta":{"class_name":"aw-blog-main"}} -->
+    <!-- od:core/archive-title {"id":"aw-tax-title","props":{"tag":"h1","size":"3xl","show_prefix":false}} /-->
+    <!-- od:core/archive-description {"id":"aw-tax-desc","props":{"hide_if_empty":true}} /-->
+    <!-- od:core/archive-loop {"id":"aw-tax-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":16},"empty_message":"Chưa có nội dung nào trong chuyên mục này."}} -->
+    <!-- od:core/loop-item {"id":"aw-tax-item","props":{"surface":"none","padding":{"top":0,"right":0,"bottom":8,"left":0},"card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"aw-tax-img","props":{"aspect_ratio":"4_3","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-meta {"id":"aw-tax-meta","props":{"items":["published_date"],"show_icons":false}} /-->
+    <!-- od:core/entry-title {"id":"aw-tax-item-title","props":{"tag":"h2","size":"md","weight":"bold","max_lines":"2","link_to_entry":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"aw-tax-item-excerpt","props":{"max_chars":110,"font_size":"sm","max_lines":"3"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"aw-tax-pag","props":{"pagination_mode":"numbers","appearance":"outlined","prev_label":"Trước","next_label":"Sau"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,25 @@
+<article class="ddl-feedback-card">
+  <div class="ddl-feedback-top">
+    <div class="ddl-feedback-avatar">
+      {% if avatar %}
+      {{ od_image(avatar, alt=author_name, loading="eager") }}
+      {% else %}
+      <span class="ddl-feedback-avatar-fallback">{{ author_name | truncate(1, true, "") }}</span>
+      {% endif %}
+    </div>
+    <div class="ddl-feedback-stars" aria-label="Đánh giá {{ rating | default(5) }} trên 5 sao">
+      {% set stars = rating | default(5) | int %}
+      {% for i in range(1, 6) %}
+      <span class="ddl-star {% if i <= stars %}is-filled{% endif %}" aria-hidden="true">★</span>
+      {% endfor %}
+    </div>
+  </div>
+  <p class="ddl-feedback-quote">{{ quote }}</p>
+  <div class="ddl-feedback-bottom">
+    <div class="ddl-feedback-author">
+      <h3 class="ddl-feedback-name">{{ author_name }}</h3>
+      {% if author_role %}<p class="ddl-feedback-role">{{ author_role }}</p>{% endif %}
+    </div>
+    <span class="ddl-feedback-quote-icon" aria-hidden="true"></span>
+  </div>
+</article>

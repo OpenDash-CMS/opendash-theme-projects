@@ -1,0 +1,184 @@
+{
+  "manifest_version": 1,
+  "theme_id": "dam-viet",
+  "name": "Dặm Việt",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "dam-viet",
+  "description": "Giao diện du lịch và hành trình trải nghiệm Dặm Việt với tông xanh dương hiện đại, tìm kiếm tour nổi, lưới CPT 4 cột và cẩm nang du lịch bất đối xứng.",
+  "author": "Dặm Việt Studio",
+  "license": "GPL-2.0-or-later",
+  "tags": ["travel", "tours", "editorial", "vietnamese"],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "recent_posts_limit": 9,
+  "design_tokens": {
+    "colors": {
+      "primary": "#0396ff",
+      "primary-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#f2faff",
+      "text": "#212633",
+      "muted": "#5b6475",
+      "border": "#e2e8f0",
+      "contrast": "#02519b",
+      "contrast-text": "#ffffff",
+      "accent": "#ff5e14"
+    },
+    "fonts": {
+      "heading": "Roboto, system-ui, -apple-system, sans-serif",
+      "body": "Roboto, system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "10px",
+      "button": "9999px"
+    },
+    "spacing": {
+      "container-narrow": "840px",
+      "container-boxed": "1240px",
+      "container-wide": "1240px",
+      "container-gutter": "10px"
+    }
+  },
+  "templates": [
+    { "kind": "index", "file": "index.html" },
+    { "kind": "archive", "file": "archive.html" },
+    { "kind": "archive", "file": "archive-post.html", "content_type": "post" },
+    { "kind": "archive", "file": "archive-tour.html", "content_type": "tour" },
+    { "kind": "taxonomy", "file": "taxonomy.html" },
+    { "kind": "single", "file": "single.html" },
+    { "kind": "single", "file": "single-post.html", "content_type": "post" },
+    { "kind": "single", "file": "single-tour.html", "content_type": "tour" },
+    { "kind": "page", "file": "page.html" },
+    { "kind": "search", "file": "search.html" },
+    { "kind": "not_found", "file": "404.html" }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    { "key": "landing", "label": "Trang chủ Dặm Việt", "file": "page-layouts/landing.html" },
+    { "key": "default", "label": "Mặc định", "file": "page-layouts/default.html" },
+    { "key": "full_width", "label": "Toàn chiều rộng", "file": "page-layouts/full-width.html" },
+    { "key": "canvas", "label": "Khung trống", "file": "page-layouts/canvas.html", "chrome": "none" }
+  ],
+  "menus": [
+    "primary",
+    "footer_guide",
+    "footer_info"
+  ],
+  "styles": [
+    { "handle": "dam-viet", "src": "assets/style.css" }
+  ],
+  "scripts": [
+    {
+      "handle": "dam-viet",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true
+    }
+  ],
+  "assets": [
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/screenshot.png",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/roboto-var-vietnamese.woff2",
+    "assets/fonts/roboto-var-latin-ext.woff2",
+    "assets/fonts/roboto-var-latin.woff2",
+    "assets/images/logo-dam-viet.svg",
+    "assets/images/bg-step.png",
+    "assets/images/bg-customer-review.png",
+    "assets/images/bg-breadcrumb-map.png",
+    "assets/images/badge-app-store.png",
+    "assets/images/badge-google-play.png",
+    "assets/images/icon-payment-1.png",
+    "assets/images/icon-payment-2.png",
+    "assets/images/icon-payment-3.png",
+    "assets/images/icon-payment-4.png",
+    "assets/images/icon-payment-5.png"
+  ],
+  "declarations": {
+    "taxonomy_definitions": [
+      {
+        "key": "tour_region",
+        "label": "Khu vực & Điểm đến",
+        "hierarchical": true,
+        "public": true
+      },
+      {
+        "key": "tour_experience",
+        "label": "Loại hình trải nghiệm",
+        "hierarchical": false,
+        "public": true
+      }
+    ],
+    "content_types": [
+      {
+        "key": "tour",
+        "label": "Tour du lịch",
+        "singular_label": "Tour",
+        "description": "Danh sách tour du lịch trong nước, quốc tế và combo trải nghiệm.",
+        "taxonomies": ["tour_region", "tour_experience"],
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "archive_per_page": 12,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt"]
+        }
+      }
+    ],
+    "field_groups": [
+      {
+        "local_key": "tour_details",
+        "title": "Thông tin chi tiết Tour",
+        "description": "Mã tour, giá tham khảo, điểm khởi hành, thời lượng và lịch trình.",
+        "target_types": ["tour"],
+        "fields": [
+          { "key": "tour_code", "label": "Mã tour", "type": "text", "acl": { "public_exposure": "public" } },
+          { "key": "price_vnd", "label": "Giá tour (VND)", "type": "number", "acl": { "public_exposure": "public" } },
+          { "key": "compare_price_vnd", "label": "Giá gốc (VND)", "type": "number", "acl": { "public_exposure": "public" } },
+          { "key": "departure_from", "label": "Khởi hành từ", "type": "text", "acl": { "public_exposure": "public" } },
+          { "key": "destination_name", "label": "Điểm đến", "type": "text", "acl": { "public_exposure": "public" } },
+          { "key": "duration", "label": "Thời gian", "type": "text", "acl": { "public_exposure": "public" } },
+          { "key": "transport", "label": "Di chuyển bằng", "type": "text", "acl": { "public_exposure": "public" } },
+          { "key": "availability", "label": "Số chỗ còn nhận", "type": "text", "acl": { "public_exposure": "public" } },
+          { "key": "rating", "label": "Đánh giá sao", "type": "number", "acl": { "public_exposure": "public" } },
+          { "key": "home_section", "label": "Nhóm nổi bật trang chủ", "type": "text", "acl": { "public_exposure": "public" } },
+          { "key": "itinerary_html", "label": "Lịch trình chi tiết", "type": "richtext", "acl": { "public_exposure": "public" } },
+          { "key": "gallery", "label": "Thư viện ảnh tour", "type": "gallery", "acl": { "public_exposure": "public" } }
+        ]
+      },
+      {
+        "local_key": "post_editorial",
+        "title": "Ảnh minh họa bài viết",
+        "description": "Thư viện ảnh bổ sung cho bài viết chuyên đề.",
+        "target_types": ["post"],
+        "fields": [
+          { "key": "article_gallery", "label": "Ảnh minh họa nội dung", "type": "gallery", "acl": { "public_exposure": "public" } }
+        ]
+      }
+    ]
+  }
+}

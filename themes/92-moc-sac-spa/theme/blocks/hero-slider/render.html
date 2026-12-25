@@ -1,0 +1,75 @@
+<div class="mss-hero" data-mss-carousel="hero" data-autoplay="{{ autoplay_seconds | default(6) }}">
+  <div class="mss-hero-track" data-mss-track>
+    {% for slide in slides or [] %}
+    <div class="mss-hero-slide{% if loop.first %} is-active{% endif %}" data-mss-slide="{{ loop.index0 }}">
+      {% if slide.image %}
+      <div class="mss-hero-bg mss-hero-bg-desktop">
+        {{ od_image(slide.image, class="mss-hero-bg-img", alt=slide.title_line_1 or "Mộc Sắc Spa", loading="eager") }}
+      </div>
+      {% endif %}
+      {% if slide.mobile_image %}
+      <div class="mss-hero-bg mss-hero-bg-mobile">
+        {{ od_image(slide.mobile_image, class="mss-hero-bg-img", alt=slide.title_line_1 or "Mộc Sắc Spa", loading="eager") }}
+      </div>
+      {% elif slide.image %}
+      <div class="mss-hero-bg mss-hero-bg-mobile">
+        {{ od_image(slide.image, class="mss-hero-bg-img", alt=slide.title_line_1 or "Mộc Sắc Spa", loading="eager") }}
+      </div>
+      {% endif %}
+      <div class="mss-hero-inner od-section-inner">
+        <div class="mss-hero-content">
+          {% if loop.first %}
+          <h1 class="mss-hero-title">
+            <span class="mss-hero-title-top">{{ slide.title_line_1 or "Lan tỏa vẻ đẹp mới" }}</span>
+            <span class="mss-hero-title-sub">
+              <span>{{ slide.title_prefix or "Làn da" }}</span>
+              {% if slide.title_pill_image %}
+              <span class="mss-hero-pill-img">{{ od_image(slide.title_pill_image, class="mss-hero-pill-media", alt="", loading="eager") }}</span>
+              {% endif %}
+              <span>{{ slide.title_suffix or "mới" }}</span>
+            </span>
+          </h1>
+          {% else %}
+          <h2 class="mss-hero-title">
+            <span class="mss-hero-title-top">{{ slide.title_line_1 or "Chăm sóc sức khỏe" }}</span>
+            <span class="mss-hero-title-sub">
+              <span>{{ slide.title_prefix or "cùng" }}</span>
+              {% if slide.title_pill_image %}
+              <span class="mss-hero-pill-img">{{ od_image(slide.title_pill_image, class="mss-hero-pill-media", alt="", loading="lazy") }}</span>
+              {% endif %}
+              <span>{{ slide.title_suffix or "liệu pháp mộc" }}</span>
+            </span>
+          </h2>
+          {% endif %}
+          {% if slide.subtitle %}
+          <p class="mss-hero-desc">{{ slide.subtitle }}</p>
+          {% endif %}
+          {% if slide.cta_label %}
+          <div class="mss-hero-actions">
+            <a class="mss-btn-pill mss-btn-pill-primary" href="{{ slide.cta_url or '/goi-dich-vu' }}">
+              <span>{{ slide.cta_label }}</span>
+              <span class="mss-btn-circle" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg>
+              </span>
+            </a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% if (slides or []) | length > 1 %}
+  <button type="button" class="mss-carousel-arrow mss-carousel-prev" data-mss-prev aria-label="Slide trước">
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 15-5-5 5-5"/></svg>
+  </button>
+  <button type="button" class="mss-carousel-arrow mss-carousel-next" data-mss-next aria-label="Slide tiếp theo">
+    <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 5 5-5 5"/></svg>
+  </button>
+  <div class="mss-carousel-dots" role="tablist" aria-label="Chọn slide">
+    {% for slide in slides or [] %}
+    <button type="button" class="mss-carousel-dot{% if loop.first %} is-active{% endif %}" data-mss-goto="{{ loop.index0 }}" aria-label="Slide {{ loop.index }}"></button>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "id": "tan-la/store-locator",
+  "title": "Hệ thống chi nhánh Tán Lá",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "showroom_image",
+      "label": "Ảnh cửa hàng tiêu biểu",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "branches",
+      "label": "Danh sách chi nhánh",
+      "type": "repeater",
+      "button_label": "Thêm chi nhánh",
+      "item_label_field": "name",
+      "min_items": 1,
+      "max_items": 16,
+      "fields": [
+        {
+          "key": "name",
+          "label": "Tên chi nhánh",
+          "type": "text",
+          "default": "Tán Lá Quận 3",
+          "required": true,
+          "max_chars": 80
+        },
+        {
+          "key": "city",
+          "label": "Tỉnh / Thành phố",
+          "type": "text",
+          "default": "TP. Hồ Chí Minh",
+          "required": true,
+          "max_chars": 60
+        },
+        {
+          "key": "district",
+          "label": "Quận / Huyện",
+          "type": "text",
+          "default": "Quận 3",
+          "required": true,
+          "max_chars": 60
+        },
+        {
+          "key": "address",
+          "label": "Địa chỉ chi tiết",
+          "type": "text",
+          "default": "142 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3, TP.HCM",
+          "required": true,
+          "max_chars": 180
+        },
+        {
+          "key": "phone",
+          "label": "Hotline",
+          "type": "text",
+          "default": "1800 6750",
+          "max_chars": 30
+        },
+        {
+          "key": "hours",
+          "label": "Giờ mở cửa",
+          "type": "text",
+          "default": "T2–CN: 8:00 – 20:00",
+          "max_chars": 60
+        }
+      ],
+      "default": [
+        {
+          "name": "Tán Lá Hồ Chí Minh — Quận 3",
+          "city": "TP. Hồ Chí Minh",
+          "district": "Quận 3",
+          "address": "142 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3, TP.HCM",
+          "phone": "1800 6750",
+          "hours": "T2–CN: 8:00 – 20:00"
+        },
+        {
+          "name": "Tán Lá Thủ Đức — Thảo Điền",
+          "city": "TP. Hồ Chí Minh",
+          "district": "TP. Thủ Đức",
+          "address": "58 Xuân Thủy, Phường Thảo Điền, TP. Thủ Đức, TP.HCM",
+          "phone": "1800 6750",
+          "hours": "T2–CN: 8:00 – 20:00"
+        },
+        {
+          "name": "Tán Lá Bình Dương",
+          "city": "Bình Dương",
+          "district": "TP. Thủ Dầu Một",
+          "address": "169 Đại lộ Bình Dương, Phường Phú Thọ, TP. Thủ Dầu Một, Bình Dương",
+          "phone": "1800 6750",
+          "hours": "T2–CN: 8:00 – 20:00"
+        },
+        {
+          "name": "Tán Lá Cần Thơ",
+          "city": "Cần Thơ",
+          "district": "Quận Ninh Kiều",
+          "address": "81 Phan Huy Chú, Phường An Khánh, Quận Ninh Kiều, Cần Thơ",
+          "phone": "1800 6750",
+          "hours": "T2–CN: 8:00 – 20:00"
+        },
+        {
+          "name": "Tán Lá Hà Nội — Ba Đình",
+          "city": "Hà Nội",
+          "district": "Quận Ba Đình",
+          "address": "266 Đội Cấn, Phường Liễu Giai, Quận Ba Đình, Hà Nội",
+          "phone": "1800 6750",
+          "hours": "T2–CN: 8:00 – 20:00"
+        },
+        {
+          "name": "Tán Lá Đà Nẵng — Hải Châu",
+          "city": "Đà Nẵng",
+          "district": "Quận Hải Châu",
+          "address": "181 Huỳnh Tấn Phát, Phường Hòa Cường Nam, Quận Hải Châu, Đà Nẵng",
+          "phone": "1800 6750",
+          "hours": "T2–CN: 8:00 – 20:00"
+        },
+        {
+          "name": "Tán Lá Hà Nội — Cầu Giấy",
+          "city": "Hà Nội",
+          "district": "Quận Cầu Giấy",
+          "address": "88 Hoàng Quốc Việt, Phường Nghĩa Tân, Quận Cầu Giấy, Hà Nội",
+          "phone": "1800 6750",
+          "hours": "T2–CN: 8:00 – 20:00"
+        },
+        {
+          "name": "Tán Lá Hà Nội — Hà Đông",
+          "city": "Hà Nội",
+          "district": "Quận Hà Đông",
+          "address": "95 Trần Phú, Phường Văn Quán, Quận Hà Đông, Hà Nội",
+          "phone": "1800 6750",
+          "hours": "T2–CN: 8:00 – 20:00"
+        }
+      ]
+    }
+  ]
+}

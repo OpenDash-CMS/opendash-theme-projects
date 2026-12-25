@@ -1,0 +1,15 @@
+<div class="ms-spotlight-grid">
+  {% for item in items | default([], true) %}
+    <a class="ms-spotlight-card tone-{{ item.tone | default('mint', true) }}" href="{{ item.url | default('/shop', true) }}">
+      <span class="ms-spotlight-bg" aria-hidden="true"></span>
+      <span class="ms-spotlight-media">
+        {% if item.image %}
+          {{ od_image(item.image, alt=item.title, class="ms-spotlight-img", loading="eager") }}
+        {% else %}
+          <span class="ms-spotlight-fallback" aria-hidden="true">{{ od_icon("gamepad") }}</span>
+        {% endif %}
+      </span>
+      <h3 class="ms-spotlight-title">{{ item.title }}</h3>
+    </a>
+  {% endfor %}
+</div>

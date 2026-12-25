@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text dl-body dl-home-body">
+  <header id="site-header" class="dl-site-header">{{ od_part("header") }}</header>
+  <main id="main-content" class="dl-main dl-landing-main">
+    <h1 class="dl-sr-h1">{{ entry.title | default(site.name, true) }}</h1>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/entry-content {"id":"dl-land-content","props":{"prose_style":"none"}} /-->
+    <!-- /od:layout -->
+  </main>
+  <footer id="site-footer" class="dl-site-footer">{{ od_part("footer") }}</footer>
+  {{ od_part("mobile-nav") }}
+  {{ od_footer() }}
+</body>
+</html>

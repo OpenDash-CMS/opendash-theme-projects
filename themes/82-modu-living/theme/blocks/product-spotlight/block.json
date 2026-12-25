@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "id": "modu-living/product-spotlight",
+  "title": "Sản phẩm tiêu điểm & Hotspot",
+  "category": "marketing",
+  "icon": "sparkles",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "image",
+      "label": "Ảnh sản phẩm chính",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "badges",
+      "label": "Nhãn lợi ích nổi bật",
+      "type": "repeater",
+      "min_items": 0,
+      "max_items": 4,
+      "item_label_field": "text",
+      "default": [],
+      "fields": [
+        {
+          "key": "text",
+          "label": "Nội dung nhãn",
+          "type": "text",
+          "required": true,
+          "default": "Chất lượng vượt trội"
+        }
+      ]
+    },
+    {
+      "key": "title",
+      "label": "Tên sản phẩm tiêu điểm",
+      "type": "text",
+      "required": true,
+      "default": "Tủ quần áo module 3 cửa 5 ngăn Modu Living"
+    },
+    {
+      "key": "brand",
+      "label": "Thương hiệu",
+      "type": "text",
+      "default": "MODU LIVING"
+    },
+    {
+      "key": "category_label",
+      "label": "Dòng sản phẩm",
+      "type": "text",
+      "default": "Tủ quần áo"
+    },
+    {
+      "key": "sku",
+      "label": "Mã sản phẩm",
+      "type": "text",
+      "default": "ML-WARD-05"
+    },
+    {
+      "key": "compare_price",
+      "label": "Giá niêm yết",
+      "type": "text",
+      "default": "37.990.000₫"
+    },
+    {
+      "key": "sale_price",
+      "label": "Giá ưu đãi",
+      "type": "text",
+      "default": "34.993.000₫"
+    },
+    {
+      "key": "save_badge",
+      "label": "Nhãn tiết kiệm",
+      "type": "text",
+      "default": "Tiết kiệm 8%"
+    },
+    {
+      "key": "specs",
+      "label": "Bảng thông số kỹ thuật",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 8,
+      "item_label_field": "label",
+      "default": [
+        { "label": "Chất liệu", "value": "Gỗ sồi phủ Melamine chống ẩm" },
+        { "label": "Kích thước tổng thể", "value": "160 × 58 × 210 cm" },
+        { "label": "Bản lề & ray", "value": "Thép giảm chấn êm ái" },
+        { "label": "Trọng lượng", "value": "94 kg" },
+        { "label": "Kiểu đóng mở", "value": "3 cánh mở kết hợp 5 ngăn kéo" }
+      ],
+      "fields": [
+        { "key": "label", "label": "Tên thông số", "type": "text", "required": true, "default": "Chất liệu" },
+        { "key": "value", "label": "Giá trị", "type": "text", "required": true, "default": "Gỗ công nghiệp lõi xanh" }
+      ]
+    },
+    {
+      "key": "description",
+      "label": "Mô tả tóm tắt",
+      "type": "textarea",
+      "default": "Sản xuất trên dây chuyền chuẩn châu Âu với bề mặt chống trầy xước, hệ ngăn kéo chia khoang khoa học và khung chịu lực bền vững cho phòng ngủ hiện đại."
+    },
+    {
+      "key": "product_url",
+      "label": "Đường dẫn chi tiết sản phẩm",
+      "type": "url",
+      "default": "/product/tu-quan-ao-module-5-ngan-oak"
+    },
+    {
+      "key": "more_label",
+      "label": "Nhãn liên kết xem thêm",
+      "type": "text",
+      "default": "XEM THÊM VỀ SẢN PHẨM"
+    },
+    {
+      "key": "primary_cta_label",
+      "label": "Nhãn nút chính",
+      "type": "text",
+      "default": "XEM CHI TIẾT"
+    },
+    {
+      "key": "secondary_cta_label",
+      "label": "Nhãn nút phụ",
+      "type": "text",
+      "default": "MUA NGAY TẠI SHOP"
+    },
+    {
+      "key": "secondary_cta_url",
+      "label": "Đường dẫn nút phụ",
+      "type": "url",
+      "default": "/shop"
+    },
+    {
+      "key": "hotspots",
+      "label": "Các điểm chú thích Hotspot trên ảnh",
+      "type": "repeater",
+      "min_items": 0,
+      "max_items": 6,
+      "item_label_field": "title",
+      "default": [
+        { "x": 30, "y": 30, "title": "Khoang treo đồ cao 145cm", "detail": "Thanh treo hợp kim nhôm chịu tải 35kg chống võng." },
+        { "x": 70, "y": 28, "title": "Cánh phủ Melamine mờ", "detail": "Chống bám vân tay, dễ lau chùi và bền màu theo thời gian." },
+        { "x": 28, "y": 72, "title": "5 ngăn kéo trượt êm", "detail": "Ray bi giảm chấn mở toàn phần, phân loại phụ kiện gọn gàng." },
+        { "x": 72, "y": 74, "title": "Chân đế chịu lực điều chỉnh", "detail": "Cân bằng chuẩn xác trên mọi bề mặt sàn gỗ và gạch men." }
+      ],
+      "fields": [
+        { "key": "x", "label": "Vị trí ngang (%)", "type": "number", "min": 5, "max": 95, "default": 50 },
+        { "key": "y", "label": "Vị trí dọc (%)", "type": "number", "min": 5, "max": 95, "default": 50 },
+        { "key": "title", "label": "Tiêu đề điểm", "type": "text", "required": true, "default": "Chi tiết nổi bật" },
+        { "key": "detail", "label": "Mô tả chi tiết", "type": "text", "default": "Thông tin cấu tạo của chi tiết này." }
+      ]
+    }
+  ]
+}

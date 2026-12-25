@@ -1,0 +1,34 @@
+<nav class="km-mobile-bnav" data-km-mobile-bnav aria-label="Điều hướng nhanh trên di động">
+  <a href="/" class="km-mbnav-item" data-km-mbnav-match="home">
+    <span class="km-mbnav-icon">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+    </span>
+    <span class="km-mbnav-label">{{ home_label | default('Trang chủ', true) }}</span>
+  </a>
+  <a href="/shop" class="km-mbnav-item" data-km-mbnav-match="shop">
+    <span class="km-mbnav-icon">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+    </span>
+    <span class="km-mbnav-label">{{ shop_label | default('Danh mục', true) }}</span>
+  </a>
+  <a href="/cart" class="km-mbnav-item" data-km-mbnav-match="cart" data-od-cart-trigger="drawer">
+    <span class="km-mbnav-icon">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1.2 12a1.5 1.5 0 0 1-1.5 1.6H6.3A1.5 1.5 0 0 1 4.8 19L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="km-mbnav-badge" data-od-cart-badge-count>0</span>
+    </span>
+    <span class="km-mbnav-label">{{ cart_label | default('Giỏ hàng', true) }}</span>
+  </a>
+  <button type="button" class="km-mbnav-item" data-km-mbnav-match="wishlist" data-od-wishlist-trigger="drawer" aria-label="{{ wishlist_label | default('Yêu thích', true) }}">
+    <span class="km-mbnav-icon">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 8.6c0-2.6-2-4.6-4.5-4.6-1.9 0-3.5 1.1-4.3 2.7C11.2 5.1 9.6 4 7.7 4 5.2 4 3.2 6 3.2 8.6c0 6.8 8.8 11.4 8.8 11.4s8.8-4.6 8.8-11.4Z"/></svg>
+      <span class="km-mbnav-badge" data-od-wishlist-badge-count>0</span>
+    </span>
+    <span class="km-mbnav-label">{{ wishlist_label | default('Yêu thích', true) }}</span>
+  </button>
+  <a href="/he-thong-cua-hang" class="km-mbnav-item" data-km-mbnav-match="stores">
+    <span class="km-mbnav-icon">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+    </span>
+    <span class="km-mbnav-label">{{ stores_label | default('Hệ thống', true) }}</span>
+  </a>
+</nav>

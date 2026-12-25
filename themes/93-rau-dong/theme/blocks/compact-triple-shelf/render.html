@@ -1,0 +1,45 @@
+{% set cols = [
+  {"title": col1_title | default("Đồ khô", true), "cat": col1_cat | default("do-kho", true), "url": col1_url | default("/shop", true)},
+  {"title": col2_title | default("Đồ uống", true), "cat": col2_cat | default("do-uong", true), "url": col2_url | default("/shop", true)},
+  {"title": col3_title | default("Bún các loại", true), "cat": col3_cat | default("bun-cac-loai", true), "url": col3_url | default("/shop", true)}
+] %}
+<div class="rd-triple-grid">
+  {% for col in cols %}
+  {% set items = od_products(category=col.cat, limit=3) %}
+  {% if not items or (items | length) == 0 %}
+    {% set items = od_products(limit=3) %}
+  {% endif %}
+  <div class="rd-triple-col">
+    <div class="rd-triple-head">
+      <h2 class="rd-triple-title"><a href="{{ col.url }}">{{ col.title }}</a></h2>
+      <a href="{{ col.url }}" class="rd-triple-more">Xem thêm &raquo;</a>
+    </div>
+    <div class="rd-triple-list">
+      {% if items and (items | length) > 0 %}
+      {% for item in items %}
+      {% set href = item.url | default('/shop', true) %}
+      <article class="rd-mini-card">
+        <a href="{{ href }}" class="rd-mini-thumb">
+          {% if item.discount_percent %}<span class="rd-mini-badge">-{{ item.discount_percent }}%</span>{% endif %}
+          {% if item.thumbnail_url %}
+          <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">
+          {% else %}
+          <span class="rd-prod-placeholder" aria-hidden="true"></span>
+          {% endif %}
+        </a>
+        <div class="rd-mini-info">
+          <h3 class="rd-mini-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+          <div class="rd-mini-prices">
+            <span class="rd-mini-price">{{ item.price_formatted }}</span>
+            {% if item.compare_at_formatted %}<del class="rd-mini-old">{{ item.compare_at_formatted }}</del>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+      {% else %}
+      <p class="rd-empty-note">Đang cập nhật sản phẩm {{ col.title }}.</p>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

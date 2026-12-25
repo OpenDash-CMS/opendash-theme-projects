@@ -1,0 +1,60 @@
+{% set branches = od_query(type="branch", sort="menu_order_asc", limit=(limit or 10)) %}
+<div class="mss-branch-finder" data-mss-branches>
+  <div class="mss-branch-sidebar">
+    <h2 class="mss-branch-box-title">{{ heading or "Tìm chi nhánh" }}</h2>
+    <div class="mss-branch-tabs" role="tablist" aria-label="Lọc theo thành phố">
+      <button type="button" class="mss-branch-tab is-active" role="tab" aria-selected="true" data-mss-city-tab="">Tất cả khu vực</button>
+      <button type="button" class="mss-branch-tab" role="tab" aria-selected="false" data-mss-city-tab="TP. Hồ Chí Minh">TP. Hồ Chí Minh</button>
+      <button type="button" class="mss-branch-tab" role="tab" aria-selected="false" data-mss-city-tab="Hà Nội">Hà Nội</button>
+    </div>
+    <div class="mss-branch-controls">
+      <div class="mss-branch-control">
+        <label class="mss-branch-field-label" for="mss-city-select">{{ city_label or "Chọn tỉnh thành" }}</label>
+        <select id="mss-city-select" class="mss-branch-select" data-mss-city>
+          <option value="">Tất cả khu vực</option>
+          <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+          <option value="Hà Nội">Hà Nội</option>
+        </select>
+      </div>
+      <div class="mss-branch-control">
+        <label class="mss-branch-field-label" for="mss-branch-search">{{ search_label or "Tìm nhanh chi nhánh" }}</label>
+        <input id="mss-branch-search" class="mss-branch-input" type="search" placeholder="Nhập quận hoặc tên chi nhánh..." data-mss-branch-query>
+      </div>
+    </div>
+    <div class="mss-branch-list">
+      {% for b in branches %}
+      {% set f = b.fields or {} %}
+      <button type="button" class="mss-branch-item{% if loop.first %} is-active{% endif %}" data-mss-branch data-city="{{ f.city or 'TP. Hồ Chí Minh' }}" data-search="{{ (b.title ~ ' ' ~ (f.district or '') ~ ' ' ~ (f.address or '')) | lower }}">
+        <span class="mss-branch-name">{{ b.title }}</span>
+        <span class="mss-branch-addr">{{ f.address }}</span>
+        <span class="mss-branch-phone">{{ f.phone or "1900 6750" }} · {{ f.hours or "08:30 – 21:00" }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="mss-branch-detail-panel">
+    <div class="mss-branch-info-grid">
+      {% for b in branches %}
+      {% set f = b.fields or {} %}
+      <article class="mss-branch-card{% if loop.first %} is-active{% endif %}" data-mss-branch-card data-city="{{ f.city or 'TP. Hồ Chí Minh' }}" data-search="{{ (b.title ~ ' ' ~ (f.district or '') ~ ' ' ~ (f.address or '')) | lower }}">
+        <div class="mss-branch-card-top">
+          <span class="mss-branch-city-pill">{{ f.city or "TP. Hồ Chí Minh" }}</span>
+          {% if f.district %}<span class="mss-branch-dist-pill">{{ f.district }}</span>{% endif %}
+        </div>
+        <h3 class="mss-branch-card-title">{{ b.title }}</h3>
+        <p class="mss-branch-card-addr"><strong>Địa chỉ:</strong> {{ f.address }}</p>
+        <p class="mss-branch-card-meta"><strong>Hotline:</strong> {{ f.phone or "1900 6750" }} · <strong>Giờ mở cửa:</strong> {{ f.hours or "08:30 – 21:00" }}</p>
+        {% if f.map_note %}<p class="mss-branch-card-note">{{ f.map_note }}</p>{% endif %}
+        <div class="mss-branch-card-actions">
+          <a class="mss-btn-pill mss-btn-pill-outline" href="/lien-he">
+            <span>Đặt lịch tại chi nhánh này</span>
+            <span class="mss-btn-circle mss-btn-circle-orange" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg>
+            </span>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>

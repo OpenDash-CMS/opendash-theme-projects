@@ -1,0 +1,25 @@
+<div class="pb-coupon-band">
+  <div class="pb-band-head">
+    <h2 class="pb-band-title">{{ heading | default('Voucher giảm giá', true) }}</h2>
+  </div>
+  <div class="pb-coupon-grid">
+    {% for item in items | default([]) %}
+    <article class="pb-coupon-card">
+      <div class="pb-coupon-card__stub">
+        <span class="pb-coupon-card__code">{{ item.code }}</span>
+      </div>
+      <div class="pb-coupon-card__body">
+        <p class="pb-coupon-card__desc">{{ item.description }}</p>
+        <div class="pb-coupon-card__foot">
+          <span class="pb-coupon-card__exp">{{ item.expiry }}</span>
+          <button type="button" class="pb-coupon-card__btn" data-pb-copy="{{ item.code }}">
+            <span class="pb-copy-idle">Sao chép</span>
+            <span class="pb-copy-done" hidden>Đã chép</span>
+          </button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="pb-strip-dots" aria-hidden="true"><span class="is-active"></span><span></span><span></span><span></span></div>
+</div>

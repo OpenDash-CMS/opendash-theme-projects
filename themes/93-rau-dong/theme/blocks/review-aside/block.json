@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "rau-dong/review-aside",
+  "title": "Khối đánh giá khách hàng",
+  "category": "marketing",
+  "icon": "message-square",
+  "render": "render.html",
+  "allowed_contexts": ["!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối",
+      "type": "text",
+      "default": "Đánh giá"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách nhận xét",
+      "type": "repeater",
+      "default": [
+        {
+          "quote": "Đặt hàng buổi sáng, hẹn chiều giao về bếp. Rau củ thu hoạch trong ngày nên vẫn giữ độ giòn ngọt và tươi xanh rất đều.",
+          "author": "Đặng Chinh Đức",
+          "role": "Đầu bếp",
+          "avatar": ""
+        },
+        {
+          "quote": "Tôi thường đặt giỏ rau hữu cơ tuần và thịt sạch cho gia đình. Đóng gói cẩn thận, giao đúng giờ và giá niêm yết rõ ràng.",
+          "author": "Nguyễn Minh Anh",
+          "role": "Nội trợ",
+          "avatar": ""
+        },
+        {
+          "quote": "Hải sản tươi và đồ khô chọn lọc kỹ, phù hợp thực đơn ăn lành mạnh của cả văn phòng mỗi trưa.",
+          "author": "Trần Quốc Bảo",
+          "role": "Quản lý vận hành",
+          "avatar": ""
+        },
+        {
+          "quote": "Chính sách đổi trả minh bạch và hỗ trợ nhanh khi cần điều chỉnh đơn hàng gấp.",
+          "author": "Lê Thu Thảo",
+          "role": "Chuyên viên dinh dưỡng",
+          "avatar": ""
+        }
+      ],
+      "fields": [
+        { "key": "quote", "label": "Nội dung nhận xét", "type": "textarea", "default": "Rau củ tươi xanh, giao nhanh đúng hẹn." },
+        { "key": "author", "label": "Tên khách hàng", "type": "text", "default": "Khách hàng Rau Đồng" },
+        { "key": "role", "label": "Nghề nghiệp / Vai trò", "type": "text", "default": "Nội trợ" },
+        { "key": "avatar", "label": "Ảnh đại diện", "type": "media" }
+      ]
+    }
+  ]
+}

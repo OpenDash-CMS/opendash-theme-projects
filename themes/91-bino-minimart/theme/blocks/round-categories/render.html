@@ -1,0 +1,29 @@
+<div class="bm-round-cats-band">
+  <div class="bm-round-cats-inner">
+    <div class="bm-round-cats-grid">
+      {% set fallback_icons = [
+        theme_assets["assets/images/cat-01-family.png"],
+        theme_assets["assets/images/cat-02-mom-baby.png"],
+        theme_assets["assets/images/cat-03-kitchen.png"],
+        theme_assets["assets/images/cat-04-fresh.png"],
+        theme_assets["assets/images/cat-05-stationery.png"],
+        theme_assets["assets/images/cat-06-milk.png"]
+      ] %}
+      {% for item in items %}
+      {% set fallback_src = fallback_icons[(loop.index0) % 6] %}
+      <a href="{{ item.url | default('/shop', true) }}" class="bm-round-cat-item">
+        <span class="bm-round-cat-circle">
+          {% if item.image %}
+          {{ od_image(item.image, alt=item.title, class="bm-round-cat-img", loading="eager") }}
+          {% elif fallback_src %}
+          <img src="{{ fallback_src }}" alt="{{ item.title }}" class="bm-round-cat-img" loading="eager">
+          {% else %}
+          <span class="bm-round-cat-fallback bm-cat-fallback-{{ loop.index }}" aria-hidden="true"></span>
+          {% endif %}
+        </span>
+        <span class="bm-round-cat-label">{{ item.title }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>

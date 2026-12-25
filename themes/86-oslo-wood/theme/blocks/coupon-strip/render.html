@@ -1,0 +1,28 @@
+<div class="ow-coupon-strip">
+  {% for item in items %}
+  <article class="ow-coupon-card">
+    <div class="ow-coupon-stub" aria-hidden="true"></div>
+    <div class="ow-coupon-body">
+      <div class="ow-coupon-head">
+        <strong class="ow-coupon-title">{{ item.title }}</strong>
+        <span class="ow-coupon-info" title="{{ item.description }}" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="6.5"/><path stroke-linecap="round" d="M8 7.2v3.6M8 5h.01"/></svg>
+        </span>
+        <p class="ow-coupon-desc">{{ item.description }}</p>
+      </div>
+      <div class="ow-coupon-foot">
+        <div class="ow-coupon-meta">
+          <span class="ow-coupon-code">Mã: <b>{{ item.code }}</b></span>
+          {% if item.expiry %}
+          <span class="ow-coupon-exp">{{ item.expiry }}</span>
+          {% endif %}
+        </div>
+        <button type="button" class="ow-coupon-copy" data-ow-copy="{{ item.code }}" aria-live="polite">
+          <span class="ow-copy-idle">{{ item.button_label | default('Sao chép', true) }}</span>
+          <span class="ow-copy-done" hidden>Đã chép</span>
+        </button>
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>

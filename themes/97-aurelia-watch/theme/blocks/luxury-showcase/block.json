@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "aurelia-watch/luxury-showcase",
+  "title": "Dải đồng hồ tối & 4 thẻ thương hiệu",
+  "category": "marketing",
+  "icon": "award",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề nổi bật",
+      "type": "text",
+      "default": "BỘ SƯU TẬP CAO CẤP"
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn xem thêm",
+      "type": "text",
+      "default": "Xem tất cả"
+    },
+    {
+      "key": "cta_url",
+      "label": "Liên kết xem thêm",
+      "type": "url",
+      "default": "/shop"
+    },
+    {
+      "key": "bg_image",
+      "label": "Ảnh nền smartwatch tối",
+      "type": "media"
+    },
+    {
+      "key": "cards",
+      "label": "Danh sách thẻ thương hiệu (4 thẻ)",
+      "type": "repeater",
+      "max_items": 6,
+      "default": [
+        { "title": "Bremont", "url": "/shop?brand=bremont", "image": "" },
+        { "title": "Zenith", "url": "/shop?brand=zenith", "image": "" },
+        { "title": "Patek Philippe", "url": "/shop?brand=patek-philippe", "image": "" },
+        { "title": "Rolex", "url": "/shop?brand=rolex", "image": "" }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tên thương hiệu", "type": "text", "default": "Bremont" },
+        { "key": "image", "label": "Ảnh thẻ thương hiệu", "type": "media" },
+        { "key": "url", "label": "Liên kết bộ sưu tập", "type": "url", "default": "/shop" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ps-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ps-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ps-tax-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":36,"bottom":36}},"meta":{"class_name":"ps-subpage-hero"}} -->
+<!-- od:core/row {"id":"ps-tax-head-row","props":{"columns":1,"layout_mode":"equal","gap":10}} -->
+<!-- od:core/column {"id":"ps-tax-head-col","props":{"span":12,"text_align":"center"}} -->
+<!-- od:core/stack {"id":"ps-tax-head-stack","props":{"direction":"column","gap":10,"align":"center"}} -->
+<!-- od:core/archive-title {"id":"ps-tax-title","props":{"tag":"h1","size":"3xl","align":"center"}} /-->
+<!-- od:core/breadcrumbs {"id":"ps-tax-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ps-tax-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":24,"bottom":48}},"meta":{"class_name":"ps-blog-archive"}} -->
+<!-- od:core/row {"id":"ps-tax-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":20},"v_align":"start"}} -->
+<!-- od:core/column {"id":"ps-tax-main-col","props":{"span":{"desktop":8,"tablet":12,"mobile":12}}} -->
+<!-- od:core/stack {"id":"ps-tax-main-stack","props":{"direction":"column","gap":20,"align":"stretch"}} -->
+<!-- od:core/archive-loop {"id":"ps-tax-loop","props":{"columns":{"desktop":2,"tablet":2,"mobile":1},"gap":{"desktop":22,"tablet":16,"mobile":16},"empty_message":"Chưa có nội dung trong chuyên mục này."}} -->
+<!-- od:core/loop-item {"id":"ps-tax-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","card_link_to_entry":true},"meta":{"class_name":"ps-news-card"}} -->
+<!-- od:core/entry-featured-image {"id":"ps-tax-img","props":{"aspect_ratio":"3_2","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ps-tax-item-title","props":{"tag":"h2","size":"lg","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-meta {"id":"ps-tax-item-meta","props":{"items":["published_date","author"],"show_icons":true,"separator":"dot"}} /-->
+<!-- od:core/entry-excerpt {"id":"ps-tax-item-excerpt","props":{"max_chars":130,"max_lines":"3","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"ps-tax-pag","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau","align":"center","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ps-tax-aside-col","props":{"span":{"desktop":4,"tablet":12,"mobile":12}},"meta":{"class_name":"ps-sidebar-col"}} -->
+<!-- od:core/stack {"id":"ps-tax-aside-stack","props":{"direction":"column","gap":20,"align":"stretch"}} -->
+<!-- od:core/search-form {"id":"ps-tax-search","props":{"label":"TÌM KIẾM TIN TỨC","label_source":"custom","placeholder":"Tìm tin tức...","submit_label":"Tìm"}} /-->
+<!-- od:core/heading {"id":"ps-tax-pcat-h","props":{"level":"h3","text":"DANH MỤC SẢN PHẨM","size":"md","uppercase":true}} /-->
+<!-- od:core/product-categories {"id":"ps-tax-pcats","props":{"layout":"pills","hide_empty":false,"show_count":true}} /-->
+<!-- od:core/heading {"id":"ps-tax-feat-h","props":{"level":"h3","text":"TIN TỨC NỔI BẬT","size":"md","uppercase":true}} /-->
+<!-- od:core/list {"id":"ps-tax-feat-list","props":{"type_key":"post","query_mode":"dynamic","limit":5,"pagination_mode":"none","layout":"list","show_image":true,"aspect_ratio":"4_3","show_date":true,"show_excerpt":false,"show_taxonomy":false,"readmore_label":""}} -->
+<!-- od:core/loop-item {"id":"ps-tax-feat-item","props":{"layout":"horizontal","surface":"flat","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"ps-tax-feat-img","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ps-tax-feat-t","props":{"tag":"h4","size":"sm","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

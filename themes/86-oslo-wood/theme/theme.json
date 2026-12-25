@@ -1,0 +1,225 @@
+{
+  "manifest_version": 1,
+  "theme_id": "oslo-wood",
+  "name": "Oslo Wood",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "oslo-wood",
+  "description": "Giao diện cửa hàng nội thất gỗ tự nhiên & không gian sống Bắc Âu Oslo Wood, chuẩn Builder-first và Commerce.",
+  "author": {
+    "name": "Oslo Wood Studio",
+    "url": "https://oslowood.example.com"
+  },
+  "license": "GPL-2.0-or-later",
+  "tags": [
+    "commerce",
+    "furniture",
+    "scandinavian",
+    "storefront"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "design_tokens": {
+    "colors": {
+      "primary": "#ec720e",
+      "primary-text": "#ffffff",
+      "accent": "#ec720e",
+      "surface": "#ffffff",
+      "surface-alt": "#f8f8f8",
+      "text": "#090302",
+      "muted": "#666666",
+      "border": "#eeeeee",
+      "contrast": "#292929",
+      "contrast-text": "#ffffff"
+    },
+    "fonts": {
+      "heading": "\"Be Vietnam Pro\", system-ui, sans-serif",
+      "body": "\"Be Vietnam Pro\", system-ui, sans-serif",
+      "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "radii": {
+      "card": "0px",
+      "button": "9999px",
+      "input": "6px"
+    },
+    "spacing": {
+      "container-narrow": "54rem",
+      "container-boxed": "1290px",
+      "container-wide": "1320px",
+      "container-gutter": "15px"
+    },
+    "shadows": {
+      "card": "0 4px 18px rgba(9, 3, 2, 0.06)"
+    }
+  },
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/be-vietnam-pro-400-italic-latin-ext.woff2",
+    "assets/fonts/be-vietnam-pro-400-italic-latin.woff2",
+    "assets/fonts/be-vietnam-pro-400-italic-vietnamese.woff2",
+    "assets/fonts/be-vietnam-pro-400-normal-latin-ext.woff2",
+    "assets/fonts/be-vietnam-pro-400-normal-latin.woff2",
+    "assets/fonts/be-vietnam-pro-400-normal-vietnamese.woff2",
+    "assets/fonts/be-vietnam-pro-500-normal-latin-ext.woff2",
+    "assets/fonts/be-vietnam-pro-500-normal-latin.woff2",
+    "assets/fonts/be-vietnam-pro-500-normal-vietnamese.woff2",
+    "assets/fonts/be-vietnam-pro-600-normal-latin-ext.woff2",
+    "assets/fonts/be-vietnam-pro-600-normal-latin.woff2",
+    "assets/fonts/be-vietnam-pro-600-normal-vietnamese.woff2",
+    "assets/fonts/be-vietnam-pro-700-normal-latin-ext.woff2",
+    "assets/fonts/be-vietnam-pro-700-normal-latin.woff2",
+    "assets/fonts/be-vietnam-pro-700-normal-vietnamese.woff2",
+    "assets/images/brand-mark-inverse.svg",
+    "assets/images/brand-mark.svg",
+    "assets/images/cert-cradle.jpg",
+    "assets/images/cert-fsc.jpg",
+    "assets/images/cert-mas.jpg",
+    "assets/images/cert-oekotex.jpg",
+    "assets/images/coupon-ticket.png",
+    "assets/images/footer-trustbadge.png",
+    "assets/images/ftr-mail.svg",
+    "assets/images/ftr-phone.svg",
+    "assets/images/ftr-pin.svg",
+    "assets/images/icon-calendar.svg",
+    "assets/images/icon-cart.svg",
+    "assets/images/icon-flame.svg",
+    "assets/images/policy-gift.png",
+    "assets/images/policy-hotline.png",
+    "assets/images/policy-price.png",
+    "assets/images/policy-return.png",
+    "assets/images/shop-banner-room.jpg",
+    "assets/images/stars-empty.svg",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ],
+  "styles": [
+    {
+      "handle": "oslo-wood-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "oslo-wood-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer_support",
+    "footer_policy"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang (Header)",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang (Footer)",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang tiêu chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ (Landing)",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Khung trống (Canvas)",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ],
+  "patterns": [
+    {
+      "key": "hero_showcase",
+      "title": "Banner đầu trang Oslo Wood",
+      "category": "hero",
+      "file": "patterns/hero_showcase.json"
+    },
+    {
+      "key": "story_split",
+      "title": "Khối câu chuyện chia đôi",
+      "category": "content",
+      "file": "patterns/story_split.json"
+    },
+    {
+      "key": "policy_strip",
+      "title": "Thanh cam kết dịch vụ",
+      "category": "marketing",
+      "file": "patterns/policy_strip.json"
+    }
+  ]
+}

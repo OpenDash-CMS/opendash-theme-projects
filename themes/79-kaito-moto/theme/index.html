@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text km-body km-index">
+  {{ od_part("header") }}
+  <main id="main-content" class="km-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"km-idx-hero-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","spacing_y":"md","padding":{"top":40,"right":24,"bottom":40,"left":24}},"meta":{"class_name":"km-idx-hero"}} -->
+    <!-- od:core/row {"id":"km-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"km-idx-hero-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"km-idx-hero-stack","props":{"direction":"column","gap":14,"align":"start"}} -->
+    <!-- od:core/heading {"id":"km-idx-h1","props":{"level":"h1","text":"Kaito Moto — Xe máy & phụ tùng chính hãng","size":"4xl","weight":"extrabold"}} /-->
+    <!-- od:core/text {"id":"km-idx-lead","props":{"content":"<p>Khám phá các dòng xe tay ga, xe số, xe côn tay cùng phụ tùng chính hãng và dịch vụ bảo dưỡng chuyên nghiệp.</p>","font_size":"lg"}} /-->
+    <!-- od:core/button {"id":"km-idx-cta","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Xem cửa hàng","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"km-idx-prods-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"}} -->
+    <!-- od:core/row {"id":"km-idx-prods-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"km-idx-prods-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"km-idx-prods-stack","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+    <!-- od:core/heading {"id":"km-idx-prods-h","props":{"level":"h2","text":"Sản phẩm mới nhất","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/product-list {"id":"km-idx-prods","props":{"query_mode":"dynamic","sort":"newest","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":12},"aspect_ratio":"4_3","card_surface":"bordered","show_quick_add":false,"show_badges":true,"show_wishlist":true,"hide_if_empty":false,"empty_message":"Chưa có sản phẩm nào được xuất bản."}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"km-idx-posts-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"}} -->
+    <!-- od:core/row {"id":"km-idx-posts-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"km-idx-posts-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"km-idx-posts-stack","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+    <!-- od:core/heading {"id":"km-idx-posts-h","props":{"level":"h2","text":"Tin tức & sự kiện","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/list {"id":"km-idx-posts","props":{"type_key":"post","query_mode":"dynamic","limit":3,"columns":{"desktop":3,"tablet":2,"mobile":1},"pagination_mode":"none","empty_state":{"hide_if_empty":false,"empty_message":"Chưa có bài viết nào."}}} -->
+    <!-- od:core/loop-item {"id":"km-idx-post-item","props":{"surface":"bordered"}} -->
+    <!-- od:core/entry-featured-image {"id":"km-idx-post-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"km-idx-post-title","props":{"tag":"h3","size":"lg","link_to_entry":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"km-idx-post-excerpt","props":{"max_chars":120,"font_size":"sm"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

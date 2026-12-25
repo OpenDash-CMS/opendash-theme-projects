@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="dv-body dv-body-taxonomy">
+{% macro format_vnd(val) %}{% set nval = val | default(0, true) | int %}{% if nval > 0 %}{% set s = nval | string %}{% set slen = s | length %}{% for i in range(slen) %}{{ s[i:i+1] }}{% if (slen - i - 1) > 0 and ((slen - i - 1) % 3 == 0) %}.{% endif %}{% endfor %}₫{% else %}Liên hệ{% endif %}{% endmacro %}
+{% set is_tour_tax = (taxonomy and taxonomy.key in ['tour_region', 'tour_experience']) or (term and (term.taxonomy_key in ['tour_region', 'tour_experience'] or term.taxonomy in ['tour_region', 'tour_experience'])) or (entries and (entries | length > 0) and entries[0].type_key == 'tour') %}
+{% set tax_title = term.name if term else 'Danh mục' %}
+  <a class="dv-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="dv-main" data-ods-root>
+    <div class="dv-breadcrumb-banner">
+      <div class="dv-inner">
+        <nav class="od-breadcrumbs dv-breadcrumbs" aria-label="Đường dẫn">
+          <a href="/">Trang chủ</a>
+          <span class="dv-bc-sep" aria-hidden="true">›</span>
+          <span aria-current="page">{{ tax_title }}</span>
+        </nav>
+      </div>
+    </div>
+
+    <section class="od-section od-section-boxed dv-archive-section">
+      <div class="od-section-inner dv-archive-layout">
+        {% if is_tour_tax %}
+          {% include "partials/sidebar-tours.html" %}
+        {% else %}
+          {% include "partials/sidebar-blog.html" %}
+        {% endif %}
+        <div class="dv-archive-main" {% if is_tour_tax %}data-dv-tour-archive{% endif %}>
+          <div class="dv-archive-toolbar">
+            <h1 class="dv-archive-h1">{{ tax_title }}</h1>
+            {% if is_tour_tax %}
+              <div class="dv-archive-controls">
+                <div class="dv-view-switch" role="group" aria-label="Chế độ hiển thị">
+                  <button type="button" class="dv-view-btn is-active" data-dv-view="list" aria-pressed="true" aria-label="Hiển thị danh sách">
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="16" height="3" rx="1"/><rect x="2" y="8.5" width="16" height="3" rx="1"/><rect x="2" y="14" width="16" height="3" rx="1"/></svg>
+                  </button>
+                  <button type="button" class="dv-view-btn" data-dv-view="grid" aria-pressed="false" aria-label="Hiển thị lưới">
+                    <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="1"/><rect x="11" y="2" width="7" height="7" rx="1"/><rect x="2" y="11" width="7" height="7" rx="1"/><rect x="11" y="11" width="7" height="7" rx="1"/></svg>
+                  </button>
+                </div>
+                <label class="dv-sort-label">
+                  <span>Sắp xếp theo</span>
+                  <select class="dv-sort-select" data-dv-sort>
+                    <option value="default">Mặc định</option>
+                    <option value="price-asc">Giá tăng dần</option>
+                    <option value="price-desc">Giá giảm dần</option>
+                    <option value="title-asc">Tên A - Z</option>
+                  </select>
+                </label>
+              </div>
+            {% endif %}
+          </div>
+
+          {% if term and term.description %}
+            <p class="dv-tax-desc">{{ term.description }}</p>
+          {% endif %}
+
+          {% if is_tour_tax %}
+            <div class="dv-active-filter-bar" data-dv-filter-status hidden>
+              <span data-dv-filter-text>Hiển thị <strong data-dv-filter-count>0</strong> tour phù hợp</span>
+              <button type="button" class="dv-reset-filter-btn" data-dv-reset-filter>Xóa bộ lọc</button>
+            </div>
+          {% endif %}
+
+          {% if entries and (entries | length > 0) %}
+            {% if is_tour_tax %}
+              <div class="dv-tour-archive-list is-list" data-dv-tour-list>
+                {% for item in entries %}
+                  {% include "partials/tour-archive-card.html" %}
+                {% endfor %}
+              </div>
+            {% else %}
+              <div class="dv-blog-grid">
+                {% for item in entries %}
+                  {% set cover = item.cover_media or item.featured_image or item.cover_url %}
+                  <article class="dv-blog-card">
+                    <a href="{{ item.url }}" class="dv-blog-card-media" aria-label="{{ item.title }}">
+                      {% if cover %}
+                        {{ od_image(cover, alt=item.title, class="dv-blog-card-img", loading="lazy") }}
+                      {% else %}
+                        <div class="dv-journal-thumb-fallback" aria-hidden="true"></div>
+                      {% endif %}
+                    </a>
+                    <div class="dv-blog-card-body">
+                      <div class="dv-blog-meta">{{ item.published_at | date_format("%d/%m/%Y") }}</div>
+                      <h2 class="dv-blog-card-title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+                      {% if item.excerpt %}<p class="dv-blog-card-excerpt">{{ item.excerpt }}</p>{% endif %}
+                    </div>
+                  </article>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            {% if pagination and pagination.total_pages > 1 %}
+              <nav class="dv-pagination" aria-label="Phân trang">
+                {% if pagination.prev_url %}<a href="{{ pagination.prev_url }}" class="dv-page-link">‹</a>{% endif %}
+                {% for pg in pagination.pages %}
+                  <a href="{{ pg.url }}" class="dv-page-link{% if pg.is_current %} is-active{% endif %}">{{ pg.number }}</a>
+                {% endfor %}
+                {% if pagination.next_url %}<a href="{{ pagination.next_url }}" class="dv-page-link">›</a>{% endif %}
+              </nav>
+            {% endif %}
+          {% else %}
+            <div class="dv-empty-box">
+              <p>Hiện chưa có nội dung trong mục {{ tax_title }}.</p>
+              <a class="dv-btn-primary" href="/tour">Khám phá tất cả tour</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

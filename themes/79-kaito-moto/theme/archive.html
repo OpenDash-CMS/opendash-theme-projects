@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text km-body km-archive">
+  {{ od_part("header") }}
+  <main id="main-content" class="km-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"km-arch-crumbs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":14,"right":0,"bottom":10,"left":0}},"meta":{"class_name":"km-crumbs-sec"}} -->
+    <!-- od:core/row {"id":"km-arch-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"km-arch-crumbs-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"km-arch-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"km-arch-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":28,"right":0,"bottom":22,"left":0}},"meta":{"class_name":"km-arch-head-sec"}} -->
+    <!-- od:core/row {"id":"km-arch-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"km-arch-head-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"km-arch-head-stack","props":{"direction":"column","gap":14,"align":"center"}} -->
+    <!-- od:core/archive-title {"id":"km-arch-title","props":{"tag":"h1","size":"3xl","weight":"bold","align":"center"},"meta":{"class_name":"km-arch-h1"}} /-->
+    <!-- od:core/stack {"id":"km-arch-pills","props":{"direction":"row","justify":"center","align":"center","gap":10,"wrap":true},"meta":{"class_name":"km-blog-cat-pills"}} -->
+    <!-- od:core/button {"id":"km-arch-pill-all","props":{"link_source":"custom","variant":"primary","size":"sm","radius":"full","cta":{"url":"/tin-tuc","label":"Tất cả tin tức","new_tab":false,"nofollow":false}}} /-->
+    <!-- od:core/button {"id":"km-arch-pill-new","props":{"link_source":"custom","variant":"outline","size":"sm","radius":"full","cta":{"url":"/category/tin-moi-nhat","label":"Tin mới nhất","new_tab":false,"nofollow":false}}} /-->
+    <!-- od:core/button {"id":"km-arch-pill-ev","props":{"link_source":"custom","variant":"outline","size":"sm","radius":"full","cta":{"url":"/category/tin-su-kien","label":"Tin sự kiện","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"km-arch-loop-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":24,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"km-arch-loop-sec"}} -->
+    <!-- od:core/row {"id":"km-arch-loop-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"km-arch-loop-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"km-arch-loop-stack","props":{"direction":"column","gap":28,"align":"stretch"}} -->
+    <!-- od:core/archive-loop {"id":"km-arch-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":28,"tablet":20,"mobile":16}}} -->
+    <!-- od:core/loop-item {"id":"km-arch-item","props":{"surface":"flat","card_link_to_entry":true,"padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"km-blog-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"km-arch-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-meta {"id":"km-arch-meta","props":{"items":["published_date"]}} /-->
+    <!-- od:core/entry-title {"id":"km-arch-item-title","props":{"tag":"h2","size":"lg","link_to_entry":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"km-arch-item-excerpt","props":{"max_chars":135,"font_size":"sm"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"km-arch-pag","props":{"pagination_mode":"numbers","appearance":"plain"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ site.locale | default('vi') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ptm-body ptm-route-single-product">
+  <div class="ptm-header-wrap">
+    <header class="ptm-site-header">
+      {{ od_part("header") }}
+    </header>
+  </div>
+  <div class="ptm-page-wrap">
+    <div class="ptm-sidebar-rail" role="complementary" aria-label="Danh mục ngành hàng">
+      {{ od_part("category-sidebar") }}
+    </div>
+    <main id="main-content" class="ptm-main">
+      <!-- od:layout {"key":"main"} -->
+      <!-- od:core/section {"id":"ptm-sp-section","props":{"content_width":"boxed","surface":"surface","spacing_y":"md"}} -->
+        <!-- od:core/stack {"id":"ptm-sp-stack","props":{"direction":"column","gap":16}} -->
+          <!-- od:core/breadcrumbs {"id":"ptm-sp-breadcrumbs","props":{"separator":"chevron","hide_on_home":true}} /-->
+          <!-- od:core/row {"id":"ptm-sp-hero-row","props":{"layout_mode":"grid_12","gap":24,"v_align":"start","stack_below":"md"}} -->
+            <!-- od:core/column {"id":"ptm-sp-col-gallery","props":{"span":{"desktop":5,"mobile":12}}} -->
+              <!-- od:core/product-gallery {"id":"ptm-sp-gallery","props":{"source_mode":"current","aspect_ratio":"1_1","show_thumbnails":true,"enable_lightbox":true}} /-->
+            <!-- /od:core/column -->
+            <!-- od:core/column {"id":"ptm-sp-col-buy","props":{"span":{"desktop":7,"mobile":12}}} -->
+              <!-- od:core/stack {"id":"ptm-sp-buy-stack","props":{"direction":"column","gap":12}} -->
+                <!-- od:core/entry-title {"id":"ptm-sp-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+                <!-- od:core/product-buy-box {"id":"ptm-sp-buybox","props":{"source_mode":"current","button_label":"Thêm vào giỏ","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"MUA NGAY","show_wishlist":true,"show_sold_count":true}} /-->
+                <!-- od:pho-thi-mart/product-buy-meta {"id":"ptm-sp-buy-meta","props":{}} /-->
+              <!-- /od:core/stack -->
+            <!-- /od:core/column -->
+          <!-- /od:core/row -->
+          <!-- od:core/heading {"id":"ptm-sp-desc-heading","props":{"level":"h2","text":"Thông tin chi tiết sản phẩm","size":"lg","weight":"bold"}} /-->
+          <!-- od:core/entry-content {"id":"ptm-sp-content","props":{"prose_style":"none"}} /-->
+          <!-- od:core/heading {"id":"ptm-sp-related-heading","props":{"level":"h2","text":"Sản phẩm liên quan","size":"lg","weight":"bold"}} /-->
+          <!-- od:pho-thi-mart/product-shelf {"id":"ptm-sp-related","props":{"sort":"best_selling","limit":6,"layout":"grid","columns_desktop":6,"exclude_current":true,"aria_label":"Sản phẩm liên quan"}} /-->
+          <!-- od:core/button {"id":"ptm-sp-related-more","props":{"link_source":"custom","cta":{"label":"Xem thêm sản phẩm","url":"/shop","new_tab":false,"nofollow":false},"variant":"secondary","size":"sm"}} /-->
+          <!-- od:core/product-reviews {"id":"ptm-sp-reviews","props":{"source_mode":"current","heading":"Đánh giá từ khách hàng","limit":6,"show_form":true}} /-->
+        <!-- /od:core/stack -->
+      <!-- /od:core/section -->
+      <!-- /od:layout -->
+    </main>
+    <footer class="ptm-site-footer">
+      {{ od_part("footer") }}
+    </footer>
+  </div>
+  {{ od_footer() }}
+</body>
+</html>

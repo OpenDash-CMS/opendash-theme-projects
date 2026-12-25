@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "bong-gon-kids/collection-trio",
+  "title": "Bộ sưu tập 3 cột kèm ảnh trái",
+  "category": "marketing",
+  "icon": "layers",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "poster_image",
+      "label": "Ảnh bộ sưu tập bên trái",
+      "type": "media"
+    },
+    {
+      "key": "poster_alt",
+      "label": "Mô tả ảnh bộ sưu tập",
+      "type": "text",
+      "default": "Bộ sưu tập đồ chơi nổi bật Bông Gòn Kids"
+    },
+    {
+      "key": "poster_url",
+      "label": "Đường dẫn ảnh bên trái",
+      "type": "url",
+      "default": "/shop"
+    },
+    {
+      "key": "collections",
+      "label": "3 cột bộ sưu tập",
+      "type": "repeater",
+      "default": [
+        {
+          "title": "BST Lắp Ghép",
+          "category_slug": "do-choi-lap-ghep",
+          "cta_label": "Xem tất cả",
+          "cta_url": "/product-category/do-choi-lap-ghep"
+        },
+        {
+          "title": "BST Robot",
+          "category_slug": "robot",
+          "cta_label": "Xem tất cả",
+          "cta_url": "/product-category/robot"
+        },
+        {
+          "title": "BST Búp bê",
+          "category_slug": "bup-be",
+          "cta_label": "Xem tất cả",
+          "cta_url": "/product-category/bup-be"
+        }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tên bộ sưu tập", "type": "text" },
+        { "key": "category_slug", "label": "Slug danh mục (product_cat)", "type": "text" },
+        { "key": "cta_label", "label": "Nhãn nút", "type": "text" },
+        { "key": "cta_url", "label": "Liên kết xem tất cả", "type": "url" }
+      ]
+    }
+  ]
+}

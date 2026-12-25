@@ -1,0 +1,18 @@
+<details class="tq-cat-dropdown">
+  <summary class="tq-cat-dropdown-btn">
+    <span aria-hidden="true">{{ od_icon("menu", class="w-4 h-4") }}</span>
+    <span>{{ button_label | default('Danh mục sản phẩm', true) }}</span>
+  </summary>
+  <ul class="tq-cat-dropdown-list">
+    {% for it in (items | default([])) %}
+      {% set icon_n = it.icon_num | default('01', true) %}
+      <li>
+        <a href="{{ it.url | default('/shop', true) }}" class="tq-cat-dd-link">
+          <span class="tq-cat-dd-ico tq-cate-ico-{{ icon_n }}" aria-hidden="true"></span>
+          <span class="tq-cat-dd-name">{{ it.label }}</span>
+          <span class="tq-cat-dd-chev" aria-hidden="true">›</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</details>

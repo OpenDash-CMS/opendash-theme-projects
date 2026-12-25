@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ddl-body">
+  <a class="ddl-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "dong-do-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ddl-main ddl-main-full">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ddl-full-hero-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"ddl-page-hero-section","name":"Page Hero"}} -->
+    <!-- od:core/row {"id":"ddl-full-hero-row","props":{"layout_mode":"equal","columns":1,"gap":8}} -->
+    <!-- od:core/column {"id":"ddl-full-hero-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"ddl-full-hero-stack","props":{"direction":"column","gap":8,"align":"center"}} -->
+    <!-- od:core/entry-title {"id":"ddl-full-hero-title","props":{"tag":"h1","size":"4xl","weight":"bold","align":"center"}} /-->
+    <!-- od:core/breadcrumbs {"id":"ddl-full-hero-bc","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"center"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/entry-content {"id":"ddl-page-full-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

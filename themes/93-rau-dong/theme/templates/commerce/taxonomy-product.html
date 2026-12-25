@@ -1,0 +1,150 @@
+<div class="rd-cat-archive od-commerce-taxonomy-archive" data-od-shop-page>
+  <section class="rd-shop-hero-sec rd-cat-hero-sec">
+    <div class="od-section-inner">
+      <h1 class="rd-cat-hero-title">{{ commerce.page_title }}</h1>
+      <nav class="od-breadcrumbs rd-cat-hero-crumbs" aria-label="Breadcrumb">
+        <a href="/">Trang chủ</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{{ commerce.page_title }}</span>
+      </nav>
+      <div class="rd-cat-hero-strip">
+        {% for cat in commerce.categories %}{% if cat.slug in ["rau-cu-qua", "trai-cay", "thit-nhap-khau", "hai-san", "do-uong", "do-kho", "sua-hat", "bun-cac-loai"] %}
+        <a href="/product-category/{{ cat.slug }}" class="rd-cat-hero-item{% if commerce.filters.category == cat.slug or commerce.page_title == cat.name %} is-active{% endif %}">
+          <span class="rd-cat-hero-thumb rd-cat-thumb-{{ cat.slug }}"></span>
+          <span class="rd-cat-hero-label">{{ cat.name }}</span>
+        </a>
+        {% endif %}{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <div class="rd-cat-layout">
+    <aside class="rd-shop-sidebar">
+      <div class="rd-sidebar-box">
+        <h2 class="rd-sidebar-box-title">DANH MỤC SẢN PHẨM</h2>
+        <ul class="rd-cat-sidebar-list">
+          <li>
+            <a href="{{ commerce.shop_url }}" class="{% if not commerce.filters.category %}is-active{% endif %}">{{ commerce.labels.all }}</a>
+          </li>
+          {% for cat in commerce.categories %}
+          <li>
+            <a href="/product-category/{{ cat.slug }}" class="{% if commerce.filters.category == cat.slug or commerce.page_title == cat.name %}is-active{% endif %}">
+              <span>{{ cat.name }}</span>
+              {% if cat.count %}<span class="rd-cat-count">({{ cat.count }})</span>{% endif %}
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="rd-sidebar-filter-box">
+        <h2 class="rd-sidebar-box-title">BỘ LỌC SẢN PHẨM</h2>
+        <div class="rd-sidebar-filter-body">
+          <label class="rd-filter-field">
+            <span>{{ commerce.labels.search }}</span>
+            <input type="search" name="q" value="{{ commerce.filters.q }}" placeholder="Tìm trong danh mục...">
+          </label>
+          <label class="rd-filter-field">
+            <span>{{ commerce.labels.min_price }}</span>
+            <input type="number" min="0" step="1000" name="min_price" value="{{ commerce.filters.min_price }}" placeholder="0">
+          </label>
+          <label class="rd-filter-field">
+            <span>{{ commerce.labels.max_price }}</span>
+            <input type="number" min="0" step="1000" name="max_price" value="{{ commerce.filters.max_price }}" placeholder="500000">
+          </label>
+          <label class="rd-filter-check">
+            <input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>
+            <span>{{ commerce.labels.in_stock_only }}</span>
+          </label>
+          <button type="submit" class="rd-filter-submit-btn">{{ commerce.labels.filter }}</button>
+          {% if commerce.has_active_filters %}
+          <a href="{{ commerce.catalog_base_url }}" class="rd-filter-clear">{{ commerce.labels.clear_filters }}</a>
+          {% endif %}
+        </div>
+      </form>
+    </aside>
+
+    <div class="rd-shop-catalog">
+      <div class="rd-cat-toolbar">
+        <div class="rd-cat-summary">
+          <strong>{{ commerce.page_title }}</strong>
+          <span>({{ commerce.total }} sản phẩm)</span>
+        </div>
+        <form method="get" action="{{ commerce.catalog_base_url }}" class="rd-cat-sort-form">
+          {% if commerce.filters.q %}<input type="hidden" name="q" value="{{ commerce.filters.q }}">{% endif %}
+          {% if commerce.filters.min_price %}<input type="hidden" name="min_price" value="{{ commerce.filters.min_price }}">{% endif %}
+          {% if commerce.filters.max_price %}<input type="hidden" name="max_price" value="{{ commerce.filters.max_price }}">{% endif %}
+          {% if commerce.filters.in_stock == "1" %}<input type="hidden" name="in_stock" value="1">{% endif %}
+          <label for="rd-cat-sort-sel">{{ commerce.labels.sort }}:</label>
+          <select id="rd-cat-sort-sel" name="sort">
+            <option value=""{% if not commerce.filters.sort or commerce.filters.sort == "newest" %} selected{% endif %}>{{ commerce.labels.sort_newest }}</option>
+            <option value="price_asc"{% if commerce.filters.sort == "price_asc" %} selected{% endif %}>{{ commerce.labels.sort_price_asc }}</option>
+            <option value="price_desc"{% if commerce.filters.sort == "price_desc" %} selected{% endif %}>{{ commerce.labels.sort_price_desc }}</option>
+            <option value="best_selling"{% if commerce.filters.sort == "best_selling" %} selected{% endif %}>{{ commerce.labels.sort_best }}</option>
+          </select>
+          <button type="submit" class="rd-cat-sort-btn">Lọc</button>
+        </form>
+      </div>
+
+      {% if commerce.products | length == 0 %}
+      <div class="rd-empty-box">
+        <p>{{ commerce.labels.empty_shop }}</p>
+        <a href="{{ commerce.catalog_base_url }}" class="rd-btn-outline-pill">{{ commerce.labels.clear_filters }}</a>
+      </div>
+      {% else %}
+      <div class="rd-cat-prod-grid">
+        {% for item in commerce.products %}
+        <article class="od-product-card">
+          <div class="relative">
+            <div class="od-card-badges">
+              {% if not item.in_stock %}
+              <span class="od-status-badge od-badge-soldout">{{ commerce.labels.sold_out }}</span>
+              {% elif item.discount_percent %}
+              <span class="od-status-badge od-badge-sale">-{{ item.discount_percent }}%</span>
+              {% endif %}
+            </div>
+            {% if item.url %}<a href="{{ item.url }}" class="block w-full h-full">{% endif %}
+              {% if item.thumbnail_url %}
+              <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">
+              {% endif %}
+            {% if item.url %}</a>{% endif %}
+          </div>
+          <div class="p-4">
+            <h3>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+            <div>
+              <div class="rd-prod-price-row">
+                {% if item.compare_at_formatted %}<del class="rd-prod-old">{{ item.compare_at_formatted }}</del>{% endif %}
+                <span class="rd-prod-price">{{ item.price_formatted }}</span>
+              </div>
+              {% if not item.in_stock %}
+              <button type="button" disabled>{{ commerce.labels.sold_out }}</button>
+              {% elif item.product_kind == "simple" and item.default_variant_id %}
+              <button type="button" data-od-quick-add="{{ item.default_variant_id }}">Thêm vào giỏ</button>
+              {% elif item.url %}
+              <a href="{{ item.url }}" class="block">{{ commerce.labels.select_options }}</a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if commerce.total_pages > 1 %}
+      <nav class="rd-cat-pagination" aria-label="Phân trang danh mục">
+        <span>Trang {{ commerce.page }} / {{ commerce.total_pages }}</span>
+        <div class="rd-cat-pag-links">
+          {% if commerce.prev_url %}<a href="{{ commerce.prev_url }}">{{ commerce.labels.prev }}</a>{% endif %}
+          {% if commerce.next_url %}<a href="{{ commerce.next_url }}">{{ commerce.labels.next }}</a>{% endif %}
+        </div>
+      </nav>
+      {% endif %}
+
+      <section class="rd-cat-seo-note" aria-label="Thông tin danh mục">
+        <h2>{{ commerce.page_title }} tươi sạch mỗi ngày tại Rau Đồng</h2>
+        <p>Tất cả sản phẩm thuộc nhóm <strong>{{ commerce.page_title }}</strong> đều được tuyển chọn trực tiếp từ các nông trại và nhà cung cấp liên kết theo quy trình kiểm soát đầu vào rõ ràng, ưu tiên hàng thu hoạch trong ngày và bảo quản xuyên suốt ở nhiệt độ lạnh tiêu chuẩn 4°C.</p>
+        <p>Rau Đồng hỗ trợ giao nhanh trong 2 giờ nội thành (07:30 - 21:30 hằng ngày) từ hệ thống <a href="/he-thong">8 cửa hàng</a>, đồng thời áp dụng <a href="/chinh-sach-doi-san-pham">chính sách đổi trả miễn phí trong 24 giờ</a> nếu sản phẩm hư hỏng khi giao nhận. Liên hệ <a href="mailto:lienhe@raudong.example.com">lienhe@raudong.example.com</a> hoặc hotline <strong>1900 6750</strong> để được tư vấn chọn sản phẩm phù hợp cho bữa ăn gia đình.</p>
+      </section>
+    </div>
+  </div>
+</div>

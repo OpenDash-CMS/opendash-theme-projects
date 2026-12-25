@@ -1,0 +1,16 @@
+<figure class="od-image aw-hero-picture">
+  {% if url %}<a class="block aw-hero-picture-link" href="{{ url | default('/shop', true) }}">{% endif %}
+  {% if desktop_image and desktop_image.url and mobile_image and mobile_image.url %}
+    <picture class="aw-hero-art-dir">
+      <source media="(max-width: 767px)" srcset="{{ mobile_image.url }}">
+      <img src="{{ desktop_image.url }}" alt="{{ alt | default('', true) }}" class="aw-hero-picture-img" loading="eager" decoding="async" fetchpriority="high">
+    </picture>
+  {% elif desktop_image %}
+    {{ od_image(desktop_image, alt=alt | default('', true), class="aw-hero-picture-img", sizes="100vw", loading="eager", fetchpriority="high") }}
+  {% elif mobile_image %}
+    {{ od_image(mobile_image, alt=alt | default('', true), class="aw-hero-picture-img", sizes="100vw", loading="eager", fetchpriority="high") }}
+  {% else %}
+    <div class="aw-hero-picture-placeholder" aria-hidden="true"></div>
+  {% endif %}
+  {% if url %}</a>{% endif %}
+</figure>

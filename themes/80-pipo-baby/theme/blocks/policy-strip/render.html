@@ -1,0 +1,17 @@
+<div class="pb-policy-strip">
+  {% for item in items | default([]) %}
+  <div class="pb-policy-strip__item">
+    <span class="pb-policy-strip__icon" aria-hidden="true">
+      {% if item.icon_image %}
+        {{ od_image(item.icon_image, alt="", class="pb-policy-strip__img", loading="eager") }}
+      {% elif item.fallback_asset %}
+        <img src="/themes/pipo-baby/{{ item.fallback_asset }}" alt="" width="28" height="28" class="pb-policy-strip__img" loading="eager">
+      {% endif %}
+    </span>
+    <div class="pb-policy-strip__copy">
+      <div class="pb-policy-strip__title">{{ item.title }}</div>
+      <div class="pb-policy-strip__sub">{{ item.subtitle }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>

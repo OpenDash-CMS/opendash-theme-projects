@@ -1,0 +1,291 @@
+{% set top_items = od_products(category="nu", sort="best_selling", limit=5) %}
+{% set banner_src = theme_assets["assets/images/banner-shop-hero.jpg"] if (theme_assets is defined and "assets/images/banner-shop-hero.jpg" in theme_assets) else "/themes/mila-atelier/assets/images/banner-shop-hero.jpg" %}
+{% set swatch_map = {
+  "đen": "#1e1e20",
+  "trắng": "#ffffff",
+  "trắng kem": "#f6f3ec",
+  "xám": "#8e949e",
+  "xám nhạt": "#cfd4dc",
+  "xanh navy": "#1f3251",
+  "xanh dương": "#5b86b8",
+  "xanh nhạt": "#a6c8e8",
+  "xanh ngọc": "#9ebbb3",
+  "xanh mint": "#b7dac2",
+  "xanh cốm": "#a3d977",
+  "xanh rêu": "#6f775d",
+  "đào nhạt": "#f4cfc6",
+  "hồng phấn": "#f6cdd4",
+  "đỏ đô": "#c93b3b",
+  "tím": "#6d28d9",
+  "be": "#ded6c8",
+  "nâu": "#7c4a26",
+  "nâu cát": "#c89b7b",
+  "nâu cafe": "#8b684c",
+  "vàng nắng": "#f5be5b"
+} %}
+<section class="od-commerce-taxonomy-archive mila-tax-archive mila-shop-page space-y-6" data-od-shop-page>
+  <div class="mila-tax-hero-grid">
+    <div class="mila-tax-hero-left">
+      <h1 class="mila-catalog-hero-title">{{ commerce.page_title }}</h1>
+    </div>
+    <div class="mila-catalog-banner">
+      <a href="/business-casual-2025" class="mila-catalog-banner-link">
+        <img src="{{ banner_src }}" alt="{{ commerce.page_title }}" class="mila-catalog-banner-img" loading="eager" decoding="sync">
+      </a>
+    </div>
+  </div>
+
+  {% if top_items | length > 0 %}
+  <div class="mila-featured-shelf-box">
+    <h2 class="mila-featured-shelf-pill">{{ "TOP SẢN PHẨM BÁN CHẠY" }}</h2>
+    <div class="mila-shelf mila-shelf--grid" style="--mila-cols-d: 5; --mila-cols-m: 2;">
+      <div class="mila-shelf-grid">
+        {% for item in top_items %}
+          {% set full = od_product(id=item.entry_id) %}
+          {% set href = item.url | default(commerce.shop_url, true) %}
+          {% set price_clean = item.price_formatted | replace(" ₫", "₫") | trim %}
+          <article class="od-product-card mila-card">
+            <div class="relative aspect-[3/4] overflow-hidden bg-od-surface-alt mila-card-media">
+              <a href="{{ href }}" class="block w-full h-full">
+                {% if item.thumbnail_url %}
+                  <img class="w-full h-full object-cover" src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager">
+                {% else %}
+                  <img class="w-full h-full object-cover" src="/themes/mila-atelier/assets/images/product-frame-1.png" alt="{{ item.title }}" loading="eager">
+                {% endif %}
+              </a>
+              {% if item.in_stock and item.discount_percent %}
+                <div class="od-card-badges">
+                  <span class="od-status-badge od-badge-sale">{{ item.discount_percent }}%</span>
+                </div>
+              {% endif %}
+            </div>
+            <div class="mila-card-body">
+              <div class="mila-card-swatches" aria-label="Tùy chọn màu sắc">
+                {% if full is defined and full and ("options" in full) %}
+                  {% for opt in full["options"] %}
+                    {% set opt_l = opt.name | lower %}
+                    {% if "màu" in opt_l or "color" in opt_l %}
+                      {% for cname in opt["values"] %}
+                        {% if loop.index0 < 4 %}
+                          {% set ck = cname | lower %}
+                          {% set hex = swatch_map[ck] if ck in swatch_map else "#334155" %}
+                          <button type="button" class="mila-swatch-dot{% if loop.first %} is-active{% endif %}" style="--swatch-bg: {{ hex }};" title="{{ cname }}" aria-label="Màu {{ cname }}"></button>
+                        {% endif %}
+                      {% endfor %}
+                      {% if opt["values"] | length > 4 %}
+                        <span class="mila-swatch-more">{{ "+" ~ ((opt["values"] | length) - 4) }}</span>
+                      {% endif %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+              </div>
+              <h3 class="mila-card-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+              <div class="tabular-nums mila-card-price">
+                <span class="mila-price-now">{{ price_clean }}</span>
+                {% if item.compare_at_formatted %}
+                  <del class="mila-price-old">{{ item.compare_at_formatted | replace(" ₫", "₫") | trim }}</del>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="mila-shelf-dots" aria-hidden="true"><span class="is-active"></span><span></span></div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="mila-cat-strip-wrap">
+    <div class="mila-cat-strip-grid">
+      {% set strip_cats = [
+        {"label": "NAM", "url": "/product-category/nam", "asset": "assets/images/cat-nam.jpg"},
+        {"label": "NỮ", "url": "/product-category/nu", "asset": "assets/images/cat-nu.jpg"},
+        {"label": "TRẺ EM", "url": "/product-category/tre-em", "asset": "assets/images/cat-tre-em.jpg"},
+        {"label": "KHUYẾN MÃI", "url": "/product-category/khuyen-mai", "asset": "assets/images/cat-khuyen-mai.jpg"}
+      ] %}
+      {% for c in strip_cats %}
+        {% set img_src = theme_assets[c.asset] if (theme_assets is defined and c.asset in theme_assets) else ("/themes/mila-atelier/" ~ c.asset) %}
+        <a href="{{ c.url }}" class="mila-cat-thumb-card">
+          <img src="{{ img_src }}" alt="{{ c.label }}" class="mila-cat-thumb-img" loading="eager">
+          <span class="mila-cat-thumb-label">{{ c.label }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="mila-tax-filter-shell mila-shop-filter-shell">
+    <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="od-commerce-facets mila-tax-facets-form">
+      <details class="mila-tax-facets-adv"{% if commerce.filters.min_price or commerce.filters.max_price or commerce.filters.q or commerce.filters.tag or commerce.filters.in_stock == "1" %} open{% endif %}>
+        <summary class="mila-tax-facets-summary">{{ "BỘ LỌC" }}</summary>
+        <div class="mila-tax-facets-panel">
+          <label class="mila-tax-facet-lbl">
+            <span>{{ commerce.labels.search }}</span>
+            <input type="search" name="q" value="{{ commerce.filters.q }}" placeholder="{{ commerce.labels.search_placeholder }}">
+          </label>
+          {% for facet in commerce.facets %}
+          <fieldset class="mila-tax-facet-group">
+            <legend>{{ facet.label }}</legend>
+            {% if facet.single %}
+            <select name="{{ facet.key }}">
+              <option value="">{{ "Tất cả" }}</option>
+              {% for option in facet["options"] %}<option value="{{ option.code }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+            </select>
+            {% else %}
+              {% for option in facet["options"] %}
+              <label class="mila-tax-chk"><input type="checkbox" name="{{ facet.key }}" value="{{ option.code }}"{% if option.selected %} checked{% endif %}> {{ option.label }} ({{ option.count }})</label>
+              {% endfor %}
+            {% endif %}
+          </fieldset>
+          {% endfor %}
+          <label class="mila-tax-facet-lbl">
+            <span>{{ commerce.labels.min_price }}</span>
+            <input type="number" min="0" step="any" name="min_price" value="{{ commerce.filters.min_price }}">
+          </label>
+          <label class="mila-tax-facet-lbl">
+            <span>{{ commerce.labels.max_price }}</span>
+            <input type="number" min="0" step="any" name="max_price" value="{{ commerce.filters.max_price }}">
+          </label>
+          <label class="mila-tax-chk">
+            <input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>
+            <span>{{ commerce.labels.in_stock_only }}</span>
+          </label>
+          <button type="submit" class="mila-tax-filter-submit">{{ "Áp dụng" }}</button>
+        </div>
+      </details>
+
+      <div class="mila-tax-facets-top mila-shop-inline-pills">
+        {% if commerce.categories | length > 0 %}
+        <label class="mila-tax-facet-field">
+          <span class="sr-only">{{ commerce.labels.category }}</span>
+          <select name="category" aria-label="{{ commerce.labels.category }}">
+            <option value="">{{ "Danh mục" }}</option>
+            {% for cat in commerce.categories %}
+            <option value="{{ cat.slug }}"{% if commerce.filters.category == cat.slug %} selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {% endif %}
+        {% if commerce.tags | length > 0 %}
+        <label class="mila-tax-facet-field">
+          <span class="sr-only">{{ commerce.labels.tag }}</span>
+          <select name="tag" aria-label="{{ commerce.labels.tag }}">
+            <option value="">{{ "Dòng sản phẩm" }}</option>
+            {% for t in commerce.tags %}
+            <option value="{{ t.slug }}"{% if commerce.filters.tag == t.slug %} selected{% endif %}>{{ t.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {% endif %}
+        <label class="mila-tax-facet-field mila-shop-sort-push">
+          <span class="sr-only">{{ commerce.labels.sort }}</span>
+          <select name="sort" aria-label="{{ commerce.labels.sort }}">
+            <option value=""{% if not commerce.filters.sort or commerce.filters.sort == "newest" %} selected{% endif %}>{{ "Sắp xếp: Mới nhất" }}</option>
+            <option value="price_asc"{% if commerce.filters.sort == "price_asc" %} selected{% endif %}>{{ commerce.labels.sort_price_asc }}</option>
+            <option value="price_desc"{% if commerce.filters.sort == "price_desc" %} selected{% endif %}>{{ commerce.labels.sort_price_desc }}</option>
+            <option value="best_selling"{% if commerce.filters.sort == "best_selling" %} selected{% endif %}>{{ commerce.labels.sort_best }}</option>
+          </select>
+        </label>
+      </div>
+
+      {% if commerce.has_active_filters %}
+      <nav data-od-active-filters class="od-active-filters flex flex-wrap items-center gap-2 text-xs">
+        {% if commerce.filters.q %}<span class="od-active-filter-chip">{{ commerce.labels.search }}: {{ commerce.filters.q }}</span>{% endif %}
+        {% if commerce.filters.category %}<span class="od-active-filter-chip">{{ commerce.labels.category }}: {{ commerce.filters.category }}</span>{% endif %}
+        {% if commerce.filters.tag %}<span class="od-active-filter-chip">{{ commerce.labels.tag }}: {{ commerce.filters.tag }}</span>{% endif %}
+        {% if commerce.filters.in_stock == "1" %}<span class="od-active-filter-chip">{{ commerce.labels.in_stock_only }}</span>{% endif %}
+        <a href="{{ commerce.catalog_base_url }}" class="underline text-od-muted hover:text-od-text ml-1">{{ commerce.labels.clear_filters }}</a>
+      </nav>
+      {% endif %}
+    </form>
+  </div>
+
+  {% set sort_arg = commerce.filters.sort | default("newest", true) %}
+  {% set grid_items = od_products(sort=sort_arg, limit=24) if (not commerce.has_active_filters and commerce.page == 1) else commerce.products %}
+  {% if grid_items | length == 0 %}
+  <div class="rounded-xl border border-od-border p-10 text-center space-y-3">
+    <p class="text-od-muted">{{ commerce.labels.empty_shop }}</p>
+    <a href="{{ commerce.catalog_base_url }}" class="inline-block rounded-full border border-od-border px-5 py-2 text-xs font-medium no-underline">{{ commerce.labels.clear_filters }}</a>
+  </div>
+  {% else %}
+  <div class="od-cols-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mila-tax-product-grid" style="--od-cols-d:4;--od-cols-t:3;--od-cols-m:2;--od-grid-gap-d:16px;--od-grid-gap-t:14px;--od-grid-gap-m:12px;">
+    {% for item in grid_items %}
+      {% set full = od_product(id=item.entry_id) %}
+      {% set href = item.url | default(commerce.shop_url, true) %}
+      {% set price_clean = item.price_formatted | replace(" ₫", "₫") | trim %}
+      <article class="od-product-card mila-card">
+        <div class="relative aspect-[3/4] overflow-hidden bg-od-surface-alt mila-card-media">
+          {% if href %}<a href="{{ href }}" class="block w-full h-full">{% endif %}
+            {% if item.thumbnail_url %}
+              <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" class="w-full h-full object-cover" loading="eager">
+            {% else %}
+              <img src="/themes/mila-atelier/assets/images/product-frame-1.png" alt="{{ item.title }}" class="w-full h-full object-cover" loading="eager">
+            {% endif %}
+          {% if href %}</a>{% endif %}
+          <div class="od-card-badges">
+            {% if not item.in_stock %}
+              <span class="od-status-badge od-badge-soldout">{{ commerce.labels.sold_out }}</span>
+            {% elif item.discount_percent %}
+              <span class="od-status-badge od-badge-sale">{{ item.discount_percent }}%</span>
+            {% endif %}
+          </div>
+          <div class="od-card-actions">
+            <button type="button" class="od-wishlist-btn" data-od-wishlist-toggle data-entry-id="{{ item.entry_id }}"{% if item.product_kind == "simple" and item.default_variant_id %} data-variant-id="{{ item.default_variant_id }}"{% endif %} aria-pressed="false" aria-label="Thêm vào yêu thích">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+            </button>
+            <button type="button" class="od-compare-btn" data-od-compare-toggle data-entry-id="{{ item.entry_id }}" aria-pressed="false" aria-label="So sánh sản phẩm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+            </button>
+            <button type="button" class="od-quick-view-btn" data-od-quick-view="{{ item.entry_id }}" aria-haspopup="dialog">Xem nhanh</button>
+          </div>
+        </div>
+        <div class="mila-card-body">
+          <div class="mila-card-swatches" aria-label="Tùy chọn màu sắc">
+            {% if full is defined and full and ("options" in full) %}
+              {% for opt in full["options"] %}
+                {% set opt_l = opt.name | lower %}
+                {% if "màu" in opt_l or "color" in opt_l %}
+                  {% for cname in opt["values"] %}
+                    {% if loop.index0 < 4 %}
+                      {% set ck = cname | lower %}
+                      {% set hex = swatch_map[ck] if ck in swatch_map else "#334155" %}
+                      <button type="button" class="mila-swatch-dot{% if loop.first %} is-active{% endif %}" style="--swatch-bg: {{ hex }};" title="{{ cname }}" aria-label="Màu {{ cname }}"></button>
+                    {% endif %}
+                  {% endfor %}
+                  {% if opt["values"] | length > 4 %}
+                    <span class="mila-swatch-more">{{ "+" ~ ((opt["values"] | length) - 4) }}</span>
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          </div>
+          <h2 class="mila-card-title"><a href="{{ href }}">{{ item.title }}</a></h2>
+          <div class="tabular-nums mila-card-price">
+            <span class="mila-price-now">{{ price_clean }}</span>
+            {% if item.compare_at_formatted %}
+              <del class="mila-price-old">{{ item.compare_at_formatted | replace(" ₫", "₫") | trim }}</del>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if commerce.total_pages > 1 %}
+  <nav class="od-commerce-pagination mila-tax-pagination" aria-label="Phân trang cửa hàng">
+    {% if commerce.prev_url %}<a href="{{ commerce.prev_url }}" rel="prev">{{ "‹" }}</a>{% endif %}
+    <ol>
+      <li aria-current="page"><span aria-current="page">{{ commerce.page }}</span></li>
+      {% if commerce.next_url %}<li><a href="{{ commerce.next_url }}">{{ commerce.page + 1 }}</a></li>{% endif %}
+    </ol>
+    {% if commerce.next_url %}<a href="{{ commerce.next_url }}" rel="next">{{ "›" }}</a>{% endif %}
+  </nav>
+  {% endif %}
+
+  <div class="mila-catalog-story-box">
+    <p class="mila-catalog-story-copy">{{ "Mila Atelier là thương hiệu thời trang ứng dụng hiện đại mang đến các dòng sản phẩm áo thun cotton chải kỹ, áo polo thoáng khí, sơ mi sợi tre Bamboo kháng khuẩn, sợi cà phê khử mùi và trang phục thể thao co giãn bốn chiều. Mỗi thiết kế được đo cắt chuẩn phom vóc dáng người Việt, dễ phối linh hoạt từ văn phòng đến những chuyến dã ngoại cuối tuần cùng chính sách đổi size linh hoạt trong 15 ngày." }}</p>
+    <div class="mila-seo-more-wrap">
+      <button type="button" class="mila-seo-more-pill" data-mila-seo-toggle>{{ "Xem thêm" }}</button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<div class="ddl-video-grid">
+  {% for item in videos %}
+  <article class="ddl-video-grid-card" data-ddl-video-box>
+    <div class="ddl-video-grid-thumb">
+      {% if item.cover_image %}
+      {{ od_image(item.cover_image, alt=item.title | default("Video Đông Đô Logistics", true), class="ddl-video-cover", loading="eager") }}
+      {% else %}
+      <div class="ddl-video-cover ddl-video-cover-fallback" aria-hidden="true"></div>
+      {% endif %}
+      <button
+        type="button"
+        class="ddl-video-grid-play"
+        data-ddl-video-trigger
+        data-youtube-id="{{ item.youtube_id | default('9Jhuvm0-9F4', true) }}"
+        data-video-title="{{ item.title | default('Video Đông Đô Logistics', true) }}"
+        aria-label="Phát video: {{ item.title | default('Video Đông Đô Logistics', true) }}"
+      >
+        <span class="ddl-video-grid-play-icon" aria-hidden="true"></span>
+      </button>
+      <span class="ddl-video-grid-mobile-title">{{ item.title | default('Dịch vụ Đông Đô Logistics', true) }}</span>
+    </div>
+
+    <dialog class="ddl-video-dialog" data-ddl-video-dialog aria-label="{{ item.title | default('Video Đông Đô Logistics', true) }}">
+      <div class="ddl-video-dialog-inner">
+        <div class="ddl-video-dialog-head">
+          <span>{{ item.title | default('Video Đông Đô Logistics', true) }}</span>
+          <button type="button" class="ddl-dialog-close" data-ddl-dialog-close aria-label="Đóng video">×</button>
+        </div>
+        <div class="ddl-video-frame-wrap">
+          <div class="ddl-video-dialog-poster-slot" data-ddl-video-poster></div>
+          <div class="ddl-video-dialog-bar">
+            <span>{{ item.title | default('Giới thiệu hoạt động vận tải & kho bãi Đông Đô Logistics', true) }}</span>
+            {% set yt = item.youtube_id | default('9Jhuvm0-9F4', true) %}
+            <a href="https://www.youtube.com/watch?v={{ yt }}" target="_blank" rel="noopener noreferrer" class="ddl-btn ddl-btn-primary ddl-btn-sm">Mở trên YouTube ↗</a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </article>
+  {% endfor %}
+</div>

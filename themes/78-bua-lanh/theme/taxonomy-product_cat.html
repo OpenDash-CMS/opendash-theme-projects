@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bl-body min-h-screen flex flex-col">
+<a class="od-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "bua-lanh") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="bl-main flex-1" tabindex="-1">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bl-cat-top-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"},"meta":{"class_name":"od-route-section bl-shop-top-sec","name":"Đầu trang danh mục"}} -->
+<!-- od:core/breadcrumbs {"id":"bl-cat-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true}} /-->
+<!-- od:bua-lanh/coupon-strip {"id":"bl-cat-coupons","props":{}} /-->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bl-cat-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"od-route-section bl-shop-sec od-commerce-taxonomy-archive","name":"Danh mục món ăn"}} -->
+<!-- od:core/archive-title {"id":"bl-cat-title","props":{"tag":"h1","size":"3xl","weight":"bold","show_prefix":false,"show_total_count":false},"meta":{"class_name":"od-route-title bl-shop-h1"}} /-->
+<!-- od:core/row {"id":"bl-cat-row","props":{"layout_mode":"grid_12","columns":2,"gap":{"desktop":24,"tablet":20,"mobile":16},"v_align":"start","stack_below":"lg"},"meta":{"class_name":"bl-shop-row"}} -->
+<!-- od:core/column {"id":"bl-cat-main-col","props":{"span":{"desktop":9,"tablet":12,"mobile":12}},"meta":{"class_name":"bl-shop-main-col"}} -->
+<!-- od:core/stack {"id":"bl-cat-main-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/stack {"id":"bl-cat-toolbar","props":{"direction":"row","justify":"between","align":"center","gap":12,"wrap":true},"meta":{"class_name":"bl-shop-toolbar"}} -->
+<!-- od:core/product-active-filters {"id":"bl-cat-active","props":{"label":"Xóa lọc"}} /-->
+<!-- od:core/product-sort {"id":"bl-cat-sort","props":{"label":"Sắp xếp"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/product-list {"id":"bl-cat-grid","props":{"query_mode":"main_catalog","layout":"grid","columns":{"desktop":3,"tablet":2,"mobile":2},"gap":{"desktop":14,"tablet":12,"mobile":10},"limit":12,"show_pagination":true,"aspect_ratio":"1_1","show_rating":true,"show_badges":true,"show_quick_add":true,"card_surface":"flat","hide_if_empty":false}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"bl-cat-sidebar-col","props":{"span":{"desktop":3,"tablet":12,"mobile":12}},"meta":{"class_name":"bl-shop-sidebar"}} -->
+<!-- od:core/stack {"id":"bl-cat-sb-card","props":{"direction":"column","gap":18,"surface":"flat","radius":"lg","padding":{"top":20,"right":20,"bottom":20,"left":20}},"meta":{"class_name":"bl-surface-card bl-shop-sb-card"}} -->
+<!-- od:core/product-filters {"id":"bl-cat-filters","props":{"label":"Áp dụng bộ lọc"}} /-->
+<!-- od:core/divider {"id":"bl-cat-sb-div1","props":{"thickness":1}} /-->
+<!-- od:core/stack {"id":"bl-cat-sb-cats","props":{"direction":"column","gap":8},"meta":{"class_name":"bl-sb-group"}} -->
+<!-- od:core/heading {"id":"bl-cat-sb-cats-h","props":{"level":"h3","text":"Loại sản phẩm","size":"md","weight":"bold"}} /-->
+<!-- od:core/term-list {"id":"bl-cat-sb-catlist","props":{"query_mode":"dynamic","taxonomy_key":"product_cat","hide_empty":true,"show_count":true,"limit":8}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/divider {"id":"bl-cat-sb-div2","props":{"thickness":1}} /-->
+<!-- od:core/stack {"id":"bl-cat-sb-tags","props":{"direction":"column","gap":8},"meta":{"class_name":"bl-sb-group bl-sidebar-tags"}} -->
+<!-- od:core/heading {"id":"bl-cat-sb-tags-h","props":{"level":"h3","text":"Thẻ món ăn","size":"md","weight":"bold"}} /-->
+<!-- od:core/term-list {"id":"bl-cat-sb-taglist","props":{"query_mode":"dynamic","taxonomy_key":"product_tag","hide_empty":true,"show_count":false,"limit":8}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bl-cat-cats-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"bl-cats-sec","name":"Lựa chọn thực đơn"}} -->
+<!-- od:core/stack {"id":"bl-cat-cats-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/heading {"id":"bl-cat-cats-h2","props":{"level":"h2","text":"Lựa chọn thực đơn","size":"3xl","weight":"bold","align":"center"},"meta":{"class_name":"bl-sec-title"}} /-->
+<!-- od:core/product-categories {"id":"bl-cat-cats-grid","props":{"query_mode":"dynamic","limit":6,"show_thumbnail":true,"thumbnail_aspect":"circle","show_count":false,"show_description":false,"hide_if_empty":false,"layout":"grid","columns":6,"gap":18,"card_surface":"flat","card_align":"center"},"meta":{"class_name":"bl-cats-grid"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

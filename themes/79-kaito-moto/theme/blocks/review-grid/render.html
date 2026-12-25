@@ -1,0 +1,34 @@
+<div class="km-reviews-inner" data-km-review-carousel>
+{% if heading %}
+  <h2 class="km-reviews-heading">{{ heading }}</h2>
+{% endif %}
+  <div class="km-reviews-viewport">
+    <div class="km-reviews-track" data-km-review-track>
+      {% for item in items %}
+      <article class="km-review-card">
+        <p class="km-review-quote">{{ item.quote }}</p>
+        <div class="km-review-meta">
+          <div class="km-review-author">
+            {% if item.avatar %}
+            <div class="km-review-avatar">
+              {{ od_image(item.avatar, alt=item.author_name, class="km-review-avatar-img", loading="eager") }}
+            </div>
+            {% endif %}
+            <div class="km-review-author-text">
+              <strong class="km-review-name">{{ item.author_name }}</strong>
+              <span class="km-review-role">{{ item.author_role }}</span>
+            </div>
+          </div>
+          <img class="km-review-mark" src="/themes/kaito-moto/assets/images/quote-mark.png" alt="" width="44" height="36" loading="eager">
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <button type="button" class="km-review-nav km-review-prev" data-km-review-prev aria-label="Đánh giá trước">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button type="button" class="km-review-nav km-review-next" data-km-review-next aria-label="Đánh giá tiếp">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,222 @@
+{
+  "manifest_version": 1,
+  "theme_id": "rau-dong",
+  "name": "Rau Đồng",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "rau-dong",
+  "description": "Giao diện siêu thị nông sản, rau củ sạch và thực phẩm hữu cơ chuẩn OpenDash Commerce.",
+  "author": "OpenDash Studio",
+  "license": "MIT",
+  "tags": [
+    "commerce",
+    "organic",
+    "grocery",
+    "rau-dong"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "runtime",
+  "design_tokens": {
+    "colors": {
+      "primary": "#008b4b",
+      "primary-text": "#ffffff",
+      "accent": "#f8c144",
+      "surface": "#ffffff",
+      "surface-alt": "#f7f7f7",
+      "text": "#212529",
+      "muted": "#5c6670",
+      "border": "#f0f1f2",
+      "contrast": "#008b4b",
+      "contrast-text": "#ffffff"
+    },
+    "fonts": {
+      "heading": "\"Quicksand\", system-ui, -apple-system, sans-serif",
+      "body": "\"Quicksand\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "10px",
+      "button": "9999px"
+    },
+    "spacing": {
+      "container-narrow": "820px",
+      "container-boxed": "1280px",
+      "container-wide": "1440px",
+      "container-gutter": "16px"
+    }
+  },
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/quicksand-400-latin-ext.woff2",
+    "assets/fonts/quicksand-400-latin.woff2",
+    "assets/fonts/quicksand-400-vietnamese.woff2",
+    "assets/fonts/quicksand-500-latin-ext.woff2",
+    "assets/fonts/quicksand-500-latin.woff2",
+    "assets/fonts/quicksand-500-vietnamese.woff2",
+    "assets/fonts/quicksand-600-latin-ext.woff2",
+    "assets/fonts/quicksand-600-latin.woff2",
+    "assets/fonts/quicksand-600-vietnamese.woff2",
+    "assets/fonts/quicksand-700-latin-ext.woff2",
+    "assets/fonts/quicksand-700-latin.woff2",
+    "assets/fonts/quicksand-700-vietnamese.woff2",
+    "assets/images/banner-shop-breadcrumb.jpg",
+    "assets/images/brand-partner-1.jpg",
+    "assets/images/brand-partner-2.jpg",
+    "assets/images/brand-partner-3.jpg",
+    "assets/images/brand-partner-4.jpg",
+    "assets/images/brand-partner-5.jpg",
+    "assets/images/brand-partner-6.jpg",
+    "assets/images/cat-banh-mi.png",
+    "assets/images/cat-banh-sua.png",
+    "assets/images/cat-do-uong.png",
+    "assets/images/cat-gia-vi.png",
+    "assets/images/cat-hai-san.png",
+    "assets/images/cat-rau-cu.png",
+    "assets/images/cat-thit.png",
+    "assets/images/cat-trai-cay.png",
+    "assets/images/flash-bolt.png",
+    "assets/images/icon-account.svg",
+    "assets/images/icon-compare.svg",
+    "assets/images/icon-grid.svg",
+    "assets/images/icon-heart.svg",
+    "assets/images/icon-home.svg",
+    "assets/images/icon-lookup.svg",
+    "assets/images/icon-pin-white.svg",
+    "assets/images/icon-search.svg",
+    "assets/images/icon-store-white.svg",
+    "assets/images/icon-store.svg",
+    "assets/images/icon-user-white.svg",
+    "assets/images/logo-rau-dong.svg",
+    "assets/images/megamenu-1.png",
+    "assets/images/megamenu-2.png",
+    "assets/images/megamenu-3.png",
+    "assets/images/megamenu-4.png",
+    "assets/images/megamenu-5.png",
+    "assets/images/megamenu-6.png",
+    "assets/images/payment-bank.png",
+    "assets/images/payment-card.png",
+    "assets/images/payment-cash.png",
+    "assets/images/payment-ewallet.png",
+    "assets/images/qr-mini-app.jpg",
+    "assets/images/service-refund.png",
+    "assets/images/service-return.png",
+    "assets/images/service-shipping.png",
+    "assets/images/service-support.png",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ],
+  "styles": [
+    {
+      "handle": "rau-dong-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "rau-dong-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer_policy",
+    "footer_guide"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang Rau Đồng",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang Rau Đồng",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "landing",
+      "label": "Trang chủ Rau Đồng",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "default",
+      "label": "Trang tiêu chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Trang rộng toàn phần",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Khung trống",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

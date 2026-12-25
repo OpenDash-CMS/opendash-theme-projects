@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "moc-sac-spa/campaign-banners",
+  "title": "Dải Banner Chiến Dịch",
+  "category": "marketing",
+  "icon": "layers",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "banners",
+      "label": "Danh sách banner chiến dịch",
+      "type": "repeater",
+      "default": [
+        {
+          "title": "Thoát khỏi căng thẳng, đắm mình trong hạnh phúc",
+          "subtitle": "Trải nghiệm sự thư giãn tuyệt đối với các liệu pháp spa tái tạo đặc biệt dành cho bạn.",
+          "cta_label": "Tìm hiểu thêm",
+          "cta_url": "/goi-dich-vu",
+          "image": "",
+          "layout_style": "left"
+        }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tiêu đề banner", "type": "text", "default": "Thoát khỏi căng thẳng, đắm mình trong hạnh phúc" },
+        { "key": "subtitle", "label": "Mô tả ngắn", "type": "textarea", "default": "Trải nghiệm sự thư giãn tuyệt đối với các liệu pháp spa tái tạo." },
+        { "key": "cta_label", "label": "Nhãn nút", "type": "text", "default": "Tìm hiểu thêm" },
+        { "key": "cta_url", "label": "Liên kết", "type": "url", "default": "/goi-dich-vu" },
+        { "key": "image", "label": "Ảnh nền banner (1120x320)", "type": "media", "media_kind": "image" },
+        {
+          "key": "layout_style",
+          "label": "Vị trí khối chữ",
+          "type": "select",
+          "default": "left",
+          "options": [
+            { "value": "left", "label": "Canh trái (tông xanh thảo mộc)" },
+            { "value": "right", "label": "Canh phải (tông hồng san hô)" },
+            { "value": "center", "label": "Giữa khung mờ (tông cam)" }
+          ]
+        }
+      ]
+    }
+  ]
+}

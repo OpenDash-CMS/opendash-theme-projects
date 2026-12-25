@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "moc-sac-spa/category-grid",
+  "title": "Lưới Danh Mục Liệu Trình",
+  "category": "content",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "key": "heading_prefix", "label": "Tiêu đề phần đầu", "type": "text", "default": "Danh mục" },
+    { "key": "heading_accent", "label": "Tiêu đề nhấn màu cam", "type": "text", "default": "dịch vụ" },
+    { "key": "cta_label", "label": "Nhãn nút Xem tất cả", "type": "text", "default": "Xem tất cả" },
+    { "key": "cta_url", "label": "Đường dẫn Xem tất cả", "type": "url", "default": "/goi-dich-vu" },
+    {
+      "key": "items",
+      "label": "Danh sách 8 nhóm liệu trình",
+      "type": "repeater",
+      "default": [],
+      "fields": [
+        { "key": "title", "label": "Tên danh mục", "type": "text", "default": "Chăm sóc da" },
+        { "key": "count_label", "label": "Nhãn số liệu (tùy chọn)", "type": "text", "default": "" },
+        { "key": "url", "label": "Liên kết", "type": "url", "default": "/goi-dich-vu" },
+        { "key": "image", "label": "Ảnh đại diện (4:3)", "type": "media", "media_kind": "image" }
+      ]
+    }
+  ]
+}

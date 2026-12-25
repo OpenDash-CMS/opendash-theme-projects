@@ -1,0 +1,15 @@
+<div class="rd-service-pillars">
+  {% for it in (items | default([], true)) %}
+  <div class="rd-service-item">
+    {% if it.icon_asset %}
+    <div class="rd-service-icon" data-icon-asset="{{ it.icon_asset }}">
+      <span class="rd-svc-ico rd-svc-ico-{{ loop.index }}" aria-hidden="true"></span>
+    </div>
+    {% endif %}
+    <div class="rd-service-copy">
+      <div class="rd-service-title">{{ it.title }}</div>
+      {% if it.subtitle %}<div class="rd-service-sub">{{ it.subtitle }}</div>{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

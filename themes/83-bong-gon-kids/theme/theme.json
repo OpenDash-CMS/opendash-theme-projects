@@ -1,0 +1,225 @@
+{
+  "manifest_version": 1,
+  "theme_id": "bong-gon-kids",
+  "name": "Bông Gòn Kids",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "bong-gon-kids",
+  "description": "Giao diện cửa hàng đồ chơi & đồ dùng trẻ em Bông Gòn Kids tối ưu cho OpenDash CMS Commerce.",
+  "author": "OpenDash Studio",
+  "license": "Open Source",
+  "tags": [
+    "commerce",
+    "kids",
+    "toys",
+    "storefront"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "runtime",
+  "design_tokens": {
+    "colors": {
+      "primary": "#af1713",
+      "primary-text": "#ffffff",
+      "accent": "#cf102d",
+      "contrast": "#0b1956",
+      "contrast-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#f7f8fa",
+      "text": "#111827",
+      "muted": "#4b5563",
+      "border": "#e5e7eb",
+      "band-blue": "#89d4f2",
+      "band-yellow": "#ffd24d",
+      "band-green": "#8bd650",
+      "band-pink": "#ff4796",
+      "band-purple": "#8e49a1"
+    },
+    "fonts": {
+      "heading": "\"Plus Jakarta Sans\", system-ui, -apple-system, sans-serif",
+      "body": "\"Plus Jakarta Sans\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "sm": "0.5rem",
+      "md": "0.75rem",
+      "lg": "1rem",
+      "card": "1rem",
+      "button": "9999px",
+      "input": "9999px",
+      "band": "1.5rem"
+    },
+    "spacing": {
+      "container-narrow": "48rem",
+      "container-boxed": "1380px",
+      "container-wide": "1380px",
+      "container-gutter": "30px"
+    }
+  },
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/plus-jakarta-sans-latin-ext.woff2",
+    "assets/fonts/plus-jakarta-sans-latin.woff2",
+    "assets/fonts/plus-jakarta-sans-vietnamese.woff2",
+    "assets/images/brand-01.jpg",
+    "assets/images/brand-02.jpg",
+    "assets/images/brand-03.jpg",
+    "assets/images/brand-04.jpg",
+    "assets/images/brand-05.jpg",
+    "assets/images/brand-06.jpg",
+    "assets/images/brand-07.jpg",
+    "assets/images/brand-08.jpg",
+    "assets/images/brand-09.jpg",
+    "assets/images/brand-10.jpg",
+    "assets/images/brand-11.jpg",
+    "assets/images/brand-12.jpg",
+    "assets/images/coupon-1.png",
+    "assets/images/coupon-2.png",
+    "assets/images/coupon-3.png",
+    "assets/images/coupon-4.png",
+    "assets/images/flash-pattern.png",
+    "assets/images/footer-ribbon.png",
+    "assets/images/hot-icon.png",
+    "assets/images/market-laz.png",
+    "assets/images/market-sendo.png",
+    "assets/images/market-shopee.png",
+    "assets/images/market-tiki.png",
+    "assets/images/market-tt.png",
+    "assets/images/payment-1.png",
+    "assets/images/payment-2.png",
+    "assets/images/payment-3.png",
+    "assets/images/policy-01.png",
+    "assets/images/policy-02.png",
+    "assets/images/policy-03.png",
+    "assets/images/policy-04.png",
+    "assets/images/policy-05.png",
+    "assets/images/policy-06.png",
+    "assets/images/shop-promo-1.jpg",
+    "assets/images/shop-promo-2.jpg",
+    "assets/images/shop-promo-3.jpg",
+    "assets/images/shop-promo-4.jpg",
+    "assets/images/social-fb.png",
+    "assets/images/social-ig.png",
+    "assets/images/social-pin.png",
+    "assets/images/social-tw.png",
+    "assets/images/social-yt.png",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ],
+  "styles": [
+    {
+      "handle": "bgk-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "bgk-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "categories",
+    "footer_policy",
+    "footer_guide"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "shop-banners": "template-part/shop-banners.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "shop-banners": "html"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang Bông Gòn Kids",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang Bông Gòn Kids",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang tiêu chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Trang chủ & Landing toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Landing có đường dẫn Breadcrumb",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Khung trống Canvas",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

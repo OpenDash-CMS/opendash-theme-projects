@@ -1,0 +1,16 @@
+{% set lb_items = items | default([]) %}
+<div class="mila-lookbook-masonry">
+  {% for col_idx in [0, 1, 2, 3, 4] %}
+    <div class="mila-lb-col" data-lb-col="{{ col_idx + 1 }}">
+      {% for item in lb_items %}
+        {% if (loop.index0 % 5) == col_idx and item.image %}
+          <div class="mila-lookbook-tile" data-lb-idx="{{ loop.index0 }}">
+            <a href="{{ item.url | default('/mila-infinite', true) }}" class="mila-lookbook-link" title="{{ item.alt | default('Lookbook Mila Atelier', true) }}">
+              {{ od_image(item.image, alt=item.alt | default("Lookbook Mila Atelier", true), class="mila-lookbook-img", loading="eager") }}
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>

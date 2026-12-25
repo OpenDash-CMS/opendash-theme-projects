@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{ site.locale | default('vi') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ptm-body ptm-route-single">
+  <div class="ptm-header-wrap">
+    <header class="ptm-site-header">
+      {{ od_part("header") }}
+    </header>
+  </div>
+  <div class="ptm-page-wrap">
+    <div class="ptm-sidebar-rail" role="complementary" aria-label="Danh mục ngành hàng">
+      {{ od_part("category-sidebar") }}
+    </div>
+    <main id="main-content" class="ptm-main">
+      <!-- od:layout {"key":"main"} -->
+      <!-- od:core/section {"id":"ptm-single-section","props":{"content_width":"boxed","surface":"surface","spacing_y":"md"}} -->
+        <!-- od:core/stack {"id":"ptm-single-stack","props":{"direction":"column","gap":16}} -->
+          <!-- od:core/breadcrumbs {"id":"ptm-single-breadcrumbs","props":{"separator":"chevron","hide_on_home":true}} /-->
+          <!-- od:core/row {"id":"ptm-single-hero-row","props":{"layout_mode":"grid_12","gap":24,"v_align":"start","stack_below":"md"}} -->
+            <!-- od:core/column {"id":"ptm-single-hero-col-img","props":{"span":{"desktop":5,"mobile":12}}} -->
+              <!-- od:core/entry-featured-image {"id":"ptm-single-image","props":{"aspect_ratio":"4_3","hide_if_empty":true}} /-->
+            <!-- /od:core/column -->
+            <!-- od:core/column {"id":"ptm-single-hero-col-meta","props":{"span":{"desktop":7,"mobile":12}}} -->
+              <!-- od:core/stack {"id":"ptm-single-meta-stack","props":{"direction":"column","gap":10}} -->
+                <!-- od:core/entry-title {"id":"ptm-single-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+                <!-- od:core/stack {"id":"ptm-single-meta-row","props":{"direction":"row","gap":14,"wrap":true,"align":"center"}} -->
+                  <!-- od:core/text {"id":"ptm-single-author"} -->
+                  <p class="ptm-single-author">Phố Thị Mart</p>
+                  <!-- /od:core/text -->
+                  <!-- od:core/entry-meta {"id":"ptm-single-meta","props":{"items":["published_date","reading_time"],"date_format":"dmy_slash","separator":"dot","show_icons":true}} /-->
+                <!-- /od:core/stack -->
+                <!-- od:core/social-share {"id":"ptm-single-share","props":{"heading":"Chia sẻ bài viết:","show_facebook":true,"show_x":true,"show_linkedin":true,"show_telegram":true,"show_email":true,"show_copy_link":false,"display_style":"icon_only","align":"left"}} /-->
+              <!-- /od:core/stack -->
+            <!-- /od:core/column -->
+          <!-- /od:core/row -->
+          <!-- od:core/row {"id":"ptm-single-body-row","props":{"layout_mode":"grid_12","gap":24,"v_align":"start","stack_below":"md"}} -->
+            <!-- od:core/column {"id":"ptm-single-promo-col","props":{"span":{"desktop":3,"mobile":12}}} -->
+              <!-- od:pho-thi-mart/responsive-banner {"id":"ptm-single-promo-banner","props":{"asset_desktop":"assets/images/promo-article-bo-034.jpg","alt":"Ưu đãi tặng 1kg Bơ 034 loại 1 tại Phố Thị Mart","href":"/product-category/trai-cay-cac-loai"}} /-->
+            <!-- /od:core/column -->
+            <!-- od:core/column {"id":"ptm-single-prose-col","props":{"span":{"desktop":9,"mobile":12}}} -->
+              <!-- od:core/entry-content {"id":"ptm-single-content","props":{"prose_style":"none"}} /-->
+            <!-- /od:core/column -->
+          <!-- /od:core/row -->
+          <!-- od:core/row {"id":"ptm-single-comment-row","props":{"layout_mode":"grid_12","gap":24,"v_align":"start","stack_below":"md"}} -->
+            <!-- od:core/column {"id":"ptm-single-comment-form-col","props":{"span":{"desktop":5,"mobile":12}}} -->
+              <!-- od:core/stack {"id":"ptm-single-comment-form-stack","props":{"direction":"column","gap":10}} -->
+                <!-- od:core/heading {"id":"ptm-single-comment-heading","props":{"level":"h2","text":"Viết bình luận của bạn","size":"lg","weight":"bold"}} /-->
+                <!-- od:core/contact-form {"id":"ptm-single-comment-form","props":{"form_id":"2","form_slug":"binh-luan-bai-viet","submit_label":"GỬI BÌNH LUẬN"}} /-->
+              <!-- /od:core/stack -->
+            <!-- /od:core/column -->
+            <!-- od:core/column {"id":"ptm-single-comment-notice-col","props":{"span":{"desktop":7,"mobile":12}}} -->
+              <!-- od:core/text {"id":"ptm-single-comment-notice"} -->
+              <div class="ptm-comment-empty-box"><p>Bài viết hiện chưa có bình luận nào. Bạn có thể gửi ý kiến hoặc câu hỏi qua biểu mẫu bên cạnh.</p></div>
+              <!-- /od:core/text -->
+            <!-- /od:core/column -->
+          <!-- /od:core/row -->
+          <!-- od:core/entry-related {"id":"ptm-single-related","props":{"heading":"Tin tức liên quan","limit":4,"columns":{"desktop":4,"tablet":2,"mobile":1},"gap":16,"hide_if_empty":true}} -->
+            <!-- od:core/loop-item {"id":"ptm-single-related-item","props":{"card_link_to_entry":true,"layout":"vertical","surface":"flat"}} -->
+              <!-- od:core/entry-featured-image {"id":"ptm-single-related-img","props":{"aspect_ratio":"4_3","link_to_entry":true}} /-->
+              <!-- od:core/entry-title {"id":"ptm-single-related-title","props":{"tag":"h3","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+              <!-- od:core/entry-excerpt {"id":"ptm-single-related-excerpt","props":{"max_lines":"2"}} /-->
+              <!-- od:core/entry-meta {"id":"ptm-single-related-meta","props":{"items":["published_date"]}} /-->
+            <!-- /od:core/loop-item -->
+          <!-- /od:core/entry-related -->
+        <!-- /od:core/stack -->
+      <!-- /od:core/section -->
+      <!-- /od:layout -->
+    </main>
+    <footer class="ptm-site-footer">
+      {{ od_part("footer") }}
+    </footer>
+  </div>
+  {{ od_footer() }}
+</body>
+</html>

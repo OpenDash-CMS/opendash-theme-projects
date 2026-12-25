@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ site.locale | default('vi') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ptm-body ptm-layout-home">
+  <div class="ptm-header-wrap">
+    <header class="ptm-site-header">
+      {{ od_part("header") }}
+    </header>
+  </div>
+  <div class="ptm-page-wrap">
+    <div class="ptm-sidebar-rail" role="complementary" aria-label="Danh mục ngành hàng">
+      {{ od_part("category-sidebar") }}
+    </div>
+    <main id="main-content" class="ptm-main">
+      <!-- od:layout {"key":"main"} -->
+      <!-- od:core/entry-content {"id":"ptm-mart-home-content","props":{"prose_style":"none"}} /-->
+      <!-- /od:layout -->
+    </main>
+    <footer class="ptm-site-footer">
+      {{ od_part("footer") }}
+    </footer>
+  </div>
+  {{ od_footer() }}
+</body>
+</html>

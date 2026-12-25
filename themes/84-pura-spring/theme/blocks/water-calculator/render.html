@@ -1,0 +1,49 @@
+<form class="ps-calc-card" data-ps-calc-form>
+  <div class="ps-calc-header">{{ heading or "TÍNH LƯỢNG NƯỚC UỐNG MỖI NGÀY" }}</div>
+  <div class="ps-calc-grid">
+    <div class="ps-calc-field">
+      <label>Tiêu chuẩn</label>
+      <div class="flex gap-4">
+        <label><input type="radio" name="region" value="vn" checked> Việt Nam</label>
+        <label><input type="radio" name="region" value="intl"> Quốc tế</label>
+      </div>
+    </div>
+    <div class="ps-calc-field">
+      <label for="ps-calc-age">Độ tuổi</label>
+      <select id="ps-calc-age" name="age">
+        <option value="14-18">14–18 tuổi</option>
+        <option value="19-30" selected>19–30 tuổi</option>
+        <option value="31-50">31–50 tuổi</option>
+        <option value="50+">Trên 50 tuổi</option>
+      </select>
+    </div>
+    <div class="ps-calc-field">
+      <label for="ps-calc-height">Chiều cao (cm)</label>
+      <input id="ps-calc-height" name="height" type="number" min="100" max="220" value="{{ default_height or 168 }}" placeholder="Nhập chiều cao (cm)">
+    </div>
+    <div class="ps-calc-field">
+      <label for="ps-calc-weight">Cân nặng (kg)</label>
+      <input id="ps-calc-weight" name="weight" type="number" min="25" max="180" value="{{ default_weight or 60 }}" placeholder="Nhập cân nặng (kg)">
+    </div>
+    <div class="ps-calc-field">
+      <label for="ps-calc-weather">Thời tiết</label>
+      <select id="ps-calc-weather" name="weather">
+        <option value="0">Mát mẻ / Trong phòng</option>
+        <option value="250">Nắng nhẹ</option>
+        <option value="450">Nắng nóng ngoài trời</option>
+      </select>
+    </div>
+    <div class="ps-calc-field">
+      <label for="ps-calc-act">Mức độ vận động</label>
+      <select id="ps-calc-act" name="activity">
+        <option value="1">Vận động ít</option>
+        <option value="1.15">Vận động vừa</option>
+        <option value="1.3">Luyện tập cường độ cao</option>
+      </select>
+    </div>
+    <div class="ps-calc-field" style="grid-column:1/-1;text-align:center;">
+      <button type="submit" class="ps-btn-hero-primary">{{ button_label or "TÍNH NGAY" }}</button>
+    </div>
+  </div>
+  <div class="ps-calc-result" data-ps-calc-result>Bạn nên uống <strong data-ps-calc-liters>1.98 lít</strong> nước mỗi ngày (tương đương khoảng <strong data-ps-calc-cups>8 ly 250ml</strong>)</div>
+</form>

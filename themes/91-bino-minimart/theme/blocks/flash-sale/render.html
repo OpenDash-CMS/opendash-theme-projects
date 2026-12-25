@@ -1,0 +1,104 @@
+{% set products = od_products(product_query) %}
+<div class="bm-flash-box" data-bm-flash-root>
+  <div class="bm-flash-header">
+    <h2 class="bm-flash-title">
+      <a href="{{ heading_url | default('/khuyen-mai', true) }}">{{ heading | default('Chớp thời cơ. Giá như mơ!', true) }}</a>
+    </h2>
+    <div class="bm-flash-timer-wrap" data-bm-countdown="{{ end_datetime | default('2026-12-31T23:59:59+07:00', true) }}">
+      <div class="bm-flash-timer-label">
+        <span>Nhanh lên nào!</span>
+        <strong>Sự kiện sẽ kết thúc sau</strong>
+      </div>
+      <div class="bm-flash-digits" aria-live="off">
+        <div class="bm-flash-digit">
+          <span class="bm-cd-val" data-bm-cd="hours">12</span>
+          <span class="bm-cd-unit">Giờ</span>
+        </div>
+        <span class="bm-flash-colon" aria-hidden="true">:</span>
+        <div class="bm-flash-digit">
+          <span class="bm-cd-val" data-bm-cd="minutes">22</span>
+          <span class="bm-cd-unit">Phút</span>
+        </div>
+        <span class="bm-flash-colon" aria-hidden="true">:</span>
+        <div class="bm-flash-digit">
+          <span class="bm-cd-val" data-bm-cd="seconds">15</span>
+          <span class="bm-cd-unit">Giây</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if products %}
+  {% set cols_num = columns | default(5, true) | int %}
+  <div class="bm-flash-grid{% if cols_num == 4 %} is-cols-4{% endif %}">
+    {% for p in products %}
+    {% set href = p.url | default('#', true) %}
+    {% set pct = p.discount_percent %}
+    {% set sold = p.sales_count | default(0) %}
+    {% set fill_w = 0 if sold == 0 else (92 if not p.in_stock else ([sold, 88] | min)) %}
+    <article class="bm-flash-card{% if not p.in_stock %} is-soldout{% endif %}">
+      <div class="bm-flash-thumb">
+        {% if loop.index == 1 and promo_badge_text and p.in_stock %}
+        <span class="bm-flash-top-badge">{{ promo_badge_text }}</span>
+        {% endif %}
+        <a href="{{ href }}" class="bm-flash-img-link" aria-label="{{ p.title }}">
+          {% if p.thumbnail_url %}
+          <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" class="bm-flash-img">
+          {% endif %}
+        </a>
+      </div>
+      <div class="bm-flash-body">
+        <h3 class="bm-flash-name">
+          <a href="{{ href }}">{{ p.title }}</a>
+        </h3>
+        <div class="bm-flash-price-row">
+          <div class="bm-flash-prices">
+            <span class="bm-flash-price">{{ p.price_formatted | replace(' ₫', '₫') | replace('\u00a0₫', '₫') }}</span>
+            {% if p.compare_at_formatted or pct %}
+            <div class="bm-flash-old-row">
+              {% if p.compare_at_formatted %}
+              <del class="bm-flash-compare">{{ p.compare_at_formatted | replace(' ₫', '₫') | replace('\u00a0₫', '₫') }}</del>
+              {% endif %}
+              {% if pct %}
+              <span class="bm-flash-discount">-{{ pct }}%</span>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+          {% if not p.in_stock %}
+          <span class="bm-flash-oos-inline">Hết hàng</span>
+          {% elif p.default_variant_id and p.variant_count <= 1 %}
+          <button type="button" class="bm-card-cart-btn" data-od-quick-add="{{ p.default_variant_id }}" aria-label="Thêm {{ p.title }} vào giỏ">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10h14l-1.4 9H6.4L5 10Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 10V7a3 3 0 0 1 6 0v3"/><path stroke-linecap="round" d="M9.5 14v2m5-2v2"/></svg>
+          </button>
+          {% else %}
+          <a href="{{ href }}" class="bm-card-cart-btn" aria-label="Chọn phân loại {{ p.title }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10h14l-1.4 9H6.4L5 10Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 10V7a3 3 0 0 1 6 0v3"/><path stroke-linecap="round" d="M9.5 14v2m5-2v2"/></svg>
+          </a>
+          {% endif %}
+        </div>
+        {% if p.in_stock and ('comfort' in (p.slug | default('', true)) and '3kg' in (p.slug | default('', true))) %}
+        <span class="bm-flash-ship-pill">Giao nhanh 24h</span>
+        {% endif %}
+        <div class="bm-flash-progress-wrap">
+          {% if not p.in_stock %}
+          <span class="bm-flash-soldout-pill">Hết hàng</span>
+          {% else %}
+          <div class="bm-flash-progress-track{% if sold > 0 %} has-sales{% endif %}">
+            {% if sold > 0 %}<span class="bm-flash-progress-fill" style="width: {{ fill_w }}%;"></span>{% endif %}
+            <span class="bm-flash-sold-txt">
+              {% if sold > 0 %}Đã bán {{ sold }} sản phẩm{% else %}Vừa mở bán{% endif %}
+            </span>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="bm-flash-empty">
+    <p>Chưa có sản phẩm Flash Sale đang mở bán.</p>
+  </div>
+  {% endif %}
+</div>

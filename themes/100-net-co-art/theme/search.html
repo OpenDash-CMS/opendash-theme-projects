@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nca-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="nca-main nca-subpage-main nca-search-shell">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"nca-search-crumb-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"nca-breadcrumb-sec"}} -->
+    <!-- od:core/row {"id":"nca-search-crumb-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"nca-search-crumb-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"nca-search-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"nca-search-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"right":0,"bottom":16,"left":0}}} -->
+    <!-- od:core/row {"id":"nca-search-head-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"nca-search-head-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"nca-search-head-stack","props":{"direction":"column","gap":12,"align":"stretch"}} -->
+    <!-- od:core/heading {"id":"nca-search-h1","props":{"level":"h1","text":"Tìm kiếm","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/search-form {"id":"nca-search-form","props":{"placeholder":"Nhập từ khóa tìm kiếm tranh...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label":"Tìm kiếm"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+
+    <section class="od-section od-section-boxed nca-search-results-sec">
+      <div class="od-section-inner">
+        {% if search.has_query %}
+          {% set prod_hits = od_products(q=search.query, limit=12) %}
+          {% set show_products = (search.type_filter != "post" and search.type_filter != "page") and (prod_hits | length > 0) %}
+          {% if search.facets | length > 0 %}
+          <nav class="od-search-facets-nav" aria-label="Lọc kết quả tìm kiếm">
+            <ul class="od-search-facets">
+              <li>
+                <a href="{{ search.clear_type_url }}"{% if not search.type_filter %} aria-current="page"{% endif %}>Tất cả</a>
+              </li>
+              {% for facet in search.facets %}
+              <li>
+                <a href="{{ facet.url }}"{% if facet.is_active %} aria-current="page"{% endif %}>{{ facet.label }} ({{ facet.count }})</a>
+              </li>
+              {% endfor %}
+            </ul>
+          </nav>
+          {% endif %}
+
+          <p class="od-search-summary">Tìm thấy <strong>{{ search.total_items }}</strong> kết quả cho từ khóa “<strong>{{ search.query }}</strong>”</p>
+
+          {% if show_products %}
+          <div class="nca-search-prod-grid">
+            {% for item in prod_hits %}
+            <article class="od-product-card">
+              <div class="od-product-media">
+                {% if item.url %}<a href="{{ item.url }}">{% endif %}
+                  {% if item.thumbnail_url %}
+                  <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="lazy" decoding="async">
+                  {% endif %}
+                {% if item.url %}</a>{% endif %}
+                <div class="od-card-badges">
+                  {% if not item.in_stock %}
+                  <span class="od-status-badge od-badge-soldout">Hết hàng</span>
+                  {% elif item.discount_percent %}
+                  <span class="od-status-badge od-badge-sale">-{{ item.discount_percent }}%</span>
+                  {% endif %}
+                </div>
+              </div>
+              <h2 class="od-product-title">
+                {% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+              </h2>
+              <div class="od-product-price">
+                <span class="od-price-current">{{ item.price_formatted }}</span>
+                {% if item.compare_at_formatted %}<del class="od-price-compare">{{ item.compare_at_formatted }}</del>{% endif %}
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% if entries | length > 0 %}
+          <div class="nca-search-other-list">
+            {% if show_products %}
+            <h2 class="nca-search-subhead">Bài viết &amp; Trang thông tin liên quan</h2>
+            {% endif %}
+            <div class="od-search-results">
+              {% for entry in entries %}
+                {% if not show_products or entry.type_key != "product" %}
+                <article class="od-search-result">
+                  {% if entry.type_label %}<span class="od-search-result-type">{{ entry.type_label }}</span>{% endif %}
+                  <h2 class="od-search-result-title"><a href="{{ entry.url | default('#', true) }}">{{ entry.title }}</a></h2>
+                  {% if entry.excerpt %}<p class="od-search-snippet">{{ entry.excerpt }}</p>{% endif %}
+                </article>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          {% if (prod_hits | length == 0) and (entries | length == 0) %}
+          <div class="nca-search-empty">
+            <p>Không tìm thấy kết quả phù hợp với từ khóa của bạn.</p>
+            <a href="/shop" class="nca-view-more-btn">Xem tất cả sản phẩm</a>
+          </div>
+          {% endif %}
+
+          {% if pagination.has_prev or pagination.has_next %}
+          <nav class="od-search-pagination" aria-label="Phân trang tìm kiếm">
+            {% if pagination.previous_url %}<a href="{{ pagination.previous_url }}" rel="prev">← Trước</a>{% endif %}
+            <ol>
+              {% for p in pagination.pages %}
+                {% if p.is_ellipsis %}
+                <li><span aria-hidden="true">…</span></li>
+                {% elif p.is_current %}
+                <li><span aria-current="page">{{ p.number }}</span></li>
+                {% elif p.url %}
+                <li><a href="{{ p.url }}">{{ p.number }}</a></li>
+                {% endif %}
+              {% endfor %}
+            </ol>
+            {% if pagination.next_url %}<a href="{{ pagination.next_url }}" rel="next">Sau →</a>{% endif %}
+          </nav>
+          {% endif %}
+        {% else %}
+        <div class="nca-search-empty">
+          <p>Nhập tên chủ đề hoặc mẫu tranh bạn quan tâm để khám phá bộ sưu tập Nét Cọ Art.</p>
+          <a href="/shop" class="nca-view-more-btn">Khám phá cửa hàng</a>
+        </div>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

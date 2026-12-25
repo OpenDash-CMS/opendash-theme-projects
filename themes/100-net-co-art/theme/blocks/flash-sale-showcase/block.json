@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "net-co-art/flash-sale-showcase",
+  "title": "Kệ Flash Sale Tranh",
+  "category": "marketing",
+  "icon": "zap",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item", "!theme_pattern"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khu vực",
+      "type": "text",
+      "default": "Trending Today",
+      "max_chars": 80
+    },
+    {
+      "key": "heading_tag",
+      "label": "Thẻ tiêu đề",
+      "type": "select",
+      "default": "h1",
+      "options": [
+        { "label": "H1 (Tiêu đề chính)", "value": "h1" },
+        { "label": "H2 (Tiêu đề mục)", "value": "h2" }
+      ]
+    },
+    {
+      "key": "countdown_label",
+      "label": "Nhãn đồng hồ đếm ngược",
+      "type": "text",
+      "default": "Kết thúc sau:",
+      "max_chars": 60
+    },
+    {
+      "key": "countdown_hours",
+      "label": "Số giờ đếm ngược hiển thị",
+      "type": "number",
+      "default": 12,
+      "min": 1,
+      "max": 168,
+      "step": 1
+    },
+    {
+      "key": "on_sale_only",
+      "label": "Chỉ hiện sản phẩm đang giảm giá",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "limit",
+      "label": "Số lượng sản phẩm tải",
+      "type": "number",
+      "default": 8,
+      "min": 4,
+      "max": 16,
+      "step": 1
+    }
+  ]
+}

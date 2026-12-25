@@ -1,0 +1,255 @@
+{
+  "manifest_version": 1,
+  "theme_id": "dong-do-logistics",
+  "name": "Đông Đô Logistics",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "dong-do-logistics",
+  "description": "Giao diện doanh nghiệp vận tải đa phương thức, kho bãi và giải pháp chuỗi cung ứng Đông Đô Logistics.",
+  "author": "Đông Đô Logistics Studio",
+  "license": "Open Source",
+  "tags": ["logistics", "transport", "warehouse", "corporate", "service"],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "recent_posts_limit": 6,
+  "design_tokens": {
+    "colors": {
+      "primary": "#fd5624",
+      "primary-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#fff6f3",
+      "surface-pill": "#fff4f1",
+      "text": "#212529",
+      "muted": "#5c6570",
+      "border": "#e8dcd7",
+      "contrast": "#062e39",
+      "contrast-text": "#ffffff",
+      "dark": "#121213",
+      "accent": "#fd5624"
+    },
+    "fonts": {
+      "heading": "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+      "body": "'Plus Jakarta Sans', system-ui, -apple-system, sans-serif",
+      "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "radii": {
+      "card": "12px",
+      "button": "10px",
+      "input": "8px"
+    },
+    "spacing": {
+      "container-narrow": "820px",
+      "container-boxed": "1390px",
+      "container-wide": "1440px",
+      "container-gutter": "25px"
+    },
+    "shadows": {
+      "card": "0 10px 30px rgba(6, 46, 57, 0.07)"
+    }
+  },
+  "menus": [
+    "primary",
+    "footer_info",
+    "footer_services"
+  ],
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang (Header)",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang (Footer)",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Mặc định",
+      "file": "page-layouts/default.html"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ (Landing)",
+      "file": "page-layouts/landing.html"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html"
+    }
+  ],
+  "styles": [
+    {
+      "handle": "dong-do-main",
+      "src": "assets/style.css",
+      "conditions": ["all"]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "dong-do-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": ["all"]
+    }
+  ],
+  "declarations": {
+    "content_types": [
+      {
+        "key": "service",
+        "label": "Dịch vụ",
+        "singular_label": "Dịch vụ",
+        "description": "Các gói dịch vụ vận tải, kho bãi, hải quan và tư vấn xuất nhập khẩu.",
+        "taxonomies": ["service_category"],
+        "rewrite_base": "dich-vu",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt"]
+        }
+      }
+    ],
+    "taxonomy_definitions": [
+      {
+        "key": "service_category",
+        "label": "Nhóm dịch vụ",
+        "hierarchical": true,
+        "public": true,
+        "rewrite_base": "nhom-dich-vu"
+      }
+    ],
+    "field_groups": [
+      {
+        "local_key": "service_meta",
+        "title": "Thông tin chi tiết dịch vụ",
+        "location": [
+          [
+            {
+              "param": "content_type",
+              "op": "eq",
+              "value": "service"
+            }
+          ]
+        ],
+        "fields": [
+          {
+            "type": "text",
+            "key": "service_number",
+            "label": "Số thứ tự thẻ (01-08)",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          },
+          {
+            "type": "text",
+            "key": "service_badge",
+            "label": "Nhãn nổi bật",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          },
+          {
+            "type": "text",
+            "key": "service_lead_time",
+            "label": "Thời gian xử lý tham khảo",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          },
+          {
+            "type": "text",
+            "key": "service_price_ref",
+            "label": "Phí tham khảo",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          },
+          {
+            "type": "text",
+            "key": "service_scope",
+            "label": "Phạm vi tuyến vận chuyển",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/screenshot.png",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/plus-jakarta-sans-latin-400-normal.woff2",
+    "assets/fonts/plus-jakarta-sans-latin-500-normal.woff2",
+    "assets/fonts/plus-jakarta-sans-latin-600-normal.woff2",
+    "assets/fonts/plus-jakarta-sans-latin-700-normal.woff2",
+    "assets/fonts/plus-jakarta-sans-latin-800-normal.woff2",
+    "assets/fonts/plus-jakarta-sans-vietnamese-400-normal.woff2",
+    "assets/fonts/plus-jakarta-sans-vietnamese-500-normal.woff2",
+    "assets/fonts/plus-jakarta-sans-vietnamese-600-normal.woff2",
+    "assets/fonts/plus-jakarta-sans-vietnamese-700-normal.woff2",
+    "assets/fonts/plus-jakarta-sans-vietnamese-800-normal.woff2",
+    "assets/images/about-icon-air.png",
+    "assets/images/about-icon-road.png",
+    "assets/images/about-icon-sea.png",
+    "assets/images/bg-about.png",
+    "assets/images/bg-breadcrumb.jpg",
+    "assets/images/bg-contact.png",
+    "assets/images/bg-history.png",
+    "assets/images/bg-service.png",
+    "assets/images/bg-team.png",
+    "assets/images/bg-topbar.jpg",
+    "assets/images/bg-why-choose.jpg",
+    "assets/images/footer-gallery-01.jpg",
+    "assets/images/footer-gallery-02.jpg",
+    "assets/images/footer-gallery-03.jpg",
+    "assets/images/footer-gallery-04.jpg",
+    "assets/images/footer-gallery-05.jpg",
+    "assets/images/footer-gallery-06.jpg",
+    "assets/images/history-line-first.png",
+    "assets/images/history-line.png",
+    "assets/images/icon-home-menu.png",
+    "assets/images/icon-sub-faq-page.png",
+    "assets/images/icon-sub-faq.png",
+    "assets/images/icon-sub-feedback.png",
+    "assets/images/icon-sub-team.png",
+    "assets/images/icon-sub-video-page.png",
+    "assets/images/icon-zalo.png",
+    "assets/images/logo-dong-do.svg",
+    "assets/images/play-button.png",
+    "assets/images/process-arrow.png",
+    "assets/images/quote-mark.png",
+    "assets/images/service-icon-01.png",
+    "assets/images/service-icon-02.png",
+    "assets/images/service-icon-03.png",
+    "assets/images/service-icon-04.png",
+    "assets/images/service-icon-05.png",
+    "assets/images/service-icon-06.png",
+    "assets/images/service-icon-07.png",
+    "assets/images/service-icon-08.png"
+  ]
+}

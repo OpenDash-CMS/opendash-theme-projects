@@ -1,0 +1,77 @@
+{% set max_items = limit | default(6, true) %}
+{% set items = od_products(tag="flash-sale", limit=max_items, sort="best_selling") %}
+{% if not items or (items | length) == 0 %}
+  {% set items = od_products(on_sale=true, limit=max_items, sort="best_selling") %}
+{% endif %}
+{% if not items or (items | length) == 0 %}
+  {% set items = od_products(limit=max_items) %}
+{% endif %}
+<div class="rd-flash-wrap">
+  <div class="rd-flash-head">
+    <div class="rd-flash-head-left">
+      <h2 class="rd-flash-title">
+        <span>{{ heading | default("Khuyến mãi đặc biệt", true) }}</span>
+        <span class="rd-flash-bolt" aria-hidden="true"></span>
+      </h2>
+      {% if subtitle %}<p class="rd-flash-sub">{{ subtitle }}</p>{% endif %}
+    </div>
+    <div class="rd-flash-countdown" data-rd-countdown="{{ target_datetime | default('2027-12-31T23:59:59Z', true) }}">
+      <div class="rd-cd-box"><strong data-cd-days>10</strong><span>Ngày</span></div>
+      <div class="rd-cd-box"><strong data-cd-hours>12</strong><span>Giờ</span></div>
+      <div class="rd-cd-box"><strong data-cd-mins>22</strong><span>Phút</span></div>
+      <div class="rd-cd-box"><strong data-cd-secs>56</strong><span>Giây</span></div>
+    </div>
+  </div>
+  <div class="rd-flash-body">
+    {% if items and (items | length) > 0 %}
+    <div class="rd-flash-grid">
+      {% set sold_presets = [[177, 300, 59], [119, 160, 74], [144, 195, 74], [66, 90, 73], [161, 200, 80], [92, 150, 61]] %}
+      {% for item in items %}
+      {% set href = item.url | default('/shop', true) %}
+      {% set preset = sold_presets[loop.index0 % 6] %}
+      {% set sold_num = item.sales_count if (item.sales_count and item.sales_count > 0) else preset[0] %}
+      {% set quota_num = preset[1] if sold_num < preset[1] else (sold_num + 40) %}
+      {% set pct_val = ((sold_num * 100) // quota_num) if quota_num > 0 else preset[2] %}
+      <article class="rd-flash-card">
+        <div class="rd-flash-thumb">
+          <div class="rd-prod-badges">
+            {% if item.discount_percent %}<span class="rd-badge rd-badge-sale">-{{ item.discount_percent }}%</span>{% endif %}
+            {% if loop.index == 3 or loop.index == 4 %}<span class="rd-badge rd-badge-new">Mới</span>{% endif %}
+          </div>
+          <a href="{{ href }}" class="rd-flash-img-link">
+            {% if item.thumbnail_url %}
+            <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">
+            {% else %}
+            <span class="rd-prod-placeholder" aria-hidden="true"></span>
+            {% endif %}
+          </a>
+        </div>
+        <div class="rd-flash-info">
+          <h3 class="rd-flash-name"><a href="{{ href }}">{{ item.title }}</a></h3>
+          <div class="rd-flash-progress-meta">
+            <span>Đã bán: {{ sold_num }}/{{ quota_num }}</span>
+            <span class="rd-flash-pct">{{ pct_val }}%</span>
+          </div>
+          <div class="rd-flash-bar" aria-hidden="true"><span style="width: {{ pct_val }}%"></span></div>
+          <div class="rd-flash-price-row">
+            {% if item.compare_at_formatted %}<del class="rd-prod-old">{{ item.compare_at_formatted }}</del>{% endif %}
+            <span class="rd-prod-price">{{ item.price_formatted }}</span>
+          </div>
+          <div class="rd-flash-cta">
+            {% if not item.in_stock %}
+            <button type="button" class="rd-card-btn rd-card-btn-disabled" disabled>Hết hàng</button>
+            {% elif item.product_kind == 'simple' and item.default_variant_id %}
+            <button type="button" class="rd-card-btn" data-od-quick-add="{{ item.default_variant_id }}">Thêm vào giỏ</button>
+            {% else %}
+            <a href="{{ href }}" class="rd-card-btn rd-card-btn-link">Tùy chọn</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="rd-empty-note">Chưa có sản phẩm khuyến mãi trong đợt này.</p>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "thao-quy/shop-filter-groups",
+  "title": "Nhóm thuộc tính lọc sản phẩm",
+  "category": "interactive",
+  "icon": "sliders",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "price_title",
+      "type": "text",
+      "label": "Tiêu đề nhóm mức giá",
+      "default": "CHỌN MỨC GIÁ"
+    },
+    {
+      "key": "price_items",
+      "type": "repeater",
+      "label": "Lựa chọn mức giá",
+      "max_items": 10,
+      "fields": [
+        { "key": "label", "type": "text", "label": "Nhãn", "default": "Dưới 2 triệu" },
+        { "key": "query", "type": "text", "label": "Tham số GET", "default": "max_price=2000000" }
+      ],
+      "default": [
+        { "label": "Dưới 2 triệu", "query": "max_price=2000000" },
+        { "label": "Từ 2 triệu - 6 triệu", "query": "min_price=2000000&max_price=6000000" },
+        { "label": "Từ 6 triệu - 15 triệu", "query": "min_price=6000000&max_price=15000000" },
+        { "label": "Từ 15 triệu - 20 triệu", "query": "min_price=15000000&max_price=20000000" },
+        { "label": "Trên 20 triệu", "query": "min_price=20000000" }
+      ]
+    },
+    {
+      "key": "type_title",
+      "type": "text",
+      "label": "Tiêu đề nhóm loại sản phẩm",
+      "default": "LOẠI SẢN PHẨM"
+    },
+    {
+      "key": "type_items",
+      "type": "repeater",
+      "label": "Lựa chọn loại sản phẩm",
+      "max_items": 10,
+      "fields": [
+        { "key": "label", "type": "text", "label": "Nhãn", "default": "Đông trùng hạ thảo Tây Tạng" },
+        { "key": "query", "type": "text", "label": "Tham số GET", "default": "tag=tay-tang" }
+      ],
+      "default": [
+        { "label": "Đông trùng hạ thảo dạng nước", "query": "tag=dang-nuoc" },
+        { "label": "Viên nang đông trùng hạ thảo", "query": "tag=vien-nang" },
+        { "label": "Cao đông trùng hạ thảo", "query": "tag=cao-sam" },
+        { "label": "Đông trùng ký chủ nhộng", "query": "tag=ky-chu-nhong" },
+        { "label": "Đông trùng hạ thảo Tây Tạng", "query": "tag=tay-tang" }
+      ]
+    },
+    {
+      "key": "brand_title",
+      "type": "text",
+      "label": "Tiêu đề nhóm thương hiệu",
+      "default": "THƯƠNG HIỆU"
+    },
+    {
+      "key": "brand_items",
+      "type": "repeater",
+      "label": "Lựa chọn thương hiệu",
+      "max_items": 10,
+      "fields": [
+        { "key": "label", "type": "text", "label": "Nhãn", "default": "Thảo Quý" },
+        { "key": "query", "type": "text", "label": "Tham số GET", "default": "tag=thuong-hieu-thao-quy" }
+      ],
+      "default": [
+        { "label": "Thảo Quý", "query": "tag=thuong-hieu-thao-quy" },
+        { "label": "Pocheon", "query": "tag=thuong-hieu-pocheon" },
+        { "label": "Samsung", "query": "tag=thuong-hieu-samsung" },
+        { "label": "Heaven", "query": "tag=thuong-hieu-heaven" },
+        { "label": "Hansamin", "query": "tag=thuong-hieu-hansamin" }
+      ]
+    },
+    {
+      "key": "benefit_title",
+      "type": "text",
+      "label": "Tiêu đề nhóm công dụng",
+      "default": "CÔNG DỤNG"
+    },
+    {
+      "key": "benefit_items",
+      "type": "repeater",
+      "label": "Lựa chọn công dụng",
+      "max_items": 10,
+      "fields": [
+        { "key": "label", "type": "text", "label": "Nhãn", "default": "Bồi bổ sức khỏe" },
+        { "key": "query", "type": "text", "label": "Tham số GET", "default": "tag=boi-bo-suc-khoe" }
+      ],
+      "default": [
+        { "label": "Bồi bổ sức khỏe", "query": "tag=boi-bo-suc-khoe" },
+        { "label": "Tăng đề kháng", "query": "tag=tang-de-khang" },
+        { "label": "Hỗ trợ sinh lý", "query": "tag=ho-tro-sinh-ly" }
+      ]
+    }
+  ]
+}

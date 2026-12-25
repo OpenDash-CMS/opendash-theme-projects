@@ -1,0 +1,29 @@
+<div class="gs-mosaic">
+  <a class="gs-mosaic-featured" href="{{ featured_url | default('/shop', true) }}">
+    {% if featured_image %}
+      {{ od_image(featured_image, alt=featured_title, class="gs-mosaic-img", picture_class="gs-mosaic-pic", loading="eager") }}
+    {% endif %}
+    <div class="gs-mosaic-content gs-mosaic-content--bottom">
+      <h3 class="gs-mosaic-title">{{ featured_title | default('SẢN PHẨM MỚI', true) }}</h3>
+      <p class="gs-mosaic-sub">{{ featured_subtitle | default('20+ sản phẩm mới giá khuyến mãi', true) }}</p>
+      <span class="gs-mosaic-cta">{{ featured_cta | default('Xem tất cả', true) }} <span aria-hidden="true">&#8599;</span></span>
+    </div>
+  </a>
+  <div class="gs-mosaic-grid">
+    {% for room in (rooms | default([])) %}
+      {% set span_cls = 'gs-mosaic-tile--narrow' if (loop.index0 == 0 or loop.index0 == 3) else 'gs-mosaic-tile--wide' %}
+      {% set side_cls = 'gs-mosaic-content--right' if room.text_side == 'right' else 'gs-mosaic-content--left' %}
+      {% set img_side_cls = 'gs-mosaic-tile--img-left' if room.text_side == 'right' else 'gs-mosaic-tile--img-right' %}
+      <a class="gs-mosaic-tile {{ span_cls }} {{ img_side_cls }}" href="{{ room.url | default('/shop', true) }}">
+        {% if room.image %}
+          {{ od_image(room.image, alt=room.title, class="gs-mosaic-img", picture_class="gs-mosaic-pic", loading="eager") }}
+        {% endif %}
+        <div class="gs-mosaic-content {{ side_cls }}">
+          <h3 class="gs-mosaic-title">{{ room.title }}</h3>
+          <p class="gs-mosaic-sub">{{ room.subtitle }}</p>
+          <span class="gs-mosaic-cta">{{ room.cta | default('Xem tất cả', true) }} <span aria-hidden="true">&#8599;</span></span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</div>

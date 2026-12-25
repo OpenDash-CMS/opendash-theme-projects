@@ -1,0 +1,23 @@
+<div class="mss-coupons">
+  <div class="mss-coupons-grid">
+    {% for item in coupons or [] %}
+    <article class="mss-coupon-ticket mss-coupon-{{ item.accent_color or 'red' }}">
+      <div class="mss-coupon-stub" aria-hidden="true">
+        <span>{{ item.code or "MOCSAC" }}</span>
+      </div>
+      <div class="mss-coupon-body">
+        <div class="mss-coupon-code">Mã: <strong>{{ item.code or "MOCSAC" }}</strong></div>
+        <p class="mss-coupon-desc">{{ item.description }}</p>
+        <p class="mss-coupon-expiry">{{ item.expiry }}</p>
+        <div class="mss-coupon-actions">
+          <details class="mss-coupon-cond-wrap">
+            <summary class="mss-coupon-btn mss-coupon-btn-outline">{{ item.condition_label or "Điều kiện" }}</summary>
+            <div class="mss-coupon-popover">{{ item.condition_note or "Áp dụng khi đặt lịch hẹn tại Mộc Sắc Spa." }}</div>
+          </details>
+          <button type="button" class="mss-coupon-btn mss-coupon-btn-solid" data-mss-copy="{{ item.code or 'MOCSAC' }}" data-copied-label="Đã sao chép">{{ item.action_label or "Sao chép mã" }}</button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>

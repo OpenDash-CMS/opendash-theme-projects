@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "bong-gon-kids/catalog-cats",
+  "title": "Danh sách danh mục sản phẩm có thứ tự",
+  "category": "marketing",
+  "icon": "list",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Kiểu hiển thị",
+      "type": "select",
+      "default": "shop",
+      "options": [
+        { "label": "Cửa hàng (gọn, kèm Tất cả)", "value": "shop" },
+        { "label": "Tin tức (kèm dấu +)", "value": "blog" }
+      ]
+    },
+    {
+      "key": "show_all",
+      "label": "Hiển thị mục Tất cả",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "all_label",
+      "label": "Nhãn mục Tất cả",
+      "type": "text",
+      "default": "Tất cả sản phẩm"
+    },
+    {
+      "key": "all_url",
+      "label": "Đường dẫn mục Tất cả",
+      "type": "text",
+      "default": "/shop"
+    }
+  ]
+}

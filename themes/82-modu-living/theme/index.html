@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ml-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="ml-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ml-idx-hero","props":{"tag":"section","content_width":"boxed","surface":"contrast","spacing_y":"lg","padding":{"top":56,"bottom":56}},"meta":{"class_name":"ml-home-slider ml-empty-hero","name":"Hero Modu Living"}} -->
+    <!-- od:core/row {"id":"ml-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"ml-idx-hero-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ml-idx-hero-stack","props":{"direction":"column","gap":16,"align":"start","max_width":"lg"}} -->
+    <!-- od:core/heading {"id":"ml-idx-hero-h1","props":{"level":"h1","text":"Thiết kế nội thất thông minh phong cách đương đại","size":"3xl","weight":"medium"}} /-->
+    <!-- od:core/text {"id":"ml-idx-hero-lead","props":{"content":"<p>Giải pháp tủ quần áo module, kệ treo tường và nội thất đa năng tối ưu không gian sống hiện đại.</p>","font_size":"base"}} /-->
+    <!-- od:core/button {"id":"ml-idx-hero-cta","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Khám phá ngay","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ml-idx-prods-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"name":"Sản phẩm nổi bật"}} -->
+    <!-- od:core/row {"id":"ml-idx-prods-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"ml-idx-prods-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ml-idx-prods-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/heading {"id":"ml-idx-prods-h","props":{"level":"h2","text":"Top trending","size":"2xl","align":"center"},"meta":{"class_name":"ml-sec-title"}} /-->
+    <!-- od:core/product-list {"id":"ml-idx-prods-list","props":{"query_mode":"dynamic","sort":"newest","limit":8,"layout":"grid","columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":12,"mobile":12},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":false,"show_badges":true,"show_rating":false,"show_category":true,"empty_message":"Chưa có sản phẩm nào được xuất bản. Hãy nhập Blueprint mẫu để hiển thị danh mục."}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

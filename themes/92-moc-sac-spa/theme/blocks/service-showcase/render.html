@@ -1,0 +1,61 @@
+{% set items = od_query(type="service", sort="menu_order_asc", limit=(limit or 6), offset=(offset or 0)) %}
+<div class="mss-featured">
+  <div class="mss-featured-grid">
+    <div class="mss-featured-intro">
+      <h2 class="mss-section-title">
+        <span>{{ heading_prefix or "Liệu trình" }}</span>
+        <span class="mss-accent-text">{{ heading_accent or "nổi bật" }}</span>
+      </h2>
+      {% if description %}
+      <p class="mss-featured-desc">{{ description }}</p>
+      {% endif %}
+      {% if cta_label %}
+      <div class="mss-featured-actions">
+        <a class="mss-btn-pill mss-btn-pill-outline" href="{{ cta_url or '/goi-dich-vu' }}">
+          <span>{{ cta_label }}</span>
+          <span class="mss-btn-circle mss-btn-circle-orange" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg>
+          </span>
+        </a>
+      </div>
+      {% endif %}
+    </div>
+    {% for item in items %}
+    {% set f = item.fields or {} %}
+    <article class="mss-service-card">
+      <a class="mss-service-thumb" href="{{ item.url or '/goi-dich-vu' }}" aria-label="{{ item.title }}">
+        {% if item.cover_media %}
+        {{ od_image(item.cover_media, class="mss-service-img", alt=item.title) }}
+        {% elif item.cover_url %}
+        <img class="mss-service-img" src="{{ item.cover_url }}" alt="{{ item.title }}" loading="lazy">
+        {% else %}
+        <span class="mss-service-placeholder" aria-hidden="true"></span>
+        {% endif %}
+        {% if f.promo_badge %}
+        <span class="mss-service-promo-tag">{{ f.promo_badge }}</span>
+        {% endif %}
+      </a>
+      <div class="mss-service-body">
+        {% if f.gift_note %}
+        <span class="mss-service-gift">{{ f.gift_note }}</span>
+        {% endif %}
+        <h3 class="mss-service-title"><a href="{{ item.url or '/goi-dich-vu' }}">{{ item.title }}</a></h3>
+        <div class="mss-service-meta-row">
+          <span class="mss-service-provider">{{ f.provider_name or "Mộc Sắc Spa" }}</span>
+          {% if f.discount_badge %}
+          <span class="mss-service-discount">{{ f.discount_badge }}</span>
+          {% endif %}
+        </div>
+        <div class="mss-service-prices">
+          <span class="mss-service-price">{{ f.price_label or "Liên hệ" }}</span>
+          {% if f.compare_price_label %}
+          <del class="mss-service-compare">{{ f.compare_price_label }}</del>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% else %}
+    <p class="mss-empty-hint">Chưa có dịch vụ nào được xuất bản.</p>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,155 @@
+{% set v_kind = variant | default('best_seller', true) %}
+{% set cat = category_slug | default('sofa', true) %}
+{% set max_items = (limit | default(8, true) | int) %}
+{% set sort_mode = sort | default('newest', true) %}
+{% set cols = (columns | default(4, true) | int) %}
+{% set layout_mode = layout | default('grid', true) %}
+{% set has_arrows = true if show_arrows else false %}
+{% set sold_list = (sold_counts_csv | default('140,0,113,84,124,96', true)) | split(',') %}
+{% set items = od_products(category=cat, sort=sort_mode, limit=max_items) %}
+
+<div class="gs-showcase gs-showcase--{{ v_kind }} gs-showcase--{{ layout_mode }}" data-gs-showcase>
+  {% if items and (items | length) > 0 %}
+    <div class="{% if layout_mode == 'slider' %}gs-showcase-slider-wrap{% else %}gs-showcase-grid-wrap{% endif %}">
+      {% if layout_mode == 'slider' and has_arrows %}
+        <button type="button" class="gs-showcase-arrow gs-showcase-arrow--prev" data-gs-showcase-prev aria-label="Sản phẩm trước">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+      {% endif %}
+
+      <div class="{% if layout_mode == 'slider' %}gs-showcase-track{% else %}gs-showcase-grid{% endif %} gs-showcase-cols-{{ cols }}" data-gs-showcase-track>
+        {% for p in items %}
+          {% set idx = loop.index0 %}
+          {% set full = od_product(p.entry_id) %}
+          {% set href = p.url | default('/product/' ~ p.slug, true) %}
+          {% set main_img = p.thumbnail_url | default('', true) %}
+          {% if not main_img and full and full.thumbnail_url %}
+            {% set main_img = full.thumbnail_url %}
+          {% endif %}
+          {% set disc_ns = namespace(pct=p.discount_percent or 0) %}
+          {% if not disc_ns.pct and p.compare_at_min_minor and p.compare_at_min_minor > p.price_min_minor %}
+            {% set disc_ns.pct = (((p.compare_at_min_minor - p.price_min_minor) * 100) / p.compare_at_min_minor) | round | int %}
+          {% endif %}
+
+          <article class="od-product-card gs-card {% if v_kind == 'flash_sale' %}gs-card--flash{% else %}gs-card--cream{% endif %}" data-od-product-card data-gs-card>
+            <div class="gs-card-media">
+              {% if disc_ns.pct and disc_ns.pct > 0 %}
+                <span class="od-product-badge gs-card-badge">- {{ disc_ns.pct }}%</span>
+              {% endif %}
+              <a class="gs-card-media-link" href="{{ href }}" tabindex="-1">
+                {% if main_img %}
+                  <img class="gs-card-img" data-gs-main-img src="{{ main_img }}" alt="{{ p.title }}" loading="eager" decoding="async">
+                {% endif %}
+              </a>
+            </div>
+
+            <div class="gs-card-body">
+              {% if v_kind == 'best_seller' %}
+                {% set dot_ns = namespace(dots=[], seen=[]) %}
+                {% if full and full.variants %}
+                  {% for vr in full.variants %}
+                    {% set val = vr.option1 | default('', true) %}
+                    {% if val and not (val in dot_ns.seen) and (dot_ns.dots | length) < 5 %}
+                      {% set dot_ns.seen = dot_ns.seen + [val] %}
+                      {% set lower_val = val | lower %}
+                      {% set color_ns = namespace(hex='#b57952') %}
+                      {% if 'kem' in lower_val %}{% set color_ns.hex = '#ebe2d7' %}
+                      {% elif 'trắng' in lower_val %}{% set color_ns.hex = '#f5f4f0' %}
+                      {% elif 'be' in lower_val or 'cát' in lower_val %}{% set color_ns.hex = '#d8c5b4' %}
+                      {% elif 'cổ vịt' in lower_val or 'ngọc' in lower_val %}{% set color_ns.hex = '#1e5b6e' %}
+                      {% elif 'rêu' in lower_val or 'olive' in lower_val or 'xanh lá' in lower_val %}{% set color_ns.hex = '#6c7e74' %}
+                      {% elif 'navy' in lower_val or 'xanh dương' in lower_val %}{% set color_ns.hex = '#354b5e' %}
+                      {% elif 'hồng' in lower_val %}{% set color_ns.hex = '#d4a3a7' %}
+                      {% elif 'caramel' in lower_val or 'cognac' in lower_val or 'bò' in lower_val %}{% set color_ns.hex = '#ba774d' %}
+                      {% elif 'nâu' in lower_val or 'socola' in lower_val or 'óc chó' in lower_val %}{% set color_ns.hex = '#6a4b3a' %}
+                      {% elif 'sồi' in lower_val or 'tre' in lower_val or 'keo' in lower_val or 'vàng' in lower_val %}{% set color_ns.hex = '#c8a57d' %}
+                      {% elif 'xám' in lower_val or 'ghi' in lower_val %}{% set color_ns.hex = '#999da2' %}
+                      {% elif 'đen' in lower_val or 'than' in lower_val %}{% set color_ns.hex = '#2a2827' %}
+                      {% endif %}
+                      {% set v_img = vr.image_url or main_img %}
+                      {% set dot_ns.dots = dot_ns.dots + [{'label': val, 'hex': color_ns.hex, 'img': v_img}] %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+                {% if (dot_ns.dots | length) == 0 %}
+                  {% set dot_ns.dots = [
+                    {'label': 'Gỗ tự nhiên', 'hex': '#c8a57d', 'img': main_img},
+                    {'label': 'Kem sáng', 'hex': '#ebe2d7', 'img': main_img}
+                  ] %}
+                {% endif %}
+                <div class="gs-color-dots" aria-label="Tùy chọn màu sắc">
+                  {% for d in dot_ns.dots %}
+                    <button type="button" class="gs-dot-btn{% if loop.first %} is-active{% endif %}" style="--dot-color: {{ d.hex }};" title="{{ d.label }}" aria-label="Màu {{ d.label }}"{% if d.img %} data-gs-swatch-img="{{ d.img }}"{% endif %}></button>
+                  {% endfor %}
+                </div>
+              {% else %}
+                {% set thumb_ns = namespace(urls=[]) %}
+                {% if main_img %}
+                  {% set thumb_ns.urls = thumb_ns.urls + [main_img] %}
+                {% endif %}
+                {% if full and full.gallery_urls %}
+                  {% for u in full.gallery_urls %}
+                    {% if u and not (u in thumb_ns.urls) and (thumb_ns.urls | length) < 3 %}
+                      {% set thumb_ns.urls = thumb_ns.urls + [u] %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+                {% if full and full.variants %}
+                  {% for vr in full.variants %}
+                    {% if vr.image_url and not (vr.image_url in thumb_ns.urls) and (thumb_ns.urls | length) < 3 %}
+                      {% set thumb_ns.urls = thumb_ns.urls + [vr.image_url] %}
+                    {% endif %}
+                  {% endfor %}
+                {% endif %}
+                <div class="gs-card-thumbs" aria-label="Phiên bản sản phẩm">
+                  {% for u in thumb_ns.urls %}
+                    <button type="button" class="gs-thumb-btn{% if loop.first %} is-active{% endif %}" data-gs-swatch-img="{{ u }}" aria-label="Phiên bản {{ loop.index }} của {{ p.title }}">
+                      <img class="gs-thumb-img" src="{{ u }}" alt="" loading="eager" decoding="async">
+                    </button>
+                  {% endfor %}
+                </div>
+              {% endif %}
+
+              <h3 class="od-product-title gs-card-title">
+                <a href="{{ href }}">{{ p.title }}</a>
+              </h3>
+
+              {% if v_kind == 'flash_sale' %}
+                {% set raw_sold = sold_list[idx] if idx < (sold_list | length) else '92' %}
+                {% set seed_sold = (raw_sold | trim | int) %}
+                {% set live_sold = p.sales_count if p.sales_count and p.sales_count > 0 else seed_sold %}
+                {% if not p.in_stock or p.total_stock <= 0 %}
+                  <div class="gs-sold-bar gs-sold-bar--out">
+                    <span class="gs-sold-fill" style="width: 100%;"></span>
+                    <span class="gs-sold-text">Hết hàng</span>
+                  </div>
+                {% else %}
+                  {% set pct = (45 + (live_sold % 40)) %}
+                  <div class="gs-sold-bar">
+                    <span class="gs-sold-fill" style="width: {{ pct }}%;"></span>
+                    <span class="gs-sold-text">{{ live_sold }} sản phẩm đã bán</span>
+                  </div>
+                {% endif %}
+              {% endif %}
+
+              <div class="gs-card-price-row">
+                <span class="od-product-price gs-card-price tabular-nums">{{ od_money(p.price_min_minor) | replace(' ₫', 'đ') | replace('₫', 'đ') }}</span>
+                {% if p.compare_at_min_minor and p.compare_at_min_minor > p.price_min_minor %}
+                  <del class="od-product-compare-price gs-card-compare">{{ od_money(p.compare_at_min_minor) | replace(' ₫', 'đ') | replace('₫', 'đ') }}</del>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if layout_mode == 'slider' and has_arrows %}
+        <button type="button" class="gs-showcase-arrow gs-showcase-arrow--next" data-gs-showcase-next aria-label="Sản phẩm tiếp">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      {% endif %}
+    </div>
+  {% else %}
+    <p class="gs-showcase-empty">{{ empty_text | default('Chưa có sản phẩm phù hợp trong danh mục này.', true) }}</p>
+  {% endif %}
+</div>

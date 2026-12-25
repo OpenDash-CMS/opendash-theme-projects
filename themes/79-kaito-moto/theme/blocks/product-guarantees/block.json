@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "kaito-moto/product-guarantees",
+  "title": "Khung cam kết & ưu đãi sản phẩm",
+  "category": "marketing",
+  "icon": "shield",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "variant",
+      "type": "select",
+      "label": "Kiểu hiển thị",
+      "default": "commitments",
+      "options": [
+        { "label": "Cam kết bán hàng (lưới 2x3)", "value": "commitments" },
+        { "label": "Danh sách khuyến mãi", "value": "promotions" },
+        { "label": "Ưu đãi tại showroom", "value": "benefits" }
+      ]
+    },
+    {
+      "key": "title",
+      "type": "text",
+      "label": "Tiêu đề hộp",
+      "default": "Cam kết bán hàng"
+    },
+    {
+      "key": "note",
+      "type": "text",
+      "label": "Ghi chú cuối hộp (tùy chọn)",
+      "default": "Áp dụng tại toàn bộ showroom Kaito Moto TP.HCM."
+    },
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Danh sách mục hiển thị",
+      "default": [
+        { "icon_asset": "assets/images/camket-1.png", "title": "Sản phẩm chính hãng", "description": "" },
+        { "icon_asset": "assets/images/camket-2.png", "title": "Giá tốt trực tiếp", "description": "" },
+        { "icon_asset": "assets/images/camket-3.png", "title": "Combo quà chất lượng", "description": "" },
+        { "icon_asset": "assets/images/camket-4.png", "title": "Trả góp lãi suất thấp", "description": "" },
+        { "icon_asset": "assets/images/camket-5.png", "title": "Bảo hành 3 - 5 năm", "description": "" },
+        { "icon_asset": "assets/images/camket-6.png", "title": "Giao hàng tận nhà", "description": "" }
+      ],
+      "fields": [
+        {
+          "key": "icon_asset",
+          "type": "text",
+          "label": "Đường dẫn icon",
+          "default": "assets/images/camket-1.png"
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Nội dung mục",
+          "default": "Sản phẩm chính hãng"
+        },
+        {
+          "key": "description",
+          "type": "text",
+          "label": "Mô tả thêm",
+          "default": ""
+        }
+      ]
+    }
+  ]
+}

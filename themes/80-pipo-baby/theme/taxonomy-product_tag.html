@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="pb-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="pb-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"pb-ptag-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":8}}} -->
+    <!-- od:core/row {"id":"pb-ptag-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+    <!-- od:core/column {"id":"pb-ptag-head-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"pb-ptag-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pb-ptag-coupon-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":16}},"meta":{"class_name":"pb-shop-coupon-sec"}} -->
+    <!-- od:core/row {"id":"pb-ptag-coupon-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"pb-ptag-coupon-col","props":{"span":12}} -->
+    <!-- od:core/template-part {"id":"pb-ptag-coupons","props":{"part_key":"catalog-coupons"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pb-ptag-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":28}},"meta":{"class_name":"od-commerce-taxonomy-archive pb-tax-archive"}} -->
+    <!-- od:core/row {"id":"pb-ptag-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":12},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"pb-ptag-side-col","props":{"span":{"desktop":3,"tablet":12,"mobile":12}},"meta":{"class_name":"pb-shop-sidebar"}} -->
+    <!-- od:core/stack {"id":"pb-ptag-side-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/product-categories {"id":"pb-ptag-cats","props":{"title":"Danh mục sản phẩm","layout":"pills","hide_empty":true,"show_count":true,"show_thumbnail":false,"show_description":false}} /-->
+    <!-- od:core/product-filters {"id":"pb-ptag-filters","props":{"label":"Áp dụng lọc"}} /-->
+    <!-- od:core/template-part {"id":"pb-ptag-facet-links","props":{"part_key":"catalog-sidebar-filters"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"pb-ptag-main-col","props":{"span":{"desktop":9,"tablet":12,"mobile":12}},"meta":{"class_name":"pb-shop-main"}} -->
+    <!-- od:core/stack {"id":"pb-ptag-main-stack","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/row {"id":"pb-ptag-toolbar-row","props":{"layout_mode":"grid_12","gap":12,"v_align":"center","h_align":"between"},"meta":{"class_name":"pb-shop-toolbar-row"}} -->
+    <!-- od:core/column {"id":"pb-ptag-title-col","props":{"span":{"desktop":7,"tablet":6,"mobile":6}}} -->
+    <!-- od:core/archive-title {"id":"pb-ptag-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"pb-ptag-sort-col","props":{"span":{"desktop":5,"tablet":6,"mobile":6},"text_align":"end"}} -->
+    <!-- od:core/button {"id":"pb-ptag-mobile-filter-btn","props":{"link_source":"custom","variant":"outline","size":"sm","cta":{"url":"#main-content","label":"Lọc","new_tab":false,"nofollow":false}},"meta":{"class_name":"pb-mobile-filter-btn"}} /-->
+    <!-- od:core/product-sort {"id":"pb-ptag-sort","props":{"label":"Sắp xếp"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/product-active-filters {"id":"pb-ptag-active-filters","props":{}} /-->
+    <!-- od:core/product-list {"id":"pb-ptag-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":20,"show_pagination":true,"layout":"grid","columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":10,"tablet":10,"mobile":8},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":true,"show_category":false,"empty_message":"Chưa tìm thấy sản phẩm phù hợp."}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pb-ptag-topic-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":32}},"meta":{"class_name":"pb-shop-topic-sec"}} -->
+    <!-- od:core/row {"id":"pb-ptag-topic-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"pb-ptag-topic-col","props":{"span":12}} -->
+    <!-- od:core/template-part {"id":"pb-ptag-topics","props":{"part_key":"catalog-topics"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

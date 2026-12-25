@@ -1,0 +1,48 @@
+<div class="tq-about-spot">
+  <div class="tq-about-spot-media">
+    <div class="tq-about-spot-main">
+      {% if image_main and image_main.url %}
+        {{ od_image(image_main, alt="Sản phẩm đông trùng hạ thảo Thảo Quý", class="tq-about-spot-img-main", loading="lazy") }}
+      {% endif %}
+      <div class="tq-about-stat-badge">
+        <span class="tq-about-stat-ico tq-about-cus-ico" aria-hidden="true"></span>
+        <span class="tq-about-stat-txt">
+          <strong>{{ stat_number | default('2000+', true) }}</strong>
+          <span>{{ stat_label | default('Khách Hàng', true) }}</span>
+        </span>
+      </div>
+    </div>
+    <div class="tq-about-spot-side">
+      <div class="tq-about-spot-circle">
+        {% if image_top and image_top.url %}
+          {{ od_image(image_top, alt="Đông trùng tươi Thảo Quý", class="tq-about-spot-img-sub", loading="lazy") }}
+        {% endif %}
+      </div>
+      <div class="tq-about-spot-arch">
+        {% if image_bottom and image_bottom.url %}
+          {{ od_image(image_bottom, alt="Đông trùng sấy thăng hoa", class="tq-about-spot-img-sub", loading="lazy") }}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="tq-about-spot-copy">
+    {% if eyebrow %}<p class="tq-about-spot-eyebrow">{{ eyebrow }}</p>{% endif %}
+    <h2 class="tq-about-spot-title">
+      {{ title_before | default('Mang tinh hoa', true) }}
+      <span class="tq-about-spot-hl">{{ title_highlight | default('Đông Trùng', true) }}</span>
+      {{ title_after | default('đến với sức khỏe và gia đình của bạn', true) }}
+    </h2>
+    {% if description %}<p class="tq-about-spot-desc">{{ description }}</p>{% endif %}
+    <ul class="tq-about-spot-list">
+      {% for h in (highlights | default([])) %}
+        <li>
+          <span class="tq-check-ring" aria-hidden="true">✓</span>
+          <span>{{ h.text }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    {% if cta_label %}
+      <a href="{{ cta_url | default('/gioi-thieu', true) }}" class="tq-about-spot-btn">{{ cta_label }}</a>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="pb-brand-band">
+  <div class="pb-band-head">
+    <h2 class="pb-band-title">{{ heading | default('Ưu Đãi Từ Thương Hiệu', true) }}</h2>
+  </div>
+  <div class="pb-brand-grid">
+    {% for item in items | default([]) %}
+    <a class="pb-brand-grid__item" href="{{ item.url | default('/shop', true) }}" aria-label="{{ item.name }}">
+      {% if item.image %}
+        {{ od_image(item.image, alt=item.name, class="pb-brand-grid__img", loading="eager") }}
+      {% elif item.fallback_asset %}
+        <img src="/themes/pipo-baby/{{ item.fallback_asset }}" alt="{{ item.name }}" class="pb-brand-grid__img" loading="eager">
+      {% else %}
+        <span>{{ item.name }}</span>
+      {% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</div>

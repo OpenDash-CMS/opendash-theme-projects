@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ site.locale | default('vi') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ptm-body ptm-route-archive">
+  <div class="ptm-header-wrap">
+    <header class="ptm-site-header">
+      {{ od_part("header") }}
+    </header>
+  </div>
+  <div class="ptm-page-wrap">
+    <div class="ptm-sidebar-rail" role="complementary" aria-label="Danh mục ngành hàng">
+      {{ od_part("category-sidebar") }}
+    </div>
+    <main id="main-content" class="ptm-main">
+      <!-- od:layout {"key":"main"} -->
+      <!-- od:core/section {"id":"ptm-archive-section","props":{"content_width":"boxed","surface":"surface","spacing_y":"md"}} -->
+        <!-- od:core/stack {"id":"ptm-archive-stack","props":{"direction":"column","gap":12}} -->
+          <!-- od:core/breadcrumbs {"id":"ptm-archive-breadcrumbs","props":{"separator":"chevron","hide_on_home":true}} /-->
+          <!-- od:core/archive-title {"id":"ptm-archive-title","props":{"tag":"h1","show_prefix":false,"show_total_count":false,"size":"2xl","weight":"bold"}} /-->
+          <!-- od:core/archive-description {"id":"ptm-archive-desc","props":{"hide_if_empty":true}} /-->
+          <!-- od:core/archive-loop {"id":"ptm-archive-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":1},"gap":18,"empty_message":"Chưa có bài viết nào trong chuyên mục này."}} -->
+            <!-- od:core/loop-item {"id":"ptm-archive-item","props":{"card_link_to_entry":true,"layout":"vertical","surface":"flat"}} -->
+              <!-- od:core/entry-featured-image {"id":"ptm-archive-img","props":{"aspect_ratio":"4_3","link_to_entry":true}} /-->
+              <!-- od:core/entry-title {"id":"ptm-archive-item-title","props":{"tag":"h2","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+              <!-- od:core/entry-excerpt {"id":"ptm-archive-excerpt","props":{"max_lines":"3"}} /-->
+              <!-- od:core/entry-meta {"id":"ptm-archive-meta","props":{"items":["published_date"]}} /-->
+            <!-- /od:core/loop-item -->
+          <!-- /od:core/archive-loop -->
+          <!-- od:core/archive-pagination {"id":"ptm-archive-pagination","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau"}} /-->
+        <!-- /od:core/stack -->
+      <!-- /od:core/section -->
+      <!-- /od:layout -->
+    </main>
+    <footer class="ptm-site-footer">
+      {{ od_part("footer") }}
+    </footer>
+  </div>
+  {{ od_footer() }}
+</body>
+</html>

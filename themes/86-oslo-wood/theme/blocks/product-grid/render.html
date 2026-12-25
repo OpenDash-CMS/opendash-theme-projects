@@ -1,0 +1,112 @@
+{% if category_slug %}
+  {% set items = od_products(category=category_slug, sort=sort, offset=offset, limit=limit, exclude_current=(exclude_current | default(false, true))) %}
+{% else %}
+  {% set items = od_products(sort=sort, offset=offset, limit=limit, exclude_current=(exclude_current | default(false, true))) %}
+{% endif %}
+{% set swatch_map = {
+  "Nâu Đất Ấm": "ow-sw-brown",
+  "Nâu Da Bò": "ow-sw-cognac",
+  "Xám Khói": "ow-sw-smoke",
+  "Ghi Đá": "ow-sw-stone",
+  "Be Cát": "ow-sw-sand",
+  "Kem Sữa": "ow-sw-cream",
+  "Hồng Đất": "ow-sw-coral",
+  "Xanh Bạc Hà": "ow-sw-sage",
+  "Xám Tro": "ow-sw-ash",
+  "Be Tự Nhiên": "ow-sw-oat",
+  "Ghi Sáng": "ow-sw-silver",
+  "Xám Chì": "ow-sw-charcoal",
+  "Đen Than": "ow-sw-noir",
+  "Xanh Rêu": "ow-sw-moss",
+  "Vàng Kem": "ow-sw-butter",
+  "Gỗ Sồi Sáng": "ow-sw-oak"
+} %}
+<div class="od-product-list">
+  <div class="od-product-list-grid ow-pgrid ow-pgrid-d{{ columns_desktop | default(4, true) | int }} ow-pgrid-m{{ columns_mobile | default(2, true) | int }}{% if mobile_carousel %} ow-pgrid-carousel-m{% endif %}">
+    {% for item in items %}
+    {% set p_href = item.url | default('/shop', true) %}
+    {% set cat_name = item.primary_category.name if item.primary_category else 'Oslo Wood' %}
+    {% set cat_href = item.primary_category.url if (item.primary_category and item.primary_category.url) else '/shop' %}
+    {% set card_idx = loop.index0 %}
+    <article class="od-product-card ow-pcard">
+      <div class="ow-pcard-media">
+        {% if show_bestseller_badge and loop.first %}
+        <span class="ow-pcard-bestseller">Bán chạy</span>
+        {% endif %}
+        <a href="{{ p_href }}" class="ow-pcard-img-link">
+          {% if item.thumbnail_url %}
+          <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" class="ow-pcard-img" loading="eager" data-ow-card-img>
+          {% else %}
+          <div class="ow-media-empty" aria-hidden="true"></div>
+          {% endif %}
+        </a>
+      </div>
+      <div class="ow-pcard-body">
+        <div class="ow-pcard-top">
+          <a href="{{ cat_href }}" class="ow-pcard-cat">{{ cat_name }}</a>
+          <h3 class="ow-pcard-title"><a href="{{ p_href }}">{{ item.title }}</a></h3>
+          {% if show_rating %}
+            {% if item.review_count and item.rating_avg %}
+              {% set filled_stars = item.rating_avg | round | int %}
+            {% elif card_idx < (featured_stars_count | default(0, true)) %}
+              {% set filled_stars = 4 if card_idx == 3 else 5 %}
+            {% else %}
+              {% set filled_stars = 0 %}
+            {% endif %}
+          <div class="ow-pcard-stars" aria-label="Đánh giá sản phẩm">
+            {% for s in [1, 2, 3, 4, 5] %}
+              {% if s <= filled_stars %}
+              <svg viewBox="0 0 20 20" width="14" height="14" class="ow-star ow-star-full" aria-hidden="true"><path fill="currentColor" d="M10 1.6l2.58 5.23 5.77.84-4.18 4.07.99 5.75L10 14.77l-5.16 2.72.99-5.75L1.65 7.67l5.77-.84L10 1.6z"/></svg>
+              {% else %}
+              <svg viewBox="0 0 20 20" width="14" height="14" class="ow-star ow-star-empty" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M10 2.1l2.4 4.86 5.36.78-3.88 3.78.92 5.34L10 14.34l-4.8 2.52.92-5.34-3.88-3.78 5.36-.78L10 2.1z"/></svg>
+              {% endif %}
+            {% endfor %}
+          </div>
+          {% endif %}
+          <div class="ow-pcard-pricing">
+            <div class="ow-pcard-price-line">
+              <span class="ow-pcard-price" data-ow-card-price>{{ item.price_formatted | replace(' ₫', 'đ') | replace('₫', 'đ') }}</span>
+            </div>
+            {% if item.compare_at_formatted or item.discount_percent %}
+            <div class="ow-pcard-compare-line">
+              {% if item.compare_at_formatted %}
+              <del class="ow-pcard-compare" data-ow-card-compare>{{ item.compare_at_formatted | replace(' ₫', 'đ') | replace('₫', 'đ') }}</del>
+              {% endif %}
+              {% if item.discount_percent %}
+              <span class="ow-pcard-badge">-{{ item.discount_percent }}%</span>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+        </div>
+        {% if show_swatches and item.variant_count and item.variant_count > 1 %}
+          {% set full = od_product(item.entry_id) %}
+          {% if full and full.variants and (full.variants | length) > 1 %}
+          <div class="ow-pcard-swatches" role="group" aria-label="Chọn màu sắc">
+            {% for v in full.variants %}
+              {% if loop.index0 < 3 %}
+                {% set opt_lbl = v.option1 | default(v.title, true) %}
+                {% set sw_cls = swatch_map[opt_lbl] | default('ow-sw-sand', true) %}
+                <button
+                  type="button"
+                  class="ow-swatch-btn{% if loop.first %} is-active{% endif %}"
+                  aria-label="Màu {{ opt_lbl }}"
+                  title="{{ opt_lbl }}"
+                  data-ow-swatch-img="{{ v.image_url | default(item.thumbnail_url, true) }}"
+                  data-ow-swatch-price="{{ v.price_formatted | replace(' ₫', 'đ') | replace('₫', 'đ') }}"
+                  data-ow-swatch-compare="{{ v.compare_at_formatted | default('', true) | replace(' ₫', 'đ') | replace('₫', 'đ') }}">
+                  <span class="ow-swatch-dot {{ sw_cls }}"></span>
+                </button>
+              {% endif %}
+            {% endfor %}
+            {% if (full.variants | length) > 3 %}
+            <span class="ow-swatch-extra">+{{ (full.variants | length) - 3 }}</span>
+            {% endif %}
+          </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>

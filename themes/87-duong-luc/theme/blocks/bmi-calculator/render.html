@@ -1,0 +1,39 @@
+<div class="dl-bmi-band" data-dl-bmi-root>
+  <div class="dl-bmi-grid">
+    <div class="dl-bmi-media">
+      {% if image %}
+        {{ od_image(image, alt=heading | default("Bảng tính chỉ số BMI", true), class="dl-bmi-img", sizes="(max-width: 767px) 100vw, 680px") }}
+      {% else %}
+        <div class="dl-bmi-fallback">
+          <div class="dl-bmi-fallback-badge">DƯỠNG LỰC CHALLENGE</div>
+          <div class="dl-bmi-scale-bar" aria-hidden="true">
+            <span style="background:#38bdf8">Gầy &lt; 18.5</span>
+            <span style="background:#4ade80">Bình thường 18.5 - 24.9</span>
+            <span style="background:#facc15;color:#111">Thừa cân 25 - 29.9</span>
+            <span style="background:#fb923c">Béo phì I 30 - 34.9</span>
+            <span style="background:#ef4444">Béo phì II 35 &lt;</span>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+    <div class="dl-bmi-panel">
+      <h2 class="dl-bmi-title">{{ heading | default("Bảng tính chỉ số BMI", true) }}</h2>
+      <form class="dl-bmi-form" data-dl-bmi-form novalidate>
+        <div class="dl-bmi-fields">
+          <label class="sr-only" for="dl-bmi-height">{{ height_placeholder | default("Chiều cao (cm)", true) }}</label>
+          <input id="dl-bmi-height" type="number" inputmode="decimal" min="50" max="260" step="0.5" placeholder="{{ height_placeholder | default('Chiều cao (cm)', true) }}" data-dl-bmi-height>
+          <label class="sr-only" for="dl-bmi-weight">{{ weight_placeholder | default("Cân nặng (kg)", true) }}</label>
+          <input id="dl-bmi-weight" type="number" inputmode="decimal" min="20" max="350" step="0.5" placeholder="{{ weight_placeholder | default('Cân nặng (kg)', true) }}" data-dl-bmi-weight>
+        </div>
+        <div class="dl-bmi-actions">
+          <button type="button" class="dl-bmi-btn dl-bmi-reset" data-dl-bmi-reset>{{ reset_label | default("Đặt lại", true) }}</button>
+          <button type="submit" class="dl-bmi-btn dl-bmi-submit">{{ submit_label | default("Xem kết quả", true) }}</button>
+        </div>
+      </form>
+      <div class="dl-bmi-result-wrap">
+        <span class="dl-bmi-score" data-dl-bmi-score>00.00</span>
+        <p class="dl-bmi-comment" data-dl-bmi-comment aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</div>

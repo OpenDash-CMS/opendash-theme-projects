@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="dv-body dv-body-index">
+  <a class="dv-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="dv-main" data-ods-root>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"dv-idx-hero","props":{"tag":"section","content_width":"boxed","surface":"contrast","spacing_y":"xl"},"meta":{"class_name":"dv-hero-section dv-hero-fallback","name":"Hero bản đồ"}} -->
+    <!-- od:core/row {"id":"dv-idx-hero-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"mobile":16},"v_align":"center"}} -->
+    <!-- od:core/column {"id":"dv-idx-hero-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+    <!-- od:core/heading {"id":"dv-idx-hero-h1","props":{"level":"h1","text":"Du lịch cùng Dặm Việt","size":"4xl","weight":"bold"}} /-->
+    <!-- od:core/text {"id":"dv-idx-hero-txt","props":{"font_size":"base"}} -->
+    <p>Vinh hạnh của chúng tôi là mang đến cho bạn những chuyến đi đáng nhớ. Khám phá những vùng đất mới đầy cảm hứng cùng Dặm Việt.</p>
+    <!-- /od:core/text -->
+    <!-- od:core/button {"id":"dv-idx-hero-btn","props":{"link_source":"custom","cta":{"url":"/tour","label":"Tìm hiểu ngay","new_tab":false,"nofollow":false},"variant":"primary","size":"md","icon":"arrow-right","icon_pos":"right"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"dv-idx-search","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"right":0,"bottom":24,"left":0}},"meta":{"class_name":"dv-search-section"}} -->
+    <!-- od:dam-viet/tour-search-bar {"id":"dv-idx-search-bar","props":{"action_url":"/tour","origin_placeholder":"Chọn điểm đi","destination_placeholder":"Chọn điểm đến","date_placeholder":"Chọn ngày đi","submit_label":"Tìm kiếm"}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"dv-idx-tours","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"}} -->
+    <!-- od:dam-viet/tour-grid {"id":"dv-idx-tour-grid","props":{"heading":"Tour giá tốt","subtitle":"Hơn 1.000 tour đa dạng giá hời có hạn","view_all_label":"Xem thêm","view_all_url":"/tour","layout_variant":"grid_4","limit":4}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

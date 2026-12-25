@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="rd-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="rd-main rd-full-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"rd-full-crumb-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":10}},"meta":{"class_name":"rd-crumb-sec"}} -->
+    <!-- od:core/row {"id":"rd-full-crumb-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+    <!-- od:core/column {"id":"rd-full-crumb-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"rd-full-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- od:core/entry-title {"id":"rd-full-title","props":{"tag":"h1","size":"2xl"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/entry-content {"id":"rd-full-content","props":{"prose_style":"none"}} /-->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

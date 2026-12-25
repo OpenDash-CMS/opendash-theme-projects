@@ -1,0 +1,50 @@
+<div class="dv-search-bar-wrap">
+  <form class="dv-search-bar" action="{{ action_url | default('/tour', true) }}" method="get" role="search" aria-label="Tìm kiếm tour du lịch">
+    <div class="dv-search-group dv-search-keyword-field">
+      <div class="dv-search-control">
+        <input type="text" name="q" placeholder="{{ keyword_placeholder | default('Bạn muốn đi đâu?', true) }}" aria-label="{{ keyword_placeholder | default('Bạn muốn đi đâu?', true) }}">
+      </div>
+    </div>
+    <div class="dv-search-group">
+      <span class="dv-search-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+      </span>
+      <div class="dv-search-control">
+        <select name="from" aria-label="{{ origin_placeholder | default('Chọn điểm đi', true) }}">
+          <option value="">{{ origin_placeholder | default('Chọn điểm đi', true) }}</option>
+          <option value="Hà Nội">Hà Nội</option>
+          <option value="HCM">TP. Hồ Chí Minh</option>
+          <option value="Đà Nẵng">Đà Nẵng</option>
+          <option value="Phú Quốc">Phú Quốc</option>
+          <option value="Nha Trang">Nha Trang</option>
+        </select>
+      </div>
+    </div>
+    <div class="dv-search-group">
+      <span class="dv-search-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>
+      </span>
+      <div class="dv-search-control">
+        <select name="to" aria-label="{{ destination_placeholder | default('Chọn điểm đến', true) }}">
+          <option value="">{{ destination_placeholder | default('Chọn điểm đến', true) }}</option>
+          <option value="Phú Quốc">Phú Quốc</option>
+          <option value="Nha Trang">Nha Trang</option>
+          <option value="Đà Nẵng">Đà Nẵng</option>
+          <option value="Hạ Long">Hạ Long</option>
+          <option value="Hàn Quốc">Hàn Quốc</option>
+          <option value="Trung Quốc">Trung Quốc</option>
+          <option value="Thái Lan">Thái Lan</option>
+        </select>
+      </div>
+    </div>
+    <div class="dv-search-group">
+      <span class="dv-search-ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </span>
+      <div class="dv-search-control">
+        <input type="text" name="date" placeholder="{{ date_placeholder | default('Chọn ngày đi', true) }}" aria-label="{{ date_placeholder | default('Chọn ngày đi', true) }}">
+      </div>
+    </div>
+    <button type="submit" class="dv-search-submit">{{ submit_label | default('Tìm kiếm', true) }}</button>
+  </form>
+</div>

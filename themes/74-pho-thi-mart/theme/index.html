@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ site.locale | default('vi') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ptm-body ptm-route-index">
+  <div class="ptm-header-wrap">
+    <header class="ptm-site-header">
+      {{ od_part("header") }}
+    </header>
+  </div>
+  <div class="ptm-page-wrap">
+    <div class="ptm-sidebar-rail" role="complementary" aria-label="Danh mục ngành hàng">
+      {{ od_part("category-sidebar") }}
+    </div>
+    <main id="main-content" class="ptm-main">
+      <!-- od:layout {"key":"main"} -->
+      <!-- od:core/section {"id":"ptm-index-hero-sec","props":{"content_width":"boxed","surface":"surface","spacing_y":"none"}} -->
+        <!-- od:core/stack {"id":"ptm-index-hero-stack","props":{"direction":"column","gap":8,"align":"start"}} -->
+          <!-- od:core/heading {"id":"ptm-index-h1","props":{"level":"h1","text":"Phố Thị Mart — Siêu thị thực phẩm tươi sống & hàng tiêu dùng","size":"2xl","weight":"bold"}} /-->
+          <!-- od:core/text {"id":"ptm-index-intro","props":{"content":"<p>Khám phá hàng nghìn sản phẩm thiết yếu, trái cây theo mùa, thịt cá tươi ngon và ưu đãi giờ vàng giao nhanh trong 2 giờ.</p>"}} /-->
+          <!-- od:core/button {"id":"ptm-index-cta","props":{"cta":{"label":"Mua sắm ngay","url":"/shop"},"variant":"secondary","size":"md","align":"left"}} /-->
+        <!-- /od:core/stack -->
+      <!-- /od:core/section -->
+      <!-- od:core/section {"id":"ptm-index-products-sec","props":{"content_width":"boxed","surface":"surface","spacing_y":"md"}} -->
+        <!-- od:core/stack {"id":"ptm-index-products-stack","props":{"direction":"column","gap":12}} -->
+          <!-- od:core/heading {"id":"ptm-index-products-head","props":{"level":"h2","text":"Sản phẩm nổi bật hôm nay","size":"xl","weight":"bold"}} /-->
+          <!-- od:core/product-list {"id":"ptm-index-products-grid","props":{"query_mode":"dynamic","limit":10,"columns":5,"aspect_ratio":"1_1","show_badges":true,"show_quick_add":true,"show_wishlist":true,"show_quick_view":true,"card_surface":"bordered","empty_message":"Chưa có sản phẩm nào được xuất bản. Hãy nhập dữ liệu mẫu để khám phá cửa hàng."}} /-->
+        <!-- /od:core/stack -->
+      <!-- /od:core/section -->
+      <!-- /od:layout -->
+    </main>
+    <footer class="ptm-site-footer">
+      {{ od_part("footer") }}
+    </footer>
+  </div>
+  {{ od_footer() }}
+</body>
+</html>

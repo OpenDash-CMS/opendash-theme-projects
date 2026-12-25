@@ -1,0 +1,52 @@
+{% set max_posts = (limit | default(6, true) | int) %}
+{% set author_fallback = fallback_author | default('Trần Minh Đức', true) %}
+{% set posts = od_query('post', sort='published_at_desc', limit=max_posts) %}
+
+<div class="gs-blog-slider-block" data-gs-blog-slider>
+  {% if posts and (posts | length) > 0 %}
+    <div class="gs-blog-slider-wrap">
+      <button type="button" class="gs-blog-nav-btn gs-blog-nav-btn--prev" data-gs-blog-prev aria-label="Bài viết trước">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      </button>
+
+      <div class="gs-blog-track" data-gs-blog-track>
+        {% for post in posts %}
+          {% set post_href = post.url | default('/post/' ~ post.slug, true) %}
+          {% set post_author = author_fallback %}
+          {% if post.author is defined and post.author and post.author.name %}
+            {% set post_author = post.author.name %}
+          {% endif %}
+          <article class="gs-blog-card">
+            <a class="gs-blog-card-media" href="{{ post_href }}">
+              {% if post.cover_url %}
+                <img class="gs-blog-card-img" src="{{ post.cover_url }}" alt="{{ post.title }}" loading="eager" decoding="async">
+              {% endif %}
+            </a>
+            <div class="gs-blog-card-meta">
+              <span class="gs-blog-meta-item">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                <time>{{ (post.published_at or post.created_at) | date_format }}</time>
+              </span>
+              <span class="gs-blog-meta-item">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                <span>{{ post_author }}</span>
+              </span>
+            </div>
+            <h3 class="gs-blog-card-title">
+              <a href="{{ post_href }}">{{ post.title }}</a>
+            </h3>
+            {% if post.excerpt %}
+              <p class="gs-blog-card-excerpt">{{ post.excerpt }}</p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+
+      <button type="button" class="gs-blog-nav-btn gs-blog-nav-btn--next" data-gs-blog-next aria-label="Bài viết tiếp">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+      </button>
+    </div>
+  {% else %}
+    <p class="gs-blog-empty">{{ empty_text | default('Hiện chưa có bài viết mới.', true) }}</p>
+  {% endif %}
+</div>

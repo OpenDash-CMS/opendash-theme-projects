@@ -1,0 +1,14 @@
+<div class="nca-service-list">
+  {% for item in (items | default([])) %}
+  {% set icon_key = item.icon_type | default("shipping", true) %}
+  <div class="nca-service-item">
+    <div class="nca-service-icon">
+      <span class="nca-svc-sprite nca-svc-{{ icon_key }}" aria-hidden="true"></span>
+    </div>
+    <div class="nca-service-info">
+      <h3>{{ item.title }}</h3>
+      <p>{{ item.description }}</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>

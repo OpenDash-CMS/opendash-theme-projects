@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "thao-quy/shop-promo-strip",
+  "title": "Dải 3 banner đầu trang Cửa hàng",
+  "category": "marketing",
+  "icon": "image",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "banners",
+      "type": "repeater",
+      "label": "Danh sách 3 banner",
+      "instructions": "Tối đa 3 banner ngang phía trên danh mục cửa hàng.",
+      "fields": [
+        {
+          "key": "image",
+          "type": "media",
+          "label": "Ảnh banner (tùy chọn)",
+          "instructions": "Để trống sẽ dùng ảnh banner mặc định của theme."
+        },
+        {
+          "key": "fallback_asset",
+          "type": "text",
+          "label": "Ảnh theme dự phòng",
+          "default": "assets/images/shop-banner-01.jpg",
+          "instructions": "Đường dẫn asset mặc định trong theme."
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Mô tả banner",
+          "default": "Đông trùng hạ thảo sinh khối tươi",
+          "instructions": "Văn bản thay thế (alt) cho ảnh banner."
+        },
+        {
+          "key": "url",
+          "type": "url",
+          "label": "Đường dẫn liên kết",
+          "default": "/product-category/dong-trung-ha-thao-tuoi",
+          "instructions": "Đường dẫn khi khách hàng bấm vào banner."
+        }
+      ],
+      "default": [
+        {
+          "fallback_asset": "assets/images/shop-banner-01.jpg",
+          "title": "Đông trùng hạ thảo đế sinh khối tươi Thảo Quý",
+          "url": "/product-category/dong-trung-ha-thao-tuoi"
+        },
+        {
+          "fallback_asset": "assets/images/shop-banner-02.jpg",
+          "title": "Đông trùng hạ thảo khô sấy thăng hoa Thảo Quý",
+          "url": "/product-category/say-thang-hoa"
+        },
+        {
+          "fallback_asset": "assets/images/shop-banner-03.jpg",
+          "title": "Nhộng trùng thảo nguyên con Thảo Quý",
+          "url": "/product-category/dong-trung-ha-thao-nguyen-con"
+        }
+      ]
+    }
+  ]
+}

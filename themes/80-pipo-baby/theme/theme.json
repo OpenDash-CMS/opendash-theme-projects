@@ -1,0 +1,251 @@
+{
+  "manifest_version": 1,
+  "theme_id": "pipo-baby",
+  "name": "Pipo Baby",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "pipo-baby",
+  "description": "Theme thương mại điện tử Mẹ & Bé Pipo Baby với tông hồng kem, Lexend, sidebar danh mục và catalog 5 cột.",
+  "author": "Pipo Baby",
+  "license": "Open Source",
+  "tags": [
+    "commerce",
+    "baby",
+    "storefront",
+    "vi"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "design_tokens": {
+    "colors": {
+      "primary": "#E53175",
+      "primary-text": "#FFFFFF",
+      "accent": "#FF9838",
+      "surface": "#FFFFFF",
+      "surface-alt": "#FFFFFF",
+      "text": "#131313",
+      "muted": "#6B7280",
+      "border": "#ECEFF4",
+      "contrast": "#28A9C8",
+      "contrast-text": "#FFFFFF"
+    },
+    "fonts": {
+      "heading": "'Lexend', system-ui, -apple-system, sans-serif",
+      "body": "'Lexend', system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "10px",
+      "button": "8px"
+    },
+    "spacing": {
+      "container-narrow": "760px",
+      "container-boxed": "1320px",
+      "container-wide": "1320px",
+      "container-gutter": "16px"
+    }
+  },
+  "assets": [
+    "assets/fonts/lexend-latin-ext.woff2",
+    "assets/fonts/lexend-latin.woff2",
+    "assets/fonts/lexend-vietnamese.woff2",
+    "assets/images/brand-01.png",
+    "assets/images/brand-02.png",
+    "assets/images/brand-03.png",
+    "assets/images/brand-04.png",
+    "assets/images/brand-05.png",
+    "assets/images/brand-06.png",
+    "assets/images/brand-07.png",
+    "assets/images/brand-08.png",
+    "assets/images/brand-09.png",
+    "assets/images/brand-10.png",
+    "assets/images/brand-11.png",
+    "assets/images/brand-12.png",
+    "assets/images/brand-13.png",
+    "assets/images/brand-14.png",
+    "assets/images/brand-15.png",
+    "assets/images/brand-16.png",
+    "assets/images/cart-add.svg",
+    "assets/images/cat-icon-01.png",
+    "assets/images/cat-icon-02.png",
+    "assets/images/cat-icon-03.png",
+    "assets/images/cat-icon-04.png",
+    "assets/images/cat-icon-05.png",
+    "assets/images/cat-icon-06.png",
+    "assets/images/cat-icon-07.png",
+    "assets/images/cat-icon-08.png",
+    "assets/images/cat-icon-09.png",
+    "assets/images/channel-avatar.png",
+    "assets/images/flash-sale-frame.png",
+    "assets/images/logo-pipo-baby.svg",
+    "assets/images/payment-methods.png",
+    "assets/images/policy-icon-01.png",
+    "assets/images/policy-icon-02.png",
+    "assets/images/policy-icon-03.png",
+    "assets/images/policy-icon-04.png",
+    "assets/images/shop-promo-banner.jpg",
+    "assets/images/social-facebook.png",
+    "assets/images/social-instagram.png",
+    "assets/images/social-tiktok.png",
+    "assets/images/social-youtube.png",
+    "assets/images/social-zalo.png",
+    "assets/images/top-banner-desktop.jpg",
+    "assets/images/top-banner-mobile.jpg",
+    "assets/images/topic-01.png",
+    "assets/images/topic-02.png",
+    "assets/images/topic-03.png",
+    "assets/images/topic-04.png",
+    "assets/images/topic-05.png",
+    "assets/images/topic-06.png",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ],
+  "styles": [
+    {
+      "handle": "pipo-baby-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "pipo-baby-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "header_cats",
+    "footer",
+    "footer_policies"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "catalog-coupons": "template-part/catalog-coupons.html",
+    "catalog-topics": "template-part/catalog-topics.html",
+    "catalog-sidebar-filters": "template-part/catalog-sidebar-filters.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "catalog-coupons": "blocks",
+    "catalog-topics": "blocks",
+    "catalog-sidebar-filters": "html"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Header cửa hàng",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Footer cửa hàng",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang tiêu chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ / Chiến dịch",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "subpage_shell",
+      "label": "Trang con theo bố cục mẫu",
+      "file": "page-layouts/subpage-shell.html",
+      "chrome": "default"
+    },
+    {
+      "key": "policy",
+      "label": "Trang chính sách (63%)",
+      "file": "page-layouts/policy.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Khung trống",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "post",
+      "file": "archive-post.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "taxonomy": "product_cat",
+      "file": "taxonomy-product_cat.html"
+    },
+    {
+      "kind": "taxonomy",
+      "taxonomy": "product_tag",
+      "file": "taxonomy-product_tag.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

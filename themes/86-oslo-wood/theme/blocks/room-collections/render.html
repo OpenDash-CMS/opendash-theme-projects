@@ -1,0 +1,37 @@
+<div class="ow-room-collections">
+  {% if heading %}
+  <h2 class="ow-section-title-center">{{ heading }}</h2>
+  {% endif %}
+  <div class="ow-room-grid">
+    {% for item in items %}
+    <article class="ow-room-card ow-room-{{ item.height_variant | default('medium', true) }}">
+      <div class="ow-room-media">
+        <a href="{{ item.url | default('/shop', true) }}" class="ow-room-img-link">
+          {% if item.image %}
+            {{ od_image(item.image, alt=item.title, class="ow-room-img", loading="eager") }}
+          {% else %}
+            <div class="ow-room-img ow-media-empty" aria-hidden="true"></div>
+          {% endif %}
+        </a>
+        {% if item.hotspot_title %}
+        <div class="ow-hotspot-wrap" style="left:{{ item.hotspot_x | default(45) }}%;top:{{ item.hotspot_y | default(50) }}%;">
+          <button type="button" class="ow-hotspot-dot" aria-expanded="false" aria-label="{{ item.hotspot_title }}">
+            <span aria-hidden="true">+</span>
+          </button>
+          <div class="ow-hotspot-pop" hidden>
+            <a href="{{ item.hotspot_url | default('/shop', true) }}" class="ow-hotspot-link">
+              <span class="ow-hotspot-name">{{ item.hotspot_title }}</span>
+              {% if item.hotspot_price %}<span class="ow-hotspot-price">{{ item.hotspot_price }}</span>{% endif %}
+            </a>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+      <div class="ow-room-foot">
+        <h3 class="ow-room-title"><a href="{{ item.url | default('/shop', true) }}">{{ item.title }}</a></h3>
+        <a href="{{ item.url | default('/shop', true) }}" class="ow-room-more">{{ item.link_label | default('Xem chi tiết', true) }}</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>

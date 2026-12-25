@@ -1,0 +1,29 @@
+{% set count = limit | default(8) %}
+{% set items = od_query(type="service", sort="menu_order_asc", limit=count) %}
+<div class="ddl-services-grid" style="--ddl-svc-cols: {{ columns_desktop | default(4) | int }};">
+  {% for item in items %}
+  {% set num_raw = item.fields.service_number | default("", true) %}
+  {% if num_raw == "" %}
+    {% set num_str = "0" ~ loop.index if loop.index < 10 else loop.index | string %}
+  {% else %}
+    {% set num_str = num_raw %}
+  {% endif %}
+  <article class="ddl-service-card">
+    <a href="{{ item.url | default('/dich-vu', true) }}" class="ddl-service-link" aria-label="{{ item.title }}">
+      <div class="ddl-service-media">
+        {% if item.cover_media %}
+        {{ od_image(item.cover_media, alt=item.title, class="ddl-service-img", loading="eager") }}
+        {% elif item.cover_url %}
+        <img src="{{ item.cover_url }}" alt="{{ item.title }}" loading="eager" class="ddl-service-img">
+        {% endif %}
+      </div>
+      <div class="ddl-service-overlay">
+        <span class="ddl-service-num-icon ddl-service-num-icon--{{ num_str }}" aria-hidden="true"></span>
+        <h3 class="ddl-service-title">{{ item.title }}</h3>
+      </div>
+    </a>
+  </article>
+  {% else %}
+  <div class="ddl-empty-box">Chưa có dịch vụ nào được xuất bản.</div>
+  {% endfor %}
+</div>

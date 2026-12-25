@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tq-body">
+{{ od_part("header") }}
+<main id="main-content" class="tq-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tq-cat-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":8}},"meta":{"class_name":"tq-crumbs-sec","name":"Đường dẫn danh mục"}} -->
+<!-- od:core/row {"id":"tq-cat-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"tq-cat-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"tq-cat-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tq-cat-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":32}},"meta":{"class_name":"tq-shop-sec tq-cat-sec od-commerce-taxonomy-archive","name":"Danh mục sản phẩm"}} -->
+<!-- od:core/row {"id":"tq-cat-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":22,"tablet":18,"mobile":14},"v_align":"start"},"meta":{"class_name":"tq-shop-body-row"}} -->
+<!-- od:core/column {"id":"tq-cat-sidebar-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"tq-sidebar-col tq-shop-sidebar"}} -->
+<!-- od:core/stack {"id":"tq-cat-cat-box","props":{"direction":"column","gap":0},"meta":{"class_name":"tq-side-box tq-side-catbox tq-side-catbox-maroon"}} -->
+<!-- od:core/heading {"id":"tq-cat-cat-h","props":{"level":"h2","text":"DANH MỤC SẢN PHẨM","size":"sm"}} /-->
+<!-- od:core/menu {"id":"tq-cat-cat-menu","props":{"source_mode":"slot","slot_key":"categories","layout":"vertical","mobile_drawer":false}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"tq-cat-filter-box","props":{"direction":"column","gap":0},"meta":{"class_name":"tq-side-box tq-side-filterbox"}} -->
+<!-- od:core/stack {"id":"tq-cat-filter-head","props":{"direction":"column","gap":2},"meta":{"class_name":"tq-filter-gold-head"}} -->
+<!-- od:core/heading {"id":"tq-cat-filter-h","props":{"level":"h2","text":"Bộ lọc sản phẩm","size":"lg"}} /-->
+<!-- od:core/text {"id":"tq-cat-filter-sub","props":{"content":"<p>Giúp bạn tìm sản phẩm nhanh hơn</p>","font_size":"sm"}} /-->
+<!-- /od:core/stack -->
+<!-- od:thao-quy/shop-filter-groups {"id":"tq-cat-filter-groups","props":{}} /-->
+<!-- od:core/product-filters {"id":"tq-cat-filters","props":{"label":"Áp dụng bộ lọc"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tq-cat-main-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"tq-shop-main-col"}} -->
+<!-- od:core/stack {"id":"tq-cat-main-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:thao-quy/shop-promo-strip {"id":"tq-cat-banners","props":{}} /-->
+<!-- od:core/product-categories {"id":"tq-cat-pills","props":{"query_mode":"dynamic","parent_only":false,"hide_empty":true,"limit":8,"show_count":true,"show_thumbnail":true,"show_description":false,"layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":10,"tablet":8,"mobile":8},"thumbnail_aspect":"1_1","card_surface":"bordered"}} /-->
+<!-- od:core/archive-title {"id":"tq-cat-title","props":{"size":"3xl"}} /-->
+<!-- od:core/stack {"id":"tq-cat-toolbar","props":{"direction":"row","justify":"between","align":"center","gap":12,"wrap":true},"meta":{"class_name":"tq-shop-toolbar"}} -->
+<!-- od:core/product-sort {"id":"tq-cat-sort","props":{"label":"Sắp xếp"}} /-->
+<!-- od:thao-quy/shop-filter-toggle {"id":"tq-cat-filter-toggle","props":{"label":"Bộ lọc"}} /-->
+<!-- od:core/product-active-filters {"id":"tq-cat-active-filters","props":{}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/product-list {"id":"tq-cat-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":12,"show_pagination":true,"layout":"grid","columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":14,"tablet":12,"mobile":10},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":false,"show_badges":true,"show_rating":false,"show_category":false,"empty_message":"Không tìm thấy sản phẩm phù hợp trong danh mục này."}} /-->
+<!-- od:core/stack {"id":"tq-cat-seo-box","props":{"direction":"column","gap":10},"meta":{"class_name":"tq-shop-seo-box"}} -->
+<!-- od:core/text {"id":"tq-cat-seo-text","props":{"content":"<p>Dòng sản phẩm đông trùng hạ thảo Thảo Quý được nuôi trồng khép kín trong phòng sạch vô trùng và tuyển chọn trực tiếp từ vùng cao nguyên chuẩn sạch, giữ trọn hàm lượng Cordycepin và Adenosine quý giá. Tùy vào nhu cầu sử dụng hằng ngày, nấu ăn bổ dưỡng hay biếu tặng sức khỏe, quý khách có thể chọn dạng tươi sinh khối, nguyên con khô hoặc sấy thăng hoa tiện lợi.</p>","font_size":"sm"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

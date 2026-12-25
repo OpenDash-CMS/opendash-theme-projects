@@ -1,0 +1,91 @@
+{% set list_items = showrooms | default([], true) %}
+<div class="gs-stores" data-gs-stores>
+  <div class="gs-stores-stats">
+    <div class="gs-stores-stat">
+      <span class="gs-stores-stat-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l2-5h14l2 5"/><path d="M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9"/><path d="M9 21v-6h6v6"/></svg>
+      </span>
+      <div class="gs-stores-stat-copy">
+        <strong>{{ stat_stores_title | default('Hệ thống 4 showroom', true) }}</strong>
+        <span>{{ stat_stores_sub | default('Tại Hà Nội & TP.HCM', true) }}</span>
+      </div>
+    </div>
+
+    <div class="gs-stores-stat">
+      <span class="gs-stores-stat-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </span>
+      <div class="gs-stores-stat-copy">
+        <strong>{{ stat_staff_title | default('Hơn 100 nhân viên', true) }}</strong>
+        <span>{{ stat_staff_sub | default('Để phục vụ quý khách', true) }}</span>
+      </div>
+    </div>
+
+    <div class="gs-stores-stat">
+      <span class="gs-stores-stat-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </span>
+      <div class="gs-stores-stat-copy">
+        <strong>{{ stat_hours_title | default('Mở cửa 8h – 21h', true) }}</strong>
+        <span>{{ stat_hours_sub | default('Từ Thứ 2 – Chủ nhật', true) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="gs-stores-grid">
+    <div class="gs-stores-list-panel">
+      <div class="gs-stores-filters">
+        <label class="sr-only" for="gs-store-city">Chọn tỉnh thành</label>
+        <select id="gs-store-city" class="gs-store-select gs-store-select--primary" data-gs-store-city>
+          <option value="">Chọn tỉnh thành</option>
+          <option value="Hà Nội">Hà Nội</option>
+          <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+        </select>
+
+        <label class="sr-only" for="gs-store-district">Chọn quận/huyện</label>
+        <select id="gs-store-district" class="gs-store-select" data-gs-store-district>
+          <option value="">Chọn quận/huyện</option>
+          <option value="Thanh Xuân">Thanh Xuân</option>
+          <option value="Cầu Giấy">Cầu Giấy</option>
+          <option value="Quận 1">Quận 1</option>
+          <option value="Thủ Đức">Thủ Đức</option>
+        </select>
+      </div>
+
+      <div class="gs-stores-cards" data-gs-store-cards>
+        {% for s in list_items %}
+          <button type="button"
+                  class="gs-store-card{% if loop.first %} is-active{% endif %}"
+                  data-gs-store-item
+                  data-city="{{ s.city }}"
+                  data-district="{{ s.district }}"
+                  data-name="{{ s.name }}"
+                  data-address="{{ s.address }}"
+                  data-hotline="{{ s.hotline }}"
+                  data-hours="{{ s.hours }}">
+            <strong class="gs-store-name">{{ s.name }}</strong>
+            <span class="gs-store-meta"><strong>Địa chỉ:</strong> {{ s.address }}</span>
+            <span class="gs-store-meta"><strong>Hotline:</strong> {{ s.hotline }}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="gs-stores-preview" data-gs-store-preview>
+      {% if preview_image %}
+        <div class="gs-stores-photo">
+          {{ od_image(preview_image, alt="Không gian trưng bày Showroom Gian Sống", class="gs-stores-img", loading="eager") }}
+        </div>
+      {% endif %}
+      {% set active = list_items[0] if (list_items | length) > 0 else {'name': 'Gian Sống Thanh Xuân – Hà Nội', 'address': '128 Nguyễn Trãi, Thanh Xuân, Hà Nội', 'hotline': '1900 6750', 'hours': '08:00 – 21:00 (Thứ 2 – Chủ nhật)'} %}
+      <div class="gs-stores-detail">
+        <span class="gs-stores-badge">Showroom trải nghiệm trực tiếp</span>
+        <h2 class="gs-stores-detail-name" data-gs-preview-name>{{ active.name }}</h2>
+        <p class="gs-stores-detail-line"><strong>Địa chỉ:</strong> <span data-gs-preview-address>{{ active.address }}</span></p>
+        <p class="gs-stores-detail-line"><strong>Giờ mở cửa:</strong> <span data-gs-preview-hours>{{ active.hours }}</span></p>
+        <p class="gs-stores-detail-line"><strong>Hotline đặt lịch:</strong> <span data-gs-preview-hotline>{{ active.hotline }}</span></p>
+        <a class="gs-stores-detail-cta" href="/lien-he">Đặt lịch tham quan showroom</a>
+      </div>
+    </div>
+  </div>
+</div>

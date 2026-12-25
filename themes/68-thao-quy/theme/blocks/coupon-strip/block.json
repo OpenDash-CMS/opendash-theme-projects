@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "thao-quy/coupon-strip",
+  "title": "Dải mã khuyến mãi khía vé",
+  "category": "marketing",
+  "icon": "ticket",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "show_heading",
+      "type": "boolean",
+      "label": "Hiển thị tiêu đề mục",
+      "default": true,
+      "instructions": "Tắt tiêu đề nếu chỉ hiển thị hàng mã giảm giá."
+    },
+    {
+      "key": "title_prefix",
+      "type": "text",
+      "label": "Phần đầu tiêu đề",
+      "default": "Mã Khuyến Mãi",
+      "instructions": "Chữ tiêu đề màu đen."
+    },
+    {
+      "key": "title_accent",
+      "type": "text",
+      "label": "Phần nhấn tiêu đề",
+      "default": "Đặc Biệt",
+      "instructions": "Chữ tiêu đề màu đỏ thương hiệu."
+    },
+    {
+      "key": "subtitle",
+      "type": "text",
+      "label": "Mô tả ngắn",
+      "default": "Ưu đãi dành cho khách hàng nhanh tay - đừng bỏ lỡ!",
+      "instructions": "Phụ đề dưới tiêu đề."
+    },
+    {
+      "key": "coupons",
+      "type": "repeater",
+      "label": "Danh sách mã ưu đãi",
+      "fields": [
+        {
+          "key": "badge",
+          "type": "text",
+          "label": "Tiêu đề ngắn",
+          "default": "TẶNG BẠN MỚI",
+          "instructions": "Dòng chữ in hoa nổi bật."
+        },
+        {
+          "key": "condition",
+          "type": "text",
+          "label": "Điều kiện áp dụng",
+          "default": "Đơn hàng đầu tiên từ 699K",
+          "instructions": "Mô tả đơn hàng tối thiểu."
+        },
+        {
+          "key": "code",
+          "type": "text",
+          "label": "Mã giảm giá",
+          "default": "HELLO",
+          "instructions": "Mã code để khách sao chép."
+        },
+        {
+          "key": "detail",
+          "type": "text",
+          "label": "Chi tiết điều kiện",
+          "default": "Áp dụng 1 lần cho đơn hàng từ 699.000đ trên toàn bộ sản phẩm Thảo Quý.",
+          "instructions": "Nội dung hiện khi bấm biểu tượng thông tin."
+        },
+        {
+          "key": "icon_num",
+          "type": "text",
+          "label": "Mã ảnh vé (01-04)",
+          "default": "01",
+          "instructions": "Số thứ tự ảnh icon trái."
+        }
+      ],
+      "default": [
+        {
+          "badge": "TẶNG BẠN MỚI",
+          "condition": "Đơn hàng đầu tiên từ 699K",
+          "code": "HELLO",
+          "detail": "Giảm trực tiếp 200.000đ cho đơn hàng đầu tiên từ 699.000đ.",
+          "icon_num": "01"
+        },
+        {
+          "badge": "MIỄN PHÍ SHIP",
+          "condition": "Khi mua hóa đơn từ 250k",
+          "code": "FREESHIP",
+          "detail": "Miễn phí vận chuyển toàn quốc cho đơn hàng từ 250.000đ.",
+          "icon_num": "02"
+        },
+        {
+          "badge": "GIẢM 50K",
+          "condition": "Khi mua với hóa đơn 550k",
+          "code": "THAOQUY50",
+          "detail": "Giảm ngay 50.000đ cho hóa đơn từ 550.000đ.",
+          "icon_num": "03"
+        },
+        {
+          "badge": "VOUCHER 50%",
+          "condition": "Mua từ 5 sản phẩm trở lên",
+          "code": "VOUCHER50",
+          "detail": "Ưu đãi giảm thêm tới 50% cho đơn hàng từ 5 sản phẩm trở lên.",
+          "icon_num": "04"
+        }
+      ],
+      "instructions": "Tối đa 4 thẻ khuyến mãi hiển thị thành hàng."
+    }
+  ]
+}

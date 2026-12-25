@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "bino-minimart/flash-sale",
+  "title": "Flash Sale đếm ngược",
+  "category": "marketing",
+  "icon": "zap",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối Flash Sale",
+      "type": "text",
+      "default": "Chớp thời cơ. Giá như mơ!"
+    },
+    {
+      "key": "heading_url",
+      "label": "Đường dẫn tiêu đề",
+      "type": "url",
+      "default": "/khuyen-mai"
+    },
+    {
+      "key": "countdown_label",
+      "label": "Nhãn đồng hồ đếm ngược",
+      "type": "text",
+      "default": "Nhanh lên nào! Sự kiện sẽ kết thúc sau"
+    },
+    {
+      "key": "end_datetime",
+      "label": "Thời điểm kết thúc (ISO 8601)",
+      "type": "text",
+      "default": "2026-12-31T23:59:59+07:00"
+    },
+    {
+      "key": "product_query",
+      "label": "Nguồn sản phẩm Flash Sale",
+      "use_field_set": "core/product_query",
+      "defaults": {
+        "query_mode": "dynamic",
+        "on_sale_only": true,
+        "limit": 5,
+        "sort": "best_selling"
+      }
+    },
+    {
+      "key": "promo_badge_text",
+      "label": "Nhãn nổi bật thẻ cuối",
+      "type": "text",
+      "default": "Mới ra mắt"
+    },
+    {
+      "key": "fast_ship_text",
+      "label": "Nhãn giao nhanh",
+      "type": "text",
+      "default": "Giao nhanh 24h"
+    },
+    {
+      "key": "columns",
+      "label": "Số cột trên Desktop (4 hoặc 5)",
+      "type": "number",
+      "default": 5
+    }
+  ]
+}

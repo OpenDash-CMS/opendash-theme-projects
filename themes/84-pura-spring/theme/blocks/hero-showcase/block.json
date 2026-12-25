@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "pura-spring/hero-showcase",
+  "title": "Hero trình diễn bình nước",
+  "category": "marketing",
+  "icon": "sparkles",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "slides",
+      "label": "Danh sách slide Hero",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 5,
+      "item_label_field": "title_prefix",
+      "default": [
+        {
+          "title_prefix": "Vị ngon của sự",
+          "title_accent": "Tinh khiết",
+          "subtitle": "Nước uống Pura Spring được sản xuất và kiểm định theo tiêu chuẩn an toàn sức khỏe quốc tế.",
+          "image": "",
+          "primary_label": "Đặt hàng ngay",
+          "primary_url": "/shop",
+          "secondary_label": "Xem thêm",
+          "secondary_url": "/gioi-thieu"
+        }
+      ],
+      "fields": [
+        {
+          "key": "title_prefix",
+          "label": "Dòng tiêu đề navy",
+          "type": "text",
+          "default": "Vị ngon của sự",
+          "max_chars": 80
+        },
+        {
+          "key": "title_accent",
+          "label": "Dòng tiêu đề xanh nhấn",
+          "type": "text",
+          "default": "Tinh khiết",
+          "max_chars": 80
+        },
+        {
+          "key": "subtitle",
+          "label": "Mô tả ngắn",
+          "type": "textarea",
+          "default": "Nước uống Pura Spring đạt chuẩn tinh khiết cho gia đình và văn phòng mỗi ngày.",
+          "max_chars": 240
+        },
+        {
+          "key": "image",
+          "label": "Ảnh nền Hero (tỷ lệ 2:1, vật thể bên phải)",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "primary_label",
+          "label": "Nhãn nút chính",
+          "type": "text",
+          "default": "Đặt hàng ngay",
+          "max_chars": 40
+        },
+        {
+          "key": "primary_url",
+          "label": "Liên kết nút chính",
+          "type": "url",
+          "default": "/shop"
+        },
+        {
+          "key": "secondary_label",
+          "label": "Nhãn nút phụ",
+          "type": "text",
+          "default": "Xem thêm",
+          "max_chars": 40
+        },
+        {
+          "key": "secondary_url",
+          "label": "Liên kết nút phụ",
+          "type": "url",
+          "default": "/gioi-thieu"
+        }
+      ]
+    },
+    {
+      "key": "show_arrows",
+      "label": "Hiện nút chuyển slide",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_dots",
+      "label": "Hiện chấm chỉ báo slide",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}

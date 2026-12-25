@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ddl-body">
+  <a class="ddl-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "dong-do-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ddl-main ddl-main-search">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ddl-search-hero-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"ddl-page-hero-section","name":"Search Hero"}} -->
+    <!-- od:core/row {"id":"ddl-search-hero-row","props":{"layout_mode":"equal","columns":1,"gap":8}} -->
+    <!-- od:core/column {"id":"ddl-search-hero-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/heading {"id":"ddl-search-title","props":{"level":"h1","text":"Tìm kiếm","size":"4xl","weight":"bold","align":"center"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ddl-search-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"class_name":"ddl-search-section","name":"Search Body"}} -->
+    <!-- od:core/row {"id":"ddl-search-body-row","props":{"layout_mode":"equal","columns":1,"gap":24}} -->
+    <!-- od:core/column {"id":"ddl-search-body-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ddl-search-body-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/search-form {"id":"ddl-search-page-form","props":{"placeholder":"Nhập từ khóa dịch vụ hoặc tin tức...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label":"Tìm kiếm nội dung","label_source":"theme"}} /-->
+    <!-- od:core/search-results {"id":"ddl-search-page-results","props":{"show_facets":true,"show_excerpt":true,"pagination_style":"numbers","empty_message_source":"theme","empty_message":"Không tìm thấy kết quả phù hợp."}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

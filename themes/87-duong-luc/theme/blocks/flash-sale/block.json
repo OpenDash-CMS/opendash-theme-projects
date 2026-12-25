@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "duong-luc/flash-sale",
+  "title": "Flash Sale Dưỡng Lực",
+  "category": "marketing",
+  "icon": "zap",
+  "render": "render.html",
+  "fields": [
+    {
+      "type": "text",
+      "key": "heading",
+      "label": "Tiêu đề Flash Sale",
+      "default": "Ưu đãi hot! Đừng bỏ lỡ",
+      "max_chars": 100
+    },
+    {
+      "type": "text",
+      "key": "subtitle",
+      "label": "Mô tả phụ",
+      "default": "Sản phẩm sale đến khi hết hàng. Tiết kiệm đến 60%, đừng bỏ lỡ bạn ơi...",
+      "max_chars": 180
+    },
+    {
+      "type": "text",
+      "key": "end_label",
+      "label": "Nhãn kết thúc",
+      "default": "Kết thúc sau",
+      "max_chars": 40
+    },
+    {
+      "type": "text",
+      "key": "target_datetime",
+      "label": "Thời gian kết thúc (ISO)",
+      "default": "2026-12-31T23:59:59+07:00",
+      "max_chars": 40
+    },
+    {
+      "type": "media",
+      "key": "poster_image",
+      "label": "Banner dọc bên trái"
+    },
+    {
+      "type": "url",
+      "key": "poster_link",
+      "label": "Đường dẫn banner trái",
+      "default": "/shop"
+    },
+    {
+      "type": "text",
+      "key": "sold_counts",
+      "label": "Số đã bán mặc định (phân tách dấu phẩy)",
+      "default": "198,177,183",
+      "max_chars": 80
+    },
+    {
+      "type": "text",
+      "key": "gift_notes",
+      "label": "Ghi chú quà tặng (phân tách dấu |)",
+      "default": "Quà tặng trị giá 200.000đ|Quà tặng trị giá 200.000đ|",
+      "max_chars": 240
+    },
+    {
+      "use_field_set": "core/product_query",
+      "key": "query",
+      "label": "Nguồn sản phẩm Flash Sale"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{% set mode = variant | default("list", true) %}
+{% if mode == "kpis" %}
+{% set kpi_items = kpis | default([], true) %}
+<div class="bgk-store-kpi-grid">
+  {% for item in kpi_items %}
+  <div class="bgk-store-kpi-card bgk-store-kpi-card--ico">
+    <div class="bgk-store-kpi-icon" aria-hidden="true">
+      {{ od_icon(item.icon | default("store", true), "w-10 h-10") }}
+    </div>
+    <div class="bgk-store-kpi-meta">
+      <div class="bgk-store-kpi-label">{{ item.label }}</div>
+      <div class="bgk-store-kpi-val">{{ item.value }}</div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+{% set store_items = stores | default([], true) %}
+<div class="bgk-store-directory" data-bgk-store-directory>
+  <div class="bgk-store-filter-bar">
+    <label class="bgk-store-filter-field">
+      <span class="bgk-store-filter-lbl">Tỉnh / Thành</span>
+      <select data-bgk-store-province aria-label="Lọc theo tỉnh thành">
+        <option value="">Chọn tỉnh thành</option>
+        <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+        <option value="Hà Nội">Hà Nội</option>
+        <option value="Đà Nẵng">Đà Nẵng</option>
+        <option value="Bình Dương">Bình Dương</option>
+        <option value="Cần Thơ">Cần Thơ</option>
+      </select>
+    </label>
+    <label class="bgk-store-filter-field">
+      <span class="bgk-store-filter-lbl">Nhập tên cửa hàng</span>
+      <input type="search" data-bgk-store-search placeholder="Nhập tên cửa hàng" aria-label="Tìm tên cửa hàng">
+    </label>
+  </div>
+
+  <div class="bgk-store-list-wrap">
+    {% for s in store_items %}
+    <article class="bgk-store-card" data-bgk-store-card data-province="{{ s.province }}">
+      <h3>{{ s.name }}</h3>
+      <p class="bgk-store-line">
+        <span class="bgk-store-line-ico" aria-hidden="true">{{ od_icon("map-pin", "w-4 h-4") }}</span>
+        <span>{{ s.address }}</span>
+      </p>
+      <p class="bgk-store-line bgk-store-phone">
+        <span class="bgk-store-line-ico" aria-hidden="true">{{ od_icon("phone", "w-4 h-4") }}</span>
+        <span><a href="tel:19006750">{{ s.phone }}</a> · Mở cửa {{ s.hours | default("08:30 – 21:30", true) }}</span>
+      </p>
+      <div class="bgk-store-card-foot">
+        <a href="{{ s.map_url }}" target="_blank" rel="noopener noreferrer" class="bgk-store-dir-btn">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          <span>Chỉ đường</span>
+        </a>
+      </div>
+    </article>
+    {% endfor %}
+    <p class="bgk-store-empty" data-bgk-store-empty hidden>Không tìm thấy chi nhánh phù hợp với bộ lọc hiện tại.</p>
+  </div>
+</div>
+{% endif %}

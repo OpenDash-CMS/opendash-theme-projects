@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "tan-la/promo-mosaic",
+  "title": "Lưới khuyến mãi 6 ô",
+  "category": "marketing",
+  "icon": "layout",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khu vực",
+      "type": "text",
+      "default": "Khuyến Mãi Đặc Biệt Hàng Tuần",
+      "max_chars": 120
+    },
+    {
+      "key": "items",
+      "label": "Các ô khuyến mãi",
+      "type": "repeater",
+      "button_label": "Thêm ô khuyến mãi",
+      "item_label_field": "title",
+      "min_items": 1,
+      "max_items": 6,
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tên nhóm sản phẩm",
+          "type": "text",
+          "default": "CÂY CẢNH",
+          "required": true,
+          "max_chars": 60
+        },
+        {
+          "key": "cta_label",
+          "label": "Nhãn liên kết",
+          "type": "text",
+          "default": "Xem chi tiết",
+          "max_chars": 40
+        },
+        {
+          "key": "url",
+          "label": "Đường dẫn đích",
+          "type": "text",
+          "default": "/shop",
+          "max_chars": 240
+        },
+        {
+          "key": "image",
+          "label": "Ảnh nền ô",
+          "type": "media",
+          "media_kind": "image"
+        }
+      ],
+      "default": [
+        { "title": "CÂY CẢNH", "cta_label": "Xem chi tiết", "url": "/shop" },
+        { "title": "CHẬU CÂY", "cta_label": "Xem chi tiết", "url": "/shop" },
+        { "title": "CÂY BONSAI", "cta_label": "Xem chi tiết", "url": "/shop" },
+        { "title": "PHỤ KIỆN TRỒNG CÂY", "cta_label": "Xem chi tiết", "url": "/shop" },
+        { "title": "CÂY LAN", "cta_label": "Xem chi tiết", "url": "/shop" },
+        { "title": "CÂY KIỂNG LÁ", "cta_label": "Xem chi tiết", "url": "/shop" }
+      ]
+    }
+  ]
+}

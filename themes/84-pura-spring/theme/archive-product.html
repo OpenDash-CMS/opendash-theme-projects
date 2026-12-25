@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ps-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ps-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ps-shop-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":36,"bottom":36}},"meta":{"class_name":"ps-subpage-hero","name":"Tiêu đề Cửa hàng"}} -->
+<!-- od:core/row {"id":"ps-shop-head-row","props":{"columns":1,"layout_mode":"equal","gap":10}} -->
+<!-- od:core/column {"id":"ps-shop-head-col","props":{"span":12,"text_align":"center"}} -->
+<!-- od:core/stack {"id":"ps-shop-head-stack","props":{"direction":"column","gap":10,"align":"center"}} -->
+<!-- od:core/archive-title {"id":"ps-shop-title","props":{"tag":"h1","size":"3xl","align":"center"}} /-->
+<!-- od:core/breadcrumbs {"id":"ps-shop-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ps-shop-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":24,"bottom":48}},"meta":{"class_name":"ps-shop-catalog","name":"Danh mục & Lưới sản phẩm"}} -->
+<!-- od:core/row {"id":"ps-shop-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":16},"v_align":"start"}} -->
+<!-- od:core/column {"id":"ps-shop-sidebar-col","props":{"span":{"desktop":3,"tablet":4,"mobile":12}},"meta":{"class_name":"ps-sidebar-col ps-shop-sidebar"}} -->
+<!-- od:core/stack {"id":"ps-shop-sidebar-stack","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+<!-- od:core/heading {"id":"ps-shop-cat-h","props":{"level":"h2","text":"DANH MỤC SẢN PHẨM","size":"md","uppercase":true}} /-->
+<!-- od:core/product-categories {"id":"ps-shop-cats","props":{"layout":"pills","hide_empty":false,"show_count":true}} /-->
+<!-- od:core/heading {"id":"ps-shop-filter-h","props":{"level":"h2","text":"BỘ LỌC SẢN PHẨM","size":"md","uppercase":true}} /-->
+<!-- od:core/product-search {"id":"ps-shop-search","props":{"placeholder":"Tìm kiếm sản phẩm...","show_live_suggestions":true,"show_button":true,"button_label":"Tìm"}} /-->
+<!-- od:core/product-filters {"id":"ps-shop-filters","props":{}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ps-shop-main-col","props":{"span":{"desktop":9,"tablet":8,"mobile":12}},"meta":{"class_name":"ps-shop-main"}} -->
+<!-- od:core/stack {"id":"ps-shop-main-stack","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+<!-- od:core/row {"id":"ps-shop-toolbar-row","props":{"layout_mode":"grid_12","gap":12,"v_align":"center"},"meta":{"class_name":"ps-shop-toolbar"}} -->
+<!-- od:core/column {"id":"ps-shop-toolbar-left","props":{"span":{"desktop":8,"tablet":7,"mobile":12}}} -->
+<!-- od:core/product-active-filters {"id":"ps-shop-active-filters","props":{}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ps-shop-toolbar-right","props":{"span":{"desktop":4,"tablet":5,"mobile":12}},"meta":{"class_name":"ps-shop-sort-col"}} -->
+<!-- od:core/product-sort {"id":"ps-shop-sort","props":{}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/product-list {"id":"ps-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":12,"show_pagination":true,"layout":"grid","columns":{"desktop":3,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":false,"show_badges":true,"show_rating":false,"show_category":false,"show_wishlist":true,"empty_message":"Không tìm thấy sản phẩm phù hợp với điều kiện lọc."}} /-->
+<!-- od:core/text {"id":"ps-shop-intro","props":{"content":"<h3>Nước uống tinh khiết &amp; nước khoáng kiềm Pura Spring</h3><p>Các dòng nước uống đóng bình 19L, 20L, thùng chai 355ml, 500ml, 1.5L và máy nóng lạnh chính hãng tại Pura Spring đều đạt chuẩn an toàn vệ sinh thực phẩm, giao nhanh tận nơi trong 45–120 phút.</p><p>Quý khách đặt từ 03 bình hoặc thùng được miễn phí vận chuyển nội thành và chiết khấu trực tiếp 2.000₫/bình cho đơn hàng từ 05 bình trở lên.</p>","font_size":"sm"},"meta":{"class_name":"ps-shop-seo-note"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,21 @@
+<div class="tq-topbar-wrap">
+  <a class="tq-top-banner" href="{{ banner_url | default('/khuyen-mai-hot', true) }}" aria-label="{{ banner_alt | default('Ưu đãi Thảo Quý', true) }}">
+    {% if banner_image and banner_image.url %}
+      {{ od_image(banner_image, alt=banner_alt | default('Ưu đãi Thảo Quý', true), class="tq-top-banner-img", loading="eager") }}
+    {% else %}
+      <span class="tq-top-banner-fallback" aria-hidden="true"></span>
+    {% endif %}
+  </a>
+  <div class="tq-announce-bar">
+    <div class="tq-container tq-announce-inner">
+      <div class="tq-announce-left">
+        <span class="tq-announce-dot" aria-hidden="true"></span>
+        <span>{{ slogan | default('Thảo Quý - Nâng tầm sức khỏe', true) }}</span>
+      </div>
+      <div class="tq-announce-right">
+        <span class="tq-hotline-lbl">{{ hotline_label | default('HOTLINE', true) }}</span>
+        <a class="tq-hotline-pill" href="tel:{{ (hotline_number | default('1900 6868', true)) | replace(' ', '') }}">{{ hotline_number | default('1900 6868', true) }}</a>
+      </div>
+    </div>
+  </div>
+</div>

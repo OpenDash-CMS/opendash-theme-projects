@@ -1,0 +1,29 @@
+<div class="ms-footer-connect">
+  <div class="ms-footer-connect-group">
+    <h3 class="ms-footer-col-title">{{ social_heading | default("MẠNG XÃ HỘI", true) }}</h3>
+    <div class="ms-social-icons">
+      <a class="ms-social-chip is-facebook" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook Mạch Số"></a>
+      <a class="ms-social-chip is-youtube" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube Mạch Số"></a>
+      <a class="ms-social-chip is-twitter" href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X Mạch Số"></a>
+      <a class="ms-social-chip is-pinterest" href="https://pinterest.com" target="_blank" rel="noopener noreferrer" aria-label="Pinterest Mạch Số"></a>
+      <a class="ms-social-chip is-instagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram Mạch Số"></a>
+    </div>
+  </div>
+  <div class="ms-footer-connect-group">
+    <h3 class="ms-footer-col-title">{{ market_heading | default("LIÊN KẾT SÀN", true) }}</h3>
+    <div class="ms-market-icons">
+      <a class="ms-market-chip is-shopee" href="{{ shop_url | default('/shop', true) }}" aria-label="Gian hàng Shopee Mạch Số"></a>
+      <a class="ms-market-chip is-lazada" href="{{ shop_url | default('/shop', true) }}" aria-label="Gian hàng Lazada Mạch Số"></a>
+      <a class="ms-market-chip is-tiki" href="{{ shop_url | default('/shop', true) }}" aria-label="Gian hàng Tiki Mạch Số"></a>
+      <a class="ms-market-chip is-sendo" href="{{ shop_url | default('/shop', true) }}" aria-label="Gian hàng Sendo Mạch Số"></a>
+      <a class="ms-market-chip is-tiktok" href="{{ shop_url | default('/shop', true) }}" aria-label="TikTok Shop Mạch Số"></a>
+    </div>
+  </div>
+  <div class="ms-footer-connect-group">
+    <h3 class="ms-footer-col-title">{{ qr_heading | default("MUA HÀNG NHANH", true) }}</h3>
+    <a class="ms-qr-box" href="{{ shop_url | default('/shop', true) }}" aria-label="{{ qr_caption | default('Mở gian hàng', true) }}">
+      <span class="ms-qr-svg" role="img" aria-label="{{ qr_caption | default('Mã QR mở nhanh gian hàng Mạch Số', true) }}"></span>
+    </a>
+    <p class="ms-qr-caption">{{ qr_caption | default("Quét QR để mở nhanh gian hàng Mạch Số", true) }}</p>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "rau-dong/product-policies",
+  "title": "4 cam kết sản phẩm inline",
+  "category": "marketing",
+  "icon": "shield-check",
+  "render": "render.html",
+  "allowed_contexts": ["single:product", "single_custom", "singular", "entry_body"],
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh sách cam kết",
+      "type": "repeater",
+      "default": [
+        { "text": "Giao nhanh 2 giờ nội thành" },
+        { "text": "Đổi trả miễn phí trong 24h" },
+        { "text": "Nguồn gốc nông trại rõ ràng" },
+        { "text": "Bảo quản lạnh chuẩn 4°C" }
+      ],
+      "fields": [
+        { "key": "text", "label": "Nội dung", "type": "text", "default": "Giao nhanh 2 giờ nội thành" }
+      ]
+    }
+  ]
+}

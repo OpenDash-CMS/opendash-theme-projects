@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="dv-body dv-body-single-tour">
+{% macro format_vnd(val) %}{% set nval = val | default(0, true) | int %}{% if nval > 0 %}{% set s = nval | string %}{% set slen = s | length %}{% for i in range(slen) %}{{ s[i:i+1] }}{% if (slen - i - 1) > 0 and ((slen - i - 1) % 3 == 0) %}.{% endif %}{% endfor %}₫{% else %}Liên hệ{% endif %}{% endmacro %}
+{% set f = entry.fields | default({}, true) %}
+{% set price = f.price_vnd | default(0, true) | int %}
+{% set compare_p = f.compare_price_vnd | default(0, true) | int %}
+{% set dep = f.departure_from | default('TP. Hồ Chí Minh', true) %}
+{% set dest = f.destination_name | default('Hàn Quốc', true) %}
+{% set dur = f.duration | default('5N4Đ', true) %}
+{% set avail = f.availability | default('Còn chỗ', true) %}
+{% set transport = f.transport | default('Máy bay', true) %}
+{% set code = f.tour_code | default('DV006', true) %}
+{% set rstr = (f.rating | default(5, true)) | string %}
+{% set has_half = ('.5' in rstr) %}
+{% set full_stars = (rstr[0:1] | int) if (rstr | length > 0) else 5 %}
+{% set rating_label = (full_stars ~ '.5') if has_half else (full_stars | string) %}
+{% set cover = entry.cover_media or entry.featured_image or entry.cover_url %}
+  <a class="dv-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="dv-main" data-ods-root>
+    <div class="dv-breadcrumb-banner">
+      <div class="dv-inner">
+        <nav class="od-breadcrumbs dv-breadcrumbs" aria-label="Đường dẫn">
+          <a href="/">Trang chủ</a>
+          <span class="dv-bc-sep" aria-hidden="true">›</span>
+          <a href="/tour">Tour du lịch</a>
+          <span class="dv-bc-sep" aria-hidden="true">›</span>
+          <span aria-current="page">{{ entry.title }}</span>
+        </nav>
+      </div>
+    </div>
+
+    <section class="od-section od-section-boxed dv-tour-detail-section">
+      <div class="od-section-inner">
+        <h1 class="dv-tour-detail-h1">{{ entry.title }}</h1>
+        <div class="dv-tour-stars dv-tour-detail-stars" aria-label="Đánh giá {{ rating_label }} trên 5 sao" data-rating="{{ rating_label }}">
+          {% for s in range(5) %}
+            {% if s < full_stars %}
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="#0095ff" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+            {% elif has_half and s == full_stars %}
+              <span class="dv-star-half" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="#0095ff" stroke-width="1.4"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+                <span class="dv-star-half-fill"><svg viewBox="0 0 20 20" width="15" height="15" fill="#0095ff"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg></span>
+              </span>
+            {% else %}
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="#0095ff" stroke-width="1.4" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/></svg>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <div class="dv-tour-spec-strip">
+          <div class="dv-tour-spec-item">
+            <span class="dv-spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
+            <div><small>Khởi hành từ</small><strong>{{ dep }}</strong></div>
+          </div>
+          <div class="dv-tour-spec-item">
+            <span class="dv-spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg></span>
+            <div><small>Điểm đến</small><strong>{{ dest if dest else 'Đa điểm đến' }}</strong></div>
+          </div>
+          <div class="dv-tour-spec-item">
+            <span class="dv-spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+            <div><small>Thời gian</small><strong>{{ dur }}</strong></div>
+          </div>
+          <div class="dv-tour-spec-item">
+            <span class="dv-spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></span>
+            <div><small>Số chỗ còn nhận</small><strong>{{ avail }}</strong></div>
+          </div>
+          <div class="dv-tour-spec-item">
+            <span class="dv-spec-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5Z"/></svg></span>
+            <div><small>Di chuyển bằng</small><strong>{{ transport }}</strong></div>
+          </div>
+        </div>
+
+        <div class="dv-tour-detail-grid">
+          <div class="dv-tour-detail-left">
+            <div class="dv-tour-gallery" data-dv-gallery>
+              <div class="dv-tour-gallery-main">
+                {% if cover %}
+                  {{ od_image(cover, alt=entry.title, class="dv-tour-main-img", loading="eager") }}
+                {% else %}
+                  <div class="dv-tour-img-fallback" aria-hidden="true"></div>
+                {% endif %}
+              </div>
+              {% set gal = f.gallery | default([], true) %}
+              {% if cover or (gal and (gal | length > 0)) %}
+                <div class="dv-tour-thumbs">
+                  {% if cover %}
+                    <button type="button" class="dv-tour-gallery-thumb is-active" data-dv-thumb="{{ entry.cover_url }}" aria-label="Ảnh 1">
+                      {{ od_image(cover, alt=entry.title, class="dv-tour-thumb-img", loading="lazy") }}
+                    </button>
+                  {% endif %}
+                  {% for gimg in gal %}
+                    <button type="button" class="dv-tour-gallery-thumb" data-dv-thumb="{{ gimg.url | default(gimg, true) }}" aria-label="Ảnh {{ loop.index + 1 }}">
+                      {{ od_image(gimg, alt=entry.title, class="dv-tour-thumb-img", loading="lazy") }}
+                    </button>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </div>
+
+            <div class="dv-tour-tabs-wrap" data-dv-tabs="1">
+              <div class="dv-tour-tablist" role="tablist" aria-label="Chi tiết tour">
+                <button type="button" class="dv-tour-tab is-active" role="tab" id="dv-td-tab-1" aria-controls="dv-td-panel-1" aria-selected="true">Mô tả</button>
+                <button type="button" class="dv-tour-tab" role="tab" id="dv-td-tab-2" aria-controls="dv-td-panel-2" aria-selected="false">Lịch trình</button>
+                <button type="button" class="dv-tour-tab" role="tab" id="dv-td-tab-3" aria-controls="dv-td-panel-3" aria-selected="false">Đánh giá tour</button>
+              </div>
+              <div class="dv-tour-tabpanel" role="tabpanel" id="dv-td-panel-1" aria-labelledby="dv-td-tab-1">
+                <div class="dv-tour-prose">{{ od_content() }}</div>
+              </div>
+              <div class="dv-tour-tabpanel" role="tabpanel" id="dv-td-panel-2" aria-labelledby="dv-td-tab-2" hidden>
+                <div class="dv-tour-prose">
+                  {% if entry.richtext_html and entry.richtext_html.itinerary_html %}
+                    {{ entry.richtext_html.itinerary_html | safe }}
+                  {% elif f.itinerary_html %}
+                    {{ f.itinerary_html | safe }}
+                  {% else %}
+                    <p>Lịch trình chi tiết từng ngày được đội ngũ điều hành Dặm Việt gửi kèm ngay khi quý khách xác nhận ngày khởi hành dự kiến.</p>
+                  {% endif %}
+                </div>
+              </div>
+              <div class="dv-tour-tabpanel" role="tabpanel" id="dv-td-panel-3" aria-labelledby="dv-td-tab-3" hidden>
+                <div class="dv-tour-prose">
+                  <p>Hành trình được đánh giá trung bình <strong>{{ rating_label }} / 5.0 sao</strong> về chất lượng lưu trú, hướng dẫn viên bản địa và lịch trình cân bằng thời gian trải nghiệm.</p>
+                  <p>Liên hệ hotline <strong>1900 6886</strong> hoặc email <strong>lienhe@damviet.example.com</strong> để xem phản hồi đoàn gần nhất và nhận tư vấn tùy biến lịch trình riêng.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="dv-tour-booking-box" data-dv-estimator data-unit-price="{{ price }}">
+            <div class="dv-booking-price-line">
+              <span class="dv-booking-price">{{ format_vnd(price) }}</span>
+              {% if compare_p > price and price > 0 %}
+                <del class="dv-tour-compare">{{ format_vnd(compare_p) }}</del>
+              {% endif %}
+            </div>
+            <div class="dv-booking-code">Mã tour: <strong>{{ code }}</strong></div>
+            <div class="dv-booking-promos">
+              <span class="dv-promo-pill">Ưu đãi nhóm 4+</span>
+              <span class="dv-promo-pill">Tư vấn 24/7</span>
+              <span class="dv-promo-pill">Hỗ trợ Visa</span>
+            </div>
+            <div class="dv-booking-field">
+              <label for="dv-dep-date">Ngày khởi hành dự kiến</label>
+              <input id="dv-dep-date" type="text" placeholder="Chọn ngày đi (VD: 15/05/2026)">
+            </div>
+            <div class="dv-booking-guests">
+              <div class="dv-guest-row">
+                <span>Người lớn</span>
+                <div class="dv-qty-ctrl">
+                  <button type="button" data-dv-qty="adult" data-delta="-1" aria-label="Giảm người lớn">-</button>
+                  <span data-dv-count="adult">1</span>
+                  <button type="button" data-dv-qty="adult" data-delta="1" aria-label="Tăng người lớn">+</button>
+                </div>
+                <strong data-dv-line-total="adult">{{ format_vnd(price) }}</strong>
+              </div>
+              <div class="dv-guest-row">
+                <span>Trẻ em</span>
+                <div class="dv-qty-ctrl">
+                  <button type="button" data-dv-qty="child" data-delta="-1" aria-label="Giảm trẻ em">-</button>
+                  <span data-dv-count="child">0</span>
+                  <button type="button" data-dv-qty="child" data-delta="1" aria-label="Tăng trẻ em">+</button>
+                </div>
+                <strong data-dv-line-total="child">0₫</strong>
+              </div>
+              <div class="dv-guest-row">
+                <span>Em bé</span>
+                <div class="dv-qty-ctrl">
+                  <button type="button" data-dv-qty="infant" data-delta="-1" aria-label="Giảm em bé">-</button>
+                  <span data-dv-count="infant">0</span>
+                  <button type="button" data-dv-qty="infant" data-delta="1" aria-label="Tăng em bé">+</button>
+                </div>
+                <strong data-dv-line-total="infant">0₫</strong>
+              </div>
+            </div>
+            <div class="dv-booking-total-row">
+              <span>Tổng dự toán</span>
+              <strong data-dv-grand-total>{{ format_vnd(price) }}</strong>
+            </div>
+            <div class="dv-booking-actions">
+              <a class="dv-btn-primary dv-btn-block" href="/lien-he">Đặt tư vấn ngay</a>
+              <a class="dv-outline-rect-btn dv-btn-block" href="/lien-he">Liên hệ tư vấn</a>
+            </div>
+          </aside>
+        </div>
+
+        {% set related_tours = od_query(type="tour", limit=4, exclude_ids=[entry.id], sort="id_asc") %}
+        {% if related_tours and (related_tours | length > 0) %}
+          <div class="dv-related-section">
+            <h2 class="dv-sec-title">Tour cùng loại</h2>
+            <div class="dv-tour-grid dv-tour-grid-4 dv-tour-related-grid">
+              {% for item in related_tours %}
+                {% include "partials/tour-grid-card.html" %}
+              {% endfor %}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

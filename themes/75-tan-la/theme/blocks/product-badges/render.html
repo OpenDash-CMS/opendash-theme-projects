@@ -1,0 +1,17 @@
+{% set want_best = show_best_seller if show_best_seller is defined else true %}
+{% set want_new = show_new if show_new is defined else true %}
+{% set pns = namespace(new_s=',', best_s=',') %}
+{% if od_products is defined %}
+  {% if want_new %}{% for x in od_products(tag='hang-moi', limit=48) %}{% set pns.new_s = pns.new_s ~ x.slug ~ ',' %}{% endfor %}{% endif %}
+  {% if want_best %}{% for x in od_products(tag='ban-chay', limit=48) %}{% set pns.best_s = pns.best_s ~ x.slug ~ ',' %}{% endfor %}{% endif %}
+{% endif %}
+{% set cur_slug = entry.slug if (entry is defined and entry.slug is defined) else '' %}
+{% set cur_tok = ',' ~ cur_slug ~ ',' %}
+{% set cur_new = want_new and cur_slug and (cur_tok in pns.new_s) %}
+{% set cur_best = want_best and cur_slug and (cur_tok in pns.best_s) %}
+{% if cur_new or cur_best %}
+<div class="tl-prod-top-badges">
+  {% if cur_best %}<span class="tl-pbadge tl-pbadge-best">Bán chạy</span>{% endif %}
+  {% if cur_new %}<span class="tl-pbadge tl-pbadge-new">Hàng mới</span>{% endif %}
+</div>
+{% endif %}

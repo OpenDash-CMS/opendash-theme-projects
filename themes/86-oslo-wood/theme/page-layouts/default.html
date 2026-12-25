@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ow-body">
+{{ od_part("header") }}
+<main id="main-content" class="ow-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ow-def-crumb-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":8}},"meta":{"class_name":"ow-crumb-sec"}} -->
+<!-- od:core/row {"id":"ow-def-crumb-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ow-def-crumb-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ow-def-crumb","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ow-def-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":10,"bottom":14}},"meta":{"class_name":"ow-def-head-sec"}} -->
+<!-- od:core/row {"id":"ow-def-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ow-def-head-col","props":{"span":12}} -->
+<!-- od:core/entry-title {"id":"ow-def-title","props":{"tag":"h1","size":"3xl"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ow-def-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":56}},"meta":{"class_name":"ow-content-prose ow-prose-clean"}} -->
+<!-- od:core/row {"id":"ow-def-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ow-def-body-col","props":{"span":12}} -->
+<!-- od:core/entry-content {"id":"ow-def-content","props":{"prose_style":"none"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mss-body">
+<a class="mss-skip" href="#main-content">{{ __("Chuyển tới nội dung chính", "moc-sac-spa") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="mss-main mss-404-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"section-404-box","props":{"tag":"section","content_width":"boxed","padding":{"top":56,"right":0,"bottom":72,"left":0}},"meta":{"class_name":"mss-404-band","name":"Không tìm thấy trang"}} -->
+<!-- od:core/row {"id":"row-404-box","props":{"columns":1,"gap":20,"h_align":"center"}} -->
+<!-- od:core/column {"id":"col-404-box","props":{"span":12,"text_align":"center"},"meta":{"class_name":"mss-404-card"}} -->
+<!-- od:core/stack {"id":"stack-404","props":{"direction":"column","gap":16,"align":"center","max_width":"lg","center_box":true}} -->
+<!-- od:core/badge {"id":"el-404-badge","props":{"text":"LỖI 404","variant":"subtle","tone":"primary","size":"md"}} /-->
+<!-- od:core/heading {"id":"el-404-h1","props":{"level":"h1","text":"Không tìm thấy trang bạn yêu cầu","size":"3xl","font_family":"heading","align":"center"}} /-->
+<!-- od:core/text {"id":"el-404-desc","props":{"font_size":"base","align":"center","tone":"muted"}} -->
+<p>Đường dẫn bạn truy cập có thể đã thay đổi hoặc tạm thời không khả dụng. Vui lòng quay lại Trang chủ hoặc xem danh sách liệu trình tại Mộc Sắc Spa.</p>
+<!-- /od:core/text -->
+<!-- od:core/stack {"id":"stack-404-btns","props":{"direction":"row","gap":12,"justify":"center","wrap":true}} -->
+<!-- od:core/button {"id":"el-404-home","props":{"link_source":"custom","cta":{"url":"/","label":"Về Trang chủ","new_tab":false,"nofollow":false},"variant":"primary","size":"md","radius":"full"}} /-->
+<!-- od:core/button {"id":"el-404-services","props":{"link_source":"custom","cta":{"url":"/goi-dich-vu","label":"Xem gói dịch vụ","new_tab":false,"nofollow":false},"variant":"outline","size":"md","radius":"full"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

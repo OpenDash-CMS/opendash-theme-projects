@@ -1,0 +1,26 @@
+<div class="km-contact-map-card">
+  <div class="km-contact-showroom-visual">
+    <img class="km-contact-showroom-img" src="/themes/kaito-moto/assets/images/showroom-q11.jpg" alt="{{ heading }}" width="640" height="420" loading="eager">
+    <div class="km-contact-showroom-bar">
+      <span class="km-showroom-pin-badge" aria-hidden="true">K</span>
+      <div class="km-contact-showroom-caption">
+        <strong>Kaito Moto · Trụ sở chính&nbsp;Quận&nbsp;11</strong>
+        <span>{{ address }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="km-contact-map-info">
+    <span class="km-contact-eyebrow">Showroom trung tâm TP.HCM</span>
+    <h3>{{ heading }}</h3>
+    <p class="km-contact-map-addr"><strong>Địa chỉ:</strong> {{ address }}</p>
+    <p>{{ landmark }}</p>
+    <div class="km-contact-map-meta">
+      <div><strong>Hotline:</strong> <span>{{ hotline }}</span></div>
+      <div><strong>Giờ mở cửa:</strong> <span>{{ hours }}</span></div>
+    </div>
+    <p class="km-contact-map-note">{{ note }}</p>
+    {% if cta_label %}
+    <a href="{{ cta_url | d('/he-thong-cua-hang') }}" class="km-contact-map-btn">{{ cta_label }}</a>
+    {% endif %}
+  </div>
+</div>

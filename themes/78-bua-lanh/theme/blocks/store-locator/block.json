@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "id": "bua-lanh/store-locator",
+  "title": "Hệ thống cửa hàng (Tìm chi nhánh)",
+  "category": "content",
+  "icon": "bl-search",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "type": "text",
+      "key": "heading",
+      "label": "Tiêu đề hộp tìm kiếm",
+      "required": true,
+      "max_chars": 80,
+      "default": "Tìm cửa hàng"
+    },
+    {
+      "type": "text",
+      "key": "city_label",
+      "label": "Nhãn chọn tỉnh thành",
+      "max_chars": 60,
+      "default": "Chọn tỉnh thành"
+    },
+    {
+      "type": "text",
+      "key": "branch_label",
+      "label": "Nhãn chọn cửa hàng",
+      "max_chars": 60,
+      "default": "Chọn cửa hàng"
+    },
+    {
+      "type": "media",
+      "media_kind": "image",
+      "key": "showroom_image",
+      "label": "Ảnh không gian cửa hàng"
+    },
+    {
+      "type": "repeater",
+      "key": "cities",
+      "label": "Danh sách tỉnh thành",
+      "item_label_field": "name",
+      "min_items": 1,
+      "max_items": 10,
+      "button_label": "Thêm tỉnh thành",
+      "default": [
+        { "name": "TP. Hồ Chí Minh" },
+        { "name": "Hà Nội" }
+      ],
+      "fields": [
+        { "type": "text", "key": "name", "label": "Tên tỉnh thành", "required": true, "max_chars": 60, "default": "TP. Hồ Chí Minh" }
+      ]
+    },
+    {
+      "type": "repeater",
+      "key": "branches",
+      "label": "Danh sách chi nhánh",
+      "item_label_field": "name",
+      "min_items": 1,
+      "max_items": 12,
+      "button_label": "Thêm chi nhánh",
+      "default": [
+        {
+          "name": "Bữa Lành Quận 1 — Lê Lợi",
+          "city": "TP. Hồ Chí Minh",
+          "address": "180 Lê Lợi, Phường Bến Thành, Quận 1, TP. Hồ Chí Minh",
+          "phone": "1900 6750",
+          "hours": "08:00 - 22:00 (Thứ 2 - Chủ nhật)",
+          "note": "Phục vụ tại chỗ 80 ghế, mang đi và giao nóng 30 phút."
+        },
+        {
+          "name": "Bữa Lành Gò Vấp — Nguyễn Duy Cung",
+          "city": "TP. Hồ Chí Minh",
+          "address": "150 Nguyễn Duy Cung, Phường 15, Quận Gò Vấp, TP. Hồ Chí Minh",
+          "phone": "1900 6750",
+          "hours": "08:00 - 22:00 (Thứ 2 - Chủ nhật)",
+          "note": "Có khu vui chơi gia đình và chỗ đỗ xe máy miễn phí."
+        },
+        {
+          "name": "Bữa Lành Phú Nhuận — Phan Đình Phùng",
+          "city": "TP. Hồ Chí Minh",
+          "address": "123B Phan Đình Phùng, Phường 17, Quận Phú Nhuận, TP. Hồ Chí Minh",
+          "phone": "1900 6750",
+          "hours": "08:00 - 22:00 (Thứ 2 - Chủ nhật)",
+          "note": "Bếp mở nướng Pizza lò đá và nhận đặt tiệc nhóm từ 10 người."
+        },
+        {
+          "name": "Bữa Lành Cầu Giấy — Trần Thái Tông",
+          "city": "Hà Nội",
+          "address": "88 Trần Thái Tông, Phường Dịch Vọng Hậu, Quận Cầu Giấy, Hà Nội",
+          "phone": "1900 6759",
+          "hours": "08:30 - 22:00 (Thứ 2 - Chủ nhật)",
+          "note": "Phục vụ bữa trưa văn phòng, combo gia đình và đặt bàn trước."
+        }
+      ],
+      "fields": [
+        { "type": "text", "key": "name", "label": "Tên chi nhánh", "required": true, "max_chars": 80, "default": "Bữa Lành Quận 1" },
+        { "type": "text", "key": "city", "label": "Tỉnh / Thành phố", "required": true, "max_chars": 60, "default": "TP. Hồ Chí Minh" },
+        { "type": "text", "key": "address", "label": "Địa chỉ chi tiết", "required": true, "max_chars": 180, "default": "180 Lê Lợi, Quận 1, TP. Hồ Chí Minh" },
+        { "type": "text", "key": "phone", "label": "Hotline chi nhánh", "max_chars": 30, "default": "1900 6750" },
+        { "type": "text", "key": "hours", "label": "Giờ mở cửa", "max_chars": 60, "default": "08:00 - 22:00" },
+        { "type": "text", "key": "note", "label": "Tiện ích nổi bật", "max_chars": 180, "default": "Phục vụ tại chỗ và giao hàng nóng." }
+      ]
+    }
+  ]
+}

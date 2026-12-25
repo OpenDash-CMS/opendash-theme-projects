@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "pho-thi-mart/voucher-strip",
+  "title": "Dải mã giảm giá sao chép nhanh",
+  "category": "marketing",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "coupons",
+      "label": "Danh sách mã giảm giá",
+      "type": "repeater",
+      "max_items": 8,
+      "default": [
+        {
+          "code": "PHOTHI10",
+          "max_label": "Tối đa 50k",
+          "title": "Giảm 10%",
+          "summary": "Đơn từ 200.000đ",
+          "summary_line_2": "HSD 31/12/2026",
+          "condition": "Áp dụng cho mọi sản phẩm tươi sống và đồ khô. Tối đa 50.000đ/đơn."
+        },
+        {
+          "code": "ZALOPAY25K",
+          "max_label": "Tối đa 25k",
+          "title": "Giảm 25K",
+          "summary": "Đơn từ 150.000đ",
+          "summary_line_2": "Thanh toán ví",
+          "condition": "Áp dụng thanh toán trực tuyến và quét mã tại giỏ hàng. Mỗi tài khoản 2 lượt."
+        },
+        {
+          "code": "PHOTHI299K",
+          "max_label": "Tối đa 40k",
+          "title": "Giảm 20%",
+          "summary": "Đơn từ 299.000đ",
+          "summary_line_2": "Toàn siêu thị",
+          "condition": "Áp dụng tất cả danh mục thực phẩm, sữa và đồ uống tại Phố Thị Mart."
+        },
+        {
+          "code": "FREESHIP50",
+          "max_label": "Tối đa 50k",
+          "title": "Freeship 2h",
+          "summary": "Đơn từ 399.000đ",
+          "summary_line_2": "Giao nội đô 2h",
+          "condition": "Áp dụng cho mọi quận nội thành Hà Nội & TP.HCM trong bán kính 10km."
+        }
+      ],
+      "fields": [
+        { "key": "code", "label": "Mã code", "type": "text" },
+        { "key": "max_label", "label": "Mức tối đa", "type": "text" },
+        { "key": "title", "label": "Mức giảm", "type": "text" },
+        { "key": "summary", "label": "Mô tả dòng 1", "type": "text" },
+        { "key": "summary_line_2", "label": "Mô tả dòng 2", "type": "text" },
+        { "key": "condition", "label": "Điều kiện chi tiết", "type": "text" }
+      ]
+    }
+  ]
+}

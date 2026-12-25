@@ -1,0 +1,15 @@
+<div class="ddl-why-grid">
+  {% for item in items %}
+  <div class="ddl-why-card">
+    <div class="ddl-why-icon-badge">
+      {% if item.icon_image %}
+      {{ od_image(item.icon_image, alt=item.metric, loading="eager") }}
+      {% else %}
+      {{ od_icon("shield-check", class="w-8 h-8") }}
+      {% endif %}
+    </div>
+    <p class="ddl-why-metric">{{ item.metric }}</p>
+    <p class="ddl-why-label">{{ item.label }}</p>
+  </div>
+  {% endfor %}
+</div>

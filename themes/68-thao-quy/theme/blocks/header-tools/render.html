@@ -1,0 +1,20 @@
+<div class="tq-header-tools-group">
+  <a href="{{ stores_url | default('/he-thong-cua-hang', true) }}" class="tq-htool tq-htool-stores">
+    <span class="tq-htool-icon" aria-hidden="true">{{ od_icon("map-pin", class="w-5 h-5") }}</span>
+    <span class="tq-htool-text">
+      <span class="tq-htool-sub">{{ stores_label | default('Hệ thống', true) }}</span>
+      <strong class="tq-htool-main">{{ stores_sub | default('8 chi nhánh', true) }}</strong>
+    </span>
+  </a>
+  <a href="/account" class="tq-htool tq-htool-account">
+    <span class="tq-htool-icon" aria-hidden="true">{{ od_icon("user", class="w-5 h-5") }}</span>
+    <span class="tq-htool-text">
+      <span class="tq-htool-sub">{{ account_label | default('Tài khoản', true) }}</span>
+      <strong class="tq-htool-main">{{ account_sub | default('Đăng nhập ngay', true) }}</strong>
+    </span>
+  </a>
+  <a href="/orders/lookup" class="tq-htool tq-htool-lookup" title="{{ lookup_label | default('Tra cứu đơn hàng', true) }}" aria-label="{{ lookup_label | default('Tra cứu đơn hàng', true) }}">
+    <span class="tq-htool-icon" aria-hidden="true">{{ od_icon("package", class="w-5 h-5") }}</span>
+    <span class="sr-only">{{ lookup_label | default('Tra cứu đơn hàng', true) }}</span>
+  </a>
+</div>

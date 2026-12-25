@@ -1,0 +1,54 @@
+{% set coupons = items | default([], true) %}
+{% set display_mode = variant | default("cards", true) %}
+{% if display_mode == "chips" %}
+<div class="bgk-coupon-chips">
+  {% for item in coupons %}
+    <button type="button" class="bgk-coupon-chip" data-bgk-copy="{{ item.code }}" title="{{ item.title }} ({{ item.expiry }})">
+      <span class="bgk-copy-idle">{{ item.code }}</span>
+      <span class="bgk-copy-done" hidden>Đã chép</span>
+    </button>
+  {% endfor %}
+</div>
+{% else %}
+<div class="bgk-coupon-grid">
+  {% for item in coupons %}
+    {% set modal_id = "bgk-coupon-dlg-" ~ loop.index %}
+    {% set ico = item.icon_file | default("assets/images/coupon-1.png", true) %}
+    {% set ico_url = ("/themes/bong-gon-kids/" ~ ico) if ico else "" %}
+    <article class="bgk-coupon-card">
+      <div class="bgk-coupon-stub">
+        {% if ico_url %}
+          <img src="{{ ico_url }}" alt="" width="44" height="44" loading="eager">
+        {% else %}
+          {{ od_icon("tag", "w-7 h-7") }}
+        {% endif %}
+      </div>
+      <div class="bgk-coupon-body">
+        <div class="bgk-coupon-meta">
+          <h3 class="bgk-coupon-title">{{ item.title }}</h3>
+          <div class="bgk-coupon-code-line">Mã: <strong>{{ item.code }}</strong></div>
+          <div class="bgk-coupon-exp">{{ item.expiry }}</div>
+        </div>
+        <div class="bgk-coupon-actions">
+          <button type="button" class="bgk-coupon-copy" data-bgk-copy="{{ item.code }}">
+            <span class="bgk-copy-idle">Sao chép</span>
+            <span class="bgk-copy-done" hidden>Đã sao chép</span>
+          </button>
+          <button type="button" class="bgk-coupon-cond" data-bgk-coupon-modal="{{ modal_id }}">Điều kiện</button>
+        </div>
+      </div>
+      <dialog id="{{ modal_id }}" class="bgk-coupon-dialog" aria-labelledby="{{ modal_id }}-title">
+        <div class="bgk-coupon-dialog-head">
+          <h4 id="{{ modal_id }}-title">Thông tin mã {{ item.code }}</h4>
+          <button type="button" class="bgk-coupon-dialog-close" data-bgk-close-modal aria-label="Đóng">✕</button>
+        </div>
+        <div class="bgk-coupon-dialog-body">
+          <p><strong>Ưu đãi:</strong> {{ item.title }}</p>
+          <p><strong>Hạn dùng:</strong> {{ item.expiry }}</p>
+          <p>{{ item.condition }}</p>
+        </div>
+      </dialog>
+    </article>
+  {% endfor %}
+</div>
+{% endif %}

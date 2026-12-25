@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="pb-body pb-body--home">
+  {{ od_part("header") }}
+  <main id="main-content" class="pb-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"pb-idx-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":32}},"meta":{"class_name":"pb-home-section","name":"Khung Trang chủ"}} -->
+    <!-- od:core/row {"id":"pb-idx-shell","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":16,"mobile":12},"v_align":"start"},"meta":{"class_name":"pb-home-shell"}} -->
+    <!-- od:core/column {"id":"pb-idx-side-col","props":{"span":{"desktop":3,"tablet":12,"mobile":12},"sticky":true,"sticky_offset":"header"},"meta":{"class_name":"pb-sidebar-col"}} -->
+    <!-- od:pipo-baby/category-sidebar {"id":"pb-idx-cat-side","props":{"title":"Danh mục sản phẩm"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"pb-idx-main-col","props":{"span":{"desktop":9,"tablet":12,"mobile":12}},"meta":{"class_name":"pb-main-col"}} -->
+    <!-- od:core/stack {"id":"pb-idx-main-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/stack {"id":"pb-idx-hero-box","props":{"direction":"column","align":"start","gap":12,"surface":"flat","radius":"lg","padding":{"top":24,"right":24,"bottom":24,"left":24}},"meta":{"class_name":"pb-band-container pb-empty-hero"}} -->
+    <!-- od:core/heading {"id":"pb-idx-h1","props":{"level":"h1","text":"Pipo Baby — Siêu thị Mẹ & Bé chính hãng","size":"3xl","weight":"bold"}} /-->
+    <!-- od:core/text {"id":"pb-idx-lead","props":{"content":"<p>Khám phá sữa công thức, tã bỉm cao cấp và đồ dùng chăm sóc mẹ &amp; bé từ các thương hiệu uy tín.</p>","font_size":"base","tone":"muted"}} /-->
+    <!-- od:core/button {"id":"pb-idx-cta","props":{"link_source":"custom","variant":"primary","size":"md","radius":"full","cta":{"url":"/shop","label":"Khám phá cửa hàng","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:pipo-baby/policy-strip {"id":"pb-idx-policies","props":{}} /-->
+    <!-- od:core/stack {"id":"pb-idx-prod-box","props":{"direction":"column","gap":14,"surface":"flat","radius":"lg","padding":{"top":16,"right":16,"bottom":16,"left":16}},"meta":{"class_name":"pb-band-container pb-card-band"}} -->
+    <!-- od:core/heading {"id":"pb-idx-prod-h","props":{"level":"h2","text":"Sản phẩm nổi bật","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/product-list {"id":"pb-idx-prods","props":{"query_mode":"dynamic","sort":"newest","limit":10,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":12,"mobile":10},"aspect_ratio":"1_1","show_rating":true,"show_badges":true,"show_quick_add":true,"card_surface":"flat","empty_message":"Chưa có sản phẩm nào được đăng tải."}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

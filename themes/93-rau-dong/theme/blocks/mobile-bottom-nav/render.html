@@ -1,0 +1,35 @@
+<nav class="rd-mobile-bottom-nav" aria-label="Điều hướng nhanh di động">
+  <a href="/" class="rd-mbn-item">
+    <span class="rd-mbn-ico-wrap" aria-hidden="true">
+      <span class="rd-mbn-ico rd-mbn-ico-home"></span>
+    </span>
+    <span class="rd-mbn-label">Trang chủ</span>
+  </a>
+  <a href="/shop" class="rd-mbn-item">
+    <span class="rd-mbn-ico-wrap" aria-hidden="true">
+      <span class="rd-mbn-ico rd-mbn-ico-cat"></span>
+    </span>
+    <span class="rd-mbn-label">Danh mục</span>
+  </a>
+  <a href="/he-thong" class="rd-mbn-item">
+    <span class="rd-mbn-ico-wrap" aria-hidden="true">
+      <span class="rd-mbn-ico rd-mbn-ico-store"></span>
+      <span class="rd-mbn-count">{{ store_count | default("8", true) }}</span>
+    </span>
+    <span class="rd-mbn-label">Hệ thống</span>
+  </a>
+  <button type="button" class="rd-mbn-item" data-od-compare-open="1" aria-label="So sánh sản phẩm">
+    <span class="rd-mbn-ico-wrap" aria-hidden="true">
+      <span class="rd-mbn-ico rd-mbn-ico-compare"></span>
+      <span class="rd-mbn-count" data-od-compare-badge-count>0</span>
+    </span>
+    <span class="rd-mbn-label">So sánh</span>
+  </button>
+  <button type="button" class="rd-mbn-item" data-od-wishlist-badge data-od-wishlist-trigger="drawer" data-href="/account#wishlist" aria-label="Sản phẩm yêu thích">
+    <span class="rd-mbn-ico-wrap" aria-hidden="true">
+      <span class="rd-mbn-ico rd-mbn-ico-heart"></span>
+      <span class="rd-mbn-count" data-od-wishlist-badge-count>0</span>
+    </span>
+    <span class="rd-mbn-label">Yêu thích</span>
+  </button>
+</nav>

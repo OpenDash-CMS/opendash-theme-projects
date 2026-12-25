@@ -1,0 +1,56 @@
+{% set cats = od_terms((taxonomy_key or "service_cat"), limit=12, hide_empty=false) %}
+<div class="mss-filter-toolbar">
+  <div class="mss-filter-pills">
+    <details class="mss-filter-dd">
+      <summary class="mss-filter-trigger">
+        <span>Danh mục dịch vụ</span>
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+      </summary>
+      <div class="mss-filter-group">
+        <a class="mss-filter-opt" href="/goi-dich-vu">{{ all_label or "Tất cả liệu trình" }}</a>
+        {% for cat in cats %}
+        <a class="mss-filter-opt" href="{{ cat.url or ('/danh-muc-dich-vu/' ~ cat.slug) }}">{{ cat.name }}</a>
+        {% endfor %}
+      </div>
+    </details>
+    <details class="mss-filter-dd mss-filter-dd-desktop">
+      <summary class="mss-filter-trigger">
+        <span>Nhu cầu chăm sóc</span>
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+      </summary>
+      <div class="mss-filter-group">
+        <a class="mss-filter-opt" href="/danh-muc-dich-vu/cham-soc-da-mat">Chăm sóc da mặt</a>
+        <a class="mss-filter-opt" href="/danh-muc-dich-vu/massage-thu-gian">Massage thư giãn</a>
+        <a class="mss-filter-opt" href="/danh-muc-dich-vu/goi-dau-duong-sinh">Gội đầu dưỡng sinh</a>
+        <a class="mss-filter-opt" href="/danh-muc-dich-vu/tri-lieu-chuyen-sau">Trị liệu chuyên sâu</a>
+        <a class="mss-filter-opt" href="/danh-muc-dich-vu/thai-doc-thanh-loc">Thải độc thanh lọc</a>
+      </div>
+    </details>
+    <details class="mss-filter-dd mss-filter-dd-desktop">
+      <summary class="mss-filter-trigger">
+        <span>Gói nổi bật</span>
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+      </summary>
+      <div class="mss-filter-group">
+        <a class="mss-filter-opt" href="/danh-muc-dich-vu/tam-duong-thao-moc">Tắm dưỡng thảo mộc</a>
+        <a class="mss-filter-opt" href="/danh-muc-dich-vu/ngam-chan-an-huyet">Ngâm chân ấn huyệt</a>
+        <a class="mss-filter-opt" href="/danh-muc-dich-vu/combo-cuoi-tuan">Combo cuối tuần</a>
+        <a class="mss-filter-opt" href="/goi-dich-vu">Tất cả gói dịch vụ</a>
+      </div>
+    </details>
+  </div>
+  <div class="mss-filter-sort">
+    <span class="mss-filter-sort-label">{{ sort_label or "Sắp xếp" }}</span>
+    <details class="mss-filter-dd mss-filter-dd-right">
+      <summary class="mss-filter-trigger mss-filter-trigger-sort">
+        <span>Mới nhất</span>
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg>
+      </summary>
+      <div class="mss-filter-group">
+        <a class="mss-filter-opt" href="/goi-dich-vu">Mới nhất</a>
+        <a class="mss-filter-opt" href="/danh-muc-dich-vu/cham-soc-da-mat">Được quan tâm nhất</a>
+        <a class="mss-filter-opt" href="/danh-muc-dich-vu/combo-cuoi-tuan">Ưu đãi cuối tuần</a>
+      </div>
+    </details>
+  </div>
+</div>

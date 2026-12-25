@@ -1,0 +1,44 @@
+<div class="bm-coupons-grid" data-bm-coupons>
+  {% for item in items %}
+  <article class="bm-coupon-card">
+    <div class="bm-coupon-inner">
+      <div class="bm-coupon-top">
+        <span class="bm-coupon-code">Mã: {{ item.code }}</span>
+        <span class="bm-coupon-exp">{{ item.expiry }}</span>
+      </div>
+      <p class="bm-coupon-summary">{{ item.summary }}</p>
+      <div class="bm-coupon-actions">
+        <button type="button" class="bm-coupon-btn bm-coupon-btn-outline" data-bm-coupon-rules="{{ item.code }}">Điều kiện</button>
+        {% if item.expired %}
+        <button type="button" class="bm-coupon-btn bm-coupon-btn-disabled" disabled>Hết hạn</button>
+        {% else %}
+        <button type="button" class="bm-coupon-btn bm-coupon-btn-solid" data-bm-copy-code="{{ item.code }}">Sao chép</button>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+<div class="bm-mobile-dots" aria-hidden="true">
+  {% for item in items %}
+  <span class="bm-m-dot{% if loop.first %} is-active{% endif %}"></span>
+  {% endfor %}
+</div>
+<dialog class="bm-coupon-dialog" data-bm-coupon-dialog aria-label="Điều kiện áp dụng mã">
+  <div class="bm-coupon-dlg-box">
+    {% for item in items %}
+    <div class="bm-coupon-dlg-pane" data-bm-coupon-pane="{{ item.code }}" hidden>
+      <div class="bm-coupon-dlg-head">
+        <h3>Điều kiện mã {{ item.code }}</h3>
+        <button type="button" class="bm-dlg-close" data-bm-dlg-close aria-label="Đóng">×</button>
+      </div>
+      <p class="bm-coupon-dlg-body">{{ item.rules | default('', true) }}</p>
+      <div class="bm-coupon-dlg-foot">
+        {% if not item.expired %}
+        <button type="button" class="bm-coupon-btn bm-coupon-btn-solid" data-bm-copy-code="{{ item.code }}">Sao chép mã</button>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</dialog>

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "aurelia-watch/hero-picture",
+  "title": "Ảnh Hero đa màn hình",
+  "category": "marketing",
+  "icon": "image",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "desktop_image",
+      "label": "Ảnh Hero Desktop (1920×560)",
+      "type": "media"
+    },
+    {
+      "key": "mobile_image",
+      "label": "Ảnh Hero Mobile (16:9)",
+      "type": "media"
+    },
+    {
+      "key": "alt",
+      "label": "Mô tả ảnh (alt)",
+      "type": "text",
+      "default": "Ưu đãi đồng hồ chính hãng tại Aurelia Watch"
+    },
+    {
+      "key": "url",
+      "label": "Đường dẫn đích",
+      "type": "url",
+      "default": "/shop"
+    }
+  ]
+}

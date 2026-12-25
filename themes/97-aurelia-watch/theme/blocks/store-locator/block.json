@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "aurelia-watch/store-locator",
+  "title": "Hệ thống showroom tương tác",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối",
+      "type": "text",
+      "default": "Danh sách showroom chính hãng"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả ngắn",
+      "type": "text",
+      "default": "Chọn khu vực để xem địa chỉ, hotline và giờ phục vụ tại từng showroom Aurelia Watch."
+    },
+    {
+      "key": "stores",
+      "label": "Danh sách cửa hàng",
+      "type": "repeater",
+      "max_items": 12,
+      "default": [
+        {
+          "city": "ha-noi",
+          "city_label": "Hà Nội",
+          "name": "Showroom Hà Nội — Cầu Giấy",
+          "district": "Quận Cầu Giấy",
+          "address": "144 Xuân Thủy, Dịch Vọng Hậu, Cầu Giấy, Hà Nội",
+          "hotline": "0364 199 361",
+          "hours": "09:00 – 21:30 (Tất cả các ngày trong tuần)",
+          "services": "Trưng bày hơn 500 mẫu đồng hồ cơ & quartz, hỗ trợ cắt mắt dây và thay pin miễn phí.",
+          "map_note": "Cách ga đường sắt trên cao Đại học Quốc Gia 150m, có bãi đỗ ô tô trước cửa showroom.",
+          "map_url": "/lien-he"
+        },
+        {
+          "city": "ha-noi",
+          "city_label": "Hà Nội",
+          "name": "Showroom Hà Nội — Hoàn Kiếm",
+          "district": "Quận Hoàn Kiếm",
+          "address": "26 Hàng Bài, Tràng Tiền, Hoàn Kiếm, Hà Nội",
+          "hotline": "024 3918 6750",
+          "hours": "09:30 – 21:00 (Tất cả các ngày trong tuần)",
+          "services": "Không gian trải nghiệm bộ sưu tập Patek Philippe, Rolex, Hublot & phòng kỹ thuật AureliaCare.",
+          "map_note": "Cách hồ Hoàn Kiếm 200m, thuận tiện di chuyển tại khu vực trung tâm.",
+          "map_url": "/lien-he"
+        },
+        {
+          "city": "ho-chi-minh",
+          "city_label": "TP. Hồ Chí Minh",
+          "name": "Showroom TP. Hồ Chí Minh — Quận 1",
+          "district": "Quận 1",
+          "address": "88 Lê Lợi, Bến Thành, Quận 1, TP. Hồ Chí Minh",
+          "hotline": "1900 6750",
+          "hours": "09:00 – 21:30 (Tất cả các ngày trong tuần)",
+          "services": "Trung tâm bảo dưỡng chuẩn Thụy Sĩ, kiểm tra độ kín nước và thẩm định đồng hồ chính hãng.",
+          "map_note": "Cách tuyến Metro số 1 ga Bến Thành 200m, hỗ trợ gửi xe miễn phí.",
+          "map_url": "/lien-he"
+        },
+        {
+          "city": "ho-chi-minh",
+          "city_label": "TP. Hồ Chí Minh",
+          "name": "Showroom TP. Hồ Chí Minh — Quận 3",
+          "district": "Quận 3",
+          "address": "215 Võ Văn Tần, Phường 5, Quận 3, TP. Hồ Chí Minh",
+          "hotline": "028 3819 6750",
+          "hours": "09:00 – 21:00 (Tất cả các ngày trong tuần)",
+          "services": "Chuyên phụ kiện dây da thủ công, đồng hồ thông minh và gói quà tặng doanh nghiệp.",
+          "map_note": "Ngay góc ngã tư Võ Văn Tần — Cách Mạng Tháng 8, mặt tiền rộng thoáng.",
+          "map_url": "/lien-he"
+        }
+      ],
+      "fields": [
+        { "key": "city", "label": "Mã thành phố (ha-noi / ho-chi-minh)", "type": "text", "default": "ha-noi" },
+        { "key": "city_label", "label": "Tên thành phố", "type": "text", "default": "Hà Nội" },
+        { "key": "name", "label": "Tên showroom", "type": "text", "default": "Showroom Hà Nội — Cầu Giấy" },
+        { "key": "district", "label": "Quận / Huyện", "type": "text", "default": "Quận Cầu Giấy" },
+        { "key": "address", "label": "Địa chỉ chi tiết", "type": "text", "default": "144 Xuân Thủy, Cầu Giấy, Hà Nội" },
+        { "key": "hotline", "label": "Hotline", "type": "text", "default": "0364 199 361" },
+        { "key": "hours", "label": "Giờ mở cửa", "type": "text", "default": "09:00 – 21:30" },
+        { "key": "services", "label": "Dịch vụ nổi bật", "type": "text", "default": "Bảo hành & thay pin chính hãng" },
+        { "key": "map_note", "label": "Chỉ đường", "type": "text", "default": "Có bãi đỗ xe miễn phí trước cửa showroom." },
+        { "key": "map_url", "label": "Liên kết đặt lịch", "type": "url", "default": "/lien-he" }
+      ]
+    }
+  ]
+}

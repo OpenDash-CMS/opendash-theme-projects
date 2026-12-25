@@ -1,0 +1,14 @@
+{% set cards = items | default([], true) %}
+<div class="tq-about-card">
+  {% if title %}<h2 class="tq-about-values-h2">{{ title }}</h2>{% endif %}
+  <div class="tq-about-values-grid">
+    {% for it in cards %}
+      {% set idx = (loop.index0 % 3) + 1 %}
+      <article class="tq-about-value-card">
+        <span class="tq-about-value-img tq-about-core-0{{ idx }}" aria-hidden="true"></span>
+        <h3 class="tq-about-value-title">{{ it.title }}</h3>
+        <p class="tq-about-value-desc">{{ it.description }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</div>

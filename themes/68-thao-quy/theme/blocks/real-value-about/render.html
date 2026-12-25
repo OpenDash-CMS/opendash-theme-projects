@@ -1,0 +1,33 @@
+<div class="tq-realval">
+  <div class="tq-realval-mosaic">
+    <div class="tq-rv-col">
+      <div class="tq-rv-tall">
+        {% if img_1 and img_1.url %}{{ od_image(img_1, alt="Đông trùng hạ thảo Thảo Quý", class="tq-rv-img", loading="lazy") }}{% endif %}
+      </div>
+      <div class="tq-rv-short">
+        {% if img_4 and img_4.url %}{{ od_image(img_4, alt="Đông trùng hạ thảo sấy khô", class="tq-rv-img", loading="lazy") }}{% endif %}
+      </div>
+    </div>
+    <div class="tq-rv-col">
+      <div class="tq-rv-short">
+        {% if img_2 and img_2.url %}{{ od_image(img_2, alt="Quy trình chọn lọc Thảo Quý", class="tq-rv-img", loading="lazy") }}{% endif %}
+      </div>
+      <div class="tq-rv-tall">
+        {% if img_3 and img_3.url %}{{ od_image(img_3, alt="Đông trùng hạ thảo nguyên con", class="tq-rv-img", loading="lazy") }}{% endif %}
+      </div>
+    </div>
+  </div>
+  <div class="tq-realval-copy">
+    {% if eyebrow %}<p class="tq-rv-eyebrow">{{ eyebrow }}</p>{% endif %}
+    <h2 class="tq-sec-title">{{ title_prefix | default('Giá Trị Thật Cho', true) }} <span class="tq-sec-title-accent">{{ title_accent | default('Sức Khỏe', true) }}</span></h2>
+    {% if description %}<p class="tq-rv-desc">{{ description }}</p>{% endif %}
+    <ul class="tq-rv-list">
+      {% for b in (bullets | default([])) %}
+        <li>
+          <span class="tq-rv-check" aria-hidden="true">✓</span>
+          <span>{{ b.text }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>

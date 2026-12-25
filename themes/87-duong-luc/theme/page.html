@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text dl-body">
+  <header id="site-header" class="dl-site-header">{{ od_part("header") }}</header>
+  <main id="main-content" class="dl-main dl-page-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"dl-page-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":10}},"meta":{"class_name":"dl-crumbs-sec"}} -->
+    <!-- od:core/row {"id":"dl-page-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"dl-page-crumbs-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"dl-page-crumbs","props":{"separator":"chevron","show_home_icon":true,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+
+    <!-- od:core/section {"id":"dl-page-title-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":6}}} -->
+    <!-- od:core/row {"id":"dl-page-title-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"dl-page-title-col","props":{"span":12}} -->
+    <!-- od:core/entry-title {"id":"dl-page-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+
+    <!-- od:core/section {"id":"dl-page-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":36}}} -->
+    <!-- od:core/row {"id":"dl-page-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"dl-page-body-col","props":{"span":12}} -->
+    <!-- od:core/entry-content {"id":"dl-page-content","props":{"prose_style":"none"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  <footer id="site-footer" class="dl-site-footer">{{ od_part("footer") }}</footer>
+  {{ od_part("mobile-nav") }}
+  {{ od_footer() }}
+</body>
+</html>

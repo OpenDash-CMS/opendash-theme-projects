@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nca-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="nca-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"nca-idx-hero-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","spacing_y":"md","padding":{"top":40,"right":24,"bottom":40,"left":24}},"meta":{"class_name":"nca-empty-hero","name":"Giới thiệu Nét Cọ Art"}} -->
+    <!-- od:core/row {"id":"nca-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"nca-idx-hero-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"nca-idx-hero-stack","props":{"direction":"column","gap":14,"align":"start"}} -->
+    <!-- od:core/heading {"id":"nca-idx-h1","props":{"level":"h1","text":"Nét Cọ Art — Tranh Treo Tường & Tráng Gương Pha Lê","size":"3xl","weight":"bold"}} /-->
+    <!-- od:core/text {"id":"nca-idx-lead","props":{"content":"<p>Không gian nghệ thuật treo tường cao cấp dành cho phòng khách, phòng ngủ, văn phòng và quà tặng tân gia.</p>","font_size":"lg"}} /-->
+    <!-- od:core/button {"id":"nca-idx-cta","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Khám phá bộ sưu tập","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"nca-idx-prod-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":36,"right":0,"bottom":48,"left":0}},"meta":{"class_name":"nca-new-products","name":"Sản phẩm nổi bật"}} -->
+    <!-- od:core/row {"id":"nca-idx-prod-row","props":{"columns":1,"layout_mode":"equal","gap":20}} -->
+    <!-- od:core/column {"id":"nca-idx-prod-col","props":{"span":12}} -->
+    <!-- od:core/heading {"id":"nca-idx-prod-h2","props":{"level":"h2","text":"Sản Phẩm Mới","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/product-list {"id":"nca-idx-prod-grid","props":{"query_mode":"dynamic","sort":"newest","limit":8,"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"1_1","card_surface":"flat","show_badges":true,"show_rating":false,"show_quick_add":false,"show_category":false,"hide_if_empty":false,"empty_message":"Danh mục sản phẩm đang được cập nhật."}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

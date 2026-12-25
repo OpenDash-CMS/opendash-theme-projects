@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mss-body">
+<a class="mss-skip" href="#main-content">{{ __("Chuyển tới nội dung chính", "moc-sac-spa") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="mss-main mss-single-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"section-single-crumbs","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"mss-crumbs-band","name":"Breadcrumb"}} -->
+<!-- od:core/breadcrumbs {"id":"el-single-bc","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"mss-breadcrumbs"}} /-->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"section-single-article","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"mss-single-sheet-band","name":"Chi tiết bài viết"}} -->
+<!-- od:core/row {"id":"row-single-article","props":{"columns":1,"gap":24}} -->
+<!-- od:core/column {"id":"col-single-article","props":{"span":12},"meta":{"class_name":"mss-article-card"}} -->
+<!-- od:core/stack {"id":"stack-single-head","props":{"direction":"column","gap":14,"align":"start"}} -->
+<!-- od:core/entry-title {"id":"el-single-h1","props":{"tag":"h1","size":"3xl","font_family":"heading"}} /-->
+<!-- od:core/entry-meta {"id":"el-single-meta","props":{"items":["published_date","reading_time"],"date_format":"dmy_slash","show_icons":true}} /-->
+<!-- od:core/entry-featured-image {"id":"el-single-cover","props":{"aspect_ratio":"16_9","radius":"lg","hide_if_empty":true}} /-->
+<!-- od:core/entry-content {"id":"el-single-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"od-prose mss-prose"}} /-->
+<!-- od:core/entry-nav {"id":"el-single-nav","props":{"style":"minimal","show_thumbnail":false,"prev_label":"Bài trước","next_label":"Bài tiếp"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

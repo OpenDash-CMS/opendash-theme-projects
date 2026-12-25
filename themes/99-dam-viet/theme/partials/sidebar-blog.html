@@ -1,0 +1,36 @@
+<aside class="dv-sidebar" aria-label="Danh mục tour và cẩm nang">
+  <div class="dv-sidebar-card">
+    <h2 class="dv-sidebar-heading">Danh mục tour</h2>
+    <ul class="dv-sidebar-links">
+      <li><a href="/tour_region/tour-trong-nuoc">Tour trong nước</a></li>
+      <li><a href="/tour_region/tour-nuoc-ngoai">Tour nước ngoài</a></li>
+      <li><a href="/tour">Tất cả tour nổi bật</a></li>
+    </ul>
+  </div>
+  <div class="dv-sidebar-card">
+    <h2 class="dv-sidebar-heading">Cẩm nang du lịch</h2>
+    {% set guides = od_query(type="post", taxonomy="category", term="cam-nang-du-lich", limit=5, sort="id_asc") %}
+    {% if not guides or (guides | length == 0) %}
+      {% set guides = od_query(type="post", limit=5, sort="published_at_desc") %}
+    {% endif %}
+    {% if guides and (guides | length > 0) %}
+      <ul class="dv-sidebar-posts">
+        {% for gp in guides %}
+          {% set g_img = gp.cover_media or gp.featured_image or gp.cover_url %}
+          <li class="dv-sidebar-post-item">
+            <a href="{{ gp.url }}" class="dv-sidebar-post-thumb" aria-label="{{ gp.title }}">
+              {% if g_img %}
+                {{ od_image(g_img, alt=gp.title, class="dv-sidebar-post-img", loading="lazy") }}
+              {% else %}
+                <span class="dv-journal-thumb-fallback" aria-hidden="true"></span>
+              {% endif %}
+            </a>
+            <a href="{{ gp.url }}" class="dv-sidebar-post-title">{{ gp.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="dv-empty-note">Chưa có bài viết cẩm nang.</p>
+    {% endif %}
+  </div>
+</aside>

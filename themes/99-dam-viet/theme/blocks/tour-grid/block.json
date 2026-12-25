@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "dam-viet/tour-grid",
+  "title": "Lưới Tour du lịch theo nhóm & vùng miền",
+  "category": "content",
+  "icon": "compass",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề mục",
+      "type": "text",
+      "default": "Tour giá tốt"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả ngắn",
+      "type": "text",
+      "default": "Hơn 1.000 tour đa dạng giá hời có hạn"
+    },
+    {
+      "key": "view_all_label",
+      "label": "Nhãn xem thêm góc phải",
+      "type": "text",
+      "default": "Xem thêm"
+    },
+    {
+      "key": "view_all_url",
+      "label": "Đường dẫn xem thêm",
+      "type": "url",
+      "default": "/tour"
+    },
+    {
+      "key": "layout_variant",
+      "label": "Kiểu bố cục",
+      "type": "select",
+      "options": [
+        { "label": "Lưới 4 cột dọc", "value": "grid_4" },
+        { "label": "Lưới 2x2 thẻ ngang ưu đãi", "value": "deals_2x2" }
+      ],
+      "default": "grid_4"
+    },
+    {
+      "key": "home_section_filter",
+      "label": "Lọc theo trường nhóm Home",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "taxonomy_term",
+      "label": "Slug khu vực mặc định (nếu không dùng tab)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "limit",
+      "label": "Số tour hiển thị",
+      "type": "number",
+      "default": 4
+    },
+    {
+      "key": "region_tabs",
+      "label": "Danh sách tab khu vực",
+      "type": "repeater",
+      "fields": [
+        { "key": "label", "label": "Tên tab", "type": "text", "default": "Phú Quốc" },
+        { "key": "term_slug", "label": "Slug khu vực", "type": "text", "default": "phu-quoc" }
+      ],
+      "default": []
+    },
+    {
+      "key": "cta_bottom_label",
+      "label": "Nhãn nút dưới cùng",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "cta_bottom_url",
+      "label": "Đường dẫn nút dưới cùng",
+      "type": "url",
+      "default": "/tour"
+    }
+  ]
+}

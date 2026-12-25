@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "title": "Hero Bông Gòn Kids",
+  "category": "hero",
+  "description": "Khối Hero bo tròn 24px kèm huy hiệu ưu đãi, tiêu đề H1, mô tả và nút kêu gọi hành động.",
+  "blocks": [
+    {
+      "id": "pat-hero-sec",
+      "block_id": "core/section",
+      "props": {
+        "tag": "section",
+        "content_width": "boxed"
+      },
+      "meta": {
+        "class_name": "bgk-hero-sec"
+      },
+      "children": [
+        {
+          "id": "pat-hero-banner",
+          "block_id": "core/banner",
+          "props": {
+            "tone": "contrast",
+            "bg_color": "#af1713",
+            "min_height": 520,
+            "content_layout": "split",
+            "h_align": "start",
+            "v_align": "center",
+            "text_scheme": "light",
+            "radius": "2xl",
+            "padding": { "top": 40, "right": 36, "bottom": 40, "left": 44 }
+          },
+          "meta": {
+            "class_name": "bgk-hero-banner"
+          },
+          "children": [
+            {
+              "id": "pat-hero-stack",
+              "block_id": "core/stack",
+              "props": { "direction": "column", "align": "start", "gap": 14 },
+              "children": [
+                {
+                  "id": "pat-hero-badge",
+                  "block_id": "core/badge",
+                  "props": { "text": "ƯU ĐÃI ĐẾN 45% · FREESHIP ĐƠN TỪ 500K", "variant": "solid", "tone": "warning" }
+                },
+                {
+                  "id": "pat-hero-h1",
+                  "block_id": "core/heading",
+                  "props": { "level": "h1", "text": "Lễ Hội Đồ Chơi Bông Gòn Kids", "size": "4xl", "weight": "extrabold" }
+                },
+                {
+                  "id": "pat-hero-txt",
+                  "block_id": "core/text",
+                  "props": { "content": "<p>Thế giới đồ chơi lắp ghép, mô hình giáo dục và quà tặng an toàn chính hãng cho bé mọi lứa tuổi.</p>", "font_size": "lg" }
+                },
+                {
+                  "id": "pat-hero-btn",
+                  "block_id": "core/button",
+                  "props": {
+                    "link_source": "custom",
+                    "variant": "secondary",
+                    "size": "lg",
+                    "cta": { "url": "/shop", "label": "MUA NGAY", "new_tab": false, "nofollow": false }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

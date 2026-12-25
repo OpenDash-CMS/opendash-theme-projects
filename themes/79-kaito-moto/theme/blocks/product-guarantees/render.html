@@ -1,0 +1,37 @@
+{% set kind = variant | default('commitments', true) %}
+<div class="km-pbox km-pbox-{{ kind }}">
+  <div class="km-pbox-head">
+    {% if kind == 'promotions' %}
+    <img class="km-pbox-head-icon" src="/themes/kaito-moto/assets/images/km-product-1.png" alt="" width="20" height="20" loading="eager">
+    {% elif kind == 'benefits' %}
+    <img class="km-pbox-head-icon" src="/themes/kaito-moto/assets/images/km-product-2.png" alt="" width="20" height="20" loading="eager">
+    {% endif %}
+    <span class="km-pbox-title">{{ title }}</span>
+  </div>
+  {% if kind == 'commitments' %}
+  <div class="km-commit-grid">
+    {% for item in items %}
+    <div class="km-commit-item">
+      {% if item.icon_asset %}
+      <img class="km-commit-icon" src="/themes/kaito-moto/{{ item.icon_asset }}" alt="" width="44" height="44" loading="eager">
+      {% endif %}
+      <span class="km-commit-label">{{ item.title }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <ul class="km-promo-list">
+    {% for item in items %}
+    <li class="km-promo-item">
+      <span class="km-promo-bullet" aria-hidden="true">✓</span>
+      <span class="km-promo-text">
+        <strong>{{ item.title }}</strong>{% if item.description %} {{ item.description }}{% endif %}
+      </span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if note %}
+  <p class="km-pbox-note">{{ note }}</p>
+  {% endif %}
+  {% endif %}
+</div>

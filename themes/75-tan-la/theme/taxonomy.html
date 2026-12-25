@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text tl-body">
+{{ od_part("header") }}
+<main id="main-content" class="tl-main tl-taxonomy-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tl-tax-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":10,"bottom":10}},"meta":{"class_name":"tl-crumbs-bar"}} -->
+<!-- od:core/row {"id":"tl-tax-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"tl-tax-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"tl-tax-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tl-tax-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":52}}} -->
+<!-- od:core/row {"id":"tl-tax-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":18}}} -->
+<!-- od:core/column {"id":"tl-tax-main-col","props":{"span":{"desktop":9,"tablet":8,"mobile":12}}} -->
+<!-- od:core/stack {"id":"tl-tax-main-stack","props":{"direction":"column","gap":20,"align":"stretch"}} -->
+<!-- od:core/stack {"id":"tl-tax-head-stack","props":{"direction":"column","gap":6,"align":"start"}} -->
+<!-- od:core/archive-title {"id":"tl-tax-title","props":{"size":"3xl"}} /-->
+<!-- od:core/archive-description {"id":"tl-tax-desc","props":{"hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/archive-loop {"id":"tl-tax-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":16},"empty_message":"Chưa có mục nào trong danh mục này."},"meta":{"class_name":"tl-blog-archive-loop"}} -->
+<!-- od:core/loop-item {"id":"tl-tax-item","props":{"surface":"bordered","card_link_to_entry":true}} -->
+<!-- od:core/stack {"id":"tl-tax-media-wrap","props":{"direction":"column","gap":0,"align":"stretch"},"meta":{"class_name":"tl-blog-media-wrap"}} -->
+<!-- od:core/entry-featured-image {"id":"tl-tax-img","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-meta {"id":"tl-tax-item-meta","props":{"items":["published_date"],"show_icons":false}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/entry-title {"id":"tl-tax-item-title","props":{"tag":"h2","size":"lg","max_lines":"2","link_to_entry":true}} /-->
+<!-- od:core/text {"id":"tl-tax-item-author","props":{"content":"<p class=\"tl-post-author\">Đăng bởi: <strong>Ban biên tập Tán Lá</strong></p>","font_size":"sm"}} /-->
+<!-- od:core/entry-excerpt {"id":"tl-tax-item-excerpt","props":{"max_lines":"3","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"tl-tax-pag","props":{"pagination_mode":"numbers","prev_label":"«","next_label":"»","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tl-tax-side-col","props":{"span":{"desktop":3,"tablet":4,"mobile":12}},"meta":{"class_name":"tl-sidebar tl-blog-sidebar"}} -->
+<!-- od:core/stack {"id":"tl-tax-side-stack","props":{"direction":"column","gap":20,"align":"stretch"}} -->
+<!-- od:core/stack {"id":"tl-tax-cats-box","props":{"direction":"column","gap":10,"align":"stretch"},"meta":{"class_name":"tl-sidebar-box tl-cats-box"}} -->
+<!-- od:core/heading {"id":"tl-tax-cats-h","props":{"level":"h2","text":"Danh mục sản phẩm","size":"lg"}} /-->
+<!-- od:core/product-categories {"id":"tl-tax-cats","props":{"layout":"pills","show_count":false,"hide_empty":false,"limit":8}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"tl-tax-hot-box","props":{"direction":"column","gap":12,"align":"stretch"},"meta":{"class_name":"tl-sidebar-box tl-hot-posts-box"}} -->
+<!-- od:core/heading {"id":"tl-tax-hot-h","props":{"level":"h2","text":"Tin nổi bật","size":"lg"}} /-->
+<!-- od:core/list {"id":"tl-tax-hot-list","props":{"type_key":"post","query_mode":"dynamic","layout":"list","columns":1,"limit":5,"pagination_mode":"none","show_excerpt":false,"readmore_label":""}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

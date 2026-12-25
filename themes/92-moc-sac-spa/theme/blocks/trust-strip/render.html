@@ -1,0 +1,23 @@
+<div class="mss-policies">
+  <div class="mss-policies-inner">
+    <div class="mss-policies-stat">
+      <strong class="mss-policies-num">{{ stat_number or "80.000" }}</strong>
+      <span class="mss-policies-caption">{{ stat_caption or "lượt khách hài lòng" }}</span>
+    </div>
+    <div class="mss-policies-list">
+      {% for item in badges or [] %}
+      <div class="mss-policy-item">
+        <div class="mss-policy-halo">
+          <span class="mss-policy-seal" aria-hidden="true">
+            <svg viewBox="0 0 44 44" width="40" height="40" fill="none">
+              <path d="M22 2l4.2 3.2 5.2-.5 1.8 4.9 4.8 2.1-.6 5.2 3.1 4.2-3.1 4.2.6 5.2-4.8 2.1-1.8 4.9-5.2-.5L22 42l-4.2-3.2-5.2.5-1.8-4.9-4.8-2.1.6-5.2L3.5 23l3.1-4.2-.6-5.2 4.8-2.1 1.8-4.9 5.2.5L22 2Z" fill="#2B195C"/>
+              <text x="22" y="25" text-anchor="middle" fill="#FFFFFF" font-family="Quicksand, sans-serif" font-size="10.5" font-weight="700">{{ item.badge_short or "ISO" }}</text>
+            </svg>
+          </span>
+        </div>
+        <span class="mss-policy-label">{{ item.title }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

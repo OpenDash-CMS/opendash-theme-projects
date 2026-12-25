@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "aurelia-watch/service-strip",
+  "title": "Dải 4 cam kết dịch vụ",
+  "category": "content",
+  "icon": "shield-check",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "items",
+      "label": "Các cam kết",
+      "type": "repeater",
+      "max_items": 4,
+      "default": [
+        { "title": "5000+ mẫu đồng hồ", "asset_path": "assets/images/service-models.png" },
+        { "title": "Miễn phí vận chuyển", "asset_path": "assets/images/service-shipping.png" },
+        { "title": "Thanh toán COD, Online", "asset_path": "assets/images/service-payment.png" },
+        { "title": "Quà tặng thành viên", "asset_path": "assets/images/service-gift.png" }
+      ],
+      "fields": [
+        { "key": "title", "label": "Nội dung cam kết", "type": "text", "default": "Miễn phí vận chuyển" },
+        { "key": "image", "label": "Icon tùy chỉnh (tùy chọn)", "type": "media" },
+        { "key": "asset_path", "label": "Icon đóng gói sẵn", "type": "text", "default": "assets/images/service-models.png" }
+      ]
+    }
+  ]
+}

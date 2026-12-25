@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mss-body mss-is-home">
+<a class="mss-skip" href="#main-content">{{ __("Chuyển tới nội dung chính", "moc-sac-spa") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="mss-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"section-index-hero","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":56,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"mss-empty-hero","name":"Giới thiệu mặc định"}} -->
+<!-- od:core/row {"id":"row-index-hero","props":{"columns":1,"gap":16,"v_align":"center"},"meta":{"class_name":"mss-empty-row"}} -->
+<!-- od:core/column {"id":"col-index-hero","props":{"span":12}} -->
+<!-- od:core/stack {"id":"stack-index-hero","props":{"direction":"column","gap":16,"align":"start"}} -->
+<!-- od:core/heading {"id":"el-index-title","props":{"level":"h1","text":"Mộc Sắc Spa — Trị liệu thảo mộc & Dưỡng sinh","size":"4xl","font_family":"heading"}} /-->
+<!-- od:core/text {"id":"el-index-desc","props":{"font_size":"lg","tone":"muted"}} -->
+<p>Không gian thư giãn chuẩn mực với liệu trình chăm sóc da chuyên sâu, massage trị liệu và gội đầu dưỡng sinh thảo dược.</p>
+<!-- /od:core/text -->
+<!-- od:core/button {"id":"el-index-cta","props":{"link_source":"custom","cta":{"url":"/lien-he","label":"Đặt lịch trải nghiệm","new_tab":false,"nofollow":false},"variant":"primary","size":"md","radius":"full"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"section-index-posts","props":{"tag":"section","content_width":"boxed","padding":{"top":40,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"mss-index-posts","name":"Danh sách bài viết"}} -->
+<!-- od:core/row {"id":"row-index-posts","props":{"columns":1,"gap":24}} -->
+<!-- od:core/column {"id":"col-index-posts","props":{"span":12}} -->
+<!-- od:core/archive-loop {"id":"el-index-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"hide_if_empty":true},"meta":{"class_name":"mss-blog-grid"}} -->
+<!-- od:core/loop-item {"id":"el-index-card","props":{"layout":"vertical","surface":"flat","radius":"lg","padding":{"top":16,"right":16,"bottom":16,"left":16},"card_link_to_entry":true},"meta":{"class_name":"mss-blog-card"}} -->
+<!-- od:core/entry-featured-image {"id":"el-index-card-img","props":{"aspect_ratio":"16_9","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"el-index-card-title","props":{"tag":"h2","size":"lg","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"el-index-card-excerpt","props":{"max_chars":120,"font_size":"sm","max_lines":"2","hide_if_empty":true}} /-->
+<!-- od:core/entry-meta {"id":"el-index-card-meta","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":true}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"el-index-pagination","props":{"pagination_mode":"numbers","align":"center","appearance":"outlined"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

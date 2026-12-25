@@ -1,0 +1,91 @@
+<div class="mss-cats">
+  <div class="mss-cats-head">
+    <h2 class="mss-section-title">
+      <span>{{ heading_prefix or "Danh mục" }}</span>
+      <span class="mss-accent-text">{{ heading_accent or "dịch vụ" }}</span>
+    </h2>
+    {% if cta_label %}
+    <a class="mss-btn-pill mss-btn-pill-outline" href="{{ cta_url or '/goi-dich-vu' }}">
+      <span>{{ cta_label }}</span>
+      <span class="mss-btn-circle mss-btn-circle-orange" aria-hidden="true">
+        <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg>
+      </span>
+    </a>
+    {% endif %}
+  </div>
+  <div class="mss-cats-grid">
+    {% set cat_list = items if (items and (items | length) > 0) else od_terms("service_cat", limit=8, hide_empty=false) %}
+    {% set used_ns = namespace(keys=[]) %}
+    {% for item in cat_list %}
+      {% set img_val = item.image or item.featured_image or item.cover_media or item.featured_image_media_id %}
+      {% if not img_val %}
+        {% set svcs = od_query(type="service", taxonomy="service_cat", term=(item.slug or ""), sort="id_asc", limit=12) %}
+        {% if (svcs | length) == 1 %}
+          {% set only = svcs | first %}
+          {% set okey = only.cover_url or only.slug or "" %}
+          {% if okey and (okey not in used_ns.keys) %}
+            {% set used_ns.keys = used_ns.keys + [okey] %}
+          {% endif %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+    {% set assigned_ns = namespace(keys=[]) %}
+    {% for item in cat_list %}
+    {% set img_val = item.image or item.featured_image or item.cover_media or item.featured_image_media_id %}
+    {% set term_svcs = [] if img_val else od_query(type="service", taxonomy="service_cat", term=(item.slug or ""), sort="id_asc", limit=12) %}
+    {% set pick = namespace(svc=none) %}
+    {% if not img_val and term_svcs %}
+      {% if (term_svcs | length) == 1 %}
+        {% set pick.svc = term_svcs | first %}
+      {% else %}
+        {% for cand in term_svcs %}
+          {% set ckey = cand.cover_url or cand.slug or "" %}
+          {% if not pick.svc and ckey and (ckey not in used_ns.keys) and (ckey not in assigned_ns.keys) %}
+            {% set pick.svc = cand %}
+            {% set assigned_ns.keys = assigned_ns.keys + [ckey] %}
+          {% endif %}
+        {% endfor %}
+        {% if not pick.svc %}
+          {% for cand in term_svcs %}
+            {% set ckey = cand.cover_url or cand.slug or "" %}
+            {% if not pick.svc and ckey and (ckey not in assigned_ns.keys) %}
+              {% set pick.svc = cand %}
+              {% set assigned_ns.keys = assigned_ns.keys + [ckey] %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+        {% if not pick.svc %}
+          {% set pick.svc = term_svcs | first %}
+        {% endif %}
+      {% endif %}
+    {% endif %}
+    {% set first_svc = pick.svc %}
+    <a class="mss-cat-card" href="{{ item.url or ('/danh-muc-dich-vu/' ~ (item.slug or '')) }}">
+      <div class="mss-cat-thumb">
+        {% if img_val %}
+        {{ od_image(img_val, class="mss-cat-img", alt=(item.title or item.name)) }}
+        {% elif first_svc and first_svc.cover_media %}
+        {{ od_image(first_svc.cover_media, class="mss-cat-img", alt=(item.title or item.name)) }}
+        {% elif first_svc and first_svc.cover_url %}
+        <img class="mss-cat-img" src="{{ first_svc.cover_url }}" alt="{{ item.title or item.name }}" loading="lazy">
+        {% else %}
+        <span class="mss-cat-placeholder" aria-hidden="true"></span>
+        {% endif %}
+        {% if item.count_label %}
+        <span class="mss-cat-badge">{{ item.count_label }}</span>
+        {% elif term_svcs and (term_svcs | length) > 0 %}
+        <span class="mss-cat-badge">{{ term_svcs | length }} liệu trình</span>
+        {% elif item.count is defined %}
+        <span class="mss-cat-badge">{{ item.count or 2 }} liệu trình</span>
+        {% endif %}
+      </div>
+      <div class="mss-cat-footer">
+        <span class="mss-cat-title">{{ item.title or item.name }}</span>
+        <span class="mss-cat-arrow" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg>
+        </span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</div>

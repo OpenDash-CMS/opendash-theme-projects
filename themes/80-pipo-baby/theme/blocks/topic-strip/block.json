@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "pipo-baby/topic-strip",
+  "title": "Dải chủ đề gợi ý",
+  "category": "content",
+  "icon": "grid",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề mục",
+      "type": "text",
+      "default": "Chủ đề cho bạn"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách chủ đề",
+      "type": "repeater",
+      "max_items": 8,
+      "fields": [
+        { "key": "title", "label": "Tên chủ đề", "type": "text" },
+        { "key": "url", "label": "Đường dẫn", "type": "url" },
+        { "key": "image", "label": "Ảnh tùy chọn", "type": "media" },
+        { "key": "fallback_asset", "label": "Ảnh mặc định (theme)", "type": "text" }
+      ],
+      "default": [
+        { "title": "Mẹ mang thai", "url": "/product-category/do-dung-me-be", "fallback_asset": "assets/images/topic-01.png" },
+        { "title": "Chăm mẹ sau sinh", "url": "/product-category/do-dung-me-be", "fallback_asset": "assets/images/topic-02.png" },
+        { "title": "Con 0-12 tháng", "url": "/product-category/sua", "fallback_asset": "assets/images/topic-03.png" },
+        { "title": "Con 1-2 tuổi", "url": "/product-category/an-dam", "fallback_asset": "assets/images/topic-04.png" },
+        { "title": "Con 2-5 tuổi", "url": "/product-category/do-choi-hoc-tap", "fallback_asset": "assets/images/topic-05.png" },
+        { "title": "Khăn em bé", "url": "/product-category/bim-ta", "fallback_asset": "assets/images/topic-06.png" }
+      ]
+    }
+  ]
+}

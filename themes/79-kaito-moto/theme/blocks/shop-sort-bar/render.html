@@ -1,0 +1,20 @@
+{% set target_url = base_url | default('/shop', true) %}
+<div class="km-sort-bar" data-km-sort-bar role="navigation" aria-label="Sắp xếp sản phẩm">
+  {% if show_filter_toggle | default(true, true) %}
+  <button type="button" class="km-filter-drawer-toggle km-sort-filter-btn" data-km-filter-toggle aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+    <span>Bộ lọc</span>
+  </button>
+  {% endif %}
+  <span class="km-sort-label">
+    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
+    {{ label | default('Xếp theo:', true) }}
+  </span>
+  <div class="km-sort-pills">
+    <a href="{{ target_url }}" class="km-sort-pill is-active" data-km-sort="newest">Hàng mới</a>
+    <a href="{{ target_url }}?sort=best_selling" class="km-sort-pill" data-km-sort="best_selling">Bán chạy</a>
+    <a href="{{ target_url }}?sort=price_asc" class="km-sort-pill" data-km-sort="price_asc">Giá thấp đến cao</a>
+    <a href="{{ target_url }}?sort=price_desc" class="km-sort-pill" data-km-sort="price_desc">Giá cao xuống thấp</a>
+    <a href="{{ target_url }}?sort=title_asc" class="km-sort-pill" data-km-sort="title_asc">Tên A–Z</a>
+  </div>
+</div>

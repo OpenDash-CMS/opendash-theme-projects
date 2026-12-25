@@ -1,0 +1,9 @@
+<div class="pb-shop-banner">
+  <a class="pb-shop-banner__link" href="{{ url | default('/flash-sale', true) }}">
+    {% if image %}
+      {{ od_image(image, sizes="1320px", alt=alt | default('Ưu đãi sản phẩm Pipo Baby', true), class="pb-shop-banner__img", loading="eager", decoding="async") }}
+    {% else %}
+      <img src="/themes/pipo-baby/{{ fallback_asset | default('assets/images/shop-promo-banner.jpg', true) }}" alt="{{ alt | default('Ưu đãi sản phẩm Pipo Baby', true) }}" width="1320" height="215" class="pb-shop-banner__img" loading="eager">
+    {% endif %}
+  </a>
+</div>

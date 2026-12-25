@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "pipo-baby/reel-strip",
+  "title": "Dải video Workshop 9:16",
+  "category": "media",
+  "icon": "video",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối Workshop",
+      "type": "text",
+      "default": "Workshop sắp diễn ra"
+    },
+    {
+      "key": "channel_name",
+      "label": "Tên kênh cộng đồng",
+      "type": "text",
+      "default": "Pipo Baby Channel"
+    },
+    {
+      "key": "channel_sub",
+      "label": "Mô tả ngắn kênh",
+      "type": "text",
+      "default": "Kết nối với chúng tôi"
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút kênh",
+      "type": "text",
+      "default": "Kết nối với chúng tôi"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn nút kênh",
+      "type": "url",
+      "default": "/tin-tuc"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách buổi Workshop",
+      "type": "repeater",
+      "max_items": 8,
+      "fields": [
+        { "key": "title", "label": "Chủ đề workshop", "type": "text" },
+        { "key": "time_text", "label": "Giờ phát sóng", "type": "text" },
+        { "key": "date_text", "label": "Ngày diễn ra", "type": "text" },
+        { "key": "image", "label": "Ảnh bìa 9:16", "type": "media" },
+        { "key": "url", "label": "Đường dẫn xem chi tiết", "type": "url" }
+      ],
+      "default": [
+        { "title": "Chăm sóc bé sơ sinh đúng cách", "time_text": "Thời gian: 8:30 pm", "date_text": "10/10/2026", "url": "/tin-tuc" },
+        { "title": "Bí quyết chọn tã chống tràn đêm", "time_text": "Thời gian: 8:30 pm", "date_text": "22/10/2026", "url": "/tin-tuc" },
+        { "title": "Dinh dưỡng vàng 1000 ngày đầu đời", "time_text": "Thời gian: 8:30 pm", "date_text": "25/10/2026", "url": "/tin-tuc" },
+        { "title": "Chuẩn bị giỏ đồ đi sinh tiết kiệm", "time_text": "Thời gian: 8:30 pm", "date_text": "12/11/2026", "url": "/tin-tuc" },
+        { "title": "Tắm bé & massage ngủ ngon", "time_text": "Thời gian: 8:30 pm", "date_text": "22/11/2026", "url": "/tin-tuc" },
+        { "title": "Phục hồi sức khỏe mẹ sau sinh", "time_text": "Thời gian: 8:30 pm", "date_text": "25/11/2026", "url": "/tin-tuc" }
+      ]
+    }
+  ]
+}

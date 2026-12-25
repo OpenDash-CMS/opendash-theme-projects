@@ -1,0 +1,53 @@
+<aside class="dv-sidebar" aria-label="Bộ lọc và danh mục tour">
+  <div class="dv-sidebar-card">
+    <h2 class="dv-sidebar-heading">Danh mục tour</h2>
+    <ul class="dv-sidebar-links">
+      <li><a href="/tour">Tất cả tour du lịch</a></li>
+      <li>
+        <a href="/tour_region/tour-trong-nuoc">Tour trong nước</a>
+        <ul class="dv-sidebar-sublinks">
+          <li><a href="/tour_region/phu-quoc">Phú Quốc</a></li>
+          <li><a href="/tour_region/nha-trang">Nha Trang</a></li>
+          <li><a href="/tour_region/da-nang">Đà Nẵng</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="/tour_region/tour-nuoc-ngoai">Tour nước ngoài</a>
+        <ul class="dv-sidebar-sublinks">
+          <li><a href="/tour_region/han-quoc">Hàn Quốc</a></li>
+          <li><a href="/tour_region/trung-quoc">Trung Quốc</a></li>
+          <li><a href="/tour_region/thai-lan">Thái Lan</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+
+  <div class="dv-sidebar-card">
+    <h2 class="dv-sidebar-heading">Chọn mức giá</h2>
+    <ul class="dv-sidebar-filter-list" data-dv-price-filter>
+      <li><label><input type="radio" name="dv_price" value="" checked> Tất cả mức giá</label></li>
+      <li><label><input type="radio" name="dv_price" value="0-3000000"> Dưới 3.000.000₫</label></li>
+      <li><label><input type="radio" name="dv_price" value="3000000-7000000"> 3.000.000₫ - 7.000.000₫</label></li>
+      <li><label><input type="radio" name="dv_price" value="7000000-15000000"> 7.000.000₫ - 15.000.000₫</label></li>
+      <li><label><input type="radio" name="dv_price" value="15000000-999999999"> Trên 15.000.000₫</label></li>
+    </ul>
+  </div>
+
+  <div class="dv-sidebar-card">
+    <h2 class="dv-sidebar-heading">Loại hình trải nghiệm</h2>
+    {% set exps = od_terms("tour_experience", limit=12) %}
+    {% if exps and (exps | length > 0) %}
+      <ul class="dv-sidebar-links">
+        {% for t in exps %}
+          <li><a href="{{ t.url }}">{{ t.name }}</a></li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <ul class="dv-sidebar-links">
+        <li><a href="/tour">Nghỉ dưỡng</a></li>
+        <li><a href="/tour">Khám phá</a></li>
+        <li><a href="/tour">Du thuyền</a></li>
+      </ul>
+    {% endif %}
+  </div>
+</aside>

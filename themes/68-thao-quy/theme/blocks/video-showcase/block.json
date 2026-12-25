@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "thao-quy/video-showcase",
+  "title": "Khối video Giải thưởng danh giá",
+  "category": "media",
+  "icon": "play-circle",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "title_prefix",
+      "type": "text",
+      "label": "Đầu tiêu đề",
+      "default": "Giải Thưởng",
+      "instructions": "Chữ màu đen."
+    },
+    {
+      "key": "title_accent",
+      "type": "text",
+      "label": "Phần nhấn tiêu đề",
+      "default": "Danh Giá",
+      "instructions": "Chữ màu đỏ thương hiệu."
+    },
+    {
+      "key": "subtitle",
+      "type": "text",
+      "label": "Phụ đề",
+      "default": "Khoảnh khắc vinh quang được ghi dấu",
+      "instructions": "Mô tả ngắn dưới tiêu đề."
+    },
+    {
+      "key": "videos",
+      "type": "repeater",
+      "label": "Danh sách video (3 video)",
+      "fields": [
+        {
+          "key": "poster",
+          "type": "media",
+          "label": "Ảnh đại diện video",
+          "instructions": "Chọn ảnh poster từ Media Library."
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Tiêu đề video",
+          "default": "Thảo Quý vinh dự nhận giải thưởng Thương hiệu Vàng sức khỏe",
+          "instructions": "Tên sự kiện/giải thưởng."
+        },
+        {
+          "key": "caption",
+          "type": "text",
+          "label": "Mô tả ngắn",
+          "default": "Ghi nhận hành trình nghiên cứu và chuẩn hóa quy trình nuôi trồng đông trùng hạ thảo sạch.",
+          "instructions": "Ghi chú hiển thị khi mở xem."
+        },
+        {
+          "key": "url",
+          "type": "url",
+          "label": "Liên kết trang chi tiết",
+          "default": "/gioi-thieu",
+          "instructions": "Bài viết hoặc trang giới thiệu liên quan."
+        }
+      ],
+      "default": [
+        {
+          "poster": "",
+          "title": "Vinh danh Thương hiệu Vàng Sức Khỏe Cộng Đồng",
+          "caption": "Thảo Quý được ghi nhận về tiêu chuẩn kiểm định hàm lượng Cordycepin và quy trình sạch.",
+          "url": "/gioi-thieu"
+        },
+        {
+          "poster": "",
+          "title": "Chứng nhận Cơ sở Nuôi trồng Đạt Chuẩn An Toàn",
+          "caption": "Hệ thống phòng nuôi khép kín kiểm soát nhiệt độ và độ ẩm tự động.",
+          "url": "/quy-trinh-san-xuat"
+        },
+        {
+          "poster": "",
+          "title": "Top Sản phẩm Đông Trùng Được Tin Dùng",
+          "caption": "Hơn 2.000 gia đình và doanh nghiệp lựa chọn làm quà biếu sức khỏe.",
+          "url": "/gioi-thieu"
+        }
+      ],
+      "instructions": "Video đầu tiên hiển thị lớn phía trên, 2 video sau xếp đôi bên dưới."
+    }
+  ]
+}

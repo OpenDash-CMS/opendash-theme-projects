@@ -1,0 +1,45 @@
+{% set lim = limit | default(4, true) %}
+{% set cat = category_slug | default("video-huong-dan", true) %}
+{% set posts = od_query(type="post", taxonomy="category", term=cat, limit=lim, sort="published_at_desc") %}
+{% if not posts or (posts | length) == 0 %}
+  {% set posts = od_query(type="post", limit=lim, sort="published_at_desc") %}
+{% endif %}
+<div class="rd-shelf-box rd-video-box" data-rd-scroll-rail>
+  <div class="rd-shelf-head-row rd-head-with-arrows">
+    <h2 class="rd-sec-heading"><a href="{{ more_url | default('/tin-tuc', true) }}">{{ heading | default("Video hướng dẫn", true) }}</a></h2>
+    <div class="rd-shelf-arrows">
+      <button type="button" class="rd-circle-arrow" aria-label="Cuộn sang trái" data-rd-scroll-prev>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="rd-circle-arrow" aria-label="Cuộn sang phải" data-rd-scroll-next>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+  {% if posts and (posts | length) > 0 %}
+  <div class="rd-video-grid" data-rd-scroll-track>
+    {% for post in posts %}
+    <article class="rd-video-card">
+      <a href="{{ post.url | default('/tin-tuc', true) }}" class="rd-video-thumb-link">
+        {% if post.cover_media %}
+        {{ od_image(post.cover_media, alt=post.title, class="rd-video-img", loading="eager") }}
+        {% elif post.cover_url %}
+        <img src="{{ post.cover_url }}" alt="{{ post.title }}" class="rd-video-img" loading="eager">
+        {% else %}
+        <span class="rd-video-placeholder" aria-hidden="true"></span>
+        {% endif %}
+        <span class="rd-play-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
+        </span>
+      </a>
+      <h3 class="rd-video-title"><a href="{{ post.url | default('/tin-tuc', true) }}">{{ post.title }}</a></h3>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="rd-empty-note">Đang cập nhật video hướng dẫn chế biến nông sản sạch.</p>
+  {% endif %}
+  <div class="rd-shelf-more">
+    <a href="{{ more_url | default('/tin-tuc', true) }}" class="rd-btn-outline-pill">{{ more_label | default("Xem tất cả", true) }}</a>
+  </div>
+</div>

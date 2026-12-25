@@ -1,0 +1,8 @@
+<div class="ps-sec-head{% if align == 'left' %} ps-sec-head-left{% endif %}">
+  <h2 class="ps-sec-title">
+    {% if heading_prefix %}<span>{{ heading_prefix }}</span> {% endif %}{% if heading_accent %}<span class="ps-accent">{{ heading_accent }}</span>{% endif %}
+  </h2>
+  {% if subtitle %}
+    <p class="ps-sec-sub">{{ subtitle }}</p>
+  {% endif %}
+</div>

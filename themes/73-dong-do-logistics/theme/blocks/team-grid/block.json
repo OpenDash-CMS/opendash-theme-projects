@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "dong-do-logistics/team-grid",
+  "title": "Đội ngũ điều hành",
+  "category": "content",
+  "icon": "users",
+  "render": "render.html",
+  "allowed_contexts": ["*"],
+  "fields": [
+    {
+      "key": "members",
+      "type": "repeater",
+      "label": "Danh sách thành viên",
+      "default": [
+        { "role": "Trưởng phòng Vận hành", "name": "Lê Phương Linh", "facebook_url": "https://facebook.com", "instagram_url": "https://instagram.com", "youtube_url": "https://youtube.com" },
+        { "role": "Trưởng phòng Kho vận", "name": "Trần Văn Hùng", "facebook_url": "https://facebook.com", "instagram_url": "https://instagram.com", "youtube_url": "https://youtube.com" },
+        { "role": "Điều phối viên Giao nhận", "name": "Phạm Minh Đức", "facebook_url": "https://facebook.com", "instagram_url": "https://instagram.com", "youtube_url": "https://youtube.com" },
+        { "role": "Trưởng nhóm Xuất nhập khẩu", "name": "Hoàng Kim Thoa", "facebook_url": "https://facebook.com", "instagram_url": "https://instagram.com", "youtube_url": "https://youtube.com" }
+      ],
+      "fields": [
+        { "key": "photo", "type": "media", "media_kind": "image", "label": "Ảnh chân dung" },
+        { "key": "role", "type": "text", "label": "Chức danh", "default": "Trưởng phòng Vận hành" },
+        { "key": "name", "type": "text", "label": "Họ và tên", "default": "Lê Phương Linh" },
+        { "key": "facebook_url", "type": "url", "label": "Facebook", "default": "https://facebook.com" },
+        { "key": "instagram_url", "type": "url", "label": "Instagram", "default": "https://instagram.com" },
+        { "key": "youtube_url", "type": "url", "label": "YouTube", "default": "https://youtube.com" }
+      ]
+    }
+  ]
+}

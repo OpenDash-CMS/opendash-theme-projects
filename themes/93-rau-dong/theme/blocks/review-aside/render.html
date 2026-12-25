@@ -1,0 +1,27 @@
+<div class="rd-review-aside" data-rd-review-aside>
+  <h2 class="rd-sec-heading">{{ heading | default("Đánh giá", true) }}</h2>
+  <div class="rd-review-viewport">
+    {% for it in (items | default([], true)) %}
+    <article class="rd-review-card{% if loop.first %} is-active{% endif %}" data-rd-review-slide="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+      <div class="rd-review-avatar">
+        {% if it.avatar %}
+        {{ od_image(it.avatar, alt=it.author, class="rd-review-avatar-img", loading="eager") }}
+        {% else %}
+        <span class="rd-review-avatar-fallback" aria-hidden="true">{{ it.author[:1] | default("R", true) }}</span>
+        {% endif %}
+      </div>
+      <p class="rd-review-quote">{{ it.quote }}</p>
+      <div class="rd-review-author">{{ it.author }}</div>
+      <div class="rd-review-divider" aria-hidden="true"></div>
+      <div class="rd-review-role">{{ it.role }}</div>
+    </article>
+    {% endfor %}
+  </div>
+  {% if items and (items | length) > 1 %}
+  <div class="rd-review-dots" role="group" aria-label="Chọn đánh giá">
+    {% for it in items %}
+    <button type="button" class="rd-review-dot{% if loop.first %} is-active{% endif %}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="Đánh giá {{ loop.index }}" data-rd-review-dot="{{ loop.index0 }}"></button>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

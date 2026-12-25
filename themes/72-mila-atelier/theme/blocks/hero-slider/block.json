@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "mila-atelier/hero-slider",
+  "title": "Hero Slider Toàn Màn",
+  "category": "media",
+  "icon": "image",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "h1_text",
+      "label": "Tiêu đề H1 tiếp cận (SEO / Trình đọc màn hình)",
+      "type": "text",
+      "default": "Mila Atelier — Thời trang công sở & dạo phố hiện đại",
+      "max_chars": 160
+    },
+    {
+      "key": "autoplay_seconds",
+      "label": "Tự chuyển slide (giây, 0 = tắt)",
+      "type": "range",
+      "default": 5,
+      "min": 0,
+      "max": 15,
+      "step": 1
+    },
+    {
+      "key": "slides",
+      "label": "Danh sách Slide",
+      "type": "repeater",
+      "item_label_field": "alt",
+      "min_items": 1,
+      "max_items": 6,
+      "default": [
+        {
+          "image_desktop": "",
+          "image_mobile": "",
+          "alt": "Ra mắt BST Business Casual — Định chuẩn lịch lãm, linh hoạt mỗi ngày",
+          "url": "/business-casual-2025"
+        }
+      ],
+      "fields": [
+        {
+          "key": "image_desktop",
+          "label": "Ảnh Desktop (16:9)",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "image_mobile",
+          "label": "Ảnh Mobile (9:16)",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "alt",
+          "label": "Mô tả ảnh (Alt)",
+          "type": "text",
+          "default": "Bộ sưu tập thời trang Mila Atelier",
+          "max_chars": 200
+        },
+        {
+          "key": "url",
+          "label": "Đường dẫn khi bấm",
+          "type": "url",
+          "default": "/shop"
+        }
+      ]
+    }
+  ]
+}

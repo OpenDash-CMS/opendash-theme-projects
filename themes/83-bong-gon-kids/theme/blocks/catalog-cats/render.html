@@ -1,0 +1,64 @@
+{% set mode = variant | default("shop", true) %}
+{% set include_all = show_all if show_all is defined else (mode == "shop") %}
+{% set all_text = all_label | default("Tất cả sản phẩm", true) %}
+{% set all_href = all_url | default("/shop", true) %}
+{% set all_terms = od_terms("product_cat", limit=40, hide_empty=false) %}
+{% set ordered_slugs = [
+  "do-choi-lap-ghep",
+  "do-choi-mam-non",
+  "bup-be",
+  "robot",
+  "xe-mo-hinh",
+  "xe-dap-scooter",
+  "do-choi-sang-tao",
+  "do-choi-ngoai-troi",
+  "do-choi-theo-phim",
+  "ba-lo-hoc-tap",
+  "tuoi-0-12-thang",
+  "tuoi-1-3",
+  "tuoi-3-6",
+  "tuoi-6-12",
+  "tuoi-12-tro-len",
+  "be-trai",
+  "be-gai",
+  "unisex"
+] %}
+<div class="bgk-curated-cats bgk-curated-cats--{{ mode }}" data-bgk-cats-list>
+  <ul class="bgk-tax-cat-list bgk-curated-cat-ul">
+    {% if include_all and mode == "shop" %}
+      <li>
+        <a href="{{ all_href }}" class="bgk-cat-row-link" data-cat-slug="">
+          <span>{{ all_text }}</span>
+        </a>
+      </li>
+    {% endif %}
+    {% if all_terms and all_terms | length > 0 %}
+      {% for wanted in ordered_slugs %}
+        {% for term in all_terms %}
+          {% if term.slug == wanted %}
+            <li>
+              <a href="{{ term.url | default('/product-category/' ~ term.slug, true) }}" class="bgk-cat-row-link" data-cat-slug="{{ term.slug }}">
+                <span>{{ term.name }}</span>
+                {% if mode == "blog" %}
+                  <span class="bgk-cat-plus" aria-hidden="true">+</span>
+                {% endif %}
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      {% endfor %}
+      {% for term in all_terms %}
+        {% if term.slug not in ordered_slugs %}
+          <li>
+            <a href="{{ term.url | default('/product-category/' ~ term.slug, true) }}" class="bgk-cat-row-link" data-cat-slug="{{ term.slug }}">
+              <span>{{ term.name }}</span>
+              {% if mode == "blog" %}
+                <span class="bgk-cat-plus" aria-hidden="true">+</span>
+              {% endif %}
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  </ul>
+</div>

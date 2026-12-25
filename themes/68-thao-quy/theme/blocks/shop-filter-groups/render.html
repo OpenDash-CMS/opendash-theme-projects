@@ -1,0 +1,26 @@
+{% set groups = [
+  {'title': price_title | default('CHỌN MỨC GIÁ', true), 'items': price_items | default([], true)},
+  {'title': type_title | default('LOẠI SẢN PHẨM', true), 'items': type_items | default([], true)},
+  {'title': brand_title | default('THƯƠNG HIỆU', true), 'items': brand_items | default([], true)},
+  {'title': benefit_title | default('CÔNG DỤNG', true), 'items': benefit_items | default([], true)}
+] %}
+<div class="tq-filter-groups" data-tq-filter-groups>
+  {% for grp in groups %}
+    {% if grp.items | length > 0 %}
+      <div class="tq-filter-group">
+        <h3 class="tq-filter-group-head">{{ grp.title }}</h3>
+        <ul class="tq-filter-group-list">
+          {% for opt in grp.items %}
+            {% set q = opt.query | default('', true) %}
+            <li>
+              <a href="?{{ q }}" class="tq-filter-group-link" data-tq-filter-query="{{ q }}">
+                <span class="tq-filter-box-check" aria-hidden="true"></span>
+                <span class="tq-filter-opt-lbl">{{ opt.label }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+  {% endfor %}
+</div>

@@ -1,0 +1,16 @@
+<div class="ms-sec-head{% if compact %} is-compact{% endif %}">
+  <h2 class="ms-sec-badge-title">
+    {% if title_url %}
+      <a href="{{ title_url }}">{{ title | default("DANH MỤC", true) }}</a>
+    {% else %}
+      <span>{{ title | default("DANH MỤC", true) }}</span>
+    {% endif %}
+  </h2>
+  {% if sublinks and sublinks | length > 0 %}
+    <ul class="ms-sec-sublinks" aria-label="{{ title | default('Danh mục con', true) }}">
+      {% for item in sublinks %}
+        <li><a href="{{ item.url | default('/shop', true) }}">{{ item.label }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>

@@ -1,0 +1,42 @@
+<div class="ps-mineral-section">
+  <div class="ps-sec-head">
+    <h2 class="ps-sec-title">
+      <span>{{ heading_prefix or "Thành phần" }}</span>
+      <span class="ps-accent">{{ heading_accent or "Nước" }}</span>
+    </h2>
+    {% if subtitle %}
+      <p class="ps-sec-sub">{{ subtitle }}</p>
+    {% endif %}
+  </div>
+  <div class="ps-mineral-grid">
+    <div class="ps-mineral-center">
+      {% if center_image and center_image.url %}
+        <img src="{{ center_image.url }}" alt="{{ heading_prefix }} {{ heading_accent }}" class="ps-mineral-drop-img" loading="eager">
+      {% else %}
+        <div class="ps-mineral-drop-fallback" aria-hidden="true">
+          <img src="/themes/pura-spring/assets/images/info-card-1.png" alt="" width="140" height="140" loading="eager">
+        </div>
+      {% endif %}
+    </div>
+    <div class="ps-mineral-notes-track">
+      <div class="ps-mineral-col ps-mineral-left">
+        {% for note in (left_notes or []) %}
+          <article class="ps-mineral-note">
+            <h3 class="ps-mineral-name">{{ note.name }}</h3>
+            <p class="ps-mineral-val">{{ note.amount }}</p>
+            <p class="ps-mineral-desc">{{ note.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+      <div class="ps-mineral-col ps-mineral-right">
+        {% for note in (right_notes or []) %}
+          <article class="ps-mineral-note">
+            <h3 class="ps-mineral-name">{{ note.name }}</h3>
+            <p class="ps-mineral-val">{{ note.amount }}</p>
+            <p class="ps-mineral-desc">{{ note.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>

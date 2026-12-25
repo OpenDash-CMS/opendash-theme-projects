@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "mila-atelier/editorial-banner",
+  "title": "Banner đầu trang tạp chí",
+  "category": "media",
+  "icon": "image",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "display_mode",
+      "label": "Kiểu hiển thị",
+      "type": "select",
+      "default": "blog_page",
+      "options": [
+        { "label": "Banner trang Tin tức", "value": "blog_page" },
+        { "label": "Dải 4 ảnh bài viết mới", "value": "post_strip" }
+      ]
+    },
+    {
+      "key": "page_slug",
+      "label": "Slug trang chứa ảnh bìa",
+      "type": "text",
+      "default": "tin-tuc",
+      "max_chars": 80
+    },
+    {
+      "key": "custom_image",
+      "label": "Ảnh banner tùy chỉnh (tùy chọn)",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "alt",
+      "label": "Mô tả ảnh (Alt)",
+      "type": "text",
+      "default": "Tạp chí phong cách Mila Atelier",
+      "max_chars": 160
+    }
+  ]
+}

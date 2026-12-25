@@ -1,0 +1,62 @@
+{% set item = entry if entry is defined and entry else {} %}
+{% set f = item.fields if item.fields is defined and item.fields else {} %}
+{% set gal = f.gallery_images if f.gallery_images is defined and f.gallery_images else [] %}
+<div class="mss-sdetail-panel" data-mss-spotlight>
+  <div class="mss-sdetail-gallery">
+    <div class="mss-sdetail-stage" data-mss-stage>
+      {% if item.cover_media %}
+      <div class="mss-spotlight-frame is-active" data-mss-frame="0">{{ od_image(item.cover_media, class="mss-sdetail-main-img", alt=item.title or "Liệu trình Mộc Sắc Spa", loading="eager") }}</div>
+      {% elif item.cover_url %}
+      <div class="mss-spotlight-frame is-active" data-mss-frame="0"><img class="mss-sdetail-main-img" src="{{ item.cover_url }}" alt="{{ item.title or 'Liệu trình' }}"></div>
+      {% endif %}
+      {% for gimg in gal %}
+      <div class="mss-spotlight-frame" data-mss-frame="{{ loop.index }}">{{ od_image(gimg, class="mss-sdetail-main-img", alt=item.title or "Ảnh thư viện") }}</div>
+      {% endfor %}
+    </div>
+    <div class="mss-sdetail-thumbs">
+      {% if item.cover_media %}
+      <button type="button" class="mss-spotlight-thumb is-active" data-mss-thumb="0" aria-label="Ảnh chính">{{ od_image(item.cover_media, class="mss-spotlight-thumb-img", alt="") }}</button>
+      {% endif %}
+      {% for gimg in gal %}
+      <button type="button" class="mss-spotlight-thumb" data-mss-thumb="{{ loop.index }}" aria-label="Ảnh {{ loop.index + 1 }}">{{ od_image(gimg, class="mss-spotlight-thumb-img", alt="") }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="mss-sdetail-summary">
+    <h1 class="mss-sdetail-title">{{ item.title or "Chăm sóc da mặt chuyên sâu" }}</h1>
+    <div class="mss-sdetail-meta">
+      <span>Thương hiệu: <strong>{{ f.provider_name or "Mộc Sắc Spa" }}</strong></span>
+      <span>Thời lượng: <strong>{{ f.duration_label or "120 phút" }}</strong></span>
+      <span>Số bước: <strong>{{ f.steps_count or "08 bước" }}</strong></span>
+    </div>
+    {% if item.excerpt %}
+    <p class="mss-sdetail-excerpt">{{ item.excerpt }}</p>
+    {% endif %}
+    <div class="mss-promo-box">
+      <div class="mss-promo-head">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="8" width="14" height="9" rx="1.5"/><path d="M2 5h16v3H2zM10 5v12"/></svg>
+        <span>{{ promo_heading or "KHUYẾN MÃI - ƯU ĐÃI" }}</span>
+      </div>
+      <div class="mss-promo-body">
+        {% if f.highlights_list %}
+          {% for line in f.highlights_list | split("\n") %}
+          {% if line | trim %}<p>{{ line | trim }}</p>{% endif %}
+          {% endfor %}
+        {% else %}
+          <p>1. Nhập mã MOCSAC50 giảm thêm 15% khi đặt lịch trước</p>
+          <p>2. Tặng 15 phút xông hơi thảo mộc thanh lọc trước liệu trình</p>
+          <p>3. Miễn phí soi da và tư vấn chăm sóc tại nhà cùng chuyên viên</p>
+          <p>4. Bảo lưu buổi liệu trình linh hoạt theo lịch hẹn cá nhân</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="mss-spotlight-coupons">
+      <span class="mss-spotlight-coupon-label">{{ coupon_heading or "Mã ưu đãi" }}</span>
+      <div class="mss-spotlight-coupon-pills">
+        <button type="button" class="mss-mini-coupon" data-mss-copy="MOCSAC50" data-copied-label="Đã lưu">MOCSAC50</button>
+        <button type="button" class="mss-mini-coupon" data-mss-copy="MOCSAC30" data-copied-label="Đã lưu">MOCSAC30</button>
+        <button type="button" class="mss-mini-coupon" data-mss-copy="MOCSAC20" data-copied-label="Đã lưu">MOCSAC20</button>
+      </div>
+    </div>
+  </div>
+</div>

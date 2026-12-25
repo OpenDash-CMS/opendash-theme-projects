@@ -1,0 +1,49 @@
+<div class="ps-alkaline-banner">
+  <div class="ps-alkaline-grid">
+    <div class="ps-alkaline-left">
+      <div class="ps-alkaline-head">
+        <h2 class="ps-alkaline-title">{{ heading or "NƯỚC KHOÁNG KIỀM THIÊN NHIÊN" }}</h2>
+        {% if subheading %}
+          <p class="ps-alkaline-sub">{{ subheading }}</p>
+        {% endif %}
+      </div>
+      <div class="ps-alkaline-ions ps-ions-left">
+        {% for ion in (ions_left or []) %}
+          <div class="ps-ion-row">
+            <span class="ps-ion-text">{{ ion.benefit }}</span>
+            <span class="ps-ion-orb" aria-hidden="true">{{ ion.symbol }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="ps-alkaline-center">
+      <div class="ps-ph-drop">
+        <svg viewBox="0 0 180 230" class="ps-ph-drop-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="psPhDropGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="55%" stop-color="#0ea5e9"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+          </defs>
+          <path d="M90 10 C90 10 18 102 18 150 C18 190 50 220 90 220 C130 220 162 190 162 150 C162 102 90 10 90 10 Z" fill="url(#psPhDropGrad)"/>
+          <path d="M62 84 C52 106 46 124 48 144" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div class="ps-ph-drop-label">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2.5C12 2.5 5 10.6 5 15a7 7 0 0 0 14 0c0-4.4-7-12.5-7-12.5Z"/></svg>
+          <strong>{{ ph_label or "pH 9.0" }}</strong>
+        </div>
+      </div>
+    </div>
+    <div class="ps-alkaline-right">
+      <div class="ps-alkaline-ions ps-ions-right">
+        {% for ion in (ions_right or []) %}
+          <div class="ps-ion-row">
+            <span class="ps-ion-orb" aria-hidden="true">{{ ion.symbol }}</span>
+            <span class="ps-ion-text">{{ ion.benefit }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>

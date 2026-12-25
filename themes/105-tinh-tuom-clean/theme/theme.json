@@ -1,0 +1,97 @@
+{
+  "assets": [
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/files/montserrat-latin-ext-wght-normal.woff2",
+    "assets/files/montserrat-latin-wght-normal.woff2",
+    "assets/files/montserrat-vietnamese-wght-normal.woff2",
+    "assets/checklist.png",
+    "assets/files/service-8.jpg",
+    "assets/files/service-9.jpg",
+    "assets/files/service-10.jpg",
+    "assets/files/service-11.jpg",
+    "assets/files/service-12.jpg",
+    "assets/files/service-13.jpg",
+    "assets/files/service-14.jpg",
+    "assets/files/service-15.jpg"
+  ],
+  "author": "Tinh Tươm Clean",
+  "description": "Vệ sinh và bảo trì điện lạnh",
+  "design_tokens": {
+    "colors": {
+      "primary": "#00875e",
+      "ink": "#101728",
+      "surface": "#ffffff",
+      "border": "#e5ebe9",
+      "text": "#101728"
+    },
+    "fonts": {
+      "body": "\"Montserrat Variable\",sans-serif",
+      "heading": "\"Montserrat Variable\",sans-serif"
+    },
+    "radii": {
+      "md": "0.5rem"
+    }
+  },
+  "manifest_version": 1,
+  "name": "Tinh Tươm Clean",
+  "parts": {
+    "footer": "template-part/footer.html",
+    "header": "template-part/header.html"
+  },
+  "styles": [
+    {
+      "handle": "main",
+      "src": "assets/style.css"
+    }
+  ],
+  "templates": [
+    {
+      "file": "index.html",
+      "kind": "index"
+    },
+    {
+      "file": "page.html",
+      "kind": "page"
+    },
+    {
+      "file": "single.html",
+      "kind": "single"
+    }
+  ],
+  "theme_id": "tinh-tuom-clean",
+  "version": "0.1.0",
+  "scripts": [
+    {
+      "handle": "clean-ui",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "module": true
+    }
+  ],
+  "page_layouts": [
+    {
+      "key": "landing",
+      "label": "Trang chủ",
+      "file": "page-layouts/landing.html"
+    }
+  ],
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  }
+}

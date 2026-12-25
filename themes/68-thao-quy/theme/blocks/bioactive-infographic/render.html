@@ -1,0 +1,43 @@
+<div class="tq-bio-card">
+  <div class="tq-bio-head">
+    {% if eyebrow %}<p class="tq-bio-eyebrow">{{ eyebrow }}</p>{% endif %}
+    <h2 class="tq-bio-title">{{ title | default('Các Hoạt Chất Của Đông Trùng Hạ Thảo', true) }}</h2>
+  </div>
+  <div class="tq-bio-grid">
+    <div class="tq-bio-col tq-bio-left">
+      {% for it in (left_items | default([])) %}
+        {% set icon_n = it.icon_num | default('01', true) %}
+        <div class="tq-bio-item tq-bio-item-left">
+          <div class="tq-bio-txt">
+            <h3>{{ it.title }}</h3>
+            <p>{{ it.description }}</p>
+          </div>
+          <div class="tq-bio-ico-wrap">
+            <span class="tq-bio-ico tq-why-{{ icon_n }}" aria-hidden="true"></span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="tq-bio-center">
+      {% if center_image and center_image.url %}
+        {{ od_image(center_image, alt="Các hoạt chất quý trong đông trùng hạ thảo", class="tq-bio-center-img", loading="lazy") }}
+      {% endif %}
+    </div>
+
+    <div class="tq-bio-col tq-bio-right">
+      {% for it in (right_items | default([])) %}
+        {% set icon_n = it.icon_num | default('05', true) %}
+        <div class="tq-bio-item tq-bio-item-right">
+          <div class="tq-bio-ico-wrap">
+            <span class="tq-bio-ico tq-why-{{ icon_n }}" aria-hidden="true"></span>
+          </div>
+          <div class="tq-bio-txt">
+            <h3>{{ it.title }}</h3>
+            <p>{{ it.description }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

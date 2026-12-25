@@ -1,0 +1,27 @@
+<div class="pb-cat-sidebar-wrap">
+  <nav class="pb-cat-sidebar" aria-label="{{ title | default('Danh mục sản phẩm', true) }}">
+    <div class="pb-cat-sidebar__head">{{ title | default('Danh mục sản phẩm', true) }}</div>
+    <ul class="pb-cat-sidebar__list">
+      {% for item in items | default([]) %}
+      <li class="pb-cat-sidebar__item">
+        <a class="pb-cat-sidebar__link" href="{{ item.url | default('/shop', true) }}">
+          <span class="pb-cat-sidebar__icon" aria-hidden="true">
+            {% if item.icon_image %}
+              {{ od_image(item.icon_image, alt="", class="pb-cat-sidebar__img", loading="eager") }}
+            {% elif item.fallback_asset %}
+              <img src="/themes/pipo-baby/{{ item.fallback_asset }}" alt="" width="20" height="20" class="pb-cat-sidebar__img">
+            {% endif %}
+          </span>
+          <span class="pb-cat-sidebar__label">{{ item.label }}</span>
+          <span class="pb-cat-sidebar__chev" aria-hidden="true">›</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% if promo_image %}
+  <a class="pb-cat-sidebar__promo" href="{{ promo_url | default('/shop', true) }}">
+    {{ od_image(promo_image, sizes="282px", class="pb-cat-sidebar__promo-img", alt=promo_alt | default("Ưu đãi độc quyền Pipo Baby", true), loading="eager", decoding="async") }}
+  </a>
+  {% endif %}
+</div>

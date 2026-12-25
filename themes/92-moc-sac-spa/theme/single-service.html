@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mss-body">
+<a class="mss-skip" href="#main-content">{{ __("Chuyển tới nội dung chính", "moc-sac-spa") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="mss-main mss-service-single-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"section-sdetail-crumbs","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"mss-crumbs-band","name":"Breadcrumb"}} -->
+<!-- od:core/breadcrumbs {"id":"el-sdetail-bc","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"mss-breadcrumbs"}} /-->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"section-sdetail-top","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"right":0,"bottom":36,"left":0}},"meta":{"class_name":"mss-sdetail-top-band","name":"Chi tiết & Đặt lịch"}} -->
+<!-- od:core/row {"id":"row-sdetail-top","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":20},"v_align":"start"},"meta":{"class_name":"mss-sdetail-grid"}} -->
+<!-- od:core/column {"id":"col-sdetail-gallery-info","props":{"span":{"desktop":8,"tablet":12,"mobile":12}},"meta":{"class_name":"mss-sdetail-main-col"}} -->
+<!-- od:moc-sac-spa/service-detail-panel {"id":"el-sdetail-panel","props":{"promo_heading":"KHUYẾN MÃI - ƯU ĐÃI","coupon_heading":"Mã ưu đãi áp dụng"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"col-sdetail-booking","props":{"span":{"desktop":4,"tablet":12,"mobile":12}},"meta":{"class_name":"mss-sdetail-booking-col"}} -->
+<!-- od:core/stack {"id":"stack-sdetail-booking","props":{"direction":"column","gap":14,"align":"stretch"},"meta":{"class_name":"mss-sdetail-booking-card"}} -->
+<!-- od:moc-sac-spa/service-price-box {"id":"el-sdetail-price-box","props":{"booking_title":"Đặt lịch hẹn","booking_note":"Lịch hẹn của bạn sẽ được chuyên viên Mộc Sắc Spa xác nhận qua điện thoại trong 15 phút."}} /-->
+<!-- od:core/contact-form {"id":"el-sdetail-booking-form","props":{"form_slug":"booking","submit_label":"Đặt ngay","select_placeholder":"Chọn liệu trình quan tâm","style":"default"},"meta":{"class_name":"mss-booking-form"}} /-->
+<!-- od:core/social-share {"id":"el-sdetail-share","props":{"heading":"Chia sẻ","display_style":"icon_only","align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"section-sdetail-desc","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"right":0,"bottom":36,"left":0}},"meta":{"class_name":"mss-sdetail-desc-band","name":"Mô tả liệu trình"}} -->
+<!-- od:core/row {"id":"row-sdetail-desc","props":{"columns":1,"gap":20}} -->
+<!-- od:core/column {"id":"col-sdetail-desc","props":{"span":12},"meta":{"class_name":"mss-sdetail-desc-card"}} -->
+<!-- od:core/stack {"id":"stack-sdetail-desc","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+<!-- od:core/heading {"id":"el-sdetail-desc-h2","props":{"level":"h2","text":"Mô tả liệu trình","size":"3xl","font_family":"heading","align":"center"}} /-->
+<!-- od:core/entry-content {"id":"el-sdetail-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"od-prose mss-prose"}} /-->
+<!-- od:core/text {"id":"el-sdetail-desc-toggle","props":{"content":"<p class=\"mss-desc-toggle-wrap\"><a class=\"mss-btn-pill mss-btn-pill-outline mss-desc-toggle-btn\" href=\"#el-sdetail-content\" role=\"button\" data-mss-desc-toggle aria-expanded=\"false\"><span>Xem thêm</span></a></p>"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"section-sdetail-related","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"mss-sdetail-related-band","name":"Liệu trình thường đặt cùng"}} -->
+<!-- od:core/row {"id":"row-sdetail-related","props":{"columns":1,"gap":24}} -->
+<!-- od:core/column {"id":"col-sdetail-related","props":{"span":12}} -->
+<!-- od:core/stack {"id":"stack-sdetail-related","props":{"direction":"column","gap":24,"align":"stretch"}} -->
+<!-- od:core/heading {"id":"el-sdetail-related-h2","props":{"level":"h2","text":"Liệu trình thường đặt cùng","size":"3xl","font_family":"heading","align":"center"}} /-->
+<!-- od:core/entry-related {"id":"el-sdetail-related-list","props":{"limit":4,"columns":4,"gap":20,"hide_if_empty":true},"meta":{"class_name":"mss-service-archive-grid"}} -->
+<!-- od:core/loop-item {"id":"el-sdetail-related-item","props":{"layout":"vertical","surface":"none","radius":"lg","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"mss-service-loop-item"}} -->
+<!-- od:moc-sac-spa/service-card {"id":"el-sdetail-related-card","props":{"show_badges":true,"show_price":true}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/entry-related -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"section-sdetail-shelf","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"mss-sdetail-shelf-band","name":"Liệu trình cùng mức đầu tư"}} -->
+<!-- od:moc-sac-spa/service-shelf {"id":"el-sdetail-shelf","props":{"heading":"Liệu trình cùng mức đầu tư","limit":4,"offset":0}} /-->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

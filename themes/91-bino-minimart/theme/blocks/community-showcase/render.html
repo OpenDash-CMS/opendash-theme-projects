@@ -1,0 +1,12 @@
+<div class="bm-community-card">
+  <div class="bm-community-overlay">
+    <div class="bm-community-content">
+      {% if eyebrow %}<span class="bm-community-eyebrow">{{ eyebrow }}</span>{% endif %}
+      <h2 class="bm-community-title">{{ heading | default('Khám phá gian hàng #sieuthi tiện lợi mỗi ngày', true) | replace('tiện lợi mỗi ngày', 'tiện\u00a0lợi mỗi\u00a0ngày') }}</h2>
+      {% if description %}<p class="bm-community-desc">{{ description }}</p>{% endif %}
+      {% if cta_label %}
+      <a href="{{ cta_url | default('/khuyen-mai', true) }}" class="bm-community-cta">{{ cta_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+</div>

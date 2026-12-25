@@ -1,0 +1,15 @@
+{% set items = banners | default([], true) %}
+<div class="tq-shop-banners-wrap">
+  <div class="tq-shop-banners-grid">
+    {% for item in items %}
+      {% set idx = (loop.index0 % 3) + 1 %}
+      <a href="{{ item.url | default('/shop', true) }}" class="tq-shop-banner-card">
+        {% if item.image and item.image.url %}
+          {{ od_image(item.image, alt=item.title | default('Ưu đãi Thảo Quý', true), class="tq-shop-banner-img", loading="eager") }}
+        {% else %}
+          <span class="tq-shop-banner-img tq-shop-banner-sprite tq-shop-banner-0{{ idx }}" role="img" aria-label="{{ item.title | default('Ưu đãi Thảo Quý', true) }}"></span>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="ml-masonry-sec" data-ml-masonry>
+  <div class="ml-sec-header-center">
+    <h2 class="ml-sec-title"><span>{{ heading | default("Kho nội thất", true) }}</span></h2>
+    {% if link_label %}
+      <a class="ml-sec-sublink" href="{{ link_url | default('/shop', true) }}">{{ link_label }}</a>
+    {% endif %}
+  </div>
+  <div class="ml-masonry-grid">
+    {% set slots = [
+      ("a", img_1, "Không gian phòng ăn đương đại"),
+      ("b", img_2, "Góc phòng khách tối giản"),
+      ("c", img_3, "Phòng khách ánh sáng gián tiếp"),
+      ("d", img_4, "Bàn ăn gỗ tự nhiên"),
+      ("e", img_5, "Phòng ngủ ấm áp đa năng"),
+      ("f", img_6, "Không gian tiếp khách sang trọng")
+    ] %}
+    {% for area, media_val, alt_txt in slots %}
+      <div class="ml-masonry-cell ml-masonry-{{ area }}">
+        {% if media_val %}
+          <a href="{{ link_url | default('/shop', true) }}" class="ml-masonry-card" aria-label="{{ alt_txt }}">
+            {{ od_image(media_val, alt=alt_txt, class="ml-masonry-img", loading="lazy") }}
+            <span class="ml-masonry-zoom" aria-hidden="true">+</span>
+          </a>
+        {% else %}
+          <div class="ml-masonry-placeholder">{{ alt_txt }}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</div>

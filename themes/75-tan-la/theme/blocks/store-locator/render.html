@@ -1,0 +1,61 @@
+{% set list = branches | default([], true) %}
+{% set ns_c = namespace(seen=',') %}
+{% set ns_d = namespace(seen=',') %}
+<div class="tl-store-locator-grid">
+  <div class="tl-stores-panel" data-tl-stores-panel>
+    <select class="tl-stores-filter-select" aria-label="Chọn tỉnh thành" data-tl-city-select>
+      <option value="">Chọn tỉnh thành</option>
+      {% for b in list %}
+        {% set ctok = ',' ~ b.city ~ ',' %}
+        {% if b.city and (ctok not in ns_c.seen) %}
+          {% set ns_c.seen = ns_c.seen ~ b.city ~ ',' %}
+          <option value="{{ b.city }}">{{ b.city }}</option>
+        {% endif %}
+      {% endfor %}
+    </select>
+    <select class="tl-stores-filter-select" aria-label="Chọn quận huyện" data-tl-district-select>
+      <option value="">Chọn quận/huyện</option>
+      {% for b in list %}
+        {% set dtok = ',' ~ b.district ~ '|' ~ b.city ~ ',' %}
+        {% if b.district and (dtok not in ns_d.seen) %}
+          {% set ns_d.seen = ns_d.seen ~ b.district ~ '|' ~ b.city ~ ',' %}
+          <option value="{{ b.district }}" data-city="{{ b.city }}">{{ b.district }}</option>
+        {% endif %}
+      {% endfor %}
+    </select>
+    <div class="tl-stores-list">
+      {% for b in list %}
+      <div class="tl-branch-card{% if loop.first %} is-active{% endif %}" role="button" tabindex="0" data-tl-branch data-tl-idx="{{ loop.index0 }}" data-city="{{ b.city }}" data-district="{{ b.district }}">
+        <h3 class="tl-branch-name">{{ b.name }}</h3>
+        <p class="tl-branch-meta"><strong>Địa chỉ:</strong> {{ b.address }}<br><strong>Hotline:</strong> {{ b.phone | default('1800 6750', true) }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="tl-store-detail-card" data-tl-store-detail>
+    {% if showroom_image %}
+    {{ od_image(showroom_image, alt="Không gian trưng bày Tán Lá", class="tl-store-detail-img", sizes="(max-width:1023px) 100vw, 60vw") }}
+    {% endif %}
+    <div class="tl-store-detail-body">
+      {% for b in list %}
+      <div class="tl-store-detail-item" data-tl-detail-idx="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+        <h2 class="tl-about-h2">{{ b.name }}</h2>
+        <p class="tl-store-detail-line"><strong>Địa chỉ:</strong> {{ b.address }}</p>
+        <p class="tl-store-detail-line"><strong>Hotline hỗ trợ:</strong> {{ b.phone | default('1800 6750', true) }}</p>
+        <p class="tl-store-detail-line"><strong>Giờ mở cửa:</strong> {{ b.hours | default('T2–CN: 8:00 – 20:00', true) }}</p>
+      </div>
+      {% endfor %}
+      <p class="tl-store-detail-note">Tại mỗi cửa hàng Tán Lá, đội ngũ kỹ thuật viên luôn sẵn sàng tư vấn chọn cây theo ánh sáng phòng, thay chậu đất nung miễn phí và đóng gói hộp quà giao nhanh nội thành.</p>
+      <div class="tl-store-service-row">
+        <div class="tl-store-service-pill"><strong>Tư vấn ánh sáng</strong><span>Kiểm tra hướng sáng &amp; độ ẩm phòng miễn phí</span></div>
+        <div class="tl-store-service-pill"><strong>Thay chậu tại quầy</strong><span>Miễn phí đất trộn perlite &amp; sỏi phủ mặt chậu</span></div>
+        <div class="tl-store-service-pill"><strong>Giao nhanh 2H</strong><span>Đóng hộp định hình chống sốc toàn nội thành</span></div>
+      </div>
+      <div class="tl-store-detail-actions">
+        <a href="/lien-he" class="tl-store-cta-btn">Đặt lịch tư vấn tại chi nhánh</a>
+        <a href="/shop" class="tl-store-cta-outline">Xem cây có sẵn</a>
+      </div>
+    </div>
+  </div>
+</div>

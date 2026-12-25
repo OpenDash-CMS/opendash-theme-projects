@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "id": "thao-quy/category-dropdown",
+  "title": "Nút danh mục sản phẩm",
+  "category": "layout",
+  "icon": "menu",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "button_label",
+      "type": "text",
+      "label": "Nhãn nút danh mục",
+      "default": "Danh mục sản phẩm",
+      "instructions": "Tiêu đề nút kích hoạt menu danh mục."
+    },
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Danh sách danh mục",
+      "fields": [
+        {
+          "key": "label",
+          "type": "text",
+          "label": "Tên danh mục",
+          "default": "Đông trùng hạ thảo nguyên con",
+          "instructions": "Tên danh mục sản phẩm."
+        },
+        {
+          "key": "url",
+          "type": "url",
+          "label": "Đường dẫn",
+          "default": "/product-category/dong-trung-ha-thao-nguyen-con",
+          "instructions": "URL trang danh mục sản phẩm."
+        },
+        {
+          "key": "icon_num",
+          "type": "text",
+          "label": "Mã icon (01-09)",
+          "default": "01",
+          "instructions": "Số thứ tự icon danh mục trong assets."
+        }
+      ],
+      "default": [
+        {
+          "label": "Đông trùng hạ thảo nguyên con",
+          "url": "/product-category/dong-trung-ha-thao-nguyen-con",
+          "icon_num": "01"
+        },
+        {
+          "label": "Đông trùng hạ thảo tươi",
+          "url": "/product-category/dong-trung-ha-thao-tuoi",
+          "icon_num": "02"
+        },
+        {
+          "label": "Đông trùng hạ thảo dạng viên nang",
+          "url": "/product-category/dong-trung-ha-thao-dang-vien-nang",
+          "icon_num": "03"
+        },
+        {
+          "label": "Đông trùng hạ thảo ngâm mật ong",
+          "url": "/product-category/dong-trung-ha-thao-ngam-mat-ong",
+          "icon_num": "04"
+        },
+        {
+          "label": "Đông trùng hạ thảo dạng trà",
+          "url": "/product-category/dong-trung-ha-thao-dang-tra",
+          "icon_num": "05"
+        },
+        {
+          "label": "Đông trùng hạ thảo dạng nước",
+          "url": "/product-category/dong-trung-ha-thao-dang-nuoc",
+          "icon_num": "06"
+        },
+        {
+          "label": "Đông trùng hạ thảo cao cấp - Quà tặng",
+          "url": "/product-category/dong-trung-ha-thao-cao-cap-qua-tang",
+          "icon_num": "07"
+        },
+        {
+          "label": "Đông trùng hạ thảo nhân sâm",
+          "url": "/product-category/dong-trung-ha-thao-nhan-sam",
+          "icon_num": "08"
+        },
+        {
+          "label": "Đông trùng hạ thảo hỗ trợ sinh lý",
+          "url": "/product-category/dong-trung-ha-thao-ho-tro-sinh-ly",
+          "icon_num": "09"
+        }
+      ],
+      "instructions": "Các danh mục hiển thị khi mở dropdown."
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "gian-song/blog-slider",
+  "title": "Thanh trượt tin tức nổi bật",
+  "category": "content",
+  "icon": "file-text",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "limit",
+      "label": "Số bài viết hiển thị tối đa",
+      "type": "number",
+      "default": 6,
+      "min": 1,
+      "max": 12,
+      "step": 1
+    },
+    {
+      "key": "fallback_author",
+      "label": "Tên tác giả mặc định (khi bài viết chưa gán tài khoản)",
+      "type": "text",
+      "default": "Trần Minh Đức"
+    },
+    {
+      "key": "empty_text",
+      "label": "Thông báo khi chưa có bài viết",
+      "type": "text",
+      "default": "Hiện chưa có bài viết mới."
+    }
+  ]
+}

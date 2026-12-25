@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "gian-song/product-showcase",
+  "title": "Lưới & Thanh trượt sản phẩm",
+  "category": "marketing",
+  "icon": "shopping-bag",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Kiểu hiển thị thẻ",
+      "type": "select",
+      "default": "best_seller",
+      "options": [
+        { "label": "Flash Sale (Thanh đã bán + Swatch ảnh)", "value": "flash_sale" },
+        { "label": "Bán chạy (Chấm màu + Nền kem)", "value": "best_seller" },
+        { "label": "Đa chất liệu (Swatch ảnh + Nền kem)", "value": "material_slider" }
+      ]
+    },
+    {
+      "key": "category_slug",
+      "label": "Slug danh mục sản phẩm",
+      "type": "text",
+      "default": "sofa"
+    },
+    {
+      "key": "limit",
+      "label": "Số sản phẩm tối đa",
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 24,
+      "step": 1
+    },
+    {
+      "key": "sort",
+      "label": "Thứ tự sắp xếp",
+      "type": "select",
+      "default": "newest",
+      "options": [
+        { "label": "Mới nhất", "value": "newest" },
+        { "label": "Tên A–Z", "value": "title_asc" },
+        { "label": "Giá thấp đến cao", "value": "price_asc" },
+        { "label": "Giá cao đến thấp", "value": "price_desc" }
+      ]
+    },
+    {
+      "key": "layout",
+      "label": "Bố cục hiển thị",
+      "type": "select",
+      "default": "grid",
+      "options": [
+        { "label": "Lưới sản phẩm", "value": "grid" },
+        { "label": "Thanh trượt ngang (Slider)", "value": "slider" }
+      ]
+    },
+    {
+      "key": "columns",
+      "label": "Số cột trên Desktop",
+      "type": "number",
+      "default": 4,
+      "min": 2,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "key": "show_arrows",
+      "label": "Hiển thị mũi tên trượt",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "sold_counts_csv",
+      "label": "Số lượng đã bán demo (khi chưa phát sinh đơn)",
+      "type": "text",
+      "default": "140,0,113,84,124,96"
+    },
+    {
+      "key": "empty_text",
+      "label": "Thông báo khi trống",
+      "type": "text",
+      "default": "Chưa có sản phẩm phù hợp trong danh mục này."
+    }
+  ]
+}

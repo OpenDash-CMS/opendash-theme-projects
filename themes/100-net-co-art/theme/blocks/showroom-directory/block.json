@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "net-co-art/showroom-directory",
+  "title": "Hệ thống showroom Nét Cọ Art",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "highlights",
+      "label": "3 chỉ số nổi bật",
+      "type": "repeater",
+      "default": [
+        { "title": "Hệ thống 8 cửa hàng", "subtitle": "Trên toàn quốc" },
+        { "title": "Hơn 100 nhân viên", "subtitle": "Tư vấn & lắp đặt tận nơi" },
+        { "title": "Mở cửa 8h - 22h", "subtitle": "Cả Chủ Nhật & Lễ Tết" }
+      ],
+      "fields": [
+        { "key": "title", "label": "Dòng chính", "type": "text", "default": "Hệ thống 8 cửa hàng", "max_chars": 80 },
+        { "key": "subtitle", "label": "Dòng phụ", "type": "text", "default": "Trên toàn quốc", "max_chars": 80 }
+      ]
+    },
+    {
+      "key": "branches",
+      "label": "Danh sách chi nhánh",
+      "type": "repeater",
+      "default": [
+        {
+          "city": "Hà Nội",
+          "district": "Quận Ba Đình",
+          "name": "Nét Cọ Art Đội Cấn",
+          "address": "Tầng 2, 266 Đội Cấn, P. Liễu Giai, Q. Ba Đình, Hà Nội",
+          "phone": "1900 6750",
+          "hours": "08:00 - 22:00"
+        },
+        {
+          "city": "Hà Nội",
+          "district": "Quận Cầu Giấy",
+          "name": "Nét Cọ Art Cầu Giấy",
+          "address": "118 Trần Duy Hưng, P. Trung Hòa, Q. Cầu Giấy, Hà Nội",
+          "phone": "1900 6750",
+          "hours": "08:00 - 22:00"
+        },
+        {
+          "city": "TP. Hồ Chí Minh",
+          "district": "Quận 3",
+          "name": "Nét Cọ Art Nam Kỳ Khởi Nghĩa",
+          "address": "214 Nam Kỳ Khởi Nghĩa, P. Võ Thị Sáu, Q. 3, TP. HCM",
+          "phone": "1900 6750",
+          "hours": "08:30 - 21:30"
+        },
+        {
+          "city": "Thanh Hóa",
+          "district": "TP. Thanh Hóa",
+          "name": "Nét Cọ Art Thanh Hóa",
+          "address": "68 Đại lộ Lê Lợi, P. Điện Biên, TP. Thanh Hóa",
+          "phone": "1900 6750",
+          "hours": "08:00 - 21:30"
+        }
+      ],
+      "fields": [
+        { "key": "city", "label": "Tỉnh / Thành phố", "type": "text", "default": "Hà Nội", "max_chars": 60 },
+        { "key": "district", "label": "Quận / Huyện", "type": "text", "default": "Quận Ba Đình", "max_chars": 60 },
+        { "key": "name", "label": "Tên showroom", "type": "text", "default": "Nét Cọ Art Đội Cấn", "max_chars": 80 },
+        { "key": "address", "label": "Địa chỉ", "type": "text", "default": "266 Đội Cấn, Ba Đình, Hà Nội", "max_chars": 200 },
+        { "key": "phone", "label": "Hotline", "type": "text", "default": "1900 6750", "max_chars": 40 },
+        { "key": "hours", "label": "Giờ mở cửa", "type": "text", "default": "08:00 - 22:00", "max_chars": 60 }
+      ]
+    },
+    {
+      "key": "showcase_image",
+      "label": "Ảnh không gian trưng bày bên phải",
+      "type": "media",
+      "media_kind": "image"
+    }
+  ]
+}

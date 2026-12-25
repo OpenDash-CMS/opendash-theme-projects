@@ -1,0 +1,19 @@
+<div class="km-policy-wrap" data-km-policy-carousel>
+  <div class="km-policy-box" data-km-policy-track>
+    {% for item in items %}
+    <div class="km-policy-item">
+      {% if item.icon_asset %}
+      <img class="km-policy-icon" src="/themes/kaito-moto/{{ item.icon_asset }}" alt="" width="56" height="56" loading="lazy">
+      {% endif %}
+      <h3 class="km-policy-title">{{ item.title }}</h3>
+      <p class="km-policy-desc">{{ item.description }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <button type="button" class="km-policy-nav km-policy-prev" data-km-policy-prev aria-label="Chính sách trước">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
+  <button type="button" class="km-policy-nav km-policy-next" data-km-policy-next aria-label="Chính sách tiếp">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+</div>

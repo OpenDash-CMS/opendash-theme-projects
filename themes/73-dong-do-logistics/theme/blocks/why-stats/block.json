@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "dong-do-logistics/why-stats",
+  "title": "5 thẻ chỉ số năng lực",
+  "category": "marketing",
+  "icon": "bar-chart",
+  "render": "render.html",
+  "allowed_contexts": ["*"],
+  "fields": [
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Danh sách chỉ số",
+      "default": [
+        { "metric": "30 CỤM KHO", "label": "Trên toàn quốc" },
+        { "metric": "300000 M3", "label": "Tổng sức chứa" },
+        { "metric": "250", "label": "Cán bộ nhân viên" },
+        { "metric": "100 XE TẢI", "label": "Chuyên dụng" },
+        { "metric": "+5000", "label": "Khách hàng tin tưởng & sử dụng dịch vụ" }
+      ],
+      "fields": [
+        {
+          "key": "icon_image",
+          "type": "media",
+          "media_kind": "image",
+          "label": "Biểu tượng thẻ"
+        },
+        {
+          "key": "metric",
+          "type": "text",
+          "label": "Số liệu nổi bật",
+          "default": "30 CỤM KHO"
+        },
+        {
+          "key": "label",
+          "type": "text",
+          "label": "Chú thích",
+          "default": "Trên toàn quốc"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+<div class="bl-store-locator" data-bl-store-locator>
+  <div class="bl-stores-sidebar">
+    <h2 class="bl-stores-box-title">{{ heading | default("Tìm cửa hàng") }}</h2>
+    <div class="bl-stores-controls">
+      <label class="bl-stores-field">
+        <span>{{ city_label | default("Chọn tỉnh thành") }}</span>
+        <select class="bl-stores-select" data-bl-store-city>
+          <option value="">Tất cả</option>
+          {% for c in cities %}
+          <option value="{{ c.name }}">{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="bl-stores-field">
+        <span>{{ branch_label | default("Chọn cửa hàng") }}</span>
+        <select class="bl-stores-select" data-bl-store-branch>
+          <option value="">Tìm nhanh cửa hàng</option>
+          {% for b in branches %}
+          <option value="{{ loop.index0 }}">{{ b.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="bl-stores-list" data-bl-store-list>
+      {% for b in branches %}
+      <button
+        type="button"
+        class="bl-store-card{% if loop.first %} is-active{% endif %}"
+        data-bl-store-card
+        data-index="{{ loop.index0 }}"
+        data-city="{{ b.city }}"
+        aria-pressed="{% if loop.first %}true{% else %}false{% endif %}"
+      >
+        <strong class="bl-store-name">{{ b.name }}</strong>
+        <span class="bl-store-line bl-store-addr">{{ b.address }}</span>
+        <span class="bl-store-line bl-store-phone">{{ b.phone }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="bl-stores-map-panel" data-bl-store-panel>
+    {% if showroom_image and showroom_image.url %}
+    <div class="bl-stores-photo-wrap">
+      <img
+        src="{{ showroom_image.url }}"
+        alt="Không gian phục vụ ấm cúng tại hệ thống Bữa Lành"
+        class="bl-stores-photo"
+        loading="eager"
+        decoding="async"
+      >
+    </div>
+    {% endif %}
+    {% for b in branches %}
+    <div class="bl-stores-detail-card" data-bl-store-detail="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+      <div class="bl-stores-detail-main">
+        <span class="bl-stores-badge">Chi nhánh đang chọn</span>
+        <h3 class="bl-stores-detail-title">{{ b.name }}</h3>
+        <p class="bl-stores-detail-text bl-stores-detail-addr">{{ b.address }}</p>
+        <p class="bl-stores-detail-text bl-stores-detail-phone">Hotline: <a href="tel:{{ b.phone | replace(' ', '') }}" class="bl-stores-hotline">{{ b.phone }}</a> · <strong>Giờ mở cửa:</strong> {{ b.hours }}</p>
+        <p class="bl-stores-detail-note">{{ b.note }}</p>
+      </div>
+      <div class="bl-stores-detail-actions">
+        <a href="/dat-ban" class="bl-stores-cta-primary">Đặt bàn chi nhánh</a>
+        <a href="/shop" class="bl-stores-cta-secondary">Xem thực đơn</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>

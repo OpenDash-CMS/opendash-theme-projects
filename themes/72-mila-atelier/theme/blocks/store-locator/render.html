@@ -1,0 +1,49 @@
+{% set list = stores | default([]) %}
+{% set c_lbl = city_placeholder | default("Chọn tỉnh thành", true) %}
+{% set d_lbl = district_placeholder | default("Chọn quận/huyện", true) %}
+{% set w_lbl = ward_placeholder | default("Chọn phường/xã", true) %}
+<div class="mila-store-locator" data-mila-store-locator>
+  <div class="mila-store-filters">
+    <label class="sr-only" for="mila-store-city">{{ c_lbl }}</label>
+    <select id="mila-store-city" class="mila-store-select" data-mila-store-city aria-label="{{ c_lbl }}">
+      <option value="">{{ c_lbl }}</option>
+      {% for st in list | unique(attribute="city") %}
+        {% if st.city %}<option value="{{ st.city }}">{{ st.city }}</option>{% endif %}
+      {% endfor %}
+    </select>
+    <label class="sr-only" for="mila-store-district">{{ d_lbl }}</label>
+    <select id="mila-store-district" class="mila-store-select" data-mila-store-district aria-label="{{ d_lbl }}">
+      <option value="">{{ d_lbl }}</option>
+      {% for st in list | unique(attribute="district") %}
+        {% if st.district %}<option value="{{ st.district }}">{{ st.district }}</option>{% endif %}
+      {% endfor %}
+    </select>
+    <label class="sr-only" for="mila-store-ward">{{ w_lbl }}</label>
+    <select id="mila-store-ward" class="mila-store-select" data-mila-store-ward aria-label="{{ w_lbl }}">
+      <option value="">{{ w_lbl }}</option>
+      {% for st in list | unique(attribute="ward") %}
+        {% if st.ward %}<option value="{{ st.ward }}">{{ st.ward }}</option>{% endif %}
+      {% endfor %}
+    </select>
+  </div>
+  <div class="mila-store-list" data-mila-store-list>
+    {% for st in list %}
+      <article class="mila-store-item" data-city="{{ st.city | default('', true) }}" data-district="{{ st.district | default('', true) }}" data-ward="{{ st.ward | default('', true) }}">
+        <h2 class="mila-store-name">{{ st.name }}</h2>
+        {% if st.address %}
+          <p class="mila-store-addr">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="mila-store-ico" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>
+            <span>{{ st.address }}</span>
+          </p>
+        {% endif %}
+        {% if st.phone %}
+          <p class="mila-store-phone">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="mila-store-ico" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.59a1 1 0 0 1-.25 1.01l-2.2 2.19Z"/></svg>
+            <a href="tel:{{ st.phone | replace(' ', '') }}">{{ st.phone }}</a>
+          </p>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+  <p class="mila-store-empty" data-mila-store-empty hidden>Chưa có cửa hàng phù hợp khu vực bạn đã chọn.</p>
+</div>

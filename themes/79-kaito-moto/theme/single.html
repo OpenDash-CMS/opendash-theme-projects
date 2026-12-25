@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text km-body km-single">
+  {{ od_part("header") }}
+  <main id="main-content" class="km-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"km-single-crumbs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":14,"right":0,"bottom":10,"left":0}},"meta":{"class_name":"km-crumbs-sec"}} -->
+    <!-- od:core/row {"id":"km-single-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"km-single-crumbs-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"km-single-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"km-single-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":20,"right":0,"bottom":48,"left":0}}} -->
+    <!-- od:core/row {"id":"km-single-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"km-single-body-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"km-single-stack","props":{"direction":"column","gap":18,"align":"stretch"}} -->
+    <!-- od:core/entry-title {"id":"km-single-title","props":{"tag":"h1","size":"3xl","weight":"bold"}} /-->
+    <!-- od:core/entry-meta {"id":"km-single-meta","props":{"items":["published_date","author","reading_time"]},"meta":{"class_name":"km-single-meta"}} /-->
+    <!-- od:core/entry-featured-image {"id":"km-single-img","props":{"aspect_ratio":"16_9","hide_if_empty":true},"meta":{"class_name":"km-single-cover"}} /-->
+    <!-- od:core/entry-content {"id":"km-single-content","props":{"prose_style":"default","fallback_to_fields":true},"meta":{"class_name":"km-single-prose"}} /-->
+    <!-- od:core/entry-related {"id":"km-single-related","props":{"heading":"Tin liên quan","limit":4,"columns":4,"gap":20,"hide_if_empty":true},"meta":{"class_name":"km-single-related"}} -->
+    <!-- od:core/loop-item {"id":"km-single-rel-item","props":{"surface":"flat","card_link_to_entry":true,"padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"km-blog-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"km-single-rel-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-meta {"id":"km-single-rel-meta","props":{"items":["published_date"]}} /-->
+    <!-- od:core/entry-title {"id":"km-single-rel-title","props":{"tag":"h3","size":"md","link_to_entry":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"km-single-rel-excerpt","props":{"max_chars":160,"font_size":"sm"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/entry-related -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

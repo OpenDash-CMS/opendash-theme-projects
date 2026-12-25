@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text tl-body">
+{{ od_part("header") }}
+<main id="main-content" class="tl-main tl-404-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tl-404-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":64,"bottom":72}}} -->
+<!-- od:core/row {"id":"tl-404-row","props":{"columns":1,"layout_mode":"equal","gap":18}} -->
+<!-- od:core/column {"id":"tl-404-col","props":{"span":12,"text_align":"center"}} -->
+<!-- od:core/stack {"id":"tl-404-stack","props":{"direction":"column","gap":16,"align":"center","max_width":"md","center_box":true},"meta":{"class_name":"tl-404-box"}} -->
+<!-- od:core/badge {"id":"tl-404-badge","props":{"text":"LỖI 404","variant":"solid","tone":"warning"}} /-->
+<!-- od:core/heading {"id":"tl-404-h1","props":{"level":"h1","text":"404 — Không Tìm Thấy Trang","size":"4xl","align":"center"}} /-->
+<!-- od:core/text {"id":"tl-404-text","props":{"content":"<p>Đường dẫn bạn truy cập có thể đã thay đổi hoặc sản phẩm đã ngừng kinh doanh. Vui lòng quay lại trang chủ hoặc khám phá toàn bộ cửa hàng cây cảnh Tán Lá.</p>","font_size":"lg","align":"center"}} /-->
+<!-- od:core/stack {"id":"tl-404-actions","props":{"direction":"row","justify":"center","align":"center","gap":12,"wrap":true}} -->
+<!-- od:core/button {"id":"tl-404-cta","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/","label":"Quay về trang chủ","new_tab":false,"nofollow":false}}} /-->
+<!-- od:core/button {"id":"tl-404-shop","props":{"link_source":"custom","variant":"outline","size":"md","cta":{"url":"/shop","label":"Xem cửa hàng","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

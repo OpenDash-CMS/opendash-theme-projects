@@ -1,0 +1,92 @@
+{% set tag = heading_tag | default("h1", true) %}
+{% set safe_tag = tag if tag in ["h1", "h2", "h3"] else "h1" %}
+{% set items = od_products(limit=(limit | default(8)), on_sale_only=(on_sale_only | default(true)), sort="best_selling") %}
+{% if (items | length) == 0 %}
+  {% set items = od_products(limit=(limit | default(8)), sort="newest") %}
+{% endif %}
+<section id="flash-sale" class="od-section od-section-boxed nca-flash-sale">
+  <div class="od-section-inner">
+    <div class="nca-fs-head">
+      <{{ safe_tag }} class="nca-section-title">{{ heading | default("Trending Today", true) }}</{{ safe_tag }}>
+      <div class="nca-fs-timer" data-nca-countdown data-hours="{{ countdown_hours | default(12) }}">
+        <svg class="nca-fs-clock" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 2"/>
+        </svg>
+        <span class="nca-fs-timer-label">{{ countdown_label | default("Kết thúc sau:", true) }}</span>
+        <span class="nca-fs-timer-digits" aria-live="off">
+          <span class="nca-timer-unit"><strong data-cd="d">00</strong><em>Ngày</em></span>
+          <span class="nca-timer-sep">:</span>
+          <span class="nca-timer-unit"><strong data-cd="h">12</strong><em>Giờ</em></span>
+          <span class="nca-timer-sep">:</span>
+          <span class="nca-timer-unit"><strong data-cd="m">00</strong><em>Phút</em></span>
+          <span class="nca-timer-sep">:</span>
+          <span class="nca-timer-unit"><strong data-cd="s">00</strong><em>Giây</em></span>
+        </span>
+      </div>
+    </div>
+
+    {% if (items | length) > 0 %}
+    <div class="nca-fs-slider" data-nca-fs-slider>
+      <button type="button" class="nca-fs-arrow nca-fs-prev" data-fs-prev aria-label="Sản phẩm trước">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="nca-fs-track" data-nca-fs-track>
+        {% for p in items %}
+        {% set p_url = p.url | default("/product/" ~ p.slug, true) %}
+        {% set disc = p.discount_percent | default(0) %}
+        {% set sold_bar_pct = 62 if loop.index0 == 0 else (48 if loop.index0 == 1 else (74 if loop.index0 == 2 else 55)) %}
+        <article class="nca-fs-card od-product-card">
+          <div class="nca-fs-thumb">
+            {% if disc and disc > 0 %}
+            <span class="nca-discount-pill">- {{ disc }}%</span>
+            {% endif %}
+            <a href="{{ p_url }}" class="nca-fs-img-link" aria-label="{{ p.title }}">
+              {% if p.thumbnail_url %}
+              <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" class="nca-fs-img" decoding="async">
+              {% else %}
+              <span class="nca-fs-img-placeholder" aria-hidden="true"></span>
+              {% endif %}
+            </a>
+          </div>
+          <div class="nca-fs-progress-wrap">
+            <div class="nca-fs-progress-bar">
+              <span class="nca-fs-progress-fill" style="width: {{ sold_bar_pct }}%;"></span>
+            </div>
+            <p class="nca-fs-sold-text">
+              {% if not p.in_stock %}
+                Hết hàng
+              {% elif p.sales_count and p.sales_count > 0 %}
+                {{ p.sales_count }} sản phẩm đã bán
+              {% else %}
+                Sẵn {{ p.total_stock | default(15) }} sản phẩm ưu đãi
+              {% endif %}
+            </p>
+          </div>
+          <h3 class="nca-card-title">
+            <a href="{{ p_url }}">{{ p.title }}</a>
+          </h3>
+          <div class="nca-card-prices">
+            <span class="nca-price-now">{{ p.price_formatted }}</span>
+            {% if p.compare_at_formatted %}
+            <del class="nca-price-old">{{ p.compare_at_formatted }}</del>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <button type="button" class="nca-fs-arrow nca-fs-next" data-fs-next aria-label="Sản phẩm tiếp theo">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+      {% if (items | length) > 4 %}
+      <div class="nca-fs-dots" data-nca-fs-dots aria-label="Điều hướng Flash Sale">
+        <button type="button" class="nca-dot is-active" data-slide-to="0" aria-label="Trang 1"></button>
+        <button type="button" class="nca-dot" data-slide-to="1" aria-label="Trang 2"></button>
+      </div>
+      {% endif %}
+    </div>
+    {% else %}
+    <p class="nca-empty-note">Hiện chưa có sản phẩm ưu đãi nào đang mở bán.</p>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,25 @@
+{% set default_items = [
+  { "text": "Giao nhanh 2 giờ nội thành" },
+  { "text": "Đổi trả miễn phí trong 24h" },
+  { "text": "Nguồn gốc nông trại rõ ràng" },
+  { "text": "Bảo quản lạnh chuẩn 4°C" }
+] %}
+{% set list_items = items if (items and items | length > 0) else default_items %}
+<div class="rd-prod-policies">
+  {% for it in list_items %}
+  <div class="rd-prod-policy-item">
+    <span class="rd-prod-policy-ico" aria-hidden="true">
+      {% if loop.index == 1 %}
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3m15 0h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h1"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+      {% elif loop.index == 2 %}
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      {% elif loop.index == 3 %}
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      {% else %}
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20m-4.9-5.1L6.9 17.1M6.9 6.9l10.2 10.2"/></svg>
+      {% endif %}
+    </span>
+    <span class="rd-prod-policy-text">{{ it.text }}</span>
+  </div>
+  {% endfor %}
+</div>

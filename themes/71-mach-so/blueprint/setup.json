@@ -1,0 +1,74 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Mạch Số",
+    "tagline": "HI-END PC & GAMING GEAR",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "commerce": {
+    "enabled": true,
+    "settings": {
+      "currency": {
+        "code": "VND",
+        "symbol": "₫",
+        "symbol_position": "after",
+        "decimal_digits": 0,
+        "thousand_sep": ".",
+        "decimal_sep": ","
+      },
+      "payments": {
+        "cod_enabled": true,
+        "cod_label": "Thanh toán khi nhận hàng (COD)",
+        "bank_transfer_enabled": true,
+        "bank_transfer_label": "Chuyển khoản ngân hàng",
+        "bank_bin": "",
+        "account_number": "19008868001",
+        "account_name": "HE THONG MACH SO"
+      },
+      "reviews": {
+        "enabled": true,
+        "require_verified_purchase": false,
+        "auto_approve_verified": true
+      }
+    },
+    "shipping_zones": [
+      {
+        "name": "Toàn quốc Việt Nam",
+        "countries": [
+          "VN",
+          "*"
+        ],
+        "active": true,
+        "rates": [
+          {
+            "label": "Giao tiêu chuẩn (Miễn phí từ 2.000.000₫)",
+            "kind": "free_over_subtotal",
+            "amount_minor": 35000,
+            "min_subtotal_minor": 2000000,
+            "active": true
+          },
+          {
+            "label": "Giao nhanh nội thành",
+            "kind": "flat",
+            "amount_minor": 50000,
+            "active": true
+          }
+        ]
+      }
+    ],
+    "discounts": [
+      {
+        "code": "MACHSO10",
+        "kind": "percentage",
+        "value_minor": 1000,
+        "min_subtotal_minor": 1000000,
+        "active": true
+      }
+    ]
+  },
+  "theme": {
+    "activate": "folder:mach-so"
+  }
+}

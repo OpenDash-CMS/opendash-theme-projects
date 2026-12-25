@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "kaito-moto/service-showcase",
+  "title": "Dịch vụ nổi bật tương tác 2 cột",
+  "category": "interactive",
+  "icon": "wrench",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "heading_prefix",
+      "type": "text",
+      "label": "Tiêu đề đen",
+      "default": "Dịch vụ"
+    },
+    {
+      "key": "heading_highlight",
+      "type": "text",
+      "label": "Tiêu đề đỏ",
+      "default": "nổi bật"
+    },
+    {
+      "key": "subtitle",
+      "type": "textarea",
+      "label": "Mô tả ngắn",
+      "default": "Kaito Moto đảm bảo rằng mọi khách hàng đều có được trải nghiệm và giữ xe luôn trong trạng thái tốt nhất."
+    },
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Danh sách dịch vụ",
+      "default": [
+        { "title": "BẢO DƯỠNG XE", "icon_asset": "assets/images/svc-icon-1.png", "photo": "" },
+        { "title": "PHỤ TÙNG CHÍNH HÃNG", "icon_asset": "assets/images/svc-icon-2.png", "photo": "" },
+        { "title": "SỬA CHỮA LƯU ĐỘNG", "icon_asset": "assets/images/svc-icon-3.png", "photo": "" },
+        { "title": "VỆ SINH BUỒNG ĐỐT", "icon_asset": "assets/images/svc-icon-4.png", "photo": "" }
+      ],
+      "fields": [
+        { "key": "title", "type": "text", "label": "Tên dịch vụ", "default": "BẢO DƯỠNG XE" },
+        { "key": "icon_asset", "type": "text", "label": "Đường dẫn icon theme", "default": "assets/images/svc-icon-1.png" },
+        { "key": "photo", "type": "media", "label": "Ảnh minh họa dịch vụ" }
+      ]
+    }
+  ]
+}

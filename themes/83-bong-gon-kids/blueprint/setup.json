@@ -1,0 +1,86 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Bông Gòn Kids",
+    "tagline": "Thế giới đồ chơi & đồ dùng chính hãng cho bé",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "commerce": {
+    "enabled": true,
+    "settings": {
+      "currency": {
+        "code": "VND",
+        "symbol": "₫",
+        "symbol_position": "after",
+        "thousand_sep": ".",
+        "decimal_sep": ",",
+        "decimal_digits": 0
+      },
+      "checkout": {
+        "order_prefix": "BGK-",
+        "reservation_ttl_secs": 900
+      }
+    },
+    "shipping_zones": [
+      {
+        "name": "Giao hàng toàn quốc Việt Nam",
+        "countries": [
+          "VN",
+          "*"
+        ],
+        "active": true,
+        "rates": [
+          {
+            "label": "Giao hàng tiêu chuẩn (2–3 ngày)",
+            "kind": "flat",
+            "amount_minor": 30000,
+            "min_subtotal_minor": 0,
+            "active": true
+          },
+          {
+            "label": "Miễn phí giao hàng đơn từ 500.000₫",
+            "kind": "free_over_subtotal",
+            "amount_minor": 0,
+            "min_subtotal_minor": 500000,
+            "active": true
+          }
+        ]
+      }
+    ],
+    "discounts": [
+      {
+        "code": "BGK10K",
+        "kind": "fixed_amount",
+        "value_minor": 10000,
+        "min_subtotal_minor": 250000,
+        "active": true
+      },
+      {
+        "code": "FREESHIP",
+        "kind": "free_shipping",
+        "value_minor": 0,
+        "min_subtotal_minor": 500000,
+        "active": true
+      },
+      {
+        "code": "BGK20K",
+        "kind": "fixed_amount",
+        "value_minor": 20000,
+        "min_subtotal_minor": 450000,
+        "active": true
+      },
+      {
+        "code": "BGK50K",
+        "kind": "fixed_amount",
+        "value_minor": 50000,
+        "min_subtotal_minor": 950000,
+        "active": true
+      }
+    ]
+  },
+  "theme": {
+    "activate": "folder:bong-gon-kids"
+  }
+}

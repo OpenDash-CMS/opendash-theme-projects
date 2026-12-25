@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text bm-body">
+{{ od_part("header") }}
+<main id="main-content" class="bm-main bm-search-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bm-search-form-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":20,"bottom":16}},"meta":{"class_name":"bm-search-head"}} -->
+<!-- od:core/row {"id":"bm-search-form-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"bm-search-form-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"bm-search-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/heading {"id":"bm-search-h1","props":{"level":"h1","text":"Tìm kiếm","size":"3xl"}} /-->
+<!-- od:core/search-form {"id":"bm-search-form","props":{"preserve_type_filter":true,"label":"Tìm kiếm sản phẩm và bài viết"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bm-search-res-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":24}},"meta":{"class_name":"bm-search-results-sec"}} -->
+<!-- od:core/row {"id":"bm-search-res-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bm-search-res-col","props":{"span":12}} -->
+<!-- od:core/search-results {"id":"bm-search-results","props":{"pagination_style":"numbers"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bm-search-prod-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":48}},"meta":{"class_name":"bm-search-prod-sec"}} -->
+<!-- od:core/row {"id":"bm-search-prod-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bm-search-prod-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"bm-search-prod-h","props":{"level":"h2","text":"Sản phẩm nổi bật tại Bino Minimart","size":"2xl"}} /-->
+<!-- od:core/product-list {"id":"bm-search-prod-list","props":{"query_mode":"dynamic","sort":"best_selling","limit":8,"layout":"grid","columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":0,"tablet":0,"mobile":0},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":false,"show_category":false}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

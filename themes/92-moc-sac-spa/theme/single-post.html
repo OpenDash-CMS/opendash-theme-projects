@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mss-body">
+<a class="mss-skip" href="#main-content">{{ __("Chuyển tới nội dung chính", "moc-sac-spa") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="mss-main mss-article-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"section-post-crumbs","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"mss-crumbs-band","name":"Breadcrumb"}} -->
+<!-- od:core/breadcrumbs {"id":"el-post-bc","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"mss-breadcrumbs"}} /-->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"section-post-hero","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"right":0,"bottom":24,"left":0}},"meta":{"class_name":"mss-article-hero-band","name":"Ảnh bìa bài viết"}} -->
+<!-- od:core/row {"id":"row-post-hero","props":{"columns":1,"gap":0}} -->
+<!-- od:core/column {"id":"col-post-hero","props":{"span":12},"meta":{"class_name":"mss-article-hero-card"}} -->
+<!-- od:core/stack {"id":"stack-post-hero-overlay","props":{"direction":"column","gap":12,"align":"center"},"meta":{"class_name":"mss-article-hero-header"}} -->
+<!-- od:core/entry-title {"id":"el-post-h1","props":{"tag":"h1","size":"4xl","font_family":"heading","align":"center"},"meta":{"class_name":"mss-article-hero-title"}} /-->
+<!-- od:core/entry-meta {"id":"el-post-meta","props":{"items":["published_date","reading_time"],"date_format":"dmy_slash","show_icons":true,"align":"center"},"meta":{"class_name":"mss-article-hero-meta"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/entry-featured-image {"id":"el-post-cover","props":{"aspect_ratio":"16_9","radius":"xl","hide_if_empty":true},"meta":{"class_name":"mss-article-hero-img"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"section-post-body","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"right":0,"bottom":40,"left":0}},"meta":{"class_name":"mss-article-sheet-band","name":"Nội dung bài viết"}} -->
+<!-- od:core/row {"id":"row-post-body","props":{"columns":1,"gap":24}} -->
+<!-- od:core/column {"id":"col-post-body","props":{"span":12},"meta":{"class_name":"mss-article-sheet"}} -->
+<!-- od:core/stack {"id":"stack-post-body","props":{"direction":"column","gap":20,"align":"stretch"}} -->
+<!-- od:core/toc {"id":"el-post-toc","props":{"title":"NỘI DUNG BÀI VIẾT","max_level":"h3","style":"bordered","collapsible_mobile":true},"meta":{"class_name":"mss-article-toc"}} /-->
+<!-- od:core/entry-content {"id":"el-post-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"od-prose mss-prose"}} /-->
+<!-- od:core/entry-terms {"id":"el-post-tags","props":{"taxonomy_key":"tag","style":"pill","prefix_label":"Thẻ:","link_to_term":true,"hide_if_empty":true}} /-->
+<!-- od:core/social-share {"id":"el-post-share","props":{"heading":"Chia sẻ bài viết","display_style":"icon_only","align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"section-post-comment","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"right":0,"bottom":40,"left":0}},"meta":{"class_name":"mss-article-comment-band","name":"Đặt câu hỏi bài viết"}} -->
+<!-- od:core/row {"id":"row-post-comment","props":{"columns":1,"gap":16}} -->
+<!-- od:core/column {"id":"col-post-comment","props":{"span":12},"meta":{"class_name":"mss-article-comment-card"}} -->
+<!-- od:core/stack {"id":"stack-post-comment","props":{"direction":"column","gap":14,"align":"stretch"}} -->
+<!-- od:core/heading {"id":"el-post-comment-title","props":{"level":"h2","text":"Gửi câu hỏi hoặc nhận tư vấn cho bài viết","size":"xl","font_family":"heading"}} /-->
+<!-- od:core/contact-form {"id":"el-post-comment-form","props":{"form_slug":"consultation","submit_label":"Gửi bình luận","style":"default"},"meta":{"class_name":"mss-comment-form"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"section-post-related","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"mss-article-related-band","name":"Bài viết liên quan"}} -->
+<!-- od:core/row {"id":"row-post-related","props":{"columns":1,"gap":24}} -->
+<!-- od:core/column {"id":"col-post-related","props":{"span":12}} -->
+<!-- od:core/stack {"id":"stack-post-related","props":{"direction":"column","gap":24,"align":"stretch"}} -->
+<!-- od:core/heading {"id":"el-post-related-title","props":{"level":"h2","text":"Bài viết liên quan","size":"2xl","font_family":"heading","align":"center"}} /-->
+<!-- od:core/entry-related {"id":"el-post-related-list","props":{"limit":6,"columns":3,"gap":20,"hide_if_empty":true},"meta":{"class_name":"mss-blog-grid"}} -->
+<!-- od:core/loop-item {"id":"el-post-related-card","props":{"layout":"vertical","surface":"flat","radius":"lg","padding":{"top":14,"right":14,"bottom":14,"left":14},"card_link_to_entry":true},"meta":{"class_name":"mss-blog-card"}} -->
+<!-- od:core/entry-featured-image {"id":"el-rel-img","props":{"aspect_ratio":"16_9","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"el-rel-title","props":{"tag":"h3","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"el-rel-excerpt","props":{"max_chars":95,"font_size":"sm","max_lines":"2","hide_if_empty":true}} /-->
+<!-- od:core/entry-meta {"id":"el-rel-meta","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":true}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/entry-related -->
+<!-- od:core/button {"id":"el-post-related-more","props":{"link_source":"custom","cta":{"url":"/cam-nang-lam-dep","label":"Xem tất cả","new_tab":false,"nofollow":false},"variant":"outline","size":"md","radius":"full","icon":"arrow-right","icon_pos":"right","align":"center"},"meta":{"class_name":"mss-pill-cta"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bgk-body">
+{{ od_part("header") }}
+<main id="main-content" class="bgk-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bgk-layout-land-crumb-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":10,"bottom":10}},"meta":{"class_name":"bgk-crumb-bar"}} -->
+<!-- od:core/row {"id":"bgk-layout-land-crumb-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bgk-layout-land-crumb-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"bgk-layout-land-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/entry-content {"id":"bgk-layout-land-content","props":{"prose_style":"none"}} /-->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

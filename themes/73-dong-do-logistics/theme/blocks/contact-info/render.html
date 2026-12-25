@@ -1,0 +1,70 @@
+<div class="ddl-contact-info-block">
+  {% if heading %}
+  <h2 class="ddl-contact-info-heading">{{ heading }}</h2>
+  {% endif %}
+  {% if subtitle %}
+  <p class="ddl-contact-info-sub">{{ subtitle }}</p>
+  {% endif %}
+
+  <div class="ddl-contact-channels">
+    {% if hotline_number %}
+    <a class="ddl-contact-channel-card" href="tel:{{ hotline_number | replace(' ', '') }}">
+      <div class="ddl-contact-channel-text">
+        <span class="ddl-contact-channel-label">{{ hotline_label | default('Gọi ngay Hotline', true) }}</span>
+        <strong class="ddl-contact-channel-value">{{ hotline_number }}</strong>
+      </div>
+      <span class="ddl-contact-channel-badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z" fill="#0068ff"/></svg>
+      </span>
+    </a>
+    {% endif %}
+
+    {% if zalo_number %}
+    <a class="ddl-contact-channel-card" href="{{ zalo_url | default('#bao-gia-form', true) }}">
+      <div class="ddl-contact-channel-text">
+        <span class="ddl-contact-channel-label">{{ zalo_label | default('Nhắn qua Zalo', true) }}</span>
+        <strong class="ddl-contact-channel-value">{{ zalo_number }}</strong>
+      </div>
+      <span class="ddl-contact-channel-badge ddl-contact-channel-badge--zalo" aria-hidden="true">Zalo</span>
+    </a>
+    {% endif %}
+  </div>
+
+  <ul class="ddl-contact-meta-list">
+    {% if address %}
+    <li class="ddl-contact-meta-item">
+      <span class="ddl-contact-meta-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" fill="currentColor"/></svg>
+      </span>
+      <div class="ddl-contact-meta-body">
+        <strong>{{ address_label | default('Địa chỉ', true) }}</strong>
+        <span>{{ address }}</span>
+      </div>
+    </li>
+    {% endif %}
+
+    {% if hours %}
+    <li class="ddl-contact-meta-item">
+      <span class="ddl-contact-meta-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 10.41 3.7 2.2-.75 1.29L11.5 13.2V7h1.5v5.41Z" fill="currentColor"/></svg>
+      </span>
+      <div class="ddl-contact-meta-body">
+        <strong>{{ hours_label | default('Thời gian làm việc', true) }}</strong>
+        <span>{{ hours }}</span>
+      </div>
+    </li>
+    {% endif %}
+
+    {% if email %}
+    <li class="ddl-contact-meta-item">
+      <span class="ddl-contact-meta-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 3.2V17h16V8.2l-8 4.8-8-4.8Zm8 3.05L19.45 7H4.55L12 11.25Z" fill="currentColor"/></svg>
+      </span>
+      <div class="ddl-contact-meta-body">
+        <strong>{{ email_label | default('Email', true) }}</strong>
+        <a href="mailto:{{ email }}">{{ email }}</a>
+      </div>
+    </li>
+    {% endif %}
+  </ul>
+</div>

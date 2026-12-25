@@ -1,0 +1,95 @@
+{% set stat_items = stats | default([], true) %}
+{% set branch_items = branches | default([], true) %}
+{% set provinces = branch_items | map(attribute='province') | unique | list %}
+{% set first_branch = branch_items[0] if (branch_items | length > 0) else {} %}
+<div class="tq-stores-wrap" data-tq-stores-root>
+  <div class="tq-store-stats-grid">
+    {% for st in stat_items %}
+      {% set ico_num = st.icon_num | default('01', true) %}
+      <div class="tq-store-stat-card">
+        <div class="tq-store-stat-copy">
+          <strong class="tq-store-stat-val">{{ st.value }}</strong>
+          <span class="tq-store-stat-lbl">{{ st.label }}</span>
+        </div>
+        <div class="tq-store-stat-ico" aria-hidden="true">
+          <span class="tq-store-ico-sprite tq-thong-ke-{{ ico_num }}" aria-hidden="true"></span>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="tq-stores-body">
+    <aside class="tq-store-sidebar tq-sidebar-col" aria-label="Bộ lọc chi nhánh Thảo Quý">
+      <div class="tq-store-filters">
+        <label class="tq-sr-only" for="tq-store-province">Chọn tỉnh thành</label>
+        <select id="tq-store-province" class="tq-store-select" data-tq-store-province>
+          <option value="">Chọn tỉnh thành</option>
+          {% for pv in provinces %}
+            <option value="{{ pv }}">{{ pv }}</option>
+          {% endfor %}
+        </select>
+
+        <label class="tq-sr-only" for="tq-store-district">Chọn quận/huyện</label>
+        <select id="tq-store-district" class="tq-store-select" data-tq-store-district>
+          <option value="">Chọn quận/huyện</option>
+        </select>
+      </div>
+
+      <div class="tq-store-list" data-tq-store-list>
+        {% for br in branch_items %}
+          <button
+            type="button"
+            class="tq-branch-card{% if loop.first %} is-active{% endif %}"
+            data-tq-branch
+            data-province="{{ br.province }}"
+            data-district="{{ br.district }}"
+            data-name="{{ br.name }}"
+            data-address="{{ br.address }}"
+            data-hotline="{{ br.hotline }}"
+          >
+            <strong class="tq-branch-name">{{ br.name }}</strong>
+            <span class="tq-branch-line"><b>Địa chỉ:</b> {{ br.address }}</span>
+            <span class="tq-branch-line"><b>Hotline:</b> {{ br.hotline }}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </aside>
+
+    <div class="tq-store-detail-panel">
+      <div class="tq-store-spotlight-card">
+        {% if spotlight_image and spotlight_image.url %}
+          <div class="tq-store-spotlight-media">
+            {{ od_image(spotlight_image, alt=first_branch.name | default('Showroom Thảo Quý', true), class="tq-store-spotlight-img", loading="eager") }}
+          </div>
+        {% endif %}
+        <div class="tq-store-spotlight-body">
+          <span class="tq-store-badge">Hệ thống Showroom chính hãng Thảo Quý</span>
+          <h2 class="tq-store-spotlight-title" data-tq-detail-name>{{ first_branch.name | default('Thảo Quý Hồ Chí Minh', true) }}</h2>
+          <ul class="tq-store-detail-meta">
+            <li><strong>Địa chỉ:</strong> <span data-tq-detail-address>{{ first_branch.address | default('72 Nguyễn Văn Cừ, Phường Cầu Kho, Quận 1, TP. Hồ Chí Minh', true) }}</span></li>
+            <li><strong>Hotline hỗ trợ:</strong> <span data-tq-detail-hotline>{{ first_branch.hotline | default('1900 6868', true) }}</span></li>
+            <li><strong>Giờ mở cửa:</strong> <span>{{ hours_text | default('08:00 – 21:00 (Thứ 2 – Chủ nhật)', true) }}</span></li>
+            <li><strong>Email liên hệ:</strong> <span>lienhe@thaoquy.example.com</span></li>
+          </ul>
+          <div class="tq-store-perks">
+            <div class="tq-store-perk-item">
+              <strong>Tư vấn chuyên sâu 1-1</strong>
+              <span>Kiểm tra định lượng Cordycepin và chọn quà biếu phù hợp nhu cầu.</span>
+            </div>
+            <div class="tq-store-perk-item">
+              <strong>Thử trà &amp; kiểm hàng tại quầy</strong>
+              <span>Trải nghiệm trực tiếp trà đông trùng, sinh khối tươi và mật ong ngâm chuẩn sạch.</span>
+            </div>
+            <div class="tq-store-perk-item">
+              <strong>Giao hỏa tốc trong ngày</strong>
+              <span>Hỗ trợ đóng gói hộp quà cao cấp và giao nhanh nội thành tại 8 chi nhánh.</span>
+            </div>
+          </div>
+          <div class="tq-store-spotlight-cta">
+            <a href="{{ cta_url | default('/lien-he', true) }}" class="tq-btn-maroon">{{ cta_label | default('Đặt lịch ghé thăm & tư vấn', true) }}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

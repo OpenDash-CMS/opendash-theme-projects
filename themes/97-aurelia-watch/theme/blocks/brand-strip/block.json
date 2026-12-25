@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "aurelia-watch/brand-strip",
+  "title": "Dải logo thương hiệu",
+  "category": "marketing",
+  "icon": "layers",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề mục",
+      "type": "text",
+      "default": "Thương hiệu nổi bật"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách thương hiệu",
+      "type": "repeater",
+      "max_items": 12,
+      "default": [
+        { "name": "Casio", "asset_path": "assets/images/brand-casio.jpg", "url": "/shop?brand=casio" },
+        { "name": "Seiko", "asset_path": "assets/images/brand-seiko.jpg", "url": "/shop?brand=seiko" },
+        { "name": "Swiss Military", "asset_path": "assets/images/brand-swiss-military.jpg", "url": "/shop?brand=swiss-military" },
+        { "name": "Longines", "asset_path": "assets/images/brand-longines.jpg", "url": "/shop?brand=longines" },
+        { "name": "Fossil", "asset_path": "assets/images/brand-fossil.jpg", "url": "/shop?brand=fossil" },
+        { "name": "Tissot", "asset_path": "assets/images/brand-tissot.jpg", "url": "/shop?brand=tissot" }
+      ],
+      "fields": [
+        { "key": "name", "label": "Tên thương hiệu", "type": "text", "default": "Casio" },
+        { "key": "image", "label": "Logo tải lên (tùy chọn)", "type": "media" },
+        { "key": "asset_path", "label": "Ảnh đóng gói sẵn", "type": "text", "default": "assets/images/brand-casio.jpg" },
+        { "key": "url", "label": "Liên kết", "type": "url", "default": "/shop" }
+      ]
+    }
+  ]
+}

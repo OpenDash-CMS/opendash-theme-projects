@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "id": "thao-quy/hero-showcase",
+  "title": "Khối Hero trang chủ & 4 banner danh mục",
+  "category": "marketing",
+  "icon": "layout",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "show_mosaic",
+      "type": "boolean",
+      "label": "Hiện khối Hero Mosaic (Slider + 3 banner phải)",
+      "default": true,
+      "instructions": "Tắt nếu chỉ dùng khối để hiển thị dải 4 banner danh mục."
+    },
+    {
+      "key": "show_sidebar",
+      "type": "boolean",
+      "label": "Hiện cột danh mục bên trái (Desktop)",
+      "default": true,
+      "instructions": "Bật cột danh mục 9 nhóm bên trái slider như mẫu."
+    },
+    {
+      "key": "categories",
+      "type": "repeater",
+      "label": "Danh mục cột trái",
+      "max_items": 12,
+      "fields": [
+        {
+          "key": "label",
+          "type": "text",
+          "label": "Tên danh mục",
+          "default": "Đông trùng hạ thảo nguyên con",
+          "instructions": "Nhãn danh mục."
+        },
+        {
+          "key": "url",
+          "type": "url",
+          "label": "Liên kết",
+          "default": "/product-category/dong-trung-ha-thao-nguyen-con",
+          "instructions": "URL danh mục."
+        },
+        {
+          "key": "icon_num",
+          "type": "text",
+          "label": "Mã icon (01-09)",
+          "default": "01",
+          "instructions": "Số thứ tự icon."
+        }
+      ],
+      "default": [
+        {
+          "label": "Đông trùng hạ thảo nguyên con",
+          "url": "/product-category/dong-trung-ha-thao-nguyen-con",
+          "icon_num": "01"
+        },
+        {
+          "label": "Đông trùng hạ thảo tươi",
+          "url": "/product-category/dong-trung-ha-thao-tuoi",
+          "icon_num": "02"
+        },
+        {
+          "label": "Đông trùng hạ thảo dạng viên nang",
+          "url": "/product-category/dong-trung-ha-thao-dang-vien-nang",
+          "icon_num": "03"
+        },
+        {
+          "label": "Đông trùng hạ thảo ngâm mật ong",
+          "url": "/product-category/dong-trung-ha-thao-ngam-mat-ong",
+          "icon_num": "04"
+        },
+        {
+          "label": "Đông trùng hạ thảo dạng trà",
+          "url": "/product-category/dong-trung-ha-thao-dang-tra",
+          "icon_num": "05"
+        },
+        {
+          "label": "Đông trùng hạ thảo dạng nước",
+          "url": "/product-category/dong-trung-ha-thao-dang-nuoc",
+          "icon_num": "06"
+        },
+        {
+          "label": "Đông trùng hạ thảo cao cấp - Quà tặng",
+          "url": "/product-category/dong-trung-ha-thao-cao-cap-qua-tang",
+          "icon_num": "07"
+        },
+        {
+          "label": "Đông trùng hạ thảo nhân sâm",
+          "url": "/product-category/dong-trung-ha-thao-nhan-sam",
+          "icon_num": "08"
+        },
+        {
+          "label": "Đông trùng hạ thảo hỗ trợ sinh lý",
+          "url": "/product-category/dong-trung-ha-thao-ho-tro-sinh-ly",
+          "icon_num": "09"
+        }
+      ],
+      "instructions": "Các dòng danh mục kèm icon ở cột trái."
+    },
+    {
+      "key": "slides",
+      "type": "repeater",
+      "label": "Danh sách Slide Hero",
+      "max_items": 8,
+      "fields": [
+        {
+          "key": "image",
+          "type": "media",
+          "label": "Ảnh nền Slide",
+          "instructions": "Ảnh nền đã làm sạch vùng chữ bên trái."
+        },
+        {
+          "key": "eyebrow",
+          "type": "text",
+          "label": "Nhãn uốn lượn phía trên",
+          "default": "Đông Trùng Hạ Thảo",
+          "instructions": "Ví dụ: Đông Trùng Hạ Thảo."
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Tiêu đề lớn",
+          "default": "TƯƠI NGUYÊN CHẤT",
+          "instructions": "Tiêu đề chính hiển thị trên slide."
+        },
+        {
+          "key": "cta_label",
+          "type": "text",
+          "label": "Chữ nút bấm",
+          "default": "MUA NGAY →",
+          "instructions": "Nhãn nút CTA."
+        },
+        {
+          "key": "cta_url",
+          "type": "url",
+          "label": "Liên kết nút bấm",
+          "default": "/shop",
+          "instructions": "Đường dẫn đích khi nhấp."
+        }
+      ],
+      "default": [
+        {
+          "image": "",
+          "eyebrow": "Đông Trùng Hạ Thảo",
+          "title": "TƯƠI NGUYÊN CHẤT",
+          "cta_label": "MUA NGAY →",
+          "cta_url": "/shop"
+        },
+        {
+          "image": "",
+          "eyebrow": "Đông Trùng Hạ Thảo",
+          "title": "KHÔ NGUYÊN CHẤT",
+          "cta_label": "MUA NGAY →",
+          "cta_url": "/shop"
+        }
+      ],
+      "instructions": "Các slide banner chính ở trung tâm."
+    },
+    {
+      "key": "side_banners",
+      "type": "repeater",
+      "label": "3 Banner bên phải Hero",
+      "max_items": 6,
+      "fields": [
+        {
+          "key": "image",
+          "type": "media",
+          "label": "Ảnh banner phụ",
+          "instructions": "Chọn ảnh từ thư viện Media."
+        },
+        {
+          "key": "alt",
+          "type": "text",
+          "label": "Mô tả ảnh",
+          "default": "Quà sức khỏe Thảo Quý",
+          "instructions": "Mô tả alt cho SEO."
+        },
+        {
+          "key": "url",
+          "type": "url",
+          "label": "Liên kết",
+          "default": "/shop",
+          "instructions": "Đường dẫn khi nhấp."
+        }
+      ],
+      "default": [
+        {
+          "image": "",
+          "alt": "Đông trùng hạ thảo sang trọng và bổ dưỡng",
+          "url": "/shop"
+        },
+        {
+          "image": "",
+          "alt": "Quà sức khỏe trẻ lâu dài",
+          "url": "/shop"
+        },
+        {
+          "image": "",
+          "alt": "Quy trình nuôi cấy chuẩn sạch",
+          "url": "/gioi-thieu"
+        }
+      ],
+      "instructions": "Ba banner dọc xếp chồng bên phải slider."
+    },
+    {
+      "key": "sub_banners",
+      "type": "repeater",
+      "label": "4 Banner danh mục dưới Hero",
+      "max_items": 6,
+      "fields": [
+        {
+          "key": "image",
+          "type": "media",
+          "label": "Ảnh thẻ banner",
+          "instructions": "Ảnh nền thẻ danh mục."
+        },
+        {
+          "key": "alt",
+          "type": "text",
+          "label": "Tiêu đề alt",
+          "default": "Trà túi lọc đông trùng hạ thảo",
+          "instructions": "Mô tả thẻ banner."
+        },
+        {
+          "key": "url",
+          "type": "url",
+          "label": "Liên kết",
+          "default": "/shop",
+          "instructions": "URL danh mục đích."
+        }
+      ],
+      "default": [
+        {
+          "image": "",
+          "alt": "Trà túi lọc đông trùng hạ thảo",
+          "url": "/product-category/dong-trung-ha-thao-dang-tra"
+        },
+        {
+          "image": "",
+          "alt": "Đông trùng hạ thảo sấy thăng hoa",
+          "url": "/product-category/dong-trung-ha-thao-nguyen-con"
+        },
+        {
+          "image": "",
+          "alt": "Mật ong đông trùng hạ thảo",
+          "url": "/product-category/dong-trung-ha-thao-ngam-mat-ong"
+        },
+        {
+          "image": "",
+          "alt": "Cao đông trùng hạ thảo hòa tan",
+          "url": "/product-category/dong-trung-ha-thao-cao-cap-qua-tang"
+        }
+      ],
+      "instructions": "Hàng 4 thẻ banner nằm ngay dưới Hero."
+    }
+  ]
+}

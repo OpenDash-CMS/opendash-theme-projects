@@ -1,0 +1,299 @@
+<section class="od-commerce-taxonomy-archive bgk-tax-archive space-y-5" data-od-shop-page>
+  <header class="bgk-tax-hidden-header">
+    <nav class="flex flex-wrap items-center gap-3 text-sm" data-od-commerce-subnav>
+      <a href="{{ commerce.shop_url }}" class="hover:underline" data-od-nav-item="shop">{{ commerce.labels.all }}</a>
+      <a href="{{ commerce.lookup_url }}" class="hover:underline" data-od-nav-item="lookup">{{ commerce.labels.track_order }}</a>
+      <a href="{{ commerce.account_url }}" class="hover:underline" data-od-nav-item="account">{{ commerce.labels.account }}</a>
+      <button type="button" data-od-cart-badge data-od-cart-trigger="drawer" data-href="{{ commerce.cart_url }}" data-od-nav-item="cart" class="inline-flex items-center gap-2 rounded-full border border-od-border px-3.5 py-1.5 font-medium whitespace-nowrap">
+        <span>{{ commerce.labels.cart }}</span>
+        <span data-od-cart-badge-count class="rounded-full bg-od-primary px-2 py-0.5 text-xs font-semibold text-od-primary-text tabular-nums">{{ commerce.cart.item_count }}</span>
+      </button>
+    </nav>
+  </header>
+
+  <nav class="od-breadcrumbs" aria-label="Điều hướng đường dẫn">
+    <ol class="flex flex-wrap items-center gap-1.5 text-xs text-od-muted list-none p-0 justify-start">
+      <li><a href="/" class="hover:text-od-text">{{ "Trang chủ" }}</a></li>
+      <li class="inline-flex items-center" aria-hidden="true">{{ "›" }}</li>
+      <li aria-current="page" class="font-medium text-od-text">{{ commerce.page_title }}</li>
+    </ol>
+  </nav>
+
+  <div class="bgk-shop-banners-grid">
+    <a href="/flash-sale" class="bgk-shop-banner-card"><img src="/themes/bong-gon-kids/assets/images/shop-promo-1.jpg" alt="Ưu đãi đồ chơi Bông Gòn Kids" loading="eager"></a>
+    <a href="/shop?on_sale=1" class="bgk-shop-banner-card"><img src="/themes/bong-gon-kids/assets/images/shop-promo-2.jpg" alt="Hàng mới về cho bé" loading="eager"></a>
+    <a href="/product-category/do-choi-lap-ghep" class="bgk-shop-banner-card"><img src="/themes/bong-gon-kids/assets/images/shop-promo-3.jpg" alt="Đồ chơi lắp ghép sáng tạo" loading="eager"></a>
+    <a href="/product-category/do-choi-mam-non" class="bgk-shop-banner-card"><img src="/themes/bong-gon-kids/assets/images/shop-promo-4.jpg" alt="Đồ chơi giáo dục mầm non" loading="eager"></a>
+  </div>
+
+  <div class="bgk-coupon-carousel-wrap">
+  <div class="bgk-coupon-grid">
+    <article class="bgk-coupon-card">
+      <div class="bgk-coupon-stub"><img src="/themes/bong-gon-kids/assets/images/coupon-1.png" alt="" width="44" height="44" loading="eager"></div>
+      <div class="bgk-coupon-body">
+        <div class="bgk-coupon-meta">
+          <h3 class="bgk-coupon-title">{{ "GIẢM 10.000Đ" }}</h3>
+          <div class="bgk-coupon-code-line">{{ "Mã:" }} <strong>{{ "BGK10K" }}</strong></div>
+          <div class="bgk-coupon-exp">{{ "HSD: 31/12/2026" }}</div>
+        </div>
+        <div class="bgk-coupon-actions">
+          <button type="button" class="bgk-coupon-copy" data-bgk-copy="BGK10K"><span class="bgk-copy-idle">{{ "Sao chép" }}</span><span class="bgk-copy-done" hidden>{{ "Đã sao chép" }}</span></button>
+          <button type="button" class="bgk-coupon-cond" data-bgk-coupon-modal="bgk-tax-dlg-1">{{ "Điều kiện" }}</button>
+        </div>
+      </div>
+      <dialog id="bgk-tax-dlg-1" class="bgk-coupon-dialog"><div class="bgk-coupon-dialog-head"><h4>{{ "Thông tin mã BGK10K" }}</h4><button type="button" class="bgk-coupon-dialog-close" data-bgk-close-modal aria-label="Đóng">✕</button></div><div class="bgk-coupon-dialog-body"><p>{{ "Áp dụng cho đơn hàng từ 250.000₫ trên toàn bộ cửa hàng Bông Gòn Kids." }}</p></div></dialog>
+    </article>
+    <article class="bgk-coupon-card">
+      <div class="bgk-coupon-stub"><img src="/themes/bong-gon-kids/assets/images/coupon-2.png" alt="" width="44" height="44" loading="eager"></div>
+      <div class="bgk-coupon-body">
+        <div class="bgk-coupon-meta">
+          <h3 class="bgk-coupon-title">{{ "MIỄN SHIP" }}</h3>
+          <div class="bgk-coupon-code-line">{{ "Mã:" }} <strong>{{ "FREESHIP" }}</strong></div>
+          <div class="bgk-coupon-exp">{{ "HSD: 31/12/2026" }}</div>
+        </div>
+        <div class="bgk-coupon-actions">
+          <button type="button" class="bgk-coupon-copy" data-bgk-copy="FREESHIP"><span class="bgk-copy-idle">{{ "Sao chép" }}</span><span class="bgk-copy-done" hidden>{{ "Đã sao chép" }}</span></button>
+          <button type="button" class="bgk-coupon-cond" data-bgk-coupon-modal="bgk-tax-dlg-2">{{ "Điều kiện" }}</button>
+        </div>
+      </div>
+      <dialog id="bgk-tax-dlg-2" class="bgk-coupon-dialog"><div class="bgk-coupon-dialog-head"><h4>{{ "Thông tin mã FREESHIP" }}</h4><button type="button" class="bgk-coupon-dialog-close" data-bgk-close-modal aria-label="Đóng">✕</button></div><div class="bgk-coupon-dialog-body"><p>{{ "Miễn phí giao hàng tiêu chuẩn cho đơn hàng từ 500.000₫ toàn quốc." }}</p></div></dialog>
+    </article>
+    <article class="bgk-coupon-card">
+      <div class="bgk-coupon-stub"><img src="/themes/bong-gon-kids/assets/images/coupon-3.png" alt="" width="44" height="44" loading="eager"></div>
+      <div class="bgk-coupon-body">
+        <div class="bgk-coupon-meta">
+          <h3 class="bgk-coupon-title">{{ "GIẢM 20K" }}</h3>
+          <div class="bgk-coupon-code-line">{{ "Mã:" }} <strong>{{ "BGK20K" }}</strong></div>
+          <div class="bgk-coupon-exp">{{ "HSD: 31/12/2026" }}</div>
+        </div>
+        <div class="bgk-coupon-actions">
+          <button type="button" class="bgk-coupon-copy" data-bgk-copy="BGK20K"><span class="bgk-copy-idle">{{ "Sao chép" }}</span><span class="bgk-copy-done" hidden>{{ "Đã sao chép" }}</span></button>
+          <button type="button" class="bgk-coupon-cond" data-bgk-coupon-modal="bgk-tax-dlg-3">{{ "Điều kiện" }}</button>
+        </div>
+      </div>
+      <dialog id="bgk-tax-dlg-3" class="bgk-coupon-dialog"><div class="bgk-coupon-dialog-head"><h4>{{ "Thông tin mã BGK20K" }}</h4><button type="button" class="bgk-coupon-dialog-close" data-bgk-close-modal aria-label="Đóng">✕</button></div><div class="bgk-coupon-dialog-body"><p>{{ "Áp dụng cho đơn hàng đồ chơi lắp ghép & robot từ 450.000₫." }}</p></div></dialog>
+    </article>
+    <article class="bgk-coupon-card">
+      <div class="bgk-coupon-stub"><img src="/themes/bong-gon-kids/assets/images/coupon-4.png" alt="" width="44" height="44" loading="eager"></div>
+      <div class="bgk-coupon-body">
+        <div class="bgk-coupon-meta">
+          <h3 class="bgk-coupon-title">{{ "GIẢM 50K" }}</h3>
+          <div class="bgk-coupon-code-line">{{ "Mã:" }} <strong>{{ "BGK50K" }}</strong></div>
+          <div class="bgk-coupon-exp">{{ "HSD: 31/12/2026" }}</div>
+        </div>
+        <div class="bgk-coupon-actions">
+          <button type="button" class="bgk-coupon-copy" data-bgk-copy="BGK50K"><span class="bgk-copy-idle">{{ "Sao chép" }}</span><span class="bgk-copy-done" hidden>{{ "Đã sao chép" }}</span></button>
+          <button type="button" class="bgk-coupon-cond" data-bgk-coupon-modal="bgk-tax-dlg-4">{{ "Điều kiện" }}</button>
+        </div>
+      </div>
+      <dialog id="bgk-tax-dlg-4" class="bgk-coupon-dialog"><div class="bgk-coupon-dialog-head"><h4>{{ "Thông tin mã BGK50K" }}</h4><button type="button" class="bgk-coupon-dialog-close" data-bgk-close-modal aria-label="Đóng">✕</button></div><div class="bgk-coupon-dialog-body"><p>{{ "Áp dụng cho đơn hàng quà tặng bé từ 950.000₫ (không cộng dồn flash sale)." }}</p></div></dialog>
+    </article>
+  </div>
+  </div>
+
+  <div class="bgk-tax-layout">
+    <aside class="bgk-shop-sidebar bgk-tax-sidebar">
+      <div class="bgk-tax-side-box">
+        <h2 class="bgk-tax-side-heading">{{ "Danh mục sản phẩm" }}</h2>
+        {% set ordered_slugs = [
+          "do-choi-lap-ghep",
+          "do-choi-mam-non",
+          "bup-be",
+          "robot",
+          "xe-mo-hinh",
+          "xe-dap-scooter",
+          "do-choi-sang-tao",
+          "do-choi-ngoai-troi",
+          "do-choi-theo-phim",
+          "ba-lo-hoc-tap",
+          "tuoi-0-12-thang",
+          "tuoi-1-3",
+          "tuoi-3-6",
+          "tuoi-6-12",
+          "tuoi-12-tro-len",
+          "be-trai",
+          "be-gai",
+          "unisex"
+        ] %}
+        <div class="bgk-curated-cats bgk-curated-cats--shop">
+          <ul class="bgk-tax-cat-list bgk-curated-cat-ul">
+            <li><a href="{{ commerce.shop_url }}" class="bgk-cat-row-link"><span>{{ "Tất cả sản phẩm" }}</span></a></li>
+            {% for wanted in ordered_slugs %}
+              {% for cat in commerce.categories %}
+                {% if cat.slug == wanted %}
+                <li>
+                  <a href="/product-category/{{ cat.slug }}" class="bgk-cat-row-link{% if commerce.filters.category == cat.slug %} is-active{% endif %}"><span>{{ cat.name }}</span></a>
+                </li>
+                {% endif %}
+              {% endfor %}
+            {% endfor %}
+            {% for cat in commerce.categories %}
+              {% if cat.slug not in ordered_slugs %}
+              <li>
+                <a href="/product-category/{{ cat.slug }}" class="bgk-cat-row-link{% if commerce.filters.category == cat.slug %} is-active{% endif %}"><span>{{ cat.name }}</span></a>
+              </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="bgk-tax-side-box">
+        <h2 class="bgk-tax-side-heading">{{ "Bộ lọc sản phẩm" }}</h2>
+        <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets data-bgk-catalog-filters class="od-commerce-facets bgk-facets-form">
+          <details open class="bgk-facets-details">
+            <summary class="bgk-facets-summary">{{ "Lọc sản phẩm" }}</summary>
+            <div class="bgk-facets-body">
+              <div class="bgk-facet-group">
+                <label class="bgk-facet-title" for="bgk-tax-filter-q">{{ "Tìm theo tên" }}</label>
+                <input id="bgk-tax-filter-q" type="search" name="q" value="{{ commerce.filters.q | default('', true) }}" placeholder="VD: robot, lắp ráp, búp bê..." class="bgk-facet-input">
+              </div>
+
+              <div class="bgk-facet-group">
+                <div class="bgk-facet-title">{{ "Chọn mức giá" }}</div>
+                <div class="bgk-facet-price-list">
+                  <a href="{{ commerce.catalog_base_url }}?min_price=0&amp;max_price=300000" class="bgk-facet-check-link{% if commerce.filters.min_price == '0' and commerce.filters.max_price == '300000' %} is-active{% endif %}" data-bgk-price="0-300000">{{ "Dưới 300.000₫" }}</a>
+                  <a href="{{ commerce.catalog_base_url }}?min_price=300000&amp;max_price=600000" class="bgk-facet-check-link{% if commerce.filters.min_price == '300000' and commerce.filters.max_price == '600000' %} is-active{% endif %}" data-bgk-price="300000-600000">{{ "Từ 300.000₫ – 600.000₫" }}</a>
+                  <a href="{{ commerce.catalog_base_url }}?min_price=600000&amp;max_price=1000000" class="bgk-facet-check-link{% if commerce.filters.min_price == '600000' and commerce.filters.max_price == '1000000' %} is-active{% endif %}" data-bgk-price="600000-1000000">{{ "Từ 600.000₫ – 1.000.000₫" }}</a>
+                  <a href="{{ commerce.catalog_base_url }}?min_price=1000000" class="bgk-facet-check-link{% if commerce.filters.min_price == '1000000' and not commerce.filters.max_price %} is-active{% endif %}" data-bgk-price="1000000-">{{ "Trên 1.000.000₫" }}</a>
+                </div>
+                <div class="bgk-facet-range-row">
+                  <label class="bgk-facet-mini-label">
+                    <span>{{ commerce.labels.min_price }}</span>
+                    <input type="number" min="0" step="10000" name="min_price" value="{{ commerce.filters.min_price }}" placeholder="0" class="bgk-facet-input">
+                  </label>
+                  <label class="bgk-facet-mini-label">
+                    <span>{{ commerce.labels.max_price }}</span>
+                    <input type="number" min="0" step="10000" name="max_price" value="{{ commerce.filters.max_price }}" placeholder="2.000.000" class="bgk-facet-input">
+                  </label>
+                </div>
+              </div>
+
+              <div class="bgk-facet-group">
+                <div class="bgk-facet-title">{{ "Độ tuổi" }}</div>
+                <div class="bgk-facet-chips">
+                  <a href="/product-category/tuoi-0-12-thang" class="bgk-facet-chip{% if commerce.filters.category == 'tuoi-0-12-thang' %} is-active{% endif %}" data-bgk-cat="tuoi-0-12-thang">{{ "0 – 12 tháng" }}</a>
+                  <a href="/product-category/tuoi-1-3" class="bgk-facet-chip{% if commerce.filters.category == 'tuoi-1-3' %} is-active{% endif %}" data-bgk-cat="tuoi-1-3">{{ "1 – 3 tuổi" }}</a>
+                  <a href="/product-category/tuoi-3-6" class="bgk-facet-chip{% if commerce.filters.category == 'tuoi-3-6' %} is-active{% endif %}" data-bgk-cat="tuoi-3-6">{{ "3 – 6 tuổi" }}</a>
+                  <a href="/product-category/tuoi-6-12" class="bgk-facet-chip{% if commerce.filters.category == 'tuoi-6-12' %} is-active{% endif %}" data-bgk-cat="tuoi-6-12">{{ "6 – 12 tuổi" }}</a>
+                  <a href="/product-category/tuoi-12-tro-len" class="bgk-facet-chip{% if commerce.filters.category == 'tuoi-12-tro-len' %} is-active{% endif %}" data-bgk-cat="tuoi-12-tro-len">{{ "12+ tuổi" }}</a>
+                </div>
+              </div>
+
+              <div class="bgk-facet-group">
+                <div class="bgk-facet-title">{{ "Đối tượng / Phong cách" }}</div>
+                <div class="bgk-facet-chips">
+                  <a href="/product-category/be-trai" class="bgk-facet-chip{% if commerce.filters.category == 'be-trai' %} is-active{% endif %}" data-bgk-cat="be-trai">{{ "Bé trai" }}</a>
+                  <a href="/product-category/be-gai" class="bgk-facet-chip{% if commerce.filters.category == 'be-gai' %} is-active{% endif %}" data-bgk-cat="be-gai">{{ "Bé gái" }}</a>
+                  <a href="/product-category/unisex" class="bgk-facet-chip{% if commerce.filters.category == 'unisex' %} is-active{% endif %}" data-bgk-cat="unisex">{{ "Unisex" }}</a>
+                </div>
+              </div>
+
+              <div class="bgk-facet-group">
+                <div class="bgk-facet-title">{{ "Bộ sưu tập & Nổi bật" }}</div>
+                <div class="bgk-facet-chips">
+                  <a href="{{ commerce.catalog_base_url }}?tag=flash-sale" class="bgk-facet-chip{% if commerce.filters.tag == 'flash-sale' %} is-active{% endif %}" data-bgk-tag="flash-sale">{{ "Flash Sale" }}</a>
+                  <a href="{{ commerce.catalog_base_url }}?tag=noi-bat" class="bgk-facet-chip{% if commerce.filters.tag == 'noi-bat' %} is-active{% endif %}" data-bgk-tag="noi-bat">{{ "Nổi bật" }}</a>
+                  <a href="{{ commerce.catalog_base_url }}?tag=ban-chay" class="bgk-facet-chip{% if commerce.filters.tag == 'ban-chay' %} is-active{% endif %}" data-bgk-tag="ban-chay">{{ "Bán chạy" }}</a>
+                </div>
+              </div>
+
+              <div class="bgk-facet-group">
+                <div class="bgk-facet-title">{{ "Trạng thái hàng" }}</div>
+                <label class="bgk-facet-checkbox">
+                  <input type="checkbox" name="on_sale" value="1"{% if commerce.filters.on_sale == "1" %} checked{% endif %}>
+                  <span>{{ "Đang giảm giá" }}</span>
+                </label>
+                <label class="bgk-facet-checkbox">
+                  <input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>
+                  <span>{{ commerce.labels.in_stock_only }}</span>
+                </label>
+              </div>
+
+              <div class="bgk-facet-actions">
+                <button type="submit" class="bgk-facet-submit">{{ "Áp dụng bộ lọc" }}</button>
+                <a href="{{ commerce.catalog_base_url }}" class="bgk-facet-clear">{{ "Xóa bộ lọc" }}</a>
+              </div>
+            </div>
+          </details>
+        </form>
+      </div>
+    </aside>
+
+    <div class="bgk-shop-main-col bgk-tax-main">
+      <div class="bgk-tax-title-row">
+        <h1 class="text-3xl font-bold">{{ commerce.page_title }}</h1>
+        <p class="text-sm text-od-muted">{{ commerce.labels.total_prefix }} <strong class="text-od-text tabular-nums">{{ commerce.total }}</strong></p>
+      </div>
+
+      <div class="bgk-tax-toolbar">
+        <nav data-od-active-filters class="flex flex-wrap items-center gap-2 text-xs">
+          <a href="{{ commerce.catalog_base_url }}">{{ commerce.page_title }}</a>
+        </nav>
+        <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets data-block-id="core/product-sort" class="od-commerce-facets bgk-tax-sort-form">
+          <select name="sort" aria-label="Sắp xếp sản phẩm" class="border border-od-border rounded-lg px-3 py-2 text-sm bg-od-surface">
+            <option value="newest"{% if not commerce.filters.sort or commerce.filters.sort == "newest" %} selected{% endif %}>{{ commerce.labels.sort_newest }}</option>
+            <option value="best_selling"{% if commerce.filters.sort == "best_selling" %} selected{% endif %}>{{ commerce.labels.sort_best }}</option>
+            <option value="price_asc"{% if commerce.filters.sort == "price_asc" %} selected{% endif %}>{{ commerce.labels.sort_price_asc }}</option>
+            <option value="price_desc"{% if commerce.filters.sort == "price_desc" %} selected{% endif %}>{{ commerce.labels.sort_price_desc }}</option>
+          </select>
+          <button type="submit" class="bgk-sort-submit">{{ commerce.labels.sort }}</button>
+        </form>
+      </div>
+
+      {% if commerce.products | length == 0 %}
+      <div class="rounded-lg border border-od-border p-10 text-center space-y-3">
+        <p class="text-od-muted">{{ commerce.labels.empty_shop }}</p>
+        <a href="{{ commerce.catalog_base_url }}" class="inline-block rounded border border-od-border px-4 py-2 text-xs font-medium no-underline">{{ commerce.labels.clear_filters }}</a>
+      </div>
+      {% else %}
+      <div class="od-cols-grid od-product-list-grid bgk-tax-grid">
+        {% for item in commerce.products %}
+        <article class="od-product-card group flex flex-col overflow-hidden bg-od-surface">
+          <div class="od-product-card-media relative aspect-square overflow-hidden">
+            {% if item.url %}<a href="{{ item.url }}" class="block w-full h-full">{% endif %}
+              {% if item.thumbnail_url %}
+              <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" class="w-full h-full object-contain" loading="eager">
+              {% endif %}
+            {% if item.url %}</a>{% endif %}
+            <div class="od-card-badges">
+              {% if not item.in_stock %}
+              <span class="od-status-badge od-badge-soldout">{{ commerce.labels.sold_out }}</span>
+              {% elif item.discount_percent %}
+              <span class="od-status-badge od-badge-sale">{{ "-" ~ item.discount_percent ~ "%" }}</span>
+              {% endif %}
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col justify-between space-y-2 pt-2">
+            <h3 class="od-product-card-title font-semibold leading-snug">
+              {% if item.url %}<a href="{{ item.url }}" class="hover:underline no-underline text-inherit">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+            </h3>
+            <div class="space-y-2.5 pt-1">
+              <div class="od-price-row text-sm font-semibold tabular-nums">{% if item.price_min_minor != item.price_max_minor %}<span class="bgk-price-range">{{ item.price_formatted | replace(" ₫", "\u00a0₫") | replace(" - ", " – ") }}</span>{% else %}<span>{{ item.price_formatted | replace(" ₫", "\u00a0₫") }}</span>{% endif %}{% if item.compare_at_formatted %} <del class="text-xs opacity-60">{{ item.compare_at_formatted | replace(" ₫", "\u00a0₫") }}</del>{% endif %}</div>
+              <div class="bgk-card-btn-row">
+                {% if not item.in_stock %}
+                <button type="button" disabled class="w-full rounded px-3 py-2 text-xs font-medium opacity-50 cursor-not-allowed">{{ commerce.labels.sold_out }}</button>
+                {% elif item.product_kind == "simple" and item.default_variant_id %}
+                <button type="button" data-od-quick-add="{{ item.default_variant_id }}">{{ commerce.labels.quick_add }}</button>
+                {% elif item.url %}
+                <a href="{{ item.url }}">{{ commerce.labels.select_options }}</a>
+                {% endif %}
+                <button type="button" class="od-wishlist-btn" data-od-wishlist-toggle data-entry-id="{{ item.entry_id }}"{% if item.default_variant_id %} data-variant-id="{{ item.default_variant_id }}"{% endif %} aria-pressed="false" aria-label="Thêm vào yêu thích"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if commerce.total_pages > 1 %}
+      <nav class="od-commerce-pagination od-pagination" aria-label="Phân trang danh mục">
+        {% if commerce.prev_url %}<a href="{{ commerce.prev_url }}">{{ commerce.labels.prev }}</a>{% endif %}
+        <ol><li><span aria-current="page">{{ commerce.page }}</span></li></ol>
+        {% if commerce.next_url %}<a href="{{ commerce.next_url }}">{{ commerce.labels.next }}</a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</section>

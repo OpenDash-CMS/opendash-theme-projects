@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "pipo-baby/brand-grid",
+  "title": "Lưới thương hiệu đối tác",
+  "category": "marketing",
+  "icon": "award",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối thương hiệu",
+      "type": "text",
+      "default": "Ưu Đãi Từ Thương Hiệu"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách thương hiệu",
+      "type": "repeater",
+      "max_items": 24,
+      "fields": [
+        { "key": "name", "label": "Tên thương hiệu", "type": "text" },
+        { "key": "url", "label": "Liên kết", "type": "url" },
+        { "key": "image", "label": "Logo tùy chọn", "type": "media" },
+        { "key": "fallback_asset", "label": "Logo mặc định (theme)", "type": "text" }
+      ],
+      "default": [
+        { "name": "Huggies", "url": "/shop", "fallback_asset": "assets/images/brand-01.png" },
+        { "name": "Pampers", "url": "/shop", "fallback_asset": "assets/images/brand-02.png" },
+        { "name": "Molfix", "url": "/shop", "fallback_asset": "assets/images/brand-03.png" },
+        { "name": "Merries", "url": "/shop", "fallback_asset": "assets/images/brand-04.png" },
+        { "name": "UniDry", "url": "/shop", "fallback_asset": "assets/images/brand-05.png" },
+        { "name": "Goodry", "url": "/shop", "fallback_asset": "assets/images/brand-06.png" },
+        { "name": "Goo.N", "url": "/shop", "fallback_asset": "assets/images/brand-07.png" },
+        { "name": "Bino", "url": "/shop", "fallback_asset": "assets/images/brand-08.png" },
+        { "name": "Moony", "url": "/shop", "fallback_asset": "assets/images/brand-09.png" },
+        { "name": "Rascal + Friends", "url": "/shop", "fallback_asset": "assets/images/brand-10.png" },
+        { "name": "Caryn", "url": "/shop", "fallback_asset": "assets/images/brand-11.png" },
+        { "name": "Bobby", "url": "/shop", "fallback_asset": "assets/images/brand-12.png" },
+        { "name": "NAN Optipro", "url": "/shop", "fallback_asset": "assets/images/brand-13.png" },
+        { "name": "Goldgi", "url": "/shop", "fallback_asset": "assets/images/brand-14.png" },
+        { "name": "Meiji", "url": "/shop", "fallback_asset": "assets/images/brand-15.png" },
+        { "name": "Aptamil", "url": "/shop", "fallback_asset": "assets/images/brand-16.png" }
+      ]
+    }
+  ]
+}

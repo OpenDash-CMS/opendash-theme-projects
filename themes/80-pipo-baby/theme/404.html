@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="pb-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="pb-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"pb-404-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"bottom":56}}} -->
+    <!-- od:core/row {"id":"pb-404-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"pb-404-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"pb-404-stack","props":{"direction":"column","align":"center","gap":14}} -->
+    <!-- od:core/heading {"id":"pb-404-h1","props":{"level":"h1","text":"Không tìm thấy trang","size":"3xl","weight":"bold","align":"center"}} /-->
+    <!-- od:core/text {"id":"pb-404-text","props":{"content":"<p>Đường dẫn bạn truy cập không tồn tại hoặc sản phẩm đã thay đổi. Vui lòng quay lại trang chủ hoặc cửa hàng Pipo Baby.</p>","font_size":"base","align":"center","tone":"muted"}} /-->
+    <!-- od:core/stack {"id":"pb-404-actions","props":{"direction":"row","justify":"center","gap":12,"wrap":true}} -->
+    <!-- od:core/button {"id":"pb-404-home-btn","props":{"link_source":"custom","variant":"primary","size":"md","radius":"full","cta":{"url":"/","label":"Về trang chủ","new_tab":false,"nofollow":false}}} /-->
+    <!-- od:core/button {"id":"pb-404-shop-btn","props":{"link_source":"custom","variant":"outline","size":"md","radius":"full","cta":{"url":"/shop","label":"Xem tất cả sản phẩm","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "aurelia-watch/portrait-categories",
+  "title": "Danh mục ảnh dọc (5 cột)",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề mục",
+      "type": "text",
+      "default": "Danh mục nổi bật"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách danh mục",
+      "type": "repeater",
+      "max_items": 8,
+      "default": [
+        { "title": "Đồng hồ nam", "url": "/product-category/dong-ho-nam", "image": "" },
+        { "title": "Đồng hồ nữ", "url": "/product-category/dong-ho-nu", "image": "" },
+        { "title": "Đồng hồ trẻ em", "url": "/product-category/dong-ho-tre-em", "image": "" },
+        { "title": "Phụ kiện đồng hồ", "url": "/product-category/phu-kien-dong-ho", "image": "" },
+        { "title": "Smart watch", "url": "/product-category/smart-watch", "image": "" }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tên danh mục", "type": "text", "default": "Đồng hồ nam" },
+        { "key": "image", "label": "Ảnh đại diện (5:7)", "type": "media" },
+        { "key": "url", "label": "Đường dẫn danh mục", "type": "url", "default": "/shop" }
+      ]
+    }
+  ]
+}

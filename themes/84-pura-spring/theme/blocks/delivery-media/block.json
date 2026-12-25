@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "id": "pura-spring/delivery-media",
+  "title": "Ảnh & nút xem quy trình giao nước",
+  "category": "media",
+  "icon": "play-circle",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "image",
+      "label": "Ảnh minh họa giao hàng",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "image_alt",
+      "label": "Mô tả ảnh (alt)",
+      "type": "text",
+      "default": "Dịch vụ giao nước Pura Spring tận nơi",
+      "max_chars": 160
+    },
+    {
+      "key": "show_play",
+      "label": "Hiển thị nút xem quy trình",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "modal_title",
+      "label": "Tiêu đề hộp quy trình",
+      "type": "text",
+      "default": "Quy trình giao nước nhanh 60 phút",
+      "max_chars": 120
+    },
+    {
+      "key": "steps",
+      "label": "Các bước giao hàng",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 5,
+      "item_label_field": "title",
+      "default": [
+        {
+          "title": "1. Xác nhận đơn hàng",
+          "description": "Tiếp nhận yêu cầu qua website hoặc tổng đài 1900 6884 trong vòng 2 phút."
+        },
+        {
+          "title": "2. Kiểm tra tem & hạn dùng",
+          "description": "Mỗi bình nước đều được kiểm tra niêm phong chính hãng và vệ sinh trước khi xuất kho."
+        },
+        {
+          "title": "3. Giao tận nơi trong 1 giờ",
+          "description": "Đội ngũ giao hàng chuyên nghiệp vận chuyển tận tầng tại TP.HCM và các chi nhánh."
+        }
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tên bước",
+          "type": "text",
+          "default": "1. Xác nhận đơn hàng",
+          "max_chars": 80
+        },
+        {
+          "key": "description",
+          "label": "Nội dung bước",
+          "type": "textarea",
+          "default": "Tiếp nhận yêu cầu giao nước nhanh chóng.",
+          "max_chars": 240
+        }
+      ]
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút đặt nước",
+      "type": "text",
+      "default": "Đặt nước ngay ›",
+      "max_chars": 40
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn nút đặt nước",
+      "type": "text",
+      "default": "/dat-nuoc-ngay",
+      "max_chars": 160
+    }
+  ]
+}

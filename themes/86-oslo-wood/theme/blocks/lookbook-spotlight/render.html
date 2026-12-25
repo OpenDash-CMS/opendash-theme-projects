@@ -1,0 +1,31 @@
+<div class="ow-lookbook-peach">
+  <div class="ow-lookbook-media">
+    {% if image %}
+      {{ od_image(image, alt=title, class="ow-lookbook-img", loading="eager") }}
+    {% else %}
+      <div class="ow-lookbook-img ow-media-empty" aria-hidden="true"></div>
+    {% endif %}
+    {% for spot in hotspots %}
+    <div class="ow-hotspot-wrap" style="left:{{ spot.x | default(50) }}%;top:{{ spot.y | default(50) }}%;">
+      <button type="button" class="ow-hotspot-dot" aria-expanded="false" aria-label="{{ spot.product_name }}">
+        <span aria-hidden="true">+</span>
+      </button>
+      <div class="ow-hotspot-pop" hidden>
+        <a href="{{ spot.url | default('/shop', true) }}" class="ow-hotspot-link">
+          <span class="ow-hotspot-name">{{ spot.product_name }}</span>
+          {% if spot.price %}<span class="ow-hotspot-price">{{ spot.price }}</span>{% endif %}
+        </a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="ow-lookbook-card">
+    <h2 class="ow-lookbook-title">{{ title }}</h2>
+    {% if description %}
+    <p class="ow-lookbook-desc">{{ description }}</p>
+    {% endif %}
+    {% if cta_label %}
+    <a href="{{ cta_url | default('/shop', true) }}" class="ow-btn-peach">{{ cta_label }}</a>
+    {% endif %}
+  </div>
+</div>

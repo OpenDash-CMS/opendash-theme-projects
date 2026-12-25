@@ -1,0 +1,72 @@
+{% set stores = [
+  {"id": "q11", "region": "hcm", "region_label": "TP.HCM", "name": "Rau Đồng Quận 11 (Trụ sở chính)", "address": "70 Lữ Gia, Phường 15, Quận 11, TP.HCM", "hours": "07:30 - 21:30 hằng ngày", "phone": "1900 6750", "note": "Kho trung chuyển lạnh trung tâm & quầy Click & Collect giao nhanh nội thành trong 2 giờ."},
+  {"id": "thuduc", "region": "hcm", "region_label": "TP.HCM", "name": "Rau Đồng Thủ Đức", "address": "248 Võ Văn Ngân, Bình Thọ, Thủ Đức, TP.HCM", "hours": "07:30 - 21:30 hằng ngày", "phone": "1900 6750", "note": "Cửa hàng khu Đông TP.HCM, đầy đủ rau ăn lá Đà Lạt, thịt mát và trái cây theo mùa."},
+  {"id": "q7", "region": "hcm", "region_label": "TP.HCM", "name": "Rau Đồng Quận 7", "address": "112 Nguyễn Thị Thập, P. Bình Thuận, Quận 7, TP.HCM", "hours": "07:30 - 21:30 hằng ngày", "phone": "1900 6750", "note": "Phục vụ khu vực Nam Sài Gòn, hỗ trợ gói combo rau sạch gia đình định kỳ."},
+  {"id": "govap", "region": "hcm", "region_label": "TP.HCM", "name": "Rau Đồng Gò Vấp", "address": "312 Quang Trung, Phường 10, Gò Vấp, TP.HCM", "hours": "07:30 - 21:30 hằng ngày", "phone": "1900 6750", "note": "Điểm nhận đơn đặt trước và đổi trả sản phẩm tươi sống trực tiếp trong ngày."},
+  {"id": "hanoi", "region": "hn", "region_label": "Hà Nội", "name": "Rau Đồng Cầu Giấy (Hà Nội)", "address": "56 Trần Thái Tông, Quận Cầu Giấy, Hà Nội", "hours": "07:30 - 21:30 hằng ngày", "phone": "1900 6750", "note": "Trạm phân phối miền Bắc cung ứng nông sản hữu cơ, đậu hạt và bún gạo sạch."},
+  {"id": "danang", "region": "dn", "region_label": "Đà Nẵng", "name": "Rau Đồng Hải Châu (Đà Nẵng)", "address": "88 Nguyễn Văn Linh, Quận Hải Châu, Đà Nẵng", "hours": "07:30 - 21:30 hằng ngày", "phone": "1900 6750", "note": "Cửa hàng trung tâm Đà Nẵng, giao nhanh nội thành và tiếp nhận đơn bếp ăn gia đình."},
+  {"id": "cantho", "region": "ct", "region_label": "Cần Thơ", "name": "Rau Đồng Cần Thơ", "address": "134 Đường 30 Tháng 4, Ninh Kiều, Cần Thơ", "hours": "07:30 - 21:30 hằng ngày", "phone": "1900 6750", "note": "Điểm thu mua & bán lẻ nông sản Đồng bằng sông Cửu Long chuẩn VietGAP."},
+  {"id": "binhduong", "region": "bd", "region_label": "Bình Dương", "name": "Rau Đồng Bình Dương", "address": "169 Nguyễn Hữu Cảnh, Phú Thọ, Thủ Dầu Một", "hours": "07:30 - 21:30 hằng ngày", "phone": "1900 6750", "note": "Cửa hàng tại Thủ Dầu Một, giao hàng nhanh 2 giờ cùng tủ bảo quản lạnh 4°C."}
+] %}
+{% set regions = [
+  {"key": "all", "label": "Tất cả (8)"},
+  {"key": "hcm", "label": "TP.HCM (4)"},
+  {"key": "hn", "label": "Hà Nội (1)"},
+  {"key": "dn", "label": "Đà Nẵng (1)"},
+  {"key": "ct", "label": "Cần Thơ (1)"},
+  {"key": "bd", "label": "Bình Dương (1)"}
+] %}
+<div class="rd-locator-grid" data-rd-store-locator>
+  <div class="rd-stores-col rd-stores-green-panel">
+    <h2 class="rd-locator-heading">{{ heading | default("Danh sách cửa hàng Rau Đồng", true) }}</h2>
+    <div class="rd-locator-tabs" role="tablist" aria-label="Lọc cửa hàng theo khu vực">
+      {% for r in regions %}
+      <button type="button" role="tab" class="rd-locator-tab{% if loop.first %} is-active{% endif %}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-rd-region-tab="{{ r.key }}">{{ r.label }}</button>
+      {% endfor %}
+    </div>
+    <ul class="rd-locator-list">
+      {% for s in stores %}
+      <li class="rd-locator-item" data-rd-store-region="{{ s.region }}">
+        <button type="button" class="rd-locator-card{% if loop.first %} is-active{% endif %}" aria-pressed="{{ 'true' if loop.first else 'false' }}" data-rd-store-btn="{{ s.id }}">
+          <span class="rd-locator-pin" aria-hidden="true"></span>
+          <span class="rd-locator-card-body">
+            <strong class="rd-locator-name">{{ s.name }}</strong>
+            <span class="rd-locator-addr">{{ s.address }}</span>
+            <span class="rd-locator-meta">{{ s.hours }} · ĐT: {{ s.phone }}</span>
+          </span>
+        </button>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="rd-locator-detail-col">
+    <div class="rd-locator-detail-card">
+      {% if cover_image %}
+      <div class="rd-locator-cover">
+        {{ od_image(cover_image, alt="Hệ thống cửa hàng và trạm trung chuyển lạnh Rau Đồng", class="rd-locator-cover-img", loading="eager") }}
+      </div>
+      {% endif %}
+      <div class="rd-locator-panels">
+        {% for s in stores %}
+        <div class="rd-locator-panel{% if loop.first %} is-active{% endif %}" data-rd-store-panel="{{ s.id }}"{% if not loop.first %} hidden{% endif %}>
+          <span class="rd-locator-badge">{{ s.region_label }}</span>
+          <h3 class="rd-locator-panel-title">{{ s.name }}</h3>
+          <p class="rd-locator-panel-addr"><strong>Địa chỉ:</strong> {{ s.address }}</p>
+          <p class="rd-locator-panel-hours"><strong>Giờ mở cửa:</strong> {{ s.hours }} · <strong>Hotline:</strong> {{ s.phone }}</p>
+          <p class="rd-locator-panel-note">{{ s.note }}</p>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="rd-locator-hub-info">
+        <h3 class="rd-locator-hub-title">{{ panel_heading | default("Trạm trung chuyển & Nhận hàng nhanh tại quầy", true) }}</h3>
+        <p class="rd-locator-hub-text">{{ summary_note | default("Toàn bộ 8 cửa hàng Rau Đồng mở cửa từ 07:30 đến 21:30 hằng ngày, trang bị tủ mát bảo quản 4°C, hỗ trợ nhận đơn đặt trước (Click & Collect) chỉ sau 15 phút.", true) }}</p>
+        <p class="rd-locator-hub-contact">
+          <strong>Tổng đài hỗ trợ:</strong> {{ hotline | default("1900 6750", true) }} ·
+          <strong>Email:</strong> {{ email | default("lienhe@raudong.example.com", true) }} ·
+          <strong>Khu vực giao nhanh 2 giờ:</strong> TP.HCM, Hà Nội, Đà Nẵng và Cần Thơ.
+        </p>
+        <a href="{{ cta_url | default('/shop', true) }}" class="rd-locator-cta">{{ cta_label | default("Đặt hàng giao từ kho gần nhất", true) }}</a>
+      </div>
+    </div>
+  </div>
+</div>

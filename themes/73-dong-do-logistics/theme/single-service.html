@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ddl-body">
+  <a class="ddl-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "dong-do-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ddl-main ddl-main-single-service">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ddl-svcs-hero-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"ddl-page-hero-section","name":"Service Hero"}} -->
+    <!-- od:core/row {"id":"ddl-svcs-hero-row","props":{"layout_mode":"equal","columns":1,"gap":8}} -->
+    <!-- od:core/column {"id":"ddl-svcs-hero-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"ddl-svcs-hero-stack","props":{"direction":"column","gap":8,"align":"center"}} -->
+    <!-- od:core/entry-title {"id":"ddl-svcs-hero-title","props":{"tag":"h1","size":"4xl","weight":"bold","align":"center"}} /-->
+    <!-- od:core/breadcrumbs {"id":"ddl-svcs-hero-bc","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"center"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ddl-svcs-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"class_name":"ddl-single-section","name":"Service Body"}} -->
+    <!-- od:core/row {"id":"ddl-svcs-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":20},"v_align":"start","stack_below":"md"},"meta":{"class_name":"ddl-single-layout"}} -->
+    <!-- od:core/column {"id":"ddl-svcs-main-col","props":{"span":{"desktop":8,"tablet":12,"mobile":12}},"meta":{"class_name":"ddl-single-article"}} -->
+    <!-- od:core/stack {"id":"ddl-svcs-main-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/entry-title {"id":"ddl-svcs-body-title","props":{"tag":"h2","size":"3xl","weight":"bold"},"meta":{"class_name":"ddl-detail-heading"}} /-->
+    <!-- od:core/entry-meta {"id":"ddl-svcs-meta","props":{"items":["published_date","author"],"date_format":"dmy_slash","separator":"dot","show_icons":true},"meta":{"class_name":"ddl-detail-meta"}} /-->
+    <!-- od:core/row {"id":"ddl-svcs-specs-row","props":{"layout_mode":"equal","columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":12,"tablet":12,"mobile":10}},"meta":{"class_name":"ddl-service-specs-bar"}} -->
+    <!-- od:core/column {"id":"ddl-svcs-spec-c1","props":{"span":3},"meta":{"class_name":"ddl-service-spec-item"}} -->
+    <!-- od:core/entry-field {"id":"ddl-svcs-f-badge","props":{"field_key":"service_badge","label_mode":"stacked","custom_label":"Điểm nổi bật","display_format":"text","hide_if_empty":true}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ddl-svcs-spec-c2","props":{"span":3},"meta":{"class_name":"ddl-service-spec-item"}} -->
+    <!-- od:core/entry-field {"id":"ddl-svcs-f-time","props":{"field_key":"service_lead_time","label_mode":"stacked","custom_label":"Thời gian xử lý","display_format":"text","hide_if_empty":true}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ddl-svcs-spec-c3","props":{"span":3},"meta":{"class_name":"ddl-service-spec-item"}} -->
+    <!-- od:core/entry-field {"id":"ddl-svcs-f-price","props":{"field_key":"service_price_ref","label_mode":"stacked","custom_label":"Phí tham khảo","display_format":"text","hide_if_empty":true}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ddl-svcs-spec-c4","props":{"span":3},"meta":{"class_name":"ddl-service-spec-item"}} -->
+    <!-- od:core/entry-field {"id":"ddl-svcs-f-scope","props":{"field_key":"service_scope","label_mode":"stacked","custom_label":"Phạm vi phục vụ","display_format":"text","hide_if_empty":true}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/entry-content {"id":"ddl-svcs-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"ddl-article-prose"}} /-->
+    <!-- od:core/social-share {"id":"ddl-svcs-share","props":{"heading":"Chia sẻ","show_facebook":true,"show_x":true,"show_linkedin":true,"show_telegram":false,"show_email":false,"show_copy_link":false,"display_style":"icon_only","align":"left"},"meta":{"class_name":"ddl-share-row"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ddl-svcs-aside-col","props":{"span":{"desktop":4,"tablet":12,"mobile":12}},"meta":{"class_name":"ddl-sidebar"}} -->
+    <!-- od:core/stack {"id":"ddl-svcs-aside-stack","props":{"direction":"column","gap":20},"meta":{"class_name":"ddl-sidebar-stack"}} -->
+    <!-- od:core/stack {"id":"ddl-svcs-featured-widget","props":{"direction":"column","gap":14},"meta":{"class_name":"ddl-sidebar-widget ddl-sidebar-featured-widget"}} -->
+    <!-- od:core/heading {"id":"ddl-svcs-side-heading","props":{"level":"h2","text":"Bài viết nổi bật","size":"lg","weight":"bold"},"meta":{"class_name":"ddl-sidebar-heading"}} /-->
+    <!-- od:core/list {"id":"ddl-svcs-side-list","props":{"type_key":"post","query_mode":"dynamic","sort":"id_asc","limit":4,"pagination_mode":"none","layout":"grid","columns":{"desktop":1,"tablet":1,"mobile":1},"gap":{"desktop":14,"tablet":14,"mobile":12},"show_image":true,"aspect_ratio":"16_9","show_date":true,"show_excerpt":false},"meta":{"class_name":"ddl-sidebar-thumb-list"}} -->
+    <!-- od:core/loop-item {"id":"ddl-svcs-side-item","props":{"layout":"horizontal","surface":"none","card_link_to_entry":true},"meta":{"class_name":"ddl-sidebar-thumb-item"}} -->
+    <!-- od:core/entry-featured-image {"id":"ddl-svcs-side-img","props":{"aspect_ratio":"16_9","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"ddl-svcs-side-title","props":{"tag":"h3","size":"sm","weight":"semibold","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-meta {"id":"ddl-svcs-side-date","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":true}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"ddl-svcs-cta-box","props":{"direction":"column","gap":10},"meta":{"class_name":"ddl-sidebar-cta"}} -->
+    <!-- od:core/heading {"id":"ddl-svcs-cta-h3","props":{"level":"h3","text":"Nhận báo giá nhanh theo tuyến hàng","size":"md","weight":"bold"}} /-->
+    <!-- od:core/text {"id":"ddl-svcs-cta-p","props":{"content":"<p>Đội ngũ chuyên viên Đông Đô Logistics phản hồi phương án và biểu phí trong 30 phút.</p>","font_size":"sm"}} /-->
+    <!-- od:core/button {"id":"ddl-svcs-side-cta","props":{"link_source":"custom","cta":{"url":"/lien-he","label":"Yêu cầu báo giá dịch vụ","new_tab":false,"nofollow":false},"variant":"primary","size":"md","radius":"lg","full_width":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ddl-svcs-rel-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none"},"meta":{"class_name":"ddl-blog-section ddl-related-section","name":"Related Services"}} -->
+    <!-- od:core/row {"id":"ddl-svcs-rel-row","props":{"layout_mode":"equal","columns":1,"gap":16}} -->
+    <!-- od:core/column {"id":"ddl-svcs-rel-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ddl-svcs-rel-stack","props":{"direction":"column","gap":20}} -->
+    <!-- od:core/heading {"id":"ddl-svcs-rel-heading","props":{"level":"h2","text":"DỊCH VỤ LIÊN QUAN","size":"3xl","weight":"bold","align":"center"}} /-->
+    <!-- od:core/list {"id":"ddl-svcs-rel-list","props":{"type_key":"service","query_mode":"dynamic","exclude_current":true,"sort":"menu_order_asc","limit":4,"pagination_mode":"none","layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":14},"show_image":true,"aspect_ratio":"16_9","show_date":true,"show_excerpt":true,"excerpt_lines":"3","readmore_label":"Đọc thêm →"}} -->
+    <!-- od:core/loop-item {"id":"ddl-svcs-rel-card","props":{"layout":"vertical","surface":"none","card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"ddl-svcs-rel-img","props":{"aspect_ratio":"16_9","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-meta {"id":"ddl-svcs-rel-date","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":false,"align":"center"}} /-->
+    <!-- od:core/entry-title {"id":"ddl-svcs-rel-title","props":{"tag":"h3","size":"lg","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"ddl-svcs-rel-excerpt","props":{"max_chars":130,"font_size":"sm","max_lines":"3","hide_if_empty":true}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

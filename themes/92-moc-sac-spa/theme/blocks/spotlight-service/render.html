@@ -1,0 +1,99 @@
+<div class="mss-spotlight" data-mss-spotlight>
+  <div class="mss-spotlight-gallery">
+    <div class="mss-spotlight-stage" data-mss-stage>
+      {% if image_main %}
+      <div class="mss-spotlight-frame is-active" data-mss-frame="0">{{ od_image(image_main, class="mss-spotlight-img", alt=title or "Liệu trình tiêu điểm") }}</div>
+      {% endif %}
+      {% if image_2 %}
+      <div class="mss-spotlight-frame" data-mss-frame="1">{{ od_image(image_2, class="mss-spotlight-img", alt=title or "Ảnh chi tiết 2") }}</div>
+      {% endif %}
+      {% if image_3 %}
+      <div class="mss-spotlight-frame" data-mss-frame="2">{{ od_image(image_3, class="mss-spotlight-img", alt=title or "Ảnh chi tiết 3") }}</div>
+      {% endif %}
+    </div>
+    <div class="mss-spotlight-thumbs">
+      {% if image_main %}
+      <button type="button" class="mss-spotlight-thumb is-active" data-mss-thumb="0" aria-label="Ảnh 1">{{ od_image(image_main, class="mss-spotlight-thumb-img", alt="") }}</button>
+      {% endif %}
+      {% if image_2 %}
+      <button type="button" class="mss-spotlight-thumb" data-mss-thumb="1" aria-label="Ảnh 2">{{ od_image(image_2, class="mss-spotlight-thumb-img", alt="") }}</button>
+      {% endif %}
+      {% if image_3 %}
+      <button type="button" class="mss-spotlight-thumb" data-mss-thumb="2" aria-label="Ảnh 3">{{ od_image(image_3, class="mss-spotlight-thumb-img", alt="") }}</button>
+      {% endif %}
+    </div>
+  </div>
+  <div class="mss-spotlight-info">
+    <h2 class="mss-spotlight-title">{{ title }}</h2>
+    <div class="mss-spotlight-meta">
+      <span>Thương hiệu: <strong>{{ provider_label or "Mộc Sắc Spa" }}</strong></span>
+      <span>Mã liệu trình: <strong>{{ code_label or "MS-TM09" }}</strong></span>
+    </div>
+    <div class="mss-spotlight-prices">
+      <strong class="mss-spotlight-price">{{ price_label or "350.000đ" }}</strong>
+      {% if compare_price_label %}<del class="mss-spotlight-compare">{{ compare_price_label }}</del>{% endif %}
+      {% if discount_badge %}<span class="mss-service-discount">{{ discount_badge }}</span>{% endif %}
+    </div>
+    {% if variants_csv %}
+    <div class="mss-spotlight-variants">
+      <span class="mss-spotlight-var-label">{{ variant_heading or "Tùy chọn" }}</span>
+      <div class="mss-spotlight-var-list">
+        {% for opt in variants_csv | split(",") %}
+        <button type="button" class="mss-var-chip{% if loop.first %} is-active{% endif %}" data-mss-variant>{{ opt | trim }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if promo_lines %}
+    <div class="mss-promo-box">
+      <div class="mss-promo-head">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="8" width="14" height="9" rx="1.5"/><path d="M2 5h16v3H2zM10 5v12"/></svg>
+        <span>{{ promo_heading or "KHUYẾN MÃI - ƯU ĐÃI" }}</span>
+      </div>
+      <div class="mss-promo-body">
+        {% for line in promo_lines | split("\n") %}
+        {% if line | trim %}<p>{{ line | trim }}</p>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if coupon_codes_csv %}
+    <div class="mss-spotlight-coupons">
+      <span class="mss-spotlight-coupon-label">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V6Z"/><path d="M8 8v4"/></svg>
+        <span>Mã ưu đãi</span>
+      </span>
+      <div class="mss-spotlight-coupon-pills">
+        {% for c in coupon_codes_csv | split(",") %}
+        <button type="button" class="mss-mini-coupon" data-mss-copy="{{ c | trim }}" data-copied-label="Đã lưu">{{ c | trim }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if availability_note %}
+    <p class="mss-spotlight-avail">{{ availability_note }}</p>
+    {% endif %}
+    <div class="mss-spotlight-cta-row">
+      <a class="mss-btn-pill mss-btn-pill-outline-wide" href="{{ cta_url or '/lien-he' }}">
+        <span>{{ cta_label or "Đặt lịch ngay" }}</span>
+        <span class="mss-btn-circle mss-btn-circle-orange" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg>
+        </span>
+      </a>
+    </div>
+    <div class="mss-spotlight-cd-row">
+      <span class="mss-spotlight-cd-label">Nhanh lên nào! <strong>Ưu đãi sẽ kết thúc sau</strong></span>
+      <div class="mss-countdown" data-mss-countdown-hours="12">
+        <div class="mss-cd-box"><strong data-cd="h">12</strong><span>Giờ</span></div>
+        <div class="mss-cd-box"><strong data-cd="m">23</strong><span>Phút</span></div>
+        <div class="mss-cd-box"><strong data-cd="s">37</strong><span>Giây</span></div>
+      </div>
+    </div>
+    {% if booked_text %}
+    <div class="mss-deal-progress mss-spotlight-progress">
+      <span class="mss-deal-booked">{{ booked_text }}</span>
+      <div class="mss-deal-bar" aria-hidden="true"><span style="width: 72%"></span></div>
+    </div>
+    {% endif %}
+  </div>
+</div>

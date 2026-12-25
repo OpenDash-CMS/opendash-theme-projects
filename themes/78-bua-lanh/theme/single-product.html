@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bl-body min-h-screen flex flex-col">
+<a class="od-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "bua-lanh") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="bl-main flex-1" tabindex="-1">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bl-sp-main-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"od-route-section bl-product-sec","name":"Chi tiết món ăn"}} -->
+<!-- od:core/breadcrumbs {"id":"bl-sp-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true}} /-->
+<!-- od:core/stack {"id":"bl-sp-box","props":{"direction":"column","gap":28,"surface":"flat","radius":"lg","padding":{"top":28,"right":28,"bottom":28,"left":28}},"meta":{"class_name":"bl-surface-card bl-sp-card"}} -->
+<!-- od:core/row {"id":"bl-sp-row","props":{"layout_mode":"grid_12","columns":2,"gap":{"desktop":32,"tablet":24,"mobile":20},"v_align":"start","stack_below":"md"}} -->
+<!-- od:core/column {"id":"bl-sp-gallery-col","props":{"span":{"desktop":6,"tablet":12,"mobile":12}},"meta":{"class_name":"bl-sp-gallery-col"}} -->
+<!-- od:core/stack {"id":"bl-sp-gallery-stack","props":{"direction":"column","gap":20},"meta":{"class_name":"bl-sp-gallery-stack"}} -->
+<!-- od:core/product-gallery {"id":"bl-sp-gallery","props":{"source_mode":"current","aspect_ratio":"1_1","radius":"lg","show_thumbnails":true,"enable_lightbox":true}} /-->
+<!-- od:core/stack {"id":"bl-sp-bundle-wrap","props":{"direction":"column","gap":12},"meta":{"class_name":"bl-sp-bundle-wrap"}} -->
+<!-- od:core/heading {"id":"bl-sp-bundle-h","props":{"level":"h2","text":"Sản phẩm thường được mua cùng","size":"lg","weight":"bold"},"meta":{"class_name":"bl-sp-bundle-title"}} /-->
+<!-- od:core/product-list {"id":"bl-sp-bundle-grid","props":{"query_mode":"dynamic","sort":"best_selling","limit":3,"layout":"grid","columns":{"desktop":3,"tablet":3,"mobile":2},"gap":10,"show_pagination":false,"aspect_ratio":"1_1","show_rating":true,"show_badges":false,"show_quick_add":true,"card_surface":"flat","hide_if_empty":true},"meta":{"class_name":"bl-sp-bundle-grid"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"bl-sp-buy-col","props":{"span":{"desktop":6,"tablet":12,"mobile":12}},"meta":{"class_name":"bl-sp-buy-col"}} -->
+<!-- od:core/stack {"id":"bl-sp-buy-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/entry-title {"id":"bl-sp-title","props":{"tag":"h1","size":"2xl","weight":"bold"},"meta":{"class_name":"od-route-title bl-sp-title"}} /-->
+<!-- od:core/text {"id":"bl-sp-brand-line","props":{"font_size":"sm","content":"<p>Thương hiệu: <strong>Bữa Lành</strong> · Mã ưu đãi: <span class=\"bl-sp-chip\">BL15</span> <span class=\"bl-sp-chip\">BL30</span></p>"},"meta":{"class_name":"bl-sp-brand-line"}} /-->
+<!-- od:core/product-buy-box {"id":"bl-sp-buybox","props":{"source_mode":"current","button_label":"Thêm vào giỏ hàng","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"Mua ngay","show_compare":true,"sticky_mobile":true}} /-->
+<!-- od:core/stack {"id":"bl-sp-promo-box","props":{"direction":"column","gap":8},"meta":{"class_name":"bl-sp-promo-box"}} -->
+<!-- od:core/text {"id":"bl-sp-promo-head","props":{"font_size":"sm","content":"<p><strong>Ưu đãi áp dụng trực tuyến</strong></p>"},"meta":{"class_name":"bl-sp-promo-title"}} /-->
+<!-- od:core/text {"id":"bl-sp-promo-list","props":{"font_size":"sm","content":"<ol><li>Nhập mã <strong>BL15</strong> giảm 15% tối đa 35.000₫ cho đơn từ 99.000₫</li><li>Nhập mã <strong>BL30</strong> giảm ngay 30.000₫ cho hóa đơn từ 199.000₫</li><li>Nhập mã <strong>FSHIP</strong> miễn phí giao hàng bán kính 5km từ 150.000₫</li><li>Nhập mã <strong>BL50</strong> giảm 50.000₫ cho đơn nhóm từ 349.000₫</li></ol>"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/text {"id":"bl-sp-apps","props":{"font_size":"sm","content":"<p>Chúng tôi cũng có mặt trên:</p>"},"meta":{"class_name":"bl-delivery-apps"}} /-->
+<!-- od:core/divider {"id":"bl-sp-buy-div","props":{"thickness":1}} /-->
+<!-- od:core/text {"id":"bl-sp-guarantees","props":{"font_size":"sm","content":"<ul><li>Giao nóng hổi trong 30 phút khu vực nội thành</li><li>Thanh toán linh hoạt tiền mặt, thẻ hoặc ví điện tử</li><li>Hỗ trợ đổi món miễn phí khi có sai sót đơn hàng</li></ul>"},"meta":{"class_name":"bl-sp-guarantees"}} /-->
+<!-- od:core/social-share {"id":"bl-sp-share","props":{"heading":"Chia sẻ","show_facebook":true,"show_x":true,"show_linkedin":true,"show_email":false,"show_copy_link":true,"display_style":"icon_only","align":"left"},"meta":{"class_name":"bl-sp-share"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/divider {"id":"bl-sp-desc-div","props":{"thickness":1}} /-->
+<!-- od:core/stack {"id":"bl-sp-desc-wrap","props":{"direction":"column","gap":14}} -->
+<!-- od:core/heading {"id":"bl-sp-desc-head","props":{"level":"h2","text":"Mô tả sản phẩm","size":"xl","weight":"bold"}} /-->
+<!-- od:core/entry-content {"id":"bl-sp-content","props":{"prose_style":"none"},"meta":{"class_name":"od-route-content bl-prose"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bl-sp-rel-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"od-route-section bl-sp-rel-sec","name":"Sản phẩm liên quan"}} -->
+<!-- od:core/stack {"id":"bl-sp-rel-stack","props":{"direction":"column","gap":18}} -->
+<!-- od:core/related-products {"id":"bl-sp-related","props":{"limit":4,"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":14,"card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bl-sp-more-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"od-route-section","name":"Sản phẩm cùng phân khúc"}} -->
+<!-- od:core/stack {"id":"bl-sp-more-stack","props":{"direction":"column","gap":18}} -->
+<!-- od:core/heading {"id":"bl-sp-more-head","props":{"level":"h2","text":"Sản phẩm cùng phân khúc","size":"3xl","weight":"bold","align":"center"},"meta":{"class_name":"bl-sec-title"}} /-->
+<!-- od:core/product-list {"id":"bl-sp-more-grid","props":{"query_mode":"dynamic","sort":"best_selling","limit":4,"layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":14,"show_pagination":false,"aspect_ratio":"1_1","show_rating":true,"show_badges":true,"show_quick_add":true,"card_surface":"flat","hide_if_empty":false}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

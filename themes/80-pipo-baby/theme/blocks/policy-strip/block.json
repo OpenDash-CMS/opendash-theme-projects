@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "pipo-baby/policy-strip",
+  "title": "Dải cam kết dịch vụ",
+  "category": "marketing",
+  "icon": "shield-check",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "items",
+      "label": "Các mục cam kết",
+      "type": "repeater",
+      "max_items": 6,
+      "fields": [
+        { "key": "title", "label": "Tiêu đề ngắn", "type": "text" },
+        { "key": "subtitle", "label": "Mô tả phụ", "type": "text" },
+        { "key": "icon_image", "label": "Ảnh icon tùy chọn", "type": "media" },
+        { "key": "fallback_asset", "label": "Icon mặc định (theme)", "type": "text" }
+      ],
+      "default": [
+        { "title": "Giao hỏa tốc", "subtitle": "Nội thành TP. HCM trong 4h", "fallback_asset": "assets/images/policy-icon-01.png" },
+        { "title": "Đổi trả miễn phí", "subtitle": "Trong vòng 30 ngày miễn phí", "fallback_asset": "assets/images/policy-icon-02.png" },
+        { "title": "Hỗ trợ 24/7", "subtitle": "Hỗ trợ khách hàng 24/7", "fallback_asset": "assets/images/policy-icon-03.png" },
+        { "title": "Deal hot bùng nổ", "subtitle": "Flash sale giảm giá cực sốc", "fallback_asset": "assets/images/policy-icon-04.png" }
+      ]
+    }
+  ]
+}

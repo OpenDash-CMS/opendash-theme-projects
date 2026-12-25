@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mila-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="mila-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mila-idx-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"mila-route-header"}} -->
+<!-- od:core/row {"id":"mila-idx-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-idx-head-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mila-idx-head-stack","props":{"direction":"column","gap":10}} -->
+<!-- od:core/heading {"id":"mila-idx-title","props":{"level":"h1","text":"Mila Atelier — Thời trang & Phong cách","size":"3xl","weight":"semibold"}} /-->
+<!-- od:core/text {"id":"mila-idx-sub","props":{"content":"<p>Khám phá các bộ sưu tập thời trang công sở, dạo phố và bài viết xu hướng mới nhất từ Mila Atelier.</p>","font_size":"base"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mila-idx-loop-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"mila-archive-body"}} -->
+<!-- od:core/row {"id":"mila-idx-loop-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-idx-loop-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mila-idx-loop-stack","props":{"direction":"column","gap":24}} -->
+<!-- od:core/archive-loop {"id":"mila-idx-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"show_taxonomy_filter":true,"filter_taxonomy":"category","filter_all_label":"Tất cả","filter_hide_empty":true,"empty_message":"Chưa có bài viết nào được xuất bản."},"meta":{"class_name":"mila-post-grid"}} -->
+<!-- od:core/loop-item {"id":"mila-idx-card","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":16,"right":16,"bottom":16,"left":16},"card_link_to_entry":true},"meta":{"class_name":"mila-post-card"}} -->
+<!-- od:core/entry-featured-image {"id":"mila-idx-card-img","props":{"aspect_ratio":"3_2","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-meta {"id":"mila-idx-card-meta","props":{"items":["published_date"],"date_format":"dmy_slash","separator":"dot","show_icons":false}} /-->
+<!-- od:core/entry-title {"id":"mila-idx-card-title","props":{"tag":"h2","size":"lg","weight":"semibold","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"mila-idx-card-excerpt","props":{"max_chars":140,"font_size":"sm","max_lines":"3","hide_if_empty":true}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"mila-idx-pag","props":{"pagination_mode":"numbers","appearance":"outlined","align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

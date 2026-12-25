@@ -1,0 +1,14 @@
+<div class="ms-popular-cats">
+  {% for item in items | default([], true) %}
+    <a class="ms-pop-cat-card" href="{{ item.url | default('/shop', true) }}">
+      <span class="ms-pop-cat-media">
+        {% if item.image %}
+          {{ od_image(item.image, alt=item.title, class="ms-pop-cat-img", loading="eager") }}
+        {% else %}
+          <span class="ms-pop-cat-fallback" aria-hidden="true">{{ od_icon("store") }}</span>
+        {% endif %}
+      </span>
+      <span class="ms-pop-cat-title">{{ item.title }}</span>
+    </a>
+  {% endfor %}
+</div>

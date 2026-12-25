@@ -1,0 +1,28 @@
+<section class="bm-locator-wrap" data-bm-locator>
+  <div class="bm-locator-head">
+    <h2 class="bm-locator-title">{{ heading | default('Hệ thống cửa hàng Bino Minimart', true) }}</h2>
+    {% if intro %}<p class="bm-locator-intro">{{ intro }}</p>{% endif %}
+  </div>
+  <div class="bm-locator-tabs" role="tablist" aria-label="Lọc chi nhánh theo khu vực">
+    <button type="button" role="tab" aria-selected="true" class="bm-locator-tab is-active" data-bm-region="all">Tất cả khu vực</button>
+    {% for b in branches %}
+    <button type="button" role="tab" aria-selected="false" class="bm-locator-tab" data-bm-region="{{ b.region }}">{{ b.region }}</button>
+    {% endfor %}
+  </div>
+  <div class="bm-locator-grid">
+    {% for b in branches %}
+    <article class="bm-branch-card" data-bm-branch="{{ b.region }}">
+      <div class="bm-branch-top">
+        <span class="bm-branch-region">{{ b.region }}</span>
+        <h3 class="bm-branch-name">{{ b.name }}</h3>
+      </div>
+      <p class="bm-branch-addr">{{ b.address }}</p>
+      <div class="bm-branch-meta">
+        <span>Giờ mở cửa: <strong>{{ b.hours }}</strong></span>
+        <span>Hotline: <a href="tel:19006750">{{ b.phone | default('1900 6750', true) }}</a></span>
+      </div>
+      {% if b.note %}<p class="bm-branch-note">{{ b.note }}</p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>

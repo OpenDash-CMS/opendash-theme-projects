@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="pb-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="pb-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"pb-shop-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":8}}} -->
+    <!-- od:core/row {"id":"pb-shop-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+    <!-- od:core/column {"id":"pb-shop-head-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"pb-shop-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pb-shop-banner-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":10}}} -->
+    <!-- od:core/row {"id":"pb-shop-banner-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"pb-shop-banner-col","props":{"span":12}} -->
+    <!-- od:pipo-baby/shop-banner {"id":"pb-shop-banner","props":{"url":"/flash-sale","alt":"Khăn ướt giá sốc ưu đãi tại Pipo Baby"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pb-shop-coupon-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":16}},"meta":{"class_name":"pb-shop-coupon-sec"}} -->
+    <!-- od:core/row {"id":"pb-shop-coupon-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"pb-shop-coupon-col","props":{"span":12}} -->
+    <!-- od:core/template-part {"id":"pb-shop-coupons","props":{"part_key":"catalog-coupons"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pb-shop-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":28}}} -->
+    <!-- od:core/row {"id":"pb-shop-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":12},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"pb-shop-side-col","props":{"span":{"desktop":3,"tablet":12,"mobile":12}},"meta":{"class_name":"pb-shop-sidebar"}} -->
+    <!-- od:core/stack {"id":"pb-shop-side-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/product-categories {"id":"pb-shop-cats","props":{"title":"Danh mục sản phẩm","layout":"pills","hide_empty":true,"show_count":true,"show_thumbnail":false,"show_description":false}} /-->
+    <!-- od:core/product-filters {"id":"pb-shop-filters","props":{"label":"Áp dụng lọc"}} /-->
+    <!-- od:core/template-part {"id":"pb-shop-facet-links","props":{"part_key":"catalog-sidebar-filters"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"pb-shop-main-col","props":{"span":{"desktop":9,"tablet":12,"mobile":12}},"meta":{"class_name":"pb-shop-main"}} -->
+    <!-- od:core/stack {"id":"pb-shop-main-stack","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/row {"id":"pb-shop-toolbar-row","props":{"layout_mode":"grid_12","gap":12,"v_align":"center","h_align":"between"},"meta":{"class_name":"pb-shop-toolbar-row"}} -->
+    <!-- od:core/column {"id":"pb-shop-title-col","props":{"span":{"desktop":7,"tablet":6,"mobile":6}}} -->
+    <!-- od:core/archive-title {"id":"pb-shop-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"pb-shop-sort-col","props":{"span":{"desktop":5,"tablet":6,"mobile":6},"text_align":"end"}} -->
+    <!-- od:core/button {"id":"pb-shop-mobile-filter-btn","props":{"link_source":"custom","variant":"outline","size":"sm","cta":{"url":"#main-content","label":"Lọc","new_tab":false,"nofollow":false}},"meta":{"class_name":"pb-mobile-filter-btn"}} /-->
+    <!-- od:core/product-sort {"id":"pb-shop-sort","props":{"label":"Sắp xếp"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/product-active-filters {"id":"pb-shop-active-filters","props":{}} /-->
+    <!-- od:core/product-list {"id":"pb-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":20,"show_pagination":true,"layout":"grid","columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":10,"tablet":10,"mobile":8},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":true,"show_category":false,"empty_message":"Chưa tìm thấy sản phẩm phù hợp."}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pb-shop-topic-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":32}},"meta":{"class_name":"pb-shop-topic-sec"}} -->
+    <!-- od:core/row {"id":"pb-shop-topic-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"pb-shop-topic-col","props":{"span":12}} -->
+    <!-- od:core/template-part {"id":"pb-shop-topics","props":{"part_key":"catalog-topics"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

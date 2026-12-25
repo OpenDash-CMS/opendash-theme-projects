@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "id": "oslo-wood/video-reels",
+  "title": "Dải video ngắn 9:16",
+  "category": "media",
+  "icon": "video",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối",
+      "type": "text",
+      "default": "VIDEO ĐƯỢC XEM NHIỀU NHẤT",
+      "max_chars": 80
+    },
+    {
+      "key": "items",
+      "label": "Danh sách video dọc",
+      "type": "repeater",
+      "button_label": "Thêm video",
+      "item_label_field": "title",
+      "default": [
+        {
+          "title": "Góc bàn trà và đèn gốm thủ công",
+          "duration": "00:35",
+          "target_url": "/product/den-ban-thuy-tinh"
+        },
+        {
+          "title": "Kệ gỗ sồi trang trí phòng làm việc",
+          "duration": "00:42",
+          "target_url": "/product/ke-luu-giu"
+        },
+        {
+          "title": "Ghế băng hành lang tối giản Bắc Âu",
+          "duration": "00:28",
+          "target_url": "/product/ghe-dau-forma"
+        }
+      ],
+      "fields": [
+        {
+          "key": "poster",
+          "label": "Ảnh bìa video (9:16)",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề video",
+          "type": "text",
+          "required": true,
+          "default": "Khám phá không gian Oslo Wood",
+          "max_chars": 100
+        },
+        {
+          "key": "duration",
+          "label": "Thời lượng hiển thị",
+          "type": "text",
+          "default": "00:35",
+          "max_chars": 16
+        },
+        {
+          "key": "target_url",
+          "label": "Liên kết sản phẩm / bộ sưu tập",
+          "type": "url",
+          "default": "/shop"
+        }
+      ]
+    }
+  ]
+}

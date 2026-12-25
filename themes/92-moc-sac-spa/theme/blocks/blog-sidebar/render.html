@@ -1,0 +1,40 @@
+{% set cats = od_terms("category", limit=12, hide_empty=false) %}
+{% set tags = od_terms("tag", limit=12, hide_empty=false) %}
+{% set feat = od_query(type="post", limit=(featured_limit or 4), sort="published_at_desc") %}
+<aside class="mss-blog-sidebar">
+  <div class="mss-sidebar-box">
+    <h2 class="mss-sidebar-heading">{{ cat_title or "Danh mục tin tức" }}</h2>
+    <ul class="mss-sidebar-cat-list">
+      <li><a href="/cam-nang-lam-dep">Tất cả cẩm nang</a></li>
+      {% for c in cats %}
+      <li><a href="{{ c.url or ('/category/' ~ c.slug) }}">{{ c.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% if feat %}
+  <div class="mss-sidebar-box">
+    <h2 class="mss-sidebar-heading">{{ featured_title or "Tin nổi bật" }}</h2>
+    <div class="mss-sidebar-posts">
+      {% for p in feat %}
+      <a class="mss-sidebar-post" href="{{ p.url }}">
+        <span class="mss-sidebar-post-thumb">
+          {% if p.cover_media %}{{ od_image(p.cover_media, class="mss-sidebar-post-img", alt=p.title) }}
+          {% elif p.cover_url %}<img class="mss-sidebar-post-img" src="{{ p.cover_url }}" alt="{{ p.title }}" loading="lazy">{% endif %}
+        </span>
+        <span class="mss-sidebar-post-title">{{ p.title }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% if tags %}
+  <div class="mss-sidebar-box">
+    <h2 class="mss-sidebar-heading">{{ tags_title or "Tags" }}</h2>
+    <div class="mss-sidebar-tags">
+      {% for t in tags %}
+      <a class="mss-tag-pill" href="{{ t.url or ('/tag/' ~ t.slug) }}">{{ t.name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</aside>

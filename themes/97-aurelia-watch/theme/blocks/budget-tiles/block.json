@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "aurelia-watch/budget-tiles",
+  "title": "Khoảng giá pastel (5 ô)",
+  "category": "marketing",
+  "icon": "tag",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề mục",
+      "type": "text",
+      "default": "Theo khoảng giá"
+    },
+    {
+      "key": "tiles",
+      "label": "Danh sách khoảng giá",
+      "type": "repeater",
+      "max_items": 6,
+      "default": [
+        { "eyebrow": "Giá dưới", "amount": "1 Triệu", "bg_color": "#dfe3ee", "accent_color": "#375b7e", "url": "/shop?max_price=1000000" },
+        { "eyebrow": "Giá dưới", "amount": "2 Triệu", "bg_color": "#d0e9fa", "accent_color": "#3e98ce", "url": "/shop?max_price=2000000" },
+        { "eyebrow": "Giá dưới", "amount": "5 Triệu", "bg_color": "#fff1d9", "accent_color": "#b96669", "url": "/shop?max_price=5000000" },
+        { "eyebrow": "Giá dưới", "amount": "10 Triệu", "bg_color": "#f6e5c8", "accent_color": "#930d18", "url": "/shop?max_price=10000000" },
+        { "eyebrow": "Giá dưới", "amount": "50 Triệu", "bg_color": "#f5f5f5", "accent_color": "#092e4d", "url": "/shop?max_price=50000000" }
+      ],
+      "fields": [
+        { "key": "eyebrow", "label": "Nhãn phụ", "type": "text", "default": "Giá dưới" },
+        { "key": "amount", "label": "Mốc giá nổi bật", "type": "text", "default": "1 Triệu" },
+        { "key": "bg_color", "label": "Màu nền ô", "type": "color", "default": "#dfe3ee" },
+        { "key": "accent_color", "label": "Màu chữ mốc giá", "type": "color", "default": "#375b7e" },
+        { "key": "url", "label": "Liên kết lọc giá", "type": "url", "default": "/shop" }
+      ]
+    }
+  ]
+}

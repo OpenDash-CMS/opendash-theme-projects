@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "pho-thi-mart/header-commitments",
+  "title": "Thanh cam kết đầu trang",
+  "category": "marketing",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "prefix_label",
+      "label": "Nhãn mở đầu",
+      "type": "text",
+      "default": "Cam kết của chúng tôi"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách cam kết",
+      "type": "repeater",
+      "max_items": 8,
+      "default": [
+        { "icon_key": "variety", "label": "15.000+ sản phẩm" },
+        { "icon_key": "price", "label": "Freeship đơn 150k" },
+        { "icon_key": "delivery", "label": "Giao nhanh 2h" },
+        { "icon_key": "fresh", "label": "Giá siêu tốt" },
+        { "icon_key": "return", "label": "Đổi trả dễ dàng" },
+        { "icon_key": "authentic", "label": "100% chính hãng" }
+      ],
+      "fields": [
+        { "key": "icon_key", "label": "Mã biểu tượng", "type": "text" },
+        { "key": "label", "label": "Nội dung", "type": "text" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+<div class="ptm-voucher-grid" role="region" aria-label="Mã giảm giá nổi bật">
+  {% for c in coupons %}
+    <article class="ptm-voucher-card" data-ptm-voucher>
+      <div class="ptm-voucher-stub">
+        <strong class="ptm-voucher-stub-code">{{ c.code }}</strong>
+        <span class="ptm-voucher-stub-cap">{{ c.max_label }}</span>
+      </div>
+      <div class="ptm-voucher-body">
+        <strong class="ptm-voucher-title">{{ c.title }}</strong>
+        <p class="ptm-voucher-desc">
+          <span class="ptm-voucher-line">{{ c.summary }}</span>
+          {% if c.summary_line_2 %}
+            <span class="ptm-voucher-line">{{ c.summary_line_2 }}</span>
+          {% endif %}
+        </p>
+        <div class="ptm-voucher-actions">
+          <button type="button" class="ptm-voucher-cond-btn" data-ptm-cond-toggle aria-expanded="false">Điều kiện</button>
+          <button type="button" class="ptm-voucher-copy" data-ptm-copy="{{ c.code }}">
+            <span data-ptm-copy-idle>Sao chép</span>
+            <span data-ptm-copy-done hidden>Đã chép</span>
+          </button>
+        </div>
+        <div class="ptm-voucher-popover" hidden>{{ c.condition }}</div>
+      </div>
+    </article>
+  {% endfor %}
+</div>

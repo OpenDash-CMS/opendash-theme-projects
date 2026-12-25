@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "bino-minimart/short-reels",
+  "title": "Dải video ngắn 9:16",
+  "category": "media",
+  "icon": "play",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề dải video",
+      "type": "text",
+      "default": "Bino Minimart Short"
+    },
+    {
+      "key": "heading_url",
+      "label": "Đường dẫn tiêu đề",
+      "type": "url",
+      "default": "/shop"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách video ngắn",
+      "type": "repeater",
+      "fields": [
+        {
+          "key": "image",
+          "label": "Ảnh bìa dọc 9:16",
+          "type": "media"
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề clip",
+          "type": "text",
+          "default": "Khám phá gian hàng tiện lợi"
+        },
+        {
+          "key": "summary",
+          "label": "Ghi chú ngắn",
+          "type": "text",
+          "default": "Xem chi tiết sản phẩm nổi bật đang giảm giá tại Bino Minimart."
+        },
+        {
+          "key": "url",
+          "label": "Đường dẫn sản phẩm",
+          "type": "url",
+          "default": "/shop"
+        }
+      ],
+      "default": [
+        {
+          "title": "Đi siêu thị mua toàn những món big size",
+          "summary": "Combo nước giặt, nước lau sàn dung tích lớn tiết kiệm đến 42%.",
+          "url": "/product-category/cham-soc-gia-dinh"
+        },
+        {
+          "title": "Bữa tối nhanh gọn tại cửa hàng tiện lợi",
+          "summary": "Thực phẩm tươi sạch sơ chế sẵn cho người bận rộn.",
+          "url": "/product-category/thuc-pham-tuoi-song"
+        },
+        {
+          "title": "Tiệc BBQ tại nhà vừa ngon vừa tiết kiệm",
+          "summary": "Chọn thịt bò, tôm lột tươi và gia vị bếp đồng giá.",
+          "url": "/product-category/thuc-pham-tuoi-song"
+        },
+        {
+          "title": "Món ngon dinh dưỡng cho bữa cơm gia đình",
+          "summary": "Gợi ý thực đơn cân bằng mỗi ngày cùng rau củ hữu cơ.",
+          "url": "/tin-tuc"
+        }
+      ]
+    }
+  ]
+}

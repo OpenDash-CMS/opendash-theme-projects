@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "mach-so/section-header",
+  "title": "Tiêu đề nhóm & bộ lọc nhanh",
+  "category": "marketing",
+  "icon": "layout",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "title",
+      "label": "Tên nhóm hiển thị",
+      "type": "text",
+      "default": "DANH MỤC NỔI BẬT",
+      "required": true
+    },
+    {
+      "key": "title_url",
+      "label": "Liên kết tiêu đề",
+      "type": "url",
+      "default": "/shop"
+    },
+    {
+      "key": "compact",
+      "label": "Kiểu gọn cho cột hẹp",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "sublinks",
+      "label": "Nhãn lọc nhanh",
+      "type": "repeater",
+      "max_items": 8,
+      "default": [
+        { "label": "Xem tất cả", "url": "/shop" }
+      ],
+      "fields": [
+        { "key": "label", "label": "Tên nhãn", "type": "text", "default": "Nhóm phụ", "required": true },
+        { "key": "url", "label": "Đường dẫn", "type": "url", "default": "/shop" }
+      ]
+    }
+  ]
+}

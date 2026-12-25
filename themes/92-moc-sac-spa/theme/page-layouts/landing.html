@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mss-body mss-is-home">
+<a class="mss-skip" href="#main-content">{{ __("Chuyển tới nội dung chính", "moc-sac-spa") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="mss-main mss-main-landing">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/entry-content {"id":"el-landing-content","props":{"prose_style":"none","fallback_to_fields":false},"meta":{"class_name":"mss-entry-content"}} /-->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

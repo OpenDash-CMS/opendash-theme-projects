@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ml-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="ml-main py-6">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ml-single-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":14}}} -->
+    <!-- od:core/row {"id":"ml-single-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+    <!-- od:core/column {"id":"ml-single-head-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"ml-single-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ml-single-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":36}}} -->
+    <!-- od:core/row {"id":"ml-single-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":20}}} -->
+    <!-- od:core/column {"id":"ml-single-main-col","props":{"span":{"desktop":8,"tablet":12,"mobile":12}},"meta":{"class_name":"ml-article-main"}} -->
+    <!-- od:core/stack {"id":"ml-single-main-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/entry-featured-image {"id":"ml-single-feat-img","props":{"aspect_ratio":"16_9","radius":"none","hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"ml-single-title","props":{"tag":"h1","size":"3xl","weight":"bold"}} /-->
+    <!-- od:core/entry-meta {"id":"ml-single-meta","props":{"items":["published_date","author","reading_time"],"show_icons":true}} /-->
+    <!-- od:core/toc {"id":"ml-single-toc","props":{"title":"Mục lục bài viết"}} /-->
+    <!-- od:core/entry-content {"id":"ml-single-content","props":{"prose_style":"wide","fallback_to_fields":true}} /-->
+    <!-- od:core/entry-terms {"id":"ml-single-tags","props":{"taxonomy_key":"category","style":"pill"}} /-->
+    <!-- od:core/entry-nav {"id":"ml-single-nav","props":{"prev_label":"Bài trước","next_label":"Bài tiếp theo"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ml-single-side-col","props":{"span":{"desktop":4,"tablet":12,"mobile":12}},"meta":{"class_name":"ml-blog-sidebar"}} -->
+    <!-- od:core/stack {"id":"ml-single-side-stack","props":{"direction":"column","gap":20}} -->
+    <!-- od:core/heading {"id":"ml-single-side-h","props":{"level":"h2","text":"Bài viết liên quan","size":"md","weight":"bold"},"meta":{"class_name":"ml-sidebar-heading"}} /-->
+    <!-- od:core/list {"id":"ml-single-side-list","props":{"type_key":"post","query_mode":"dynamic","limit":5,"exclude_current":true,"pagination_mode":"none","layout":"list","gap":{"desktop":12,"tablet":12,"mobile":12}},"meta":{"class_name":"ml-numbered-posts"}} -->
+    <!-- od:core/loop-item {"id":"ml-single-side-item","props":{"layout":"horizontal","surface":"flat","padding":{"top":6,"right":0,"bottom":6,"left":0},"card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"ml-single-side-img","props":{"aspect_ratio":"4_3","radius":"none","hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"ml-single-side-t","props":{"tag":"h3","size":"sm","max_lines":"2"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- od:core/heading {"id":"ml-single-cat-h","props":{"level":"h2","text":"Danh mục Blog","size":"md","weight":"bold"},"meta":{"class_name":"ml-sidebar-heading"}} /-->
+    <!-- od:core/term-list {"id":"ml-single-side-terms","props":{"taxonomy_key":"category","hide_empty":true,"show_count":false},"meta":{"class_name":"ml-sidebar-terms"}} /-->
+    <!-- od:core/heading {"id":"ml-single-consult-h","props":{"level":"h2","text":"Bạn cần tư vấn?","size":"md","weight":"bold"},"meta":{"class_name":"ml-sidebar-heading"}} /-->
+    <!-- od:core/template-part {"id":"ml-single-consult","props":{"part_key":"blog-consult"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

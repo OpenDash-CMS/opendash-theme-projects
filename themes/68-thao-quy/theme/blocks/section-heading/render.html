@@ -1,0 +1,14 @@
+<div class="tq-sec-head tq-sec-head-{{ align | default('left', true) }} tq-sec-head-{{ tone | default('light', true) }}">
+  {% if eyebrow %}<p class="tq-sec-eyebrow">{{ eyebrow }}</p>{% endif %}
+  {% set tag = 'h1' if heading_level == 'h1' else 'h2' %}
+  <{{ tag }} class="tq-sec-title">{{ title_prefix }}{% if title_accent %} <span class="tq-sec-title-accent">{{ title_accent }}</span>{% endif %}</{{ tag }}>
+  {% if subtitle %}<p class="tq-sec-sub">{{ subtitle }}</p>{% endif %}
+  {% if show_countdown %}
+    <div class="tq-promo-cd-row" data-tq-countdown>
+      <div class="tq-promo-cd-unit"><strong data-tq-cd-unit="days">06</strong><span>Ngày</span></div>
+      <div class="tq-promo-cd-unit"><strong data-tq-cd-unit="hours">13</strong><span>Giờ</span></div>
+      <div class="tq-promo-cd-unit"><strong data-tq-cd-unit="mins">01</strong><span>Phút</span></div>
+      <div class="tq-promo-cd-unit"><strong data-tq-cd-unit="secs">59</strong><span>Giây</span></div>
+    </div>
+  {% endif %}
+</div>

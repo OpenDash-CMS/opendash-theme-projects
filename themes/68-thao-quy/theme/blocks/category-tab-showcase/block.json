@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "id": "thao-quy/category-tab-showcase",
+  "title": "Kệ sản phẩm theo Tab & Banner dọc",
+  "category": "marketing",
+  "icon": "layers",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "title_prefix",
+      "type": "text",
+      "label": "Đầu tiêu đề",
+      "default": "Đông Trùng",
+      "instructions": "Phần chữ màu đen."
+    },
+    {
+      "key": "title_accent",
+      "type": "text",
+      "label": "Phần nhấn tiêu đề",
+      "default": "Nguyên Con",
+      "instructions": "Phần chữ màu đỏ thương hiệu."
+    },
+    {
+      "key": "subtitle",
+      "type": "text",
+      "label": "Phụ đề",
+      "default": "Nguyên bản từ thiên nhiên, giá trị tinh túy cho sức khỏe",
+      "instructions": "Mô tả ngắn dưới tiêu đề."
+    },
+    {
+      "key": "banner_side",
+      "type": "select",
+      "label": "Vị trí cột banner",
+      "default": "left",
+      "options": [
+        {
+          "value": "left",
+          "label": "Trái"
+        },
+        {
+          "value": "right",
+          "label": "Phải"
+        }
+      ],
+      "instructions": "Đặt banner bên trái hay bên phải lưới sản phẩm."
+    },
+    {
+      "key": "banner_image",
+      "type": "media",
+      "label": "Ảnh banner dọc",
+      "instructions": "Chọn ảnh poster từ thư viện Media."
+    },
+    {
+      "key": "banner_brand_tag",
+      "type": "text",
+      "label": "Chữ thương hiệu phủ trên banner (tùy chọn)",
+      "default": "",
+      "instructions": "Để trống nếu ảnh đã đầy đủ."
+    },
+    {
+      "key": "banner_url",
+      "type": "url",
+      "label": "Liên kết banner",
+      "default": "/shop",
+      "instructions": "URL khi nhấp vào banner."
+    },
+    {
+      "key": "trending_heading",
+      "type": "text",
+      "label": "Tiêu đề xu hướng",
+      "default": "XU HƯỚNG TÌM KIẾM",
+      "instructions": "Tiêu đề phía trên các thẻ từ khóa."
+    },
+    {
+      "key": "trending_tags",
+      "type": "repeater",
+      "label": "Từ khóa xu hướng",
+      "fields": [
+        {
+          "key": "label",
+          "type": "text",
+          "label": "Nhãn từ khóa",
+          "default": "Nguyên con",
+          "instructions": "Tên từ khóa."
+        },
+        {
+          "key": "url",
+          "type": "url",
+          "label": "Đường dẫn",
+          "default": "/shop",
+          "instructions": "URL tìm kiếm hoặc danh mục."
+        }
+      ],
+      "default": [
+        {
+          "label": "Nguyên con",
+          "url": "/product-category/dong-trung-ha-thao-nguyen-con"
+        },
+        {
+          "label": "Khô tự nhiên",
+          "url": "/?s=khô"
+        },
+        {
+          "label": "Sấy thăng hoa",
+          "url": "/?s=thăng+hoa"
+        },
+        {
+          "label": "Đóng hộp",
+          "url": "/?s=hộp"
+        },
+        {
+          "label": "Loại đặc biệt",
+          "url": "/?s=vip"
+        }
+      ],
+      "instructions": "Các thẻ pill dẫn tới tìm kiếm/danh mục."
+    },
+    {
+      "key": "tabs",
+      "type": "repeater",
+      "label": "Danh sách Tab sản phẩm",
+      "fields": [
+        {
+          "key": "label",
+          "type": "text",
+          "label": "Tên tab",
+          "default": "Nguyên con khô",
+          "instructions": "Nhãn hiển thị trên thanh tab."
+        },
+        {
+          "key": "category_slug",
+          "type": "text",
+          "label": "Slug danh mục sản phẩm",
+          "default": "dong-trung-ha-thao-nguyen-con",
+          "instructions": "Slug taxonomy product_cat để lọc động."
+        },
+        {
+          "key": "sort",
+          "type": "text",
+          "label": "Thứ tự sắp xếp",
+          "default": "newest",
+          "instructions": "newest, best_selling, price_asc, price_desc."
+        },
+        {
+          "key": "offset",
+          "type": "number",
+          "label": "Vị trí bắt đầu (offset)",
+          "default": 0,
+          "instructions": "Bỏ qua số sản phẩm đầu."
+        }
+      ],
+      "default": [
+        {
+          "label": "Nguyên con khô",
+          "category_slug": "dong-trung-ha-thao-nguyen-con",
+          "sort": "newest",
+          "offset": 0
+        },
+        {
+          "label": "Nguyên con tươi",
+          "category_slug": "dong-trung-ha-thao-tuoi",
+          "sort": "newest",
+          "offset": 0
+        },
+        {
+          "label": "Sấy thăng hoa",
+          "category_slug": "dong-trung-ha-thao-nguyen-con",
+          "sort": "price_desc",
+          "offset": 1
+        }
+      ],
+      "instructions": "Mỗi tab hiển thị 4 sản phẩm lọc theo danh mục hoặc từ khóa."
+    },
+    {
+      "key": "view_all_label",
+      "type": "text",
+      "label": "Nút xem tất cả",
+      "default": "Xem tất cả →",
+      "instructions": "Nhãn nút dưới lưới sản phẩm."
+    },
+    {
+      "key": "view_all_url",
+      "type": "url",
+      "label": "Đường dẫn xem tất cả",
+      "default": "/product-category/dong-trung-ha-thao-nguyen-con",
+      "instructions": "URL danh mục đầy đủ."
+    }
+  ]
+}

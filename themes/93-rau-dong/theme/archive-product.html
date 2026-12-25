@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="rd-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="rd-main rd-shop-main-wrap">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"rd-shop-hero-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":28,"bottom":28}},"meta":{"class_name":"rd-shop-hero-sec","name":"Banner danh mục cửa hàng"}} -->
+    <!-- od:core/row {"id":"rd-shop-hero-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+    <!-- od:core/column {"id":"rd-shop-hero-col","props":{"span":12}} -->
+    <!-- od:core/archive-title {"id":"rd-shop-title","props":{"tag":"h1","size":"3xl","align":"center"}} /-->
+    <!-- od:core/breadcrumbs {"id":"rd-shop-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"center"}} /-->
+    <!-- od:core/product-categories {"id":"rd-shop-cats-strip","props":{"query_mode":"dynamic","parent_only":true,"hide_empty":false,"limit":8,"show_count":false,"show_thumbnail":true,"show_description":false,"layout":"row","columns":{"desktop":6,"tablet":4,"mobile":2},"gap":12,"thumbnail_aspect":"circle","card_surface":"flat","card_align":"center"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"rd-shop-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":40}},"meta":{"class_name":"rd-shop-body-sec","name":"Danh sách sản phẩm và bộ lọc"}} -->
+    <!-- od:core/row {"id":"rd-shop-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":16}}} -->
+    <!-- od:core/column {"id":"rd-shop-sidebar-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"rd-shop-sidebar"}} -->
+    <!-- od:core/heading {"id":"rd-shop-cat-h","props":{"level":"h2","text":"DANH MỤC SẢN PHẨM","size":"sm","weight":"bold"},"meta":{"class_name":"rd-sidebar-box-title rd-sidebar-flush-title"}} /-->
+    <!-- od:core/product-categories {"id":"rd-shop-sidebar-cats","props":{"query_mode":"dynamic","parent_only":false,"hide_empty":false,"limit":14,"show_count":true,"show_thumbnail":false,"show_description":false,"layout":"pills"}} /-->
+    <!-- od:core/product-search {"id":"rd-shop-search","props":{"placeholder":"Tìm kiếm sản phẩm...","show_live_suggestions":false,"show_button":true,"button_label":"Tìm"}} /-->
+    <!-- od:core/heading {"id":"rd-shop-filter-h","props":{"level":"h2","text":"BỘ LỌC SẢN PHẨM","size":"sm","weight":"bold"},"meta":{"class_name":"rd-sidebar-box-title rd-sidebar-flush-title"}} /-->
+    <!-- od:core/product-filters {"id":"rd-shop-filters","props":{"label":"Áp dụng"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"rd-shop-main-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"rd-shop-catalog"}} -->
+    <!-- od:core/row {"id":"rd-shop-toolbar-row","props":{"layout_mode":"grid_12","gap":{"desktop":12,"mobile":8},"v_align":"center","h_align":"between"},"meta":{"class_name":"rd-shop-toolbar"}} -->
+    <!-- od:core/column {"id":"rd-shop-active-col","props":{"span":{"desktop":8,"mobile":12}}} -->
+    <!-- od:core/product-active-filters {"id":"rd-shop-active-filters","props":{}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"rd-shop-sort-col","props":{"span":{"desktop":4,"mobile":12}}} -->
+    <!-- od:core/product-sort {"id":"rd-shop-sort","props":{"label":"Sắp xếp"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/product-list {"id":"rd-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":24,"show_pagination":true,"layout":"grid","columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":12},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":false,"show_category":false,"hide_if_empty":false,"empty_message":"Chưa tìm thấy sản phẩm phù hợp với bộ lọc."}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

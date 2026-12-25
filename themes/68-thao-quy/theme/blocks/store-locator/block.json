@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "id": "thao-quy/store-locator",
+  "title": "Hệ thống cửa hàng và bộ lọc chi nhánh",
+  "category": "layout",
+  "icon": "map-pin",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "stats",
+      "type": "repeater",
+      "label": "4 thẻ thống kê nổi bật",
+      "instructions": "4 chỉ số mạng lưới cửa hàng phía trên bộ lọc.",
+      "fields": [
+        {
+          "key": "value",
+          "type": "text",
+          "label": "Số liệu",
+          "default": "08+",
+          "instructions": "Giá trị nổi bật, ví dụ 08+."
+        },
+        {
+          "key": "label",
+          "type": "text",
+          "label": "Nhãn mô tả",
+          "default": "Cửa Hàng",
+          "instructions": "Tên hạng mục thống kê."
+        },
+        {
+          "key": "icon_num",
+          "type": "text",
+          "label": "Mã biểu tượng (01-04)",
+          "default": "01",
+          "instructions": "Số thứ tự ảnh biểu tượng thong-ke-01..04."
+        }
+      ],
+      "default": [
+        { "value": "08+", "label": "Cửa Hàng", "icon_num": "01" },
+        { "value": "34++", "label": "Tỉnh Thành", "icon_num": "02" },
+        { "value": "3++", "label": "Văn Phòng", "icon_num": "03" },
+        { "value": "200+", "label": "Nhân Viên", "icon_num": "04" }
+      ]
+    },
+    {
+      "key": "spotlight_image",
+      "type": "media",
+      "label": "Ảnh không gian showroom",
+      "instructions": "Ảnh trưng bày cửa hàng Thảo Quý bên phải danh sách chi nhánh."
+    },
+    {
+      "key": "hours_text",
+      "type": "text",
+      "label": "Giờ mở cửa chung",
+      "default": "08:00 – 21:00 (Thứ 2 – Chủ nhật)",
+      "instructions": "Khung giờ phục vụ của các chi nhánh."
+    },
+    {
+      "key": "cta_label",
+      "type": "text",
+      "label": "Nhãn nút tư vấn",
+      "default": "Đặt lịch ghé thăm & tư vấn",
+      "instructions": "Nhãn nút dẫn tới trang liên hệ."
+    },
+    {
+      "key": "cta_url",
+      "type": "url",
+      "label": "Đường dẫn nút tư vấn",
+      "default": "/lien-he",
+      "instructions": "Đích liên kết nút tư vấn chi nhánh."
+    },
+    {
+      "key": "branches",
+      "type": "repeater",
+      "label": "Danh sách chi nhánh",
+      "instructions": "Các chi nhánh minh họa của Thảo Quý theo tỉnh thành và quận huyện.",
+      "fields": [
+        {
+          "key": "name",
+          "type": "text",
+          "label": "Tên chi nhánh",
+          "default": "Thảo Quý Hồ Chí Minh",
+          "instructions": "Tên hiển thị trên thẻ chi nhánh."
+        },
+        {
+          "key": "province",
+          "type": "text",
+          "label": "Tỉnh / Thành phố",
+          "default": "TP. Hồ Chí Minh",
+          "instructions": "Dùng cho bộ lọc tỉnh thành."
+        },
+        {
+          "key": "district",
+          "type": "text",
+          "label": "Quận / Huyện",
+          "default": "Quận 1",
+          "instructions": "Dùng cho bộ lọc quận huyện."
+        },
+        {
+          "key": "address",
+          "type": "text",
+          "label": "Địa chỉ đầy đủ",
+          "default": "72 Nguyễn Văn Cừ, Phường Cầu Kho, Quận 1, TP. Hồ Chí Minh",
+          "instructions": "Địa chỉ chi nhánh."
+        },
+        {
+          "key": "hotline",
+          "type": "text",
+          "label": "Số hotline",
+          "default": "1900 6868",
+          "instructions": "Số điện thoại liên hệ chi nhánh."
+        }
+      ],
+      "default": [
+        {
+          "name": "Thảo Quý Hồ Chí Minh",
+          "province": "TP. Hồ Chí Minh",
+          "district": "Quận 1",
+          "address": "72 Nguyễn Văn Cừ, Phường Cầu Kho, Quận 1, TP. Hồ Chí Minh",
+          "hotline": "1900 6868"
+        },
+        {
+          "name": "Thảo Quý Bình Dương",
+          "province": "Bình Dương",
+          "district": "TP. Thủ Dầu Một",
+          "address": "169 Đại lộ Bình Dương, Phường Phú Thọ, TP. Thủ Dầu Một, Bình Dương",
+          "hotline": "1900 6868"
+        },
+        {
+          "name": "Thảo Quý Cần Thơ",
+          "province": "Cần Thơ",
+          "district": "Quận Ninh Kiều",
+          "address": "81 Đường Phan Huy Chú, Phường An Khánh, Quận Ninh Kiều, TP. Cần Thơ",
+          "hotline": "1900 6868"
+        },
+        {
+          "name": "Thảo Quý Ba Đình",
+          "province": "Hà Nội",
+          "district": "Quận Ba Đình",
+          "address": "266 Đội Cấn, Phường Liễu Giai, Quận Ba Đình, Hà Nội",
+          "hotline": "1900 6868"
+        },
+        {
+          "name": "Thảo Quý Đà Nẵng",
+          "province": "Đà Nẵng",
+          "district": "Quận Hải Châu",
+          "address": "181 Đường Huỳnh Tấn Phát, Phường Hòa Cường Nam, Quận Hải Châu, Đà Nẵng",
+          "hotline": "1900 6868"
+        },
+        {
+          "name": "Thảo Quý Cầu Giấy",
+          "province": "Hà Nội",
+          "district": "Quận Cầu Giấy",
+          "address": "8 Hoàng Quốc Việt, Phường Nghĩa Tân, Quận Cầu Giấy, Hà Nội",
+          "hotline": "1900 6868"
+        },
+        {
+          "name": "Thảo Quý Trung Hòa",
+          "province": "Hà Nội",
+          "district": "Quận Cầu Giấy",
+          "address": "150 Hoàng Đạo Thúy, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội",
+          "hotline": "1900 6868"
+        },
+        {
+          "name": "Thảo Quý Hà Đông",
+          "province": "Hà Nội",
+          "district": "Quận Hà Đông",
+          "address": "95 Trần Phú, Phường Văn Quán, Quận Hà Đông, Hà Nội",
+          "hotline": "1900 6868"
+        }
+      ]
+    }
+  ]
+}

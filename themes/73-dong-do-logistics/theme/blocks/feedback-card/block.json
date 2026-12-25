@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "dong-do-logistics/feedback-card",
+  "title": "Thẻ đánh giá khách hàng",
+  "category": "marketing",
+  "icon": "message-square-quote",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "key": "avatar", "type": "media", "media_kind": "image", "label": "Ảnh đại diện khách hàng" },
+    { "key": "rating", "type": "number", "label": "Số sao (1-5)", "default": 5, "min": 1, "max": 5 },
+    { "key": "quote", "type": "textarea", "label": "Nội dung đánh giá", "default": "Đông Đô Logistics là đối tác không thể thiếu trong chuỗi cung ứng của chúng tôi. Dịch vụ nhanh, chuyên nghiệp và luôn đúng cam kết." },
+    { "key": "author_name", "type": "text", "label": "Tên khách hàng", "default": "Nguyễn Trung Anh" },
+    { "key": "author_role", "type": "text", "label": "Chức vụ & Doanh nghiệp", "default": "Giám đốc Logistics – Công ty Cổ phần May mặc K&K" }
+  ]
+}

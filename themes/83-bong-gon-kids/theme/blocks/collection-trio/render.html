@@ -1,0 +1,46 @@
+{% set cols = collections | default([], true) %}
+<div class="bgk-collection-grid">
+  <a href="{{ poster_url | default('/shop', true) }}" class="bgk-collection-poster">
+    {% if poster_image %}
+      {{ od_image(poster_image, alt=poster_alt | default("Bộ sưu tập Bông Gòn Kids", true), class="bgk-collection-poster-img", loading="eager") }}
+    {% else %}
+      <div class="bgk-spotlight-placeholder" aria-hidden="true">{{ od_icon("layers", "w-12 h-12") }}</div>
+    {% endif %}
+  </a>
+  <div class="bgk-collection-cols">
+    {% for col in cols %}
+      {% set items = od_products(category=col.category_slug, limit=3, sort="best_selling") %}
+      {% if not items or (items | length) == 0 %}
+        {% set items = od_products(limit=3, offset=loop.index0 * 3, sort="newest") %}
+      {% endif %}
+      <div class="bgk-collection-col">
+        <h3 class="bgk-collection-col-title">{{ col.title }}</h3>
+        <div class="bgk-collection-items">
+          {% for prod in items %}
+            <a href="{{ prod.url | default('/product/' ~ prod.slug, true) }}" class="bgk-mini-prod-card">
+              <div class="bgk-mini-prod-thumb">
+                {% if prod.thumbnail_url %}
+                  <img src="{{ prod.thumbnail_url }}" alt="{{ prod.title }}" loading="eager">
+                {% endif %}
+              </div>
+              <div class="bgk-mini-prod-meta">
+                <div class="bgk-mini-prod-title">{{ prod.title }}</div>
+                <div class="bgk-mini-prod-prices">
+                  <span class="bgk-mini-prod-price">{{ prod.price_formatted }}</span>
+                  {% if prod.compare_at_formatted %}
+                    <del class="bgk-mini-prod-compare">{{ prod.compare_at_formatted }}</del>
+                  {% endif %}
+                </div>
+              </div>
+            </a>
+          {% else %}
+            <div class="bgk-mini-prod-empty">Chưa có sản phẩm trong bộ sưu tập.</div>
+          {% endfor %}
+        </div>
+        <div class="bgk-collection-col-foot">
+          <a href="{{ col.cta_url | default('/shop', true) }}" class="bgk-white-pill-btn">{{ col.cta_label | default("Xem tất cả", true) }}</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

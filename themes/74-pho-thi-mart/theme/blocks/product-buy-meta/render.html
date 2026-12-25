@@ -1,0 +1,37 @@
+{% set cur_prod = od_product(id=entry.id) if (entry is defined and entry and entry.id) else (od_product(slug=entry.slug) if (entry is defined and entry and entry.slug) else none) %}
+{% set def_variants = (cur_prod.variants | selectattr("is_default") | list) if (cur_prod and cur_prod.variants) else [] %}
+{% set active_var = def_variants[0] if (def_variants | length > 0) else (cur_prod.variants[0] if (cur_prod and cur_prod.variants and cur_prod.variants | length > 0) else none) %}
+{% set p_now = ((active_var.price_minor | default(0)) | int) if active_var else (((cur_prod.price_min_minor | default(0)) | int) if cur_prod else 0) %}
+{% set p_cmp = ((active_var.compare_at_minor | default(0)) | int) if active_var else (((cur_prod.compare_at_min_minor | default(0)) | int) if cur_prod else 0) %}
+{% set save_amt = p_cmp - p_now %}
+{% set sv_m = (save_amt / 1000000) | int %}
+{% set sv_rem = save_amt - sv_m * 1000000 %}
+{% set sv_k = (sv_rem / 1000) | int %}
+{% set sv_u = sv_rem - sv_k * 1000 %}
+{% set sv_k_pad = ("00" ~ sv_k) if sv_k < 10 else (("0" ~ sv_k) if sv_k < 100 else ("" ~ sv_k)) %}
+{% set sv_u_pad = ("00" ~ sv_u) if sv_u < 10 else (("0" ~ sv_u) if sv_u < 100 else ("" ~ sv_u)) %}
+{% set save_txt = (sv_m ~ "." ~ sv_k_pad ~ "." ~ sv_u_pad ~ "đ") if sv_m > 0 else ((sv_k ~ "." ~ sv_u_pad ~ "đ") if sv_k > 0 else (sv_u ~ "đ")) %}
+
+<div class="ptm-sp-buy-meta" data-ptm-buy-meta>
+  <div class="ptm-sp-savings" data-ptm-sp-savings{% if save_amt <= 0 %} hidden{% endif %}>
+    <span>{{ saving_prefix | default("Tiết kiệm") }} <strong data-ptm-sp-savings-amt>{% if save_amt > 0 %}{{ save_txt }}{% endif %}</strong> {{ saving_suffix | default("so với giá thị trường") }}</span>
+  </div>
+  <ul class="ptm-sp-commitments" aria-label="Cam kết Phố Thị Mart">
+    <li>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span>Giao nhanh nội đô 2 giờ</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      <span>Freeship đơn từ 150.000đ</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      <span>Đổi trả dễ dàng trong ngày</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      <span>100% hàng chính hãng</span>
+    </li>
+  </ul>
+</div>

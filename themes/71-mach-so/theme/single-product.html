@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface-alt text-od-text ms-body">
+{{ od_part("header") }}
+<main id="main-content" class="ms-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ms-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"bottom":6}},"meta":{"class_name":"ms-crumbs-sec"}} -->
+<!-- od:core/row {"id":"ms-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ms-prod-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ms-prod-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ms-prod-main-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":14}},"meta":{"class_name":"ms-product-detail-sec"}} -->
+<!-- od:core/row {"id":"ms-prod-h1-row","props":{"columns":1,"layout_mode":"equal","gap":0,"margin":{"bottom":14}}} -->
+<!-- od:core/column {"id":"ms-prod-h1-col","props":{"span":12}} -->
+<!-- od:core/entry-title {"id":"ms-prod-title","props":{"tag":"h1","size":"2xl","weight":"bold"},"meta":{"class_name":"ms-prod-h1"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/row {"id":"ms-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":20,"tablet":16,"mobile":14}}} -->
+<!-- od:core/column {"id":"ms-prod-gallery-col","props":{"span":{"desktop":4,"mobile":12}},"meta":{"class_name":"ms-product-gallery-box"}} -->
+<!-- od:core/product-gallery {"id":"ms-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"lg"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ms-prod-buy-col","props":{"span":{"desktop":5,"mobile":12}},"meta":{"class_name":"ms-product-buy-col"}} -->
+<!-- od:core/stack {"id":"ms-prod-buy-stk","props":{"direction":"column","gap":14}} -->
+<!-- od:core/product-buy-box {"id":"ms-prod-buy-box","props":{"show_sku":true,"show_stock":true,"show_buy_now":true,"show_wishlist":true,"show_compare":true,"button_label":"THÊM VÀO GIỎ HÀNG","buy_now_label":"MUA NGAY","sticky_mobile":false}} /-->
+<!-- od:core/button {"id":"ms-prod-contact-btn","props":{"link_source":"custom","variant":"outline","size":"md","full_width":true,"cta":{"url":"/lien-he","label":"Liên hệ 1900 8868 — Để được tư vấn cấu hình & hỗ trợ","new_tab":false,"nofollow":false}},"meta":{"class_name":"ms-prod-contact-btn"}} /-->
+<!-- od:core/stack {"id":"ms-prod-offer-box","props":{"direction":"column","gap":8},"meta":{"class_name":"ms-prod-offer-box"}} -->
+<!-- od:core/heading {"id":"ms-prod-offer-h","props":{"level":"h2","text":"Ưu đãi khi mua hàng tại Mạch Số","size":"md","weight":"bold"},"meta":{"class_name":"ms-prod-offer-title"}} /-->
+<!-- od:core/feature-list {"id":"ms-prod-offer-list","props":{"columns":{"desktop":1,"tablet":1,"mobile":1},"variant":"simple","items":[{"icon":"shield","title":"Bảo hành chính hãng 12–36 tháng","description":"Đầy đủ tem niêm phong và hỗ trợ kiểm tra lỗi trực tiếp tại cửa hàng."},{"icon":"refresh","title":"Đổi mới trong 15 ngày đầu","description":"Áp dụng nhanh gọn nếu sản phẩm phát sinh lỗi kỹ thuật từ nhà sản xuất."},{"icon":"truck","title":"Giao hàng toàn quốc & hỗ trợ cài đặt","description":"Kiểm tra ngoại quan trước khi nhận, lắp ráp và tối ưu hiệu năng miễn phí."}]},"meta":{"class_name":"ms-prod-offer-items"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ms-prod-trust-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"ms-prod-trust-col"}} -->
+<!-- od:core/stack {"id":"ms-prod-trust-stk","props":{"direction":"column","gap":12}} -->
+<!-- od:core/stack {"id":"ms-prod-commit-box","props":{"direction":"column","gap":8},"meta":{"class_name":"ms-prod-sidebox"}} -->
+<!-- od:core/heading {"id":"ms-prod-commit-h","props":{"level":"h2","text":"Cam kết bán hàng","size":"md","weight":"bold"},"meta":{"class_name":"ms-prod-sidebox-title"}} /-->
+<!-- od:core/feature-list {"id":"ms-prod-commit-list","props":{"columns":{"desktop":1,"tablet":1,"mobile":1},"variant":"simple","items":[{"icon":"shield","title":"Sản phẩm chính hãng 100%","description":"Minh bạch nguồn gốc và hóa đơn rõ ràng."},{"icon":"wallet","title":"Hỗ trợ trả góp 0%","description":"Thanh toán linh hoạt tiền mặt, chuyển khoản, thẻ."},{"icon":"support","title":"Tư vấn kỹ thuật 1900 8868","description":"Hỗ trợ 08:30 – 21:30 tất cả các ngày trong tuần."}]},"meta":{"class_name":"ms-prod-commit-items"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"ms-prod-promo-box","props":{"direction":"column","gap":8},"meta":{"class_name":"ms-prod-sidebox"}} -->
+<!-- od:core/heading {"id":"ms-prod-promo-h","props":{"level":"h2","text":"Danh sách khuyến mãi","size":"md","weight":"bold"},"meta":{"class_name":"ms-prod-sidebox-title"}} /-->
+<!-- od:core/feature-list {"id":"ms-prod-promo-list","props":{"columns":{"desktop":1,"tablet":1,"mobile":1},"variant":"simple","items":[{"icon":"tag","title":"Tặng gói vệ sinh & cài đặt phần mềm","description":"Miễn phí cài đặt Windows bản quyền và tối ưu tản nhiệt khi build PC."},{"icon":"percent","title":"Giảm ngay 10% phụ kiện mua kèm","description":"Áp dụng cho bàn phím cơ, chuột gaming và tai nghe cùng đơn hàng."},{"icon":"truck","title":"Miễn phí giao lắp nội thành","description":"Kỹ thuật viên hỗ trợ kiểm tra tải thực tế tận nơi trong 2–4 giờ."}]},"meta":{"class_name":"ms-prod-commit-items"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"ms-prod-branch-box","props":{"direction":"column","gap":8},"meta":{"class_name":"ms-prod-sidebox"}} -->
+<!-- od:core/heading {"id":"ms-prod-branch-h","props":{"level":"h2","text":"Hệ thống cửa hàng","size":"md","weight":"bold"},"meta":{"class_name":"ms-prod-sidebox-title"}} /-->
+<!-- od:core/spec-list {"id":"ms-prod-branch-list","props":{"heading":"","variant":"specs","columns":1,"items":[{"label":"Mạch Số Cầu Giấy (HN)","value":"1900 8868","detail":"Số 128 Phố Công Nghệ, Q. Cầu Giấy, Hà Nội"},{"label":"Mạch Số Quận 11 (TP.HCM)","value":"1900 8868","detail":"Số 245 Đường Lý Thường Kiệt, Q. 11, TP.HCM"},{"label":"Mạch Số Hải Châu (ĐN)","value":"1900 8868","detail":"Số 86 Đường Nguyễn Văn Linh, Q. Hải Châu, Đà Nẵng"}]},"meta":{"class_name":"ms-prod-branch-list"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ms-prod-desc-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":16}},"meta":{"class_name":"ms-product-desc-sec"}} -->
+<!-- od:core/row {"id":"ms-prod-desc-row","props":{"layout_mode":"grid_12","gap":{"desktop":20,"tablet":16,"mobile":14}}} -->
+<!-- od:core/column {"id":"ms-prod-desc-col","props":{"span":{"desktop":8,"mobile":12}}} -->
+<!-- od:core/stack {"id":"ms-prod-desc-left-stk","props":{"direction":"column","gap":16}} -->
+<!-- od:core/stack {"id":"ms-prod-desc-stk","props":{"direction":"column","gap":14},"meta":{"class_name":"ms-product-desc-card"}} -->
+<!-- od:core/heading {"id":"ms-prod-desc-h","props":{"level":"h2","text":"Mô tả sản phẩm","size":"xl","weight":"bold"}} /-->
+<!-- od:core/entry-content {"id":"ms-prod-content","props":{"prose_style":"none"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"ms-prod-guide-stk","props":{"direction":"column","gap":12},"meta":{"class_name":"ms-product-desc-card"}} -->
+<!-- od:core/heading {"id":"ms-prod-guide-h","props":{"level":"h2","text":"Hướng dẫn mua hàng","size":"xl","weight":"bold"}} /-->
+<!-- od:core/text {"id":"ms-prod-guide-txt","props":{"content":"<p><strong>Bước 1:</strong> Chọn sản phẩm hoặc cấu hình biến thể phù hợp nhu cầu sử dụng và bấm <em>Thêm vào giỏ hàng</em> hoặc <em>Mua ngay</em>.</p><p><strong>Bước 2:</strong> Kiểm tra lại số lượng, đơn giá tại trang <a href=\"/cart\">Giỏ hàng</a> và chuyển sang bước <a href=\"/checkout\">Thanh toán</a>.</p><p><strong>Bước 3:</strong> Điền đầy đủ thông tin người nhận, lựa chọn giao hàng tiêu chuẩn COD hoặc nhận trực tiếp tại showroom Mạch Số.</p><p><strong>Bước 4:</strong> Xác nhận đơn hàng; đội ngũ kỹ thuật sẽ kiểm tra ngoại quan, chạy thử ổn định và liên hệ xác nhận lịch giao sớm nhất (Hotline: 1900 8868).</p><h3>Hình thức thanh toán &amp; lắp đặt hỗ trợ</h3><ul><li>Thanh toán tiền mặt khi nhận hàng (COD), chuyển khoản ngân hàng hoặc quẹt thẻ trực tiếp tại hệ thống showroom.</li><li>Miễn phí công lắp ráp trọn bộ PC, đi dây gọn gàng, cập nhật BIOS và kiểm tra tải nhiệt độ trước khi bàn giao.</li><li>Hỗ trợ trả góp lãi suất ưu đãi qua thẻ tín dụng và xuất đầy đủ hóa đơn chứng từ mua hàng minh bạch.</li></ul>","font_size":"base"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"ms-prod-faq-stk","props":{"direction":"column","gap":12},"meta":{"class_name":"ms-product-desc-card ms-faq-group-card"}} -->
+<!-- od:core/heading {"id":"ms-prod-faq-h","props":{"level":"h2","text":"Câu hỏi thường gặp về bảo hành & lắp đặt","size":"xl","weight":"bold"}} /-->
+<!-- od:core/accordion {"id":"ms-prod-faq-acc","props":{"source":"manual","style":"separated","allow_multiple":true,"open_first":true}} -->
+<!-- od:core/accordion-item {"id":"ms-prod-faq-1","props":{"title":"Sản phẩm tại Mạch Số được bảo hành trong bao lâu?","open_by_default":true}} -->
+<!-- od:core/text {"id":"ms-prod-faq-1-txt","props":{"content":"<p>Tất cả linh kiện, PC lắp ráp và gaming gear đều được bảo hành chính hãng từ 12 đến 36 tháng tùy quy định từng hãng sản xuất, kèm hỗ trợ đổi mới trong 15 ngày đầu nếu phát sinh lỗi kỹ thuật.</p>","font_size":"base"}} /-->
+<!-- /od:core/accordion-item -->
+<!-- od:core/accordion-item {"id":"ms-prod-faq-2","props":{"title":"Khách hàng ở tỉnh xa có được kiểm tra hàng trước khi thanh toán không?","open_by_default":false}} -->
+<!-- od:core/text {"id":"ms-prod-faq-2-txt","props":{"content":"<p>Mạch Số đóng gói thùng chống sốc chuyên dụng, giao hàng COD toàn quốc và hỗ trợ kiểm tra ngoại quan nguyên vẹn của sản phẩm trước khi thanh toán.</p>","font_size":"base"}} /-->
+<!-- /od:core/accordion-item -->
+<!-- od:core/accordion-item {"id":"ms-prod-faq-3","props":{"title":"Tôi có thể mang máy tới showroom để kiểm tra hoặc nâng cấp không?","open_by_default":false}} -->
+<!-- od:core/text {"id":"ms-prod-faq-3-txt","props":{"content":"<p>Quý khách có thể mang máy tới hệ thống showroom Mạch Số tại Hà Nội, TP.HCM hoặc Đà Nẵng (08:30 – 21:30 hằng ngày) để được hỗ trợ kiểm tra, vệ sinh bụi và tư vấn nâng cấp phần cứng.</p>","font_size":"base"}} /-->
+<!-- /od:core/accordion-item -->
+<!-- /od:core/accordion -->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"ms-prod-rev-stk","props":{"direction":"column","gap":12},"meta":{"class_name":"ms-product-desc-card"}} -->
+<!-- od:core/product-reviews {"id":"ms-prod-reviews","props":{"heading":"Đánh giá sản phẩm","limit":10,"show_form":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ms-prod-side-col","props":{"span":{"desktop":4,"mobile":12}}} -->
+<!-- od:core/stack {"id":"ms-prod-side-stk","props":{"direction":"column","gap":16}} -->
+<!-- od:core/stack {"id":"ms-prod-spec-card","props":{"direction":"column","gap":0},"meta":{"class_name":"ms-prod-side-card"}} -->
+<!-- od:core/heading {"id":"ms-prod-spec-h","props":{"level":"h2","text":"Thông số kỹ thuật","size":"lg","weight":"bold"},"meta":{"class_name":"ms-prod-side-header"}} /-->
+<!-- od:core/spec-list {"id":"ms-prod-spec-table","props":{"heading":"","variant":"table","columns":1,"col_label":"Tên gọi","col_meta":"Tên chi tiết","col_value":"Bảo hành","items":[{"label":"Xuất xứ & Tem","value":"Chính hãng","detail":"Đầy đủ hộp, phụ kiện & tem niêm phong 100%"},{"label":"Thời gian bảo hành","value":"12 – 36 tháng","detail":"Theo quy chuẩn bảo hành chính hãng Mạch Số"},{"label":"Chính sách đổi mới","value":"15 ngày đầu","detail":"1 đổi 1 nếu phát sinh lỗi kỹ thuật"},{"label":"Kiểm định & Lắp đặt","value":"Miễn phí","detail":"Chạy test tải ổn định & cập nhật driver"},{"label":"Hỗ trợ kỹ thuật","value":"1900 8868","detail":"08:30 – 21:30 từ Thứ 2 đến Chủ nhật"}]},"meta":{"class_name":"ms-prod-spec-table"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"ms-prod-news-card","props":{"direction":"column","gap":0},"meta":{"class_name":"ms-prod-side-card ms-sidebar-news"}} -->
+<!-- od:core/heading {"id":"ms-prod-news-h","props":{"level":"h2","text":"Tin tức","size":"lg","weight":"bold"},"meta":{"class_name":"ms-prod-side-header"}} /-->
+<!-- od:core/list {"id":"ms-prod-news-list","props":{"type_key":"post","query_mode":"dynamic","sort":"published_at_desc","limit":5,"pagination_mode":"none","layout":"list","columns":1,"gap":10,"show_image":true,"aspect_ratio":"16_9","show_taxonomy":false,"show_date":true,"show_excerpt":false,"readmore_label":"Đọc tiếp »"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"ms-prod-delivery-card","props":{"direction":"column","gap":0},"meta":{"class_name":"ms-prod-side-card"}} -->
+<!-- od:core/heading {"id":"ms-prod-delivery-h","props":{"level":"h2","text":"Chính sách giao hàng & Hậu mãi","size":"lg","weight":"bold"},"meta":{"class_name":"ms-prod-side-header"}} /-->
+<!-- od:core/spec-list {"id":"ms-prod-delivery-spec","props":{"heading":"","variant":"specs","columns":1,"items":[{"label":"Giao nhanh nội thành","value":"2 – 4 giờ","detail":"Áp dụng tại Hà Nội, TP.HCM & Đà Nẵng"},{"label":"Giao hàng liên tỉnh","value":"2 – 4 ngày","detail":"Đóng kiện chống sốc 3 lớp, hỗ trợ COD"},{"label":"Bảo dưỡng định kỳ","value":"Miễn phí","detail":"Vệ sinh bụi & tra keo tản nhiệt tại quầy"},{"label":"Tra cứu bảo hành","value":"Trực tuyến","detail":"Kiểm tra theo mã sê-ri sản phẩm & hóa đơn"}]},"meta":{"class_name":"ms-prod-branch-list"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ms-prod-rel-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":16}},"meta":{"class_name":"ms-product-related-sec"}} -->
+<!-- od:core/row {"id":"ms-prod-rel-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ms-prod-rel-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ms-prod-rel-stk","props":{"direction":"column","gap":14}} -->
+<!-- od:mach-so/section-header {"id":"ms-prod-rel-head","props":{"title":"SẢN PHẨM LIÊN QUAN","title_url":"/shop"}} /-->
+<!-- od:core/related-products {"id":"ms-prod-related","props":{"source_mode":"current","limit":6,"columns":{"desktop":6,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":12,"mobile":10},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_wishlist":true,"show_compare":true,"show_badges":true,"show_rating":false}} /-->
+<!-- od:core/button {"id":"ms-prod-rel-btn","props":{"link_source":"custom","variant":"outline","size":"md","align":"center","cta":{"url":"/shop","label":"Xem toàn bộ sản phẩm →","new_tab":false,"nofollow":false}},"meta":{"class_name":"ms-btn-pill-white"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ms-prod-best-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":24}},"meta":{"class_name":"ms-product-related-sec"}} -->
+<!-- od:core/row {"id":"ms-prod-best-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ms-prod-best-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ms-prod-best-stk","props":{"direction":"column","gap":14}} -->
+<!-- od:mach-so/section-header {"id":"ms-prod-best-head","props":{"title":"CÙNG PHÂN KHÚC GIÁ","title_url":"/shop"}} /-->
+<!-- od:core/product-list {"id":"ms-prod-best-list","props":{"query_mode":"dynamic","sort":"price_desc","limit":6,"show_pagination":false,"layout":"grid","columns":{"desktop":6,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":12,"mobile":10},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_wishlist":true,"show_compare":true,"show_badges":true,"show_rating":false,"show_category":false,"hide_if_empty":true}} /-->
+<!-- od:core/button {"id":"ms-prod-best-btn","props":{"link_source":"custom","variant":"outline","size":"md","align":"center","cta":{"url":"/shop","label":"Xem toàn bộ sản phẩm →","new_tab":false,"nofollow":false}},"meta":{"class_name":"ms-btn-pill-white"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

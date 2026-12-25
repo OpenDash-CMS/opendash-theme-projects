@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "moc-sac-spa/coupon-strip",
+  "title": "Dải Phiếu Ưu Đãi",
+  "category": "marketing",
+  "icon": "tag",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "coupons",
+      "label": "Danh sách mã ưu đãi",
+      "type": "repeater",
+      "default": [
+        {
+          "code": "MOCSAC50",
+          "accent_color": "red",
+          "description": "Ưu đãi 15% cho liệu trình từ 500.000đ, giảm tối đa 250.000đ khi đặt trước.",
+          "expiry": "HSD: 31/12/2026",
+          "condition_label": "Điều kiện",
+          "action_label": "Sao chép mã",
+          "condition_note": "Áp dụng cho khách đặt lịch trước tại chi nhánh Mộc Sắc Spa."
+        },
+        {
+          "code": "MOCSAC30",
+          "accent_color": "green",
+          "description": "Tặng kèm 15 phút massage cổ vai gáy cho gói chăm sóc da mặt chuyên sâu.",
+          "expiry": "HSD: 31/12/2026",
+          "condition_label": "Điều kiện",
+          "action_label": "Sao chép mã",
+          "condition_note": "Áp dụng từ Thứ 2 đến Thứ 6 trong khung giờ 08:30 – 16:00."
+        },
+        {
+          "code": "MOCSAC20",
+          "accent_color": "blue",
+          "description": "Giảm 100.000đ cho khách hàng lần đầu trải nghiệm gội đầu dưỡng sinh thảo mộc.",
+          "expiry": "HSD: 31/12/2026",
+          "condition_label": "Điều kiện",
+          "action_label": "Sao chép mã",
+          "condition_note": "Áp dụng cho gói dưỡng sinh từ 60 phút trở lên."
+        }
+      ],
+      "fields": [
+        { "key": "code", "label": "Mã ưu đãi", "type": "text", "default": "MOCSAC50" },
+        {
+          "key": "accent_color",
+          "label": "Màu dải vé",
+          "type": "select",
+          "default": "red",
+          "options": [
+            { "value": "red", "label": "Đỏ san hô" },
+            { "value": "green", "label": "Xanh thảo mộc" },
+            { "value": "blue", "label": "Xanh coban" }
+          ]
+        },
+        { "key": "description", "label": "Mô tả ưu đãi", "type": "textarea", "default": "Ưu đãi 15% cho liệu trình đặt hẹn trước." },
+        { "key": "expiry", "label": "Hạn sử dụng", "type": "text", "default": "HSD: 31/12/2026" },
+        { "key": "condition_label", "label": "Nhãn nút điều kiện", "type": "text", "default": "Điều kiện" },
+        { "key": "action_label", "label": "Nhãn nút thao tác", "type": "text", "default": "Sao chép mã" },
+        { "key": "condition_note", "label": "Chi tiết điều kiện", "type": "textarea", "default": "Áp dụng khi đặt lịch hẹn trước qua website hoặc hotline Mộc Sắc Spa." }
+      ]
+    }
+  ]
+}

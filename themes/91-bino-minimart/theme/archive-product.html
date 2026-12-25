@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text bm-body">
+{{ od_part("header") }}
+<main id="main-content" class="bm-main bm-shop-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bm-shop-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":8}},"meta":{"class_name":"bm-shop-crumbs-sec"}} -->
+<!-- od:core/row {"id":"bm-shop-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bm-shop-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"bm-shop-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bm-shop-banner-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":12}},"meta":{"class_name":"bm-shop-banner-sec"}} -->
+<!-- od:core/row {"id":"bm-shop-banner-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bm-shop-banner-col","props":{"span":12}} -->
+<!-- od:bino-minimart/shop-banner {"id":"bm-shop-promo-banner","props":{"eyebrow":"SIÊU THỊ MINI BINO","heading":"FLASH SALE ĐỒNG GIÁ TỪ 19K","badge_text":"Giảm giá lên đến 50%","subtitle":"Áp dụng đơn nội thành TP. HCM · Giao hỏa tốc 4h","cta_label":"Săn deal ngay","cta_url":"/khuyen-mai"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bm-shop-coupons-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":12}},"meta":{"class_name":"bm-coupons-sec bm-shop-coupons-sec"}} -->
+<!-- od:core/row {"id":"bm-shop-coupons-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bm-shop-coupons-col","props":{"span":12}} -->
+<!-- od:bino-minimart/coupon-strip {"id":"bm-shop-coupons","props":{}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bm-shop-title-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":8}},"meta":{"class_name":"bm-shop-head"}} -->
+<!-- od:core/row {"id":"bm-shop-title-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bm-shop-title-col","props":{"span":12}} -->
+<!-- od:core/archive-title {"id":"bm-shop-title","props":{"size":"3xl"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bm-shop-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":36}},"meta":{"class_name":"bm-shop-body"}} -->
+<!-- od:core/row {"id":"bm-shop-body-row","props":{"layout_mode":"grid_12","v_align":"start","gap":{"desktop":24,"tablet":20,"mobile":16}},"meta":{"class_name":"bm-shop-layout-row"}} -->
+<!-- od:core/column {"id":"bm-shop-main-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"bm-shop-results"}} -->
+<!-- od:core/stack {"id":"bm-shop-toolbar","props":{"direction":"row","justify":"between","align":"center","gap":12,"wrap":true},"meta":{"class_name":"bm-shop-toolbar"}} -->
+<!-- od:core/product-active-filters {"id":"bm-shop-active-filters","props":{}} /-->
+<!-- od:core/product-sort {"id":"bm-shop-sort","props":{}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/product-list {"id":"bm-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":16,"show_pagination":true,"layout":"grid","columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":0,"tablet":0,"mobile":0},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":false,"show_category":false,"empty_message":"Không tìm thấy sản phẩm phù hợp."}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"bm-shop-sidebar-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"bm-sidebar bm-shop-sidebar"}} -->
+<!-- od:core/product-search {"id":"bm-shop-search","props":{"placeholder":"Tìm kiếm sản phẩm...","show_live_suggestions":true,"show_button":true,"button_label":"Tìm"}} /-->
+<!-- od:core/product-filters {"id":"bm-shop-filters","props":{}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bm-shop-cats-sec","props":{"tag":"section","content_width":"full","bleed":true,"padding":{"top":0,"bottom":0}},"meta":{"class_name":"bm-round-cats-sec"}} -->
+<!-- od:core/row {"id":"bm-shop-cats-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bm-shop-cats-col","props":{"span":12}} -->
+<!-- od:bino-minimart/round-categories {"id":"bm-shop-round-cats","props":{}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

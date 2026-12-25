@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "pura-spring/section-heading",
+  "title": "Tiêu đề section hai màu",
+  "category": "content",
+  "icon": "sparkles",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading_prefix",
+      "label": "Tiêu đề phần đầu (navy)",
+      "type": "text",
+      "default": "Sản phẩm",
+      "max_chars": 80
+    },
+    {
+      "key": "heading_accent",
+      "label": "Tiêu đề chữ xanh nhấn",
+      "type": "text",
+      "default": "Nổi bật",
+      "max_chars": 80
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả phụ",
+      "type": "text",
+      "default": "",
+      "max_chars": 200
+    },
+    {
+      "key": "align",
+      "label": "Căn lề",
+      "type": "select",
+      "default": "center",
+      "options": [
+        { "label": "Căn giữa", "value": "center" },
+        { "label": "Căn trái", "value": "left" }
+      ]
+    }
+  ]
+}

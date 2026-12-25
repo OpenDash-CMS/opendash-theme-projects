@@ -1,0 +1,104 @@
+{% set items = stores or [] %}
+<div class="aw-store-locator" data-aw-store-locator data-od-tabs-root>
+  <div class="aw-store-head">
+    <h2>{{ heading | default("Danh sách showroom chính hãng", true) }}</h2>
+    <p>{{ subtitle | default("Chọn khu vực để xem địa chỉ, hotline và giờ phục vụ tại từng showroom Aurelia Watch.", true) }}</p>
+  </div>
+
+  <div class="aw-store-tabs" role="tablist" aria-label="Khu vực showroom">
+    <button type="button" role="tab" id="aw-store-tab-all" aria-controls="aw-store-panel-all" aria-selected="true" class="od-tab aw-store-tab is-active" data-aw-city="all">
+      Tất cả ({{ items | length }})
+    </button>
+    <button type="button" role="tab" id="aw-store-tab-hn" aria-controls="aw-store-panel-hn" aria-selected="false" class="od-tab aw-store-tab" data-aw-city="ha-noi">
+      Hà Nội
+    </button>
+    <button type="button" role="tab" id="aw-store-tab-hcm" aria-controls="aw-store-panel-hcm" aria-selected="false" class="od-tab aw-store-tab" data-aw-city="ho-chi-minh">
+      TP. Hồ Chí Minh
+    </button>
+  </div>
+
+  <div class="aw-store-locator-grid">
+    <div>
+      <div id="aw-store-panel-all" role="tabpanel" aria-labelledby="aw-store-tab-all" class="aw-store-cards">
+        {% for st in items %}
+          <button type="button"
+                  class="aw-store-branch-card{% if loop.first %} is-selected{% endif %}"
+                  data-aw-branch
+                  data-name="{{ st.name }}"
+                  data-city="{{ st.city_label }}"
+                  data-address="{{ st.address }}"
+                  data-hotline="{{ st.hotline }}"
+                  data-hours="{{ st.hours }}"
+                  data-services="{{ st.services }}"
+                  data-note="{{ st.map_note }}"
+                  data-url="{{ st.map_url | default('/lien-he', true) }}">
+            <span class="aw-store-branch-city">{{ st.city_label }}</span>
+            <h3 class="aw-store-branch-title">{{ st.name }}</h3>
+            <p class="aw-store-branch-meta"><strong>Địa chỉ:</strong> {{ st.address }}</p>
+            <p class="aw-store-branch-meta"><strong>Hotline:</strong> {{ st.hotline }} · {{ st.hours }}</p>
+          </button>
+        {% endfor %}
+      </div>
+
+      <div id="aw-store-panel-hn" role="tabpanel" aria-labelledby="aw-store-tab-hn" class="aw-store-cards" hidden>
+        {% for st in items %}
+          {% if st.city == "ha-noi" %}
+            <button type="button"
+                    class="aw-store-branch-card"
+                    data-aw-branch
+                    data-name="{{ st.name }}"
+                    data-city="{{ st.city_label }}"
+                    data-address="{{ st.address }}"
+                    data-hotline="{{ st.hotline }}"
+                    data-hours="{{ st.hours }}"
+                    data-services="{{ st.services }}"
+                    data-note="{{ st.map_note }}"
+                    data-url="{{ st.map_url | default('/lien-he', true) }}">
+              <span class="aw-store-branch-city">{{ st.city_label }}</span>
+              <h3 class="aw-store-branch-title">{{ st.name }}</h3>
+              <p class="aw-store-branch-meta"><strong>Địa chỉ:</strong> {{ st.address }}</p>
+              <p class="aw-store-branch-meta"><strong>Hotline:</strong> {{ st.hotline }} · {{ st.hours }}</p>
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div id="aw-store-panel-hcm" role="tabpanel" aria-labelledby="aw-store-tab-hcm" class="aw-store-cards" hidden>
+        {% for st in items %}
+          {% if st.city == "ho-chi-minh" %}
+            <button type="button"
+                    class="aw-store-branch-card"
+                    data-aw-branch
+                    data-name="{{ st.name }}"
+                    data-city="{{ st.city_label }}"
+                    data-address="{{ st.address }}"
+                    data-hotline="{{ st.hotline }}"
+                    data-hours="{{ st.hours }}"
+                    data-services="{{ st.services }}"
+                    data-note="{{ st.map_note }}"
+                    data-url="{{ st.map_url | default('/lien-he', true) }}">
+              <span class="aw-store-branch-city">{{ st.city_label }}</span>
+              <h3 class="aw-store-branch-title">{{ st.name }}</h3>
+              <p class="aw-store-branch-meta"><strong>Địa chỉ:</strong> {{ st.address }}</p>
+              <p class="aw-store-branch-meta"><strong>Hotline:</strong> {{ st.hotline }} · {{ st.hours }}</p>
+            </button>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    {% set first_store = items[0] if items | length > 0 else none %}
+    <aside class="aw-store-detail" data-aw-store-detail aria-live="polite">
+      {% if first_store %}
+        <span class="aw-store-branch-city" data-aw-detail-city>{{ first_store.city_label }}</span>
+        <h3 data-aw-detail-name>{{ first_store.name }}</h3>
+        <p><strong>Địa chỉ:</strong> <span data-aw-detail-address>{{ first_store.address }}</span></p>
+        <p><strong>Hotline:</strong> <span data-aw-detail-hotline>{{ first_store.hotline }}</span></p>
+        <p><strong>Giờ mở cửa:</strong> <span data-aw-detail-hours>{{ first_store.hours }}</span></p>
+        <p><strong>Dịch vụ tại quầy:</strong> <span data-aw-detail-services>{{ first_store.services }}</span></p>
+        <p><strong>Chỉ đường:</strong> <span data-aw-detail-note>{{ first_store.map_note }}</span></p>
+        <a href="{{ first_store.map_url | default('/lien-he', true) }}" class="aw-store-detail-cta" data-aw-detail-url>Đặt lịch hẹn xem đồng hồ</a>
+      {% endif %}
+    </aside>
+  </div>
+</div>

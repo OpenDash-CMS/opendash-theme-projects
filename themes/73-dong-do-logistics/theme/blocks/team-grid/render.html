@@ -1,0 +1,26 @@
+<div class="ddl-team-grid">
+  {% for m in members %}
+  <article class="ddl-team-card">
+    <div class="ddl-team-thumb">
+      {% if m.photo %}
+      {{ od_image(m.photo, alt=m.name, loading="eager") }}
+      {% else %}
+      <div class="ddl-team-placeholder">{{ m.name | truncate(2, true, "") }}</div>
+      {% endif %}
+    </div>
+    {% if m.role %}<p class="ddl-team-role">{{ m.role }}</p>{% endif %}
+    <h3 class="ddl-team-name">{{ m.name }}</h3>
+    <ul class="ddl-team-socials">
+      {% if m.facebook_url %}
+      <li><a href="{{ m.facebook_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook của {{ m.name }}"><svg width="14" height="14" viewBox="0 0 21 21" fill="none" aria-hidden="true"><path d="M8.48 11.59H6.4c-.33 0-.44-.12-.44-.44V8.61c0-.34.13-.44.44-.44h2.08V6.32c0-.84.15-1.64.57-2.37.44-.76 1.07-1.26 1.87-1.56.52-.19 1.05-.27 1.62-.27h2.05c.3 0 .42.12.42.42v2.4c0 .29-.12.42-.42.42h-1.7c-.57 0-.86.27-.86.86v1.89h2.44c.33 0 .46.12.46.46v2.54c0 .34-.11.44-.46.44h-2.44v6.85c0 .35-.1.48-.48.48H8.92c-.31 0-.44-.13-.44-.44v-6.85Z" fill="currentColor"/></svg></a></li>
+      {% endif %}
+      {% if m.instagram_url %}
+      <li><a href="{{ m.instagram_url }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram của {{ m.name }}"><svg width="14" height="14" viewBox="0 0 21 21" fill="none" aria-hidden="true"><path d="M10.5 7.29a3.21 3.21 0 1 0 0 6.42 3.21 3.21 0 0 0 0-6.42Z" fill="currentColor"/><path d="M15.34 1.75H5.66A3.91 3.91 0 0 0 1.75 5.66v9.68a3.91 3.91 0 0 0 3.91 3.91h9.68a3.91 3.91 0 0 0 3.91-3.91V5.66a3.91 3.91 0 0 0-3.91-3.91ZM10.5 16.17a5.67 5.67 0 1 1 0-11.34 5.67 5.67 0 0 1 0 11.34Zm5.79-10.31a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z" fill="currentColor"/></svg></a></li>
+      {% endif %}
+      {% if m.youtube_url %}
+      <li><a href="{{ m.youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube của {{ m.name }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M23.06 5c-.86-1.03-2.46-1.45-5.52-1.45H6.46C3.33 3.55 1.7 4 .84 5.1 0 6.17 0 7.74 0 9.92v4.16c0 4.22 1 6.37 6.46 6.37h11.08c2.65 0 4.12-.37 5.07-1.28.97-.93 1.39-2.45 1.39-5.09V9.92c0-2.3-.07-3.88-.94-4.92Zm-7.65 7.57-5.04 2.63a.78.78 0 0 1-1.13-.68V9.27a.78.78 0 0 1 1.13-.68l5.04 2.61c.48.25.48 1.12 0 1.37Z" fill="currentColor"/></svg></a></li>
+      {% endif %}
+    </ul>
+  </article>
+  {% endfor %}
+</div>

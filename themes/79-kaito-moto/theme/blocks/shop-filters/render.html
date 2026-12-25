@@ -1,0 +1,65 @@
+{% set target_url = action_url | default('/shop', true) %}
+<div class="km-filter-box" data-km-filter-box>
+  <div class="km-filter-drawer-head">
+    <strong>Bộ lọc sản phẩm</strong>
+    <button type="button" class="km-filter-drawer-close" data-km-filter-close aria-label="Đóng bộ lọc">×</button>
+  </div>
+  <h2 class="km-filter-heading">{{ heading | default('Bộ lọc sản phẩm', true) }}</h2>
+  <form class="od-commerce-facets km-filter-form" data-od-facets data-km-shop-filter-form action="{{ target_url }}" method="get">
+    <fieldset class="km-filter-group">
+      <legend class="km-filter-legend">Chọn mức giá</legend>
+      <div class="km-filter-chips">
+        <a href="{{ target_url }}?max_price=1000000" class="km-filter-chip" data-km-price-preset="0-1000000">Dưới 1 triệu</a>
+        <a href="{{ target_url }}?min_price=15000000&amp;max_price=30000000" class="km-filter-chip" data-km-price-preset="15000000-30000000">15 – 30 triệu</a>
+        <a href="{{ target_url }}?min_price=30000000&amp;max_price=50000000" class="km-filter-chip" data-km-price-preset="30000000-50000000">30 – 50 triệu</a>
+        <a href="{{ target_url }}?min_price=50000000" class="km-filter-chip" data-km-price-preset="50000000-">Trên 50 triệu</a>
+      </div>
+      <div class="km-filter-price-row">
+        <label class="km-filter-price-field">
+          <span>Từ (₫)</span>
+          <input type="number" min="0" step="100000" name="min_price" placeholder="0" inputmode="numeric">
+        </label>
+        <label class="km-filter-price-field">
+          <span>Đến (₫)</span>
+          <input type="number" min="0" step="100000" name="max_price" placeholder="110.000.000" inputmode="numeric">
+        </label>
+      </div>
+    </fieldset>
+
+    {% if show_brands | default(true, true) %}
+    <fieldset class="km-filter-group">
+      <legend class="km-filter-legend">Thương hiệu</legend>
+      <ul class="km-filter-list">
+        <li><label class="km-filter-check"><input type="radio" name="category" value="honda"> <span>Honda</span></label></li>
+        <li><label class="km-filter-check"><input type="radio" name="category" value="yamaha"> <span>Yamaha</span></label></li>
+        <li><label class="km-filter-check"><input type="radio" name="category" value="sym"> <span>SYM</span></label></li>
+      </ul>
+    </fieldset>
+    {% endif %}
+
+    {% if show_types | default(true, true) %}
+    <fieldset class="km-filter-group">
+      <legend class="km-filter-legend">Loại xe</legend>
+      <ul class="km-filter-list">
+        <li><label class="km-filter-check"><input type="radio" name="category" value="xe-tay-ga"> <span>Xe tay ga</span></label></li>
+        <li><label class="km-filter-check"><input type="radio" name="category" value="xe-so"> <span>Xe số</span></label></li>
+        <li><label class="km-filter-check"><input type="radio" name="category" value="xe-con-tay"> <span>Xe côn tay</span></label></li>
+        <li><label class="km-filter-check"><input type="radio" name="category" value="xe-phan-khoi-lon"> <span>Xe phân khối lớn</span></label></li>
+      </ul>
+    </fieldset>
+    {% endif %}
+
+    <fieldset class="km-filter-group">
+      <legend class="km-filter-legend">Tình trạng</legend>
+      <ul class="km-filter-list">
+        <li><label class="km-filter-check"><input type="checkbox" name="on_sale" value="1"> <span>Đang giảm giá</span></label></li>
+        <li><label class="km-filter-check"><input type="checkbox" name="in_stock" value="1"> <span>Còn hàng</span></label></li>
+      </ul>
+    </fieldset>
+
+    <div class="km-filter-actions">
+      <button type="submit" class="km-filter-submit">Áp dụng bộ lọc</button>
+      <a href="{{ target_url }}" class="km-filter-reset" data-km-filter-reset hidden>Xóa bộ lọc</a>
+    </div>
+  </form>
+</div>

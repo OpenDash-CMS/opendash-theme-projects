@@ -1,0 +1,17 @@
+<div class="mss-faq-arch">
+  {% if image %}
+  {{ od_image(image, class="mss-faq-arch-img", alt=brand_title or "Mộc Sắc Spa") }}
+  {% endif %}
+  <div class="mss-faq-arch-crest">
+    <svg class="mss-faq-arch-arc" viewBox="0 0 320 112" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="mss-faq-arc-path" d="M 32,106 A 128,92 0 0,1 288,106" />
+      </defs>
+      <text>
+        <textPath href="#mss-faq-arc-path" startOffset="50%" text-anchor="middle">{{ arch_tagline or "CHĂM SÓC DA & DƯỠNG SINH" }}</textPath>
+      </text>
+    </svg>
+    <strong class="mss-faq-arch-brand">{{ brand_title or "MỘC SẮC" }}</strong>
+    <span class="mss-faq-arch-sub">{{ brand_sub or "SPA & DƯỠNG SINH" }}</span>
+  </div>
+</div>

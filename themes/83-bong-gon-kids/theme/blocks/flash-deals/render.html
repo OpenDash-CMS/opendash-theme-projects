@@ -1,0 +1,82 @@
+{% set tag_name = tag_slug | default("flash-sale", true) %}
+{% set max_items = limit | default(5, true) | int %}
+{% set add_lbl = cta_label | default("Thêm vào giỏ", true) %}
+{% set opt_lbl = select_label | default("Chọn phân loại", true) %}
+{% set items = od_products(tag=tag_name, limit=max_items, sort="newest") %}
+{% if not items or (items | length) == 0 %}
+  {% set items = od_products(on_sale_only=true, limit=max_items, sort="newest") %}
+{% endif %}
+<div class="bgk-flash-deals-wrap bgk-prod-grid-5">
+  <div class="od-cols-grid od-product-list-grid bgk-flash-deals-grid" style="--od-cols-d:5;--od-cols-t:3;--od-cols-m:2;--od-grid-gap-d:14px;--od-grid-gap-t:12px;--od-grid-gap-m:10px;">
+    {% for prod in items %}
+      {% set href = prod.url | default('/product/' ~ prod.slug, true) %}
+      {% set pct = prod.discount_percent | default(0, true) | int %}
+      {% set sold = prod.sales_count | default(0, true) | int %}
+      {% set stock = prod.total_stock | default(0, true) | int %}
+      {% set kind = prod.product_kind | default('simple', true) | lower %}
+      {% if sold > 0 %}
+        {% set total_cap = sold + (stock if stock > 0 else 1) %}
+        {% set raw_bar = ((sold * 100) / total_cap) | round(0) | int %}
+        {% set bar_pct = 14 if raw_bar < 14 else (96 if raw_bar > 96 else raw_bar) %}
+        {% set deal_label = "Đã bán " ~ sold %}
+        {% set deal_mode = "sold" %}
+      {% elif stock > 0 %}
+        {% set raw_bar = ((stock * 100) / 40) | round(0) | int %}
+        {% set bar_pct = 26 if raw_bar < 26 else (92 if raw_bar > 92 else raw_bar) %}
+        {% set deal_label = "Còn " ~ stock ~ " suất" %}
+        {% set deal_mode = "stock" %}
+      {% else %}
+        {% set bar_pct = 0 %}
+        {% set deal_label = "Hết suất ưu đãi" %}
+        {% set deal_mode = "empty" %}
+      {% endif %}
+      <article class="od-product-card group bg-od-surface rounded-lg overflow-hidden flex flex-col bgk-deal-card" data-entry-id="{{ prod.entry_id }}">
+        <div class="relative aspect-square overflow-hidden bg-od-surface-alt bgk-deal-media">
+          <a href="{{ href }}" class="block w-full h-full">
+            {% if prod.thumbnail_url %}
+              <img class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" src="{{ prod.thumbnail_url }}" alt="{{ prod.title }}" loading="eager">
+            {% else %}
+              <div class="bgk-spotlight-placeholder" aria-hidden="true">{{ od_icon("package", "w-10 h-10") }}</div>
+            {% endif %}
+          </a>
+          {% if not prod.in_stock %}
+            <div class="od-card-badges"><span class="od-status-badge od-badge-soldout">Hết hàng</span></div>
+          {% elif pct > 0 %}
+            <div class="od-card-badges"><span class="od-status-badge od-badge-sale">Giảm {{ pct }}%</span></div>
+          {% endif %}
+        </div>
+        <div class="bgk-deal-body">
+          <h3 class="font-semibold text-base leading-snug"><a href="{{ href }}" class="hover:underline">{{ prod.title }}</a></h3>
+          <div class="bgk-deal-footer">
+            <div class="od-price-row tabular-nums">
+              <span class="od-price-current">{{ prod.price_formatted }}</span>
+              {% if prod.compare_at_formatted %}
+                <del class="text-xs">{{ prod.compare_at_formatted }}</del>
+              {% endif %}
+            </div>
+            <div class="bgk-card-btn-row">
+              {% if not prod.in_stock %}
+                <button type="button" class="w-full px-3 py-2 rounded border border-od-border text-xs font-medium opacity-50 cursor-not-allowed" disabled>Hết hàng</button>
+              {% elif kind == "simple" and prod.default_variant_id %}
+                <button type="button" class="w-full px-3 py-2 rounded bg-od-primary text-od-primary-text text-xs font-medium hover:opacity-90" data-od-quick-add="{{ prod.default_variant_id }}">{{ add_lbl }}</button>
+              {% else %}
+                <a href="{{ href }}" class="block w-full text-center px-3 py-2 rounded border border-od-border text-xs font-medium no-underline">{{ opt_lbl }}</a>
+              {% endif %}
+              <button type="button" class="od-wishlist-btn" data-od-wishlist-toggle data-entry-id="{{ prod.entry_id }}"{% if kind == "simple" and prod.default_variant_id %} data-variant-id="{{ prod.default_variant_id }}"{% endif %} aria-pressed="false" aria-label="Thêm vào yêu thích">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+              </button>
+            </div>
+            <div class="bgk-deal-progress bgk-deal-progress--{{ deal_mode }}" aria-label="{{ deal_label }}">
+              <div class="bgk-deal-bar" role="progressbar" aria-valuenow="{{ bar_pct }}" aria-valuemin="0" aria-valuemax="100">
+                <span class="bgk-deal-bar-fill" style="width: {{ bar_pct }}%;"></span>
+              </div>
+              <div class="bgk-deal-status">{{ deal_label }}</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    {% else %}
+      <p class="bgk-deal-empty">Chưa có sản phẩm ưu đãi.</p>
+    {% endfor %}
+  </div>
+</div>

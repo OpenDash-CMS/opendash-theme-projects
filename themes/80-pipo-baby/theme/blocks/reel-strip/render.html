@@ -1,0 +1,33 @@
+<div class="pb-reel-band" id="workshop">
+  <div class="pb-reel-band__head">
+    <h2 class="pb-band-title">{{ heading | default('Workshop sắp diễn ra', true) }}</h2>
+    <div class="pb-reel-band__channel">
+      <div class="pb-reel-band__brand">
+        <img src="/themes/pipo-baby/assets/images/channel-avatar.png" alt="{{ channel_name | default('Pipo Baby', true) }}" width="44" height="44" class="pb-reel-band__avatar" loading="eager">
+        <div>
+          <div class="pb-reel-band__cname">{{ channel_name | default('Pipo Baby Channel', true) }}</div>
+          <div class="pb-reel-band__csub">{{ channel_sub | default('Kết nối với chúng tôi', true) }}</div>
+        </div>
+      </div>
+      <a class="pb-reel-band__cta" href="{{ cta_url | default('/tin-tuc', true) }}">{{ cta_label | default('Kết nối với chúng tôi', true) }}</a>
+    </div>
+  </div>
+  <div class="pb-reel-track">
+    <div class="pb-reel-grid" data-pb-reel-grid>
+      {% for item in items | default([]) %}
+      <a class="pb-reel-card" href="{{ item.url | default('/tin-tuc', true) }}">
+        <div class="pb-reel-card__media">
+          {% if item.image %}
+            {{ od_image(item.image, alt=item.title, class="pb-reel-card__img", loading="eager") }}
+          {% endif %}
+          <span class="pb-reel-card__play" aria-hidden="true">▶</span>
+        </div>
+        <div class="pb-reel-card__meta">
+          <div class="pb-reel-card__time">{{ item.time_text }}<br>{{ item.date_text }}</div>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    <button type="button" class="pb-reel-next" aria-label="Xem thêm workshop" data-pb-reel-next>›</button>
+  </div>
+</div>

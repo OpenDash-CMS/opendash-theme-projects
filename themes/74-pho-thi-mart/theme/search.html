@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ site.locale | default('vi') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ptm-body ptm-route-search">
+  <div class="ptm-header-wrap">
+    <header class="ptm-site-header">
+      {{ od_part("header") }}
+    </header>
+  </div>
+  <div class="ptm-page-wrap">
+    <div class="ptm-sidebar-rail" role="complementary" aria-label="Danh mục ngành hàng">
+      {{ od_part("category-sidebar") }}
+    </div>
+    <main id="main-content" class="ptm-main">
+      <!-- od:layout {"key":"main"} -->
+      <!-- od:core/section {"id":"ptm-search-section","props":{"content_width":"boxed","surface":"surface","spacing_y":"md"}} -->
+        <!-- od:core/stack {"id":"ptm-search-stack","props":{"direction":"column","gap":14}} -->
+          <!-- od:core/heading {"id":"ptm-search-h1","props":{"level":"h1","text":"Tìm kiếm sản phẩm & bài viết","size":"2xl","weight":"bold"}} /-->
+          <!-- od:core/search-form {"id":"ptm-search-form","props":{"placeholder":"Nhập tên sản phẩm hoặc mẹo bếp...","submit_label":"Tìm kiếm","show_type_filter":true,"preserve_type_filter":true}} /-->
+          <!-- od:core/search-results {"id":"ptm-search-results","props":{"show_facets":true,"show_excerpt":true,"empty_message":"Không tìm thấy nội dung phù hợp với từ khóa của bạn."}} /-->
+        <!-- /od:core/stack -->
+      <!-- /od:core/section -->
+      <!-- /od:layout -->
+    </main>
+    <footer class="ptm-site-footer">
+      {{ od_part("footer") }}
+    </footer>
+  </div>
+  {{ od_footer() }}
+</body>
+</html>

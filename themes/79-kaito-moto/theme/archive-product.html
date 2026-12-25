@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text km-body km-shop">
+  {{ od_part("header") }}
+  <main id="main-content" class="km-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"km-shop-crumbs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":14,"right":0,"bottom":10,"left":0}},"meta":{"class_name":"km-crumbs-sec"}} -->
+    <!-- od:core/row {"id":"km-shop-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"km-shop-crumbs-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"km-shop-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"km-shop-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"km-shop-head-sec"}} -->
+    <!-- od:core/row {"id":"km-shop-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"km-shop-head-col","props":{"span":12}} -->
+    <!-- od:core/archive-title {"id":"km-shop-title","props":{"tag":"h1","size":"2xl","weight":"bold"},"meta":{"class_name":"km-shop-page-title"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"km-shop-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":16,"right":0,"bottom":168,"left":0}},"meta":{"class_name":"km-shop-body-sec"}} -->
+    <!-- od:core/row {"id":"km-shop-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":14}}} -->
+    <!-- od:core/column {"id":"km-shop-side-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"km-shop-sidebar"}} -->
+    <!-- od:core/stack {"id":"km-shop-side-stack","props":{"direction":"column","gap":16,"align":"stretch"},"meta":{"class_name":"km-shop-sidebar-stack"}} -->
+    <!-- od:core/product-categories {"id":"km-shop-cats","props":{"title":"Danh mục sản phẩm","query_mode":"dynamic","parent_only":false,"hide_empty":true,"limit":10,"show_count":false,"show_thumbnail":false,"show_description":false,"layout":"pills","gap":8},"meta":{"class_name":"km-shop-cats-box"}} /-->
+    <!-- od:kaito-moto/shop-filters {"id":"km-shop-filters","props":{"action_url":"/shop","heading":"Bộ lọc sản phẩm","show_brands":true,"show_types":true}} /-->
+    <!-- od:core/product-search {"id":"km-shop-search","props":{"placeholder":"Tìm kiếm sản phẩm...","show_live_suggestions":true,"show_button":true,"button_label":"Tìm"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"km-shop-main-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"km-shop-main-col"}} -->
+    <!-- od:core/stack {"id":"km-shop-main-stack","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+    <!-- od:kaito-moto/shop-banners {"id":"km-shop-banners","props":{"banner_1_image":"assets/images/banner-shop-01.jpg","banner_1_alt":"Khuyến mãi xe số Honda thể thao tại Kaito Moto","banner_1_url":"/product-category/xe-so","banner_2_image":"assets/images/banner-shop-02.jpg","banner_2_alt":"Ưu đãi xe tay ga và xe phổ thông chính hãng","banner_2_url":"/product-category/xe-tay-ga"}} /-->
+    <!-- od:core/stack {"id":"km-shop-toolbar","props":{"direction":"row","justify":"between","align":"center","gap":12,"wrap":true},"meta":{"class_name":"km-shop-toolbar"}} -->
+    <!-- od:kaito-moto/shop-sort-bar {"id":"km-shop-sort","props":{"base_url":"/shop","label":"Xếp theo:"}} /-->
+    <!-- od:core/product-active-filters {"id":"km-shop-active-filters","props":{}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/product-list {"id":"km-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":12,"show_pagination":true,"layout":"grid","columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":10},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":false,"show_badges":true,"show_wishlist":true,"show_rating":false,"show_category":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

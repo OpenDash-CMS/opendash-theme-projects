@@ -1,0 +1,29 @@
+{% set mode = variant | default("social", true) %}
+<div class="bgk-footer-badge-group">
+  {% if title %}
+    <h3 class="bgk-footer-subhead">{{ title }}</h3>
+  {% endif %}
+  {% if mode == "social" %}
+    <div class="bgk-badge-row">
+      <a href="/lien-he" class="bgk-badge-ico" aria-label="Facebook"><img src="/themes/bong-gon-kids/assets/images/social-fb.png" alt="Facebook" width="32" height="32" loading="eager"></a>
+      <a href="/lien-he" class="bgk-badge-ico" aria-label="YouTube"><img src="/themes/bong-gon-kids/assets/images/social-yt.png" alt="YouTube" width="32" height="32" loading="eager"></a>
+      <a href="/lien-he" class="bgk-badge-ico" aria-label="Twitter"><img src="/themes/bong-gon-kids/assets/images/social-tw.png" alt="Twitter" width="32" height="32" loading="eager"></a>
+      <a href="/lien-he" class="bgk-badge-ico" aria-label="Pinterest"><img src="/themes/bong-gon-kids/assets/images/social-pin.png" alt="Pinterest" width="32" height="32" loading="eager"></a>
+      <a href="/lien-he" class="bgk-badge-ico" aria-label="Instagram"><img src="/themes/bong-gon-kids/assets/images/social-ig.png" alt="Instagram" width="32" height="32" loading="eager"></a>
+    </div>
+  {% elif mode == "marketplace" %}
+    <div class="bgk-badge-row">
+      <a href="/shop" class="bgk-badge-ico" aria-label="Shopee"><img src="/themes/bong-gon-kids/assets/images/market-shopee.png" alt="Shopee" width="32" height="32" loading="eager"></a>
+      <a href="/shop" class="bgk-badge-ico" aria-label="Lazada"><img src="/themes/bong-gon-kids/assets/images/market-laz.png" alt="Lazada" width="32" height="32" loading="eager"></a>
+      <a href="/shop" class="bgk-badge-ico" aria-label="Tiki"><img src="/themes/bong-gon-kids/assets/images/market-tiki.png" alt="Tiki" width="32" height="32" loading="eager"></a>
+      <a href="/shop" class="bgk-badge-ico" aria-label="Sendo"><img src="/themes/bong-gon-kids/assets/images/market-sendo.png" alt="Sendo" width="32" height="32" loading="eager"></a>
+      <a href="/shop" class="bgk-badge-ico" aria-label="TikTok Shop"><img src="/themes/bong-gon-kids/assets/images/market-tt.png" alt="TikTok Shop" width="32" height="32" loading="eager"></a>
+    </div>
+  {% else %}
+    <div class="bgk-badge-row bgk-badge-row--pay">
+      <img src="/themes/bong-gon-kids/assets/images/payment-1.png" alt="Tiền mặt COD" height="28" loading="eager">
+      <img src="/themes/bong-gon-kids/assets/images/payment-2.png" alt="Chuyển khoản ngân hàng" height="28" loading="eager">
+      <img src="/themes/bong-gon-kids/assets/images/payment-3.png" alt="Thẻ thanh toán" height="28" loading="eager">
+    </div>
+  {% endif %}
+</div>

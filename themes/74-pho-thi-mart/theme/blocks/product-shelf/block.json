@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "pho-thi-mart/product-shelf",
+  "title": "Kệ sản phẩm Phố Thị Mart",
+  "category": "interactive",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "category",
+      "label": "Slug danh mục sản phẩm",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "tag",
+      "label": "Slug thẻ sản phẩm",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "sort",
+      "label": "Sắp xếp",
+      "type": "select",
+      "default": "newest",
+      "options": [
+        { "value": "newest", "label": "Mới nhất" },
+        { "value": "best_selling", "label": "Bán chạy" },
+        { "value": "price_asc", "label": "Giá tăng dần" },
+        { "value": "price_desc", "label": "Giá giảm dần" }
+      ]
+    },
+    {
+      "key": "limit",
+      "label": "Số lượng sản phẩm",
+      "type": "number",
+      "default": 6
+    },
+    {
+      "key": "layout",
+      "label": "Kiểu hiển thị",
+      "type": "select",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "Lưới nhiều cột" },
+        { "value": "slider", "label": "Thanh trượt ngang (Flash Sale)" },
+        { "value": "scroll_bar", "label": "Lưới Desktop / Trượt ngang Mobile có thanh cam" }
+      ]
+    },
+    {
+      "key": "columns_desktop",
+      "label": "Số cột trên Desktop",
+      "type": "number",
+      "default": 6
+    },
+    {
+      "key": "show_progress_mobile",
+      "label": "Hiện thanh tiến trình cuộn ngang trên Mobile",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "exclude_current",
+      "label": "Loại trừ sản phẩm đang xem",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "aria_label",
+      "label": "Nhãn truy cập danh sách",
+      "type": "text",
+      "default": "Danh sách sản phẩm"
+    }
+  ]
+}

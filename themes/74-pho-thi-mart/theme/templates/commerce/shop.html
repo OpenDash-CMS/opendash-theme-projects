@@ -1,0 +1,265 @@
+{% set promo_items = od_products(limit=10, on_sale_only=true, sort="best_selling") %}
+{% set save_prefix = "Tiết kiệm " %}
+{% set add_cart_label = "Thêm vào giỏ" %}
+{% set promo_heading = "Sản phẩm đang khuyến mãi" %}
+{% set banner_1_url = theme_assets["assets/images/promo-shop-01.jpg"] | default("/themes/pho-thi-mart/assets/images/promo-shop-01.jpg") %}
+{% set banner_1_mb_url = theme_assets["assets/images/promo-shop-mb-01.jpg"] | default("/themes/pho-thi-mart/assets/images/promo-shop-mb-01.jpg") %}
+{% set banner_2_url = theme_assets["assets/images/promo-shop-02.jpg"] | default("/themes/pho-thi-mart/assets/images/promo-shop-02.jpg") %}
+<section class="od-commerce-shop od-commerce-taxonomy-archive space-y-3" data-od-shop-page>
+  <header class="ptm-tax-header flex flex-wrap items-center justify-between gap-3">
+    <div class="min-w-0">
+      <h1 class="ptm-page-heading">{{ commerce.page_title }}</h1>
+    </div>
+    <nav class="flex flex-wrap items-center gap-3 text-sm" data-od-commerce-subnav>
+      <a href="{{ commerce.shop_url }}" class="hover:underline" data-od-nav-item="shop">{{ commerce.labels.all }}</a>
+      <a href="{{ commerce.lookup_url }}" class="hover:underline" data-od-nav-item="lookup">{{ commerce.labels.track_order }}</a>
+      <a href="{{ commerce.account_url }}" class="hover:underline" data-od-nav-item="account">{{ commerce.labels.account }}</a>
+      <button type="button" data-od-cart-badge data-od-cart-trigger="drawer" data-href="{{ commerce.cart_url }}" data-od-nav-item="cart" class="inline-flex items-center gap-2 rounded-full border border-od-border px-3.5 py-1.5 font-medium hover:bg-od-surface-alt whitespace-nowrap">
+        <span>{{ commerce.labels.cart }}</span>
+        <span data-od-cart-badge-count class="rounded-full bg-od-primary px-2 py-0.5 text-xs font-semibold text-od-primary-text tabular-nums">{{ commerce.cart.item_count }}</span>
+      </button>
+    </nav>
+  </header>
+
+  {% if promo_items | length > 0 %}
+  <div class="ptm-tax-promo-box" data-node-id="ptm-shop-promo-box" data-ptm-promo-carousel>
+    <h2 class="ptm-tax-promo-title" data-node-id="ptm-shop-promo-title">{{ promo_heading }}</h2>
+    <div class="ptm-tax-promo-track" data-ptm-promo-track>
+      {% for p in promo_items %}
+      {% set p_now = (p.price_min_minor | default(0)) | int %}
+      {% set p_cmp = (p.compare_at_min_minor | default(0)) | int %}
+      {% set p_save = p_cmp - p_now %}
+      {% set ps_m = (p_save / 1000000) | int %}
+      {% set ps_rem = p_save - ps_m * 1000000 %}
+      {% set ps_k = (ps_rem / 1000) | int %}
+      {% set ps_u = ps_rem - ps_k * 1000 %}
+      {% set ps_k_pad = ("00" ~ ps_k) if ps_k < 10 else (("0" ~ ps_k) if ps_k < 100 else ("" ~ ps_k)) %}
+      {% set ps_u_pad = ("00" ~ ps_u) if ps_u < 10 else (("0" ~ ps_u) if ps_u < 100 else ("" ~ ps_u)) %}
+      {% set p_save_txt = (ps_m ~ "." ~ ps_k_pad ~ "." ~ ps_u_pad ~ "đ") if ps_m > 0 else ((ps_k ~ "." ~ ps_u_pad ~ "đ") if ps_k > 0 else (ps_u ~ "đ")) %}
+      {% set p_now_txt = p.price_formatted | replace(" ₫", "đ") | replace("₫", "đ") %}
+      {% set p_cmp_txt = (p.compare_at_formatted | default("")) | replace(" ₫", "đ") | replace("₫", "đ") %}
+      <article class="od-product-card ptm-pcard group flex flex-col overflow-hidden bg-od-surface">
+        <div class="ptm-pcard-media relative aspect-square overflow-hidden bg-od-surface-alt">
+          {% if p.url %}<a href="{{ p.url }}" class="ptm-pcard-img-link block w-full h-full">{% endif %}
+            {% if p.thumbnail_url %}
+            <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" class="ptm-pcard-img w-full h-full object-contain">
+            {% endif %}
+          {% if p.url %}</a>{% endif %}
+          <div class="od-card-badges ptm-pcard-badges">
+            {% if not p.in_stock %}
+            <span class="od-status-badge od-badge-soldout ptm-pcard-badge-soldout">{{ commerce.labels.sold_out }}</span>
+            {% elif p.discount_percent %}
+            <span class="od-status-badge od-badge-sale ptm-pcard-badge-sale">{{ p.discount_percent }}%</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="ptm-pcard-body">
+          <div class="ptm-pcard-pricing">
+            <div class="ptm-pcard-price-now tabular-nums">{{ p_now_txt }}</div>
+            {% if p_save > 0 and p_cmp_txt %}
+            <div class="ptm-pcard-save-row tabular-nums"><del class="ptm-pcard-price-cmp">{{ p_cmp_txt }}</del><span class="ptm-pcard-savings">{{ save_prefix ~ p_save_txt }}</span></div>
+            {% else %}
+            <div class="ptm-pcard-save-row ptm-pcard-save-empty" aria-hidden="true">&nbsp;</div>
+            {% endif %}
+          </div>
+          <h3 class="ptm-pcard-title">
+            {% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}
+          </h3>
+          <div class="ptm-pcard-cta-wrap">
+            {% if not p.in_stock %}
+            <button type="button" disabled class="ptm-pcard-cta is-disabled">{{ commerce.labels.sold_out }}</button>
+            {% elif p.product_kind == "simple" and p.default_variant_id %}
+            <button type="button" data-od-quick-add="{{ p.default_variant_id }}" class="ptm-pcard-cta">{{ add_cart_label }}</button>
+            {% elif p.url %}
+            <a href="{{ p.url }}" class="ptm-pcard-cta ptm-pcard-cta-link">{{ commerce.labels.select_options }}</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% if promo_items | length > 2 %}
+    <div class="ptm-tax-promo-dots" data-ptm-promo-dots aria-label="Chuyển trang khuyến mãi">
+      <button type="button" class="ptm-tax-promo-dot is-active" data-ptm-promo-dot="0" aria-current="true" aria-label="Trang khuyến mãi 1"></button>
+      {% if promo_items | length > 5 %}
+      <button type="button" class="ptm-tax-promo-dot" data-ptm-promo-dot="1" aria-current="false" aria-label="Trang khuyến mãi 2"></button>
+      {% endif %}
+      <button type="button" class="ptm-tax-promo-dot ptm-tax-promo-dot-mb" data-ptm-promo-dot="2" aria-current="false" aria-label="Trang khuyến mãi 3"></button>
+      {% if promo_items | length > 6 %}
+      <button type="button" class="ptm-tax-promo-dot ptm-tax-promo-dot-mb" data-ptm-promo-dot="3" aria-current="false" aria-label="Trang khuyến mãi 4"></button>
+      {% endif %}
+      {% if promo_items | length > 8 %}
+      <button type="button" class="ptm-tax-promo-dot ptm-tax-promo-dot-mb" data-ptm-promo-dot="4" aria-current="false" aria-label="Trang khuyến mãi 5"></button>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="ptm-tax-duo-banners">
+    <a href="/shop" class="ptm-resp-banner-link">
+      <picture class="ptm-resp-picture">
+        <source media="(max-width: 767px)" srcset="{{ banner_1_mb_url }}">
+        <img src="{{ banner_1_url }}" class="ptm-resp-banner-img" alt="Ưu đãi độc quyền online Deal Hè Giá Tốt" loading="eager" decoding="async">
+      </picture>
+    </a>
+    <a href="/product-category/bia-nuoc-giai-khat" class="ptm-resp-banner-link ptm-tax-duo-hide-mb">
+      <img src="{{ banner_2_url }}" class="ptm-resp-banner-img" alt="Ưu đãi hóa đơn 100K duy nhất 7 ngày" loading="eager" decoding="async">
+    </a>
+  </div>
+
+  <nav data-od-active-filters class="flex flex-wrap items-center gap-2 text-xs"><a href="{{ commerce.catalog_base_url }}">{{ commerce.page_title }}</a></nav>
+  <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="ptm-tax-facets">
+    <div class="ptm-tax-facets-bar">
+      <label class="ptm-tax-facet-field ptm-tax-facet-search">
+        <span class="sr-only">{{ commerce.labels.search }}</span>
+        <input type="search" name="q" value="{{ commerce.filters.q }}" placeholder="{{ commerce.labels.search_placeholder }}">
+      </label>
+      <label class="ptm-tax-facet-field ptm-tax-facet-select">
+        <span class="sr-only">{{ commerce.labels.sort }}</span>
+        <select name="sort" aria-label="{{ commerce.labels.sort }}">
+          <option value=""{% if not commerce.filters.sort or commerce.filters.sort == "newest" %} selected{% endif %}>{{ commerce.labels.sort_newest }}</option>
+          <option value="price_asc"{% if commerce.filters.sort == "price_asc" %} selected{% endif %}>{{ commerce.labels.sort_price_asc }}</option>
+          <option value="price_desc"{% if commerce.filters.sort == "price_desc" %} selected{% endif %}>{{ commerce.labels.sort_price_desc }}</option>
+          <option value="best_selling"{% if commerce.filters.sort == "best_selling" %} selected{% endif %}>{{ commerce.labels.sort_best }}</option>
+        </select>
+      </label>
+      {% if commerce.locked_taxonomy != "product_cat" and commerce.categories | length > 0 %}
+      <label class="ptm-tax-facet-field ptm-tax-facet-select">
+        <span class="sr-only">{{ commerce.labels.category }}</span>
+        <select name="category" aria-label="{{ commerce.labels.category }}">
+          <option value="">Tất cả danh mục</option>
+          {% for cat in commerce.categories %}
+          <option value="{{ cat.slug }}"{% if commerce.filters.category == cat.slug %} selected{% endif %}>{{ cat.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      {% endif %}
+      {% for facet in commerce.facets %}
+      <fieldset class="ptm-tax-facet-group">
+        <legend class="sr-only">{{ facet.label }}</legend>
+        {% if facet.single %}
+        <select name="{{ facet.key }}" aria-label="{{ facet.label }}">
+          <option value="">{{ facet.label }}</option>
+          {% for option in facet["options"] %}<option value="{{ option.code }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+        </select>
+        {% else %}
+          {% for option in facet["options"] %}
+          <label class="ptm-tax-check"><input type="checkbox" name="{{ facet.key }}" value="{{ option.code }}"{% if option.selected %} checked{% endif %}> {{ option.label }}</label>
+          {% endfor %}
+        {% endif %}
+      </fieldset>
+      {% endfor %}
+      <details class="ptm-tax-more"{% if (commerce.filters.tag and commerce.locked_taxonomy != "product_tag") or commerce.filters.min_price or commerce.filters.max_price or commerce.filters.in_stock == "1" %} open{% endif %}>
+        <summary class="ptm-tax-more-btn">Bộ lọc nâng cao</summary>
+        <div class="ptm-tax-more-panel">
+          {% if commerce.locked_taxonomy != "product_tag" and commerce.tags | length > 0 %}
+          <label class="ptm-tax-facet-field">
+            <span>{{ commerce.labels.tag }}</span>
+            <select name="tag">
+              <option value="">{{ commerce.labels.all }}</option>
+              {% for t in commerce.tags %}
+              <option value="{{ t.slug }}"{% if commerce.filters.tag == t.slug %} selected{% endif %}>{{ t.name }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          {% endif %}
+          <label class="ptm-tax-facet-field">
+            <span>{{ commerce.labels.min_price }}</span>
+            <input type="number" min="0" step="any" name="min_price" value="{{ commerce.filters.min_price }}">
+          </label>
+          <label class="ptm-tax-facet-field">
+            <span>{{ commerce.labels.max_price }}</span>
+            <input type="number" min="0" step="any" name="max_price" value="{{ commerce.filters.max_price }}">
+          </label>
+          <label class="ptm-tax-check">
+            <input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>
+            <span>{{ commerce.labels.in_stock_only }}</span>
+          </label>
+        </div>
+      </details>
+      <button type="submit" class="ptm-tax-submit-btn">{{ commerce.labels.filter }}</button>
+    </div>
+
+    {% if commerce.has_active_filters %}
+    <div class="flex flex-wrap items-center gap-2 pt-2 text-xs">
+      {% if commerce.filters.q %}<span class="rounded-full bg-od-surface-alt border border-od-border px-2.5 py-1">{{ commerce.labels.search }}: {{ commerce.filters.q }}</span>{% endif %}
+      {% if commerce.filters.category and commerce.locked_taxonomy != "product_cat" %}<span class="rounded-full bg-od-surface-alt border border-od-border px-2.5 py-1">{{ commerce.labels.category }}: {{ commerce.filters.category }}</span>{% endif %}
+      {% if commerce.filters.tag and commerce.locked_taxonomy != "product_tag" %}<span class="rounded-full bg-od-surface-alt border border-od-border px-2.5 py-1">{{ commerce.labels.tag }}: {{ commerce.filters.tag }}</span>{% endif %}
+      {% if commerce.filters.in_stock == "1" %}<span class="rounded-full bg-od-surface-alt border border-od-border px-2.5 py-1">{{ commerce.labels.in_stock_only }}</span>{% endif %}
+      <a href="{{ commerce.catalog_base_url }}" class="underline text-od-muted hover:text-od-text ml-1">{{ commerce.labels.clear_filters }}</a>
+    </div>
+    {% endif %}
+  </form>
+
+  {% set shop_items = od_products(limit=24, sort="best_selling") if (not commerce.has_active_filters and commerce.page == 1) else commerce.products %}
+  {% if shop_items | length == 0 %}
+  <div class="rounded-lg border border-od-border p-10 text-center space-y-3">
+    <p class="text-od-muted">{{ commerce.labels.empty_shop }}</p>
+    <a href="{{ commerce.catalog_base_url }}" class="inline-block rounded border border-od-border px-4 py-2 text-xs font-medium no-underline">{{ commerce.labels.clear_filters }}</a>
+  </div>
+  {% else %}
+  <div class="ptm-tax-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5">
+    {% for item in shop_items %}
+    {% set it_now = (item.price_min_minor | default(0)) | int %}
+    {% set it_cmp = (item.compare_at_min_minor | default(0)) | int %}
+    {% set it_save = it_cmp - it_now %}
+    {% set is_m = (it_save / 1000000) | int %}
+    {% set is_rem = it_save - is_m * 1000000 %}
+    {% set is_k = (is_rem / 1000) | int %}
+    {% set is_u = is_rem - is_k * 1000 %}
+    {% set is_k_pad = ("00" ~ is_k) if is_k < 10 else (("0" ~ is_k) if is_k < 100 else ("" ~ is_k)) %}
+    {% set is_u_pad = ("00" ~ is_u) if is_u < 10 else (("0" ~ is_u) if is_u < 100 else ("" ~ is_u)) %}
+    {% set it_save_txt = (is_m ~ "." ~ is_k_pad ~ "." ~ is_u_pad ~ "đ") if is_m > 0 else ((is_k ~ "." ~ is_u_pad ~ "đ") if is_k > 0 else (is_u ~ "đ")) %}
+    {% set it_now_txt = item.price_formatted | replace(" ₫", "đ") | replace("₫", "đ") %}
+    {% set it_cmp_txt = (item.compare_at_formatted | default("")) | replace(" ₫", "đ") | replace("₫", "đ") %}
+    <article class="od-product-card ptm-pcard group flex flex-col overflow-hidden bg-od-surface">
+      <div class="ptm-pcard-media relative aspect-square overflow-hidden bg-od-surface-alt">
+        {% if item.url %}<a href="{{ item.url }}" class="ptm-pcard-img-link block w-full h-full">{% endif %}
+          {% if item.thumbnail_url %}
+          <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" class="ptm-pcard-img w-full h-full object-contain">
+          {% endif %}
+        {% if item.url %}</a>{% endif %}
+        <div class="od-card-badges ptm-pcard-badges">
+          {% if not item.in_stock %}
+          <span class="od-status-badge od-badge-soldout ptm-pcard-badge-soldout">{{ commerce.labels.sold_out }}</span>
+          {% elif item.discount_percent %}
+          <span class="od-status-badge od-badge-sale ptm-pcard-badge-sale">{{ item.discount_percent }}%</span>
+          {% endif %}
+        </div>
+      </div>
+      <div class="ptm-pcard-body">
+        <div class="ptm-pcard-pricing">
+          <div class="ptm-pcard-price-now tabular-nums">{{ it_now_txt }}</div>
+          {% if it_save > 0 and it_cmp_txt %}
+          <div class="ptm-pcard-save-row tabular-nums"><del class="ptm-pcard-price-cmp">{{ it_cmp_txt }}</del><span class="ptm-pcard-savings">{{ save_prefix ~ it_save_txt }}</span></div>
+          {% else %}
+          <div class="ptm-pcard-save-row ptm-pcard-save-empty" aria-hidden="true">&nbsp;</div>
+          {% endif %}
+        </div>
+        <h3 class="ptm-pcard-title">
+          {% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+        </h3>
+        <div class="ptm-pcard-cta-wrap">
+          {% if not item.in_stock %}
+          <button type="button" disabled class="ptm-pcard-cta is-disabled">{{ commerce.labels.sold_out }}</button>
+          {% elif item.product_kind == "simple" and item.default_variant_id %}
+          <button type="button" data-od-quick-add="{{ item.default_variant_id }}" class="ptm-pcard-cta">{{ add_cart_label }}</button>
+          {% elif item.url %}
+          <a href="{{ item.url }}" class="ptm-pcard-cta ptm-pcard-cta-link">{{ commerce.labels.select_options }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if commerce.total_pages > 1 %}
+  <nav class="od-commerce-pagination od-pagination flex items-center justify-center gap-2 pt-4 text-sm">
+    {% if commerce.prev_url %}<a href="{{ commerce.prev_url }}" class="rounded border border-od-border px-3 py-1.5">{{ commerce.labels.prev }}</a>{% endif %}
+    <span aria-current="page">{{ commerce.page }}</span>
+    {% if commerce.next_url %}<a href="{{ commerce.next_url }}" class="rounded border border-od-border px-3 py-1.5">{{ commerce.labels.next }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</section>

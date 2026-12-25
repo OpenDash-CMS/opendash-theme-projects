@@ -1,0 +1,44 @@
+<div class="dv-dest-wrap">
+  <div class="dv-sec-head">
+    <div class="dv-sec-head-text">
+      {% if heading %}<h2 class="dv-sec-title">{{ heading }}</h2>{% endif %}
+    </div>
+    {% if view_all_label %}
+      <a class="dv-sec-more-link" href="{{ view_all_url | default('/tour', true) }}">
+        <span>{{ view_all_label }}</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    {% endif %}
+  </div>
+
+  <div class="dv-dest-row-top">
+    {% for it in (featured_combos | default([], true)) %}
+      <a class="dv-dest-card dv-dest-card-lg" href="{{ it.url | default('/tour', true) }}">
+        {% if it.image %}
+          {{ od_image(it.image, alt=it.title, class="dv-dest-img", loading="eager") }}
+        {% else %}
+          <div class="dv-dest-img-fallback" aria-hidden="true"></div>
+        {% endif %}
+        <div class="dv-dest-overlay">
+          <h3 class="dv-dest-title">{{ it.title }}</h3>
+          {% if it.subtitle %}<span class="dv-dest-sub">{{ it.subtitle }}</span>{% endif %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="dv-dest-row-bottom">
+    {% for it in (destinations | default([], true)) %}
+      <a class="dv-dest-card dv-dest-card-sm" href="{{ it.url | default('/tour', true) }}">
+        {% if it.image %}
+          {{ od_image(it.image, alt=it.title, class="dv-dest-img", loading="eager") }}
+        {% else %}
+          <div class="dv-dest-img-fallback" aria-hidden="true"></div>
+        {% endif %}
+        <div class="dv-dest-overlay">
+          <h3 class="dv-dest-title">{{ it.title }}</h3>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</div>

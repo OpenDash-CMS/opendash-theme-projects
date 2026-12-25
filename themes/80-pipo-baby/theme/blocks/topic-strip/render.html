@@ -1,0 +1,18 @@
+<div class="pb-topic-strip">
+  <div class="pb-band-head">
+    <h2 class="pb-band-title">{{ heading | default('Chủ đề cho bạn', true) }}</h2>
+  </div>
+  <div class="pb-topic-strip__grid">
+    {% for item in items | default([]) %}
+    <a class="pb-topic-strip__card" href="{{ item.url | default('/shop', true) }}" aria-label="{{ item.title }}">
+      {% if item.image %}
+        {{ od_image(item.image, alt=item.title, class="pb-topic-strip__img", loading="eager") }}
+      {% elif item.fallback_asset %}
+        <img src="/themes/pipo-baby/{{ item.fallback_asset }}" alt="{{ item.title }}" width="206" height="246" class="pb-topic-strip__img" loading="eager">
+      {% else %}
+        <span>{{ item.title }}</span>
+      {% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="dv-body dv-body-404">
+  <a class="dv-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="dv-main" data-ods-root>
+    <div class="dv-breadcrumb-banner">
+      <div class="dv-inner">
+        <nav class="od-breadcrumbs dv-breadcrumbs" aria-label="Đường dẫn">
+          <a href="/">Trang chủ</a>
+          <span class="dv-bc-sep" aria-hidden="true">›</span>
+          <span aria-current="page">Không tìm thấy trang</span>
+        </nav>
+      </div>
+    </div>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"dv-404-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":0,"bottom":64,"left":0}},"meta":{"class_name":"dv-404-section","name":"Trang 404"}} -->
+    <!-- od:core/stack {"id":"dv-404-stack","props":{"direction":"column","align":"center","gap":14},"meta":{"class_name":"dv-404-inner"}} -->
+    <!-- od:core/badge {"id":"dv-404-code","props":{"text":"404","variant":"subtle","tone":"primary","size":"md"}} /-->
+    <!-- od:core/heading {"id":"dv-404-h1","props":{"level":"h1","text":"Không tìm thấy trang","size":"3xl","align":"center"}} /-->
+    <!-- od:core/text {"id":"dv-404-desc","props":{"align":"center","tone":"muted"},"meta":{"class_name":"dv-404-desc"}} -->
+    <p>Liên kết bạn đang truy cập có thể đã được thay đổi hoặc không còn tồn tại. Hãy quay lại Trang chủ hoặc xem toàn bộ hành trình đang mở bán tại Dặm Việt.</p>
+    <!-- /od:core/text -->
+    <!-- od:core/stack {"id":"dv-404-actions","props":{"direction":"row","justify":"center","align":"center","gap":12,"wrap":true},"meta":{"class_name":"dv-404-actions"}} -->
+    <!-- od:core/button {"id":"dv-404-home-btn","props":{"link_source":"custom","cta":{"url":"/","label":"Về Trang chủ","new_tab":false,"nofollow":false},"variant":"primary","size":"md"}} /-->
+    <!-- od:core/button {"id":"dv-404-tour-btn","props":{"link_source":"custom","cta":{"url":"/tour","label":"Khám phá Tour du lịch","new_tab":false,"nofollow":false},"variant":"outline","size":"md"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

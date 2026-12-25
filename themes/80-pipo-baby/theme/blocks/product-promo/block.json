@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "pipo-baby/product-promo",
+  "title": "Ưu đãi & hỗ trợ sản phẩm",
+  "category": "marketing",
+  "icon": "gift",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "gift_title",
+      "label": "Tiêu đề hộp khuyến mãi",
+      "type": "text",
+      "default": "Quà tặng khuyến mãi"
+    },
+    {
+      "key": "hotline",
+      "label": "Số hotline hỗ trợ",
+      "type": "text",
+      "default": "1900 8866"
+    },
+    {
+      "key": "channel_name",
+      "label": "Tên kênh tư vấn",
+      "type": "text",
+      "default": "Pipo Baby Channel"
+    },
+    {
+      "key": "coupons",
+      "label": "Mã giảm giá nhanh",
+      "type": "repeater",
+      "max_items": 6,
+      "fields": [
+        { "key": "code", "label": "Mã", "type": "text" }
+      ],
+      "default": [
+        { "code": "PIPO50" },
+        { "code": "PIPOT10" },
+        { "code": "FREESHIP" },
+        { "code": "PIPO500K" }
+      ]
+    }
+  ]
+}

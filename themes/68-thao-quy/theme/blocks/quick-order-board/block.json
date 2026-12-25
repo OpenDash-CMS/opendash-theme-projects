@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "id": "thao-quy/quick-order-board",
+  "title": "Bảng đặt hàng nhanh theo nhóm",
+  "category": "interactive",
+  "icon": "shopping-bag",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "sidebar_title",
+      "type": "text",
+      "label": "Tiêu đề cột danh mục",
+      "default": "Nhóm sản phẩm",
+      "instructions": "Tiêu đề điều hướng nhanh các nhóm sản phẩm bên trái."
+    },
+    {
+      "key": "cart_title",
+      "type": "text",
+      "label": "Tiêu đề hộp giỏ hàng",
+      "default": "Giỏ hàng của bạn",
+      "instructions": "Tiêu đề khung tóm tắt giỏ hàng bên phải."
+    },
+    {
+      "key": "empty_cart_text",
+      "type": "text",
+      "label": "Thông báo giỏ trống",
+      "default": "Giỏ hàng của bạn đang trống",
+      "instructions": "Chữ hiển thị khi chưa chọn sản phẩm nào."
+    },
+    {
+      "key": "checkout_label",
+      "type": "text",
+      "label": "Nhãn nút thanh toán",
+      "default": "Thanh toán",
+      "instructions": "Nhãn nút chuyển sang trang thanh toán."
+    },
+    {
+      "key": "checkout_url",
+      "type": "url",
+      "label": "Đường dẫn thanh toán",
+      "default": "/checkout",
+      "instructions": "Đường dẫn trang thanh toán Commerce."
+    },
+    {
+      "key": "categories",
+      "type": "repeater",
+      "label": "Các nhóm sản phẩm đặt nhanh",
+      "instructions": "Liệt kê theo thứ tự từng nhóm danh mục sản phẩm.",
+      "fields": [
+        {
+          "key": "slug",
+          "type": "text",
+          "label": "Slug danh mục (product_cat)",
+          "default": "dong-trung-ha-thao-nguyen-con",
+          "instructions": "Slug chính xác của danh mục sản phẩm."
+        },
+        {
+          "key": "label",
+          "type": "text",
+          "label": "Tên nhóm hiển thị",
+          "default": "Đông trùng hạ thảo nguyên con",
+          "instructions": "Tên nhóm trên thanh điều hướng và đầu bảng."
+        },
+        {
+          "key": "limit",
+          "type": "number",
+          "label": "Số sản phẩm tối đa",
+          "default": 9,
+          "instructions": "Số sản phẩm tối đa trong nhóm này."
+        }
+      ],
+      "default": [
+        { "slug": "dong-trung-ha-thao-nguyen-con", "label": "Đông trùng hạ thảo nguyên con", "limit": 9 },
+        { "slug": "dong-trung-ha-thao-tuoi", "label": "Đông trùng hạ thảo tươi", "limit": 9 },
+        { "slug": "dong-trung-ha-thao-dang-vien-nang", "label": "Đông trùng hạ thảo dạng viên nang", "limit": 6 },
+        { "slug": "dong-trung-ha-thao-ngam-mat-ong", "label": "Đông trùng hạ thảo ngâm mật ong", "limit": 6 },
+        { "slug": "dong-trung-ha-thao-dang-tra", "label": "Đông trùng hạ thảo dạng trà", "limit": 6 },
+        { "slug": "dong-trung-ha-thao-dang-nuoc", "label": "Đông trùng hạ thảo dạng nước", "limit": 6 },
+        { "slug": "dong-trung-ha-thao-cao-cap-qua-tang", "label": "Đông trùng hạ thảo cao cấp - Quà tặng", "limit": 9 },
+        { "slug": "dong-trung-ha-thao-nhan-sam", "label": "Đông trùng hạ thảo nhân sâm", "limit": 6 },
+        { "slug": "ho-tro-suc-khoe", "label": "Đông trùng hạ thảo hỗ trợ sức khỏe", "limit": 9 }
+      ]
+    }
+  ]
+}

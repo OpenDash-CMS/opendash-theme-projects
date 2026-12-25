@@ -1,0 +1,12 @@
+{% set d_url = desktop_image.url if (desktop_image and desktop_image.url) else ("/themes/pho-thi-mart/" ~ asset_desktop if asset_desktop else "") %}
+{% set m_url = mobile_image.url if (mobile_image and mobile_image.url) else ("/themes/pho-thi-mart/" ~ asset_mobile if asset_mobile else "") %}
+<a href="{{ href | default('/shop') }}" class="ptm-resp-banner-link">
+  {% if d_url %}
+    <picture class="ptm-resp-picture">
+      {% if m_url %}
+        <source media="(max-width: 767px)" srcset="{{ m_url }}">
+      {% endif %}
+      <img src="{{ d_url }}" class="ptm-resp-banner-img" alt="{{ alt | default('') }}" loading="eager" decoding="async">
+    </picture>
+  {% endif %}
+</a>

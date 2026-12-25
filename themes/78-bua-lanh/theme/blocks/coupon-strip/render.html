@@ -1,0 +1,41 @@
+<div class="bl-coupon-strip" data-bl-coupon-strip>
+  <div class="bl-coupon-grid">
+    {% for item in items %}
+    <article class="bl-coupon-card">
+      <div class="bl-coupon-stub">
+        <strong class="bl-coupon-code">{{ item.code }}</strong>
+      </div>
+      <div class="bl-coupon-body">
+        <div class="bl-coupon-top">
+          <h3 class="bl-coupon-title">{{ item.desc | default(item.title) }}</h3>
+          {% if item.condition %}
+          <button
+            type="button"
+            class="bl-coupon-cond-link"
+            aria-label="Điều kiện áp dụng {{ item.code }}"
+            aria-expanded="false"
+            data-bl-coupon-info-toggle
+          ><span class="bl-cond-i" aria-hidden="true">i</span> Điều kiện</button>
+          <p class="bl-coupon-popover" data-bl-coupon-popover hidden>{{ item.condition }}</p>
+          {% endif %}
+        </div>
+        <div class="bl-coupon-foot">
+          <span class="bl-coupon-expiry">{{ item.expiry }}</span>
+          <button
+            type="button"
+            class="bl-coupon-copy-btn"
+            data-bl-copy-code="{{ item.code }}"
+            data-bl-copy-default="{{ item.copy_label | default('Sao chép') }}"
+            data-bl-copy-done="Đã sao chép"
+          >{{ item.copy_label | default("Sao chép") }}</button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="bl-dots-bar bl-coupon-dots" aria-hidden="true">
+    {% for item in items %}
+    <span class="bl-dot-dash{% if loop.first %} is-active{% endif %}"></span>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,170 @@
+{% set q = query | default({}, true) %}
+{% set q_mode = q.query_mode | default("dynamic", true) %}
+{% if q_mode == "manual" %}
+  {% set products = od_products({"query_mode": "manual", "include_ids": q.include_ids | default([], true)}) %}
+{% else %}
+  {% set products = od_products({
+    "query_mode": "dynamic",
+    "category_ids": q.category_ids | default([], true),
+    "tag_ids": q.tag_ids | default([], true),
+    "exclude_ids": q.exclude_ids | default([], true),
+    "on_sale_only": q.on_sale_only | default(true, true),
+    "in_stock_only": q.in_stock_only | default(false, true),
+    "sort": q.sort | default("best_selling", true),
+    "limit": q.limit | default(3, true),
+    "offset": q.offset | default(0, true)
+  }) %}
+{% endif %}
+{% set sold_arr = sold_counts | default("198,177,183", true) | split(",") %}
+{% set gifts_raw = gift_notes | default("", true) %}
+{% set gift_arr = (gifts_raw | split("|")) if gifts_raw else [] %}
+
+<div class="dl-flash-wrap">
+  <div class="dl-flash-head">
+    <div class="dl-flash-head-left">
+      <div class="dl-flash-title-row">
+        <h2 class="dl-section-title">{{ heading | default("Ưu đãi hot! Đừng bỏ lỡ", true) }}</h2>
+        <img src="/themes/duong-luc/assets/images/save-icon.png" alt="SAVE 60%" class="dl-flash-save-badge" width="96" height="32" loading="eager">
+      </div>
+      {% if subtitle %}
+      <p class="dl-flash-sub">{{ subtitle }}</p>
+      {% endif %}
+    </div>
+    <div class="dl-flash-timer" data-dl-countdown="{{ target_datetime | default('', true) }}">
+      <span class="dl-flash-timer-label">{{ end_label | default("Hết hạn", true) }}</span>
+      <span class="dl-flash-timer-boxes" data-dl-countdown-boxes>
+        <span data-dl-cd-d>02</span>:<span data-dl-cd-h>14</span>:<span data-dl-cd-m>35</span>:<span data-dl-cd-s>40</span>
+      </span>
+    </div>
+  </div>
+
+  <div class="dl-flash-body">
+    <div class="dl-flash-poster">
+      <a href="{{ poster_link | default('/shop', true) }}" class="dl-flash-poster-link" aria-label="{{ heading | default('Ưu đãi hot', true) }}">
+        {% if poster_image %}
+          {{ od_image(poster_image, alt=heading | default("Ưu đãi hot", true), class="dl-flash-poster-img", sizes="(max-width: 767px) 100vw, 285px") }}
+        {% else %}
+          <div class="dl-flash-poster-placeholder">
+            <span>GIẢM ĐẾN 60%</span>
+            <strong>TẬP LUYỆN 21 NGÀY</strong>
+          </div>
+        {% endif %}
+      </a>
+    </div>
+
+    <div class="dl-flash-cards-wrap">
+    <div class="dl-flash-cards" data-dl-flash-track>
+      {% if products | length > 0 %}
+        {% for p in products %}
+          {% set idx = loop.index0 %}
+          {% set card_sold = (sold_arr[idx] | default("168", true) | trim | int) if idx < (sold_arr | length) else 155 %}
+          {% set card_gift = (gift_arr[idx] | trim) if idx < (gift_arr | length) else "" %}
+          {% set p_url = p.url | default("#", true) %}
+          {% set p_title = p.title | default("Sản phẩm", true) %}
+          {% set p_img = p.thumbnail_url | default("", true) %}
+          {% set s_num = p.sales_count | default(0, true) %}
+          {% if s_num <= 0 %}{% set s_num = card_sold %}{% endif %}
+          {% set pct = (s_num * 100 // 240) %}
+          {% if pct < 38 %}{% set pct = 38 %}{% endif %}
+          {% if pct > 94 %}{% set pct = 94 %}{% endif %}
+          <article class="dl-prod-card is-flash">
+            <div class="dl-prod-thumb-wrap">
+              <a href="{{ p_url }}" class="dl-prod-thumb-link" aria-label="{{ p_title }}">
+                {% if p_img %}
+                  <img src="{{ p_img }}" alt="{{ p_title }}" class="dl-prod-thumb" loading="eager" decoding="async">
+                {% else %}
+                  <span class="dl-prod-thumb-empty" aria-hidden="true">DL</span>
+                {% endif %}
+              </a>
+              <button
+                type="button"
+                class="dl-prod-wish od-wishlist-btn"
+                data-od-wishlist-toggle
+                data-entry-id="{{ p.entry_id }}"
+                {% if p.product_kind == "simple" and p.default_variant_id %}data-variant-id="{{ p.default_variant_id }}"{% endif %}
+                aria-pressed="false"
+                aria-label="Thêm {{ p_title }} vào yêu thích"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="dl-wish-svg" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="dl-prod-info">
+              <h3 class="dl-prod-title">
+                <a href="{{ p_url }}">{{ p_title }}</a>
+              </h3>
+
+              <div class="dl-prod-price-row">
+                <div class="dl-prod-prices">
+                  {% set price_raw = p.price_formatted | default("", true) %}
+                  <span class="dl-prod-price-now">{% for tok in (price_raw | split(" - ")) %}{% if not loop.first %}<span class="dl-price-sep">–</span>{% endif %}<span class="dl-price-tok">{{ tok | trim | replace(" ₫", "đ") | replace("₫", "đ") }}</span>{% endfor %}</span>
+                  {% if p.compare_at_formatted or p.discount_percent %}
+                  <div class="dl-prod-price-meta">
+                    {% if p.compare_at_formatted %}
+                      <del class="dl-prod-price-old">{{ p.compare_at_formatted | replace(" ₫", "đ") | replace("₫", "đ") }}</del>
+                    {% endif %}
+                    {% if p.discount_percent %}
+                      <span class="dl-prod-discount">-{{ p.discount_percent }}%</span>
+                    {% endif %}
+                  </div>
+                  {% endif %}
+                </div>
+
+                {% if p.in_stock and p.product_kind == "simple" and p.default_variant_id %}
+                  <button type="button" class="dl-prod-cart-btn" data-od-quick-add="{{ p.default_variant_id }}" aria-label="Thêm nhanh {{ p_title }} vào giỏ">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                  </button>
+                {% else %}
+                  <a href="{{ p_url }}" class="dl-prod-cart-btn" aria-label="Xem tùy chọn {{ p_title }}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+                      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                  </a>
+                {% endif %}
+              </div>
+
+              <div class="dl-prod-perks">
+                <div class="dl-prod-perk">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="#c94242" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="dl-perk-svg" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7.5"/>
+                    <path d="M7.2 10.2 9.2 12.2 13.2 8.2"/>
+                  </svg>
+                  <span>Giá tốt nhất thị trường</span>
+                </div>
+                {% if card_gift %}
+                <div class="dl-prod-perk">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="#e67e22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="dl-perk-svg" aria-hidden="true">
+                    <rect x="3" y="8" width="14" height="3.5" rx="1"/>
+                    <path d="M4.5 11.5v5.5h11v-5.5M10 8v9"/>
+                    <path d="M10 8c-1.5 0-3-1-3-2.3A1.7 1.7 0 0 1 8.7 4c1 0 1.3 1.5 1.3 4zm0 0c1.5 0 3-1 3-2.3A1.7 1.7 0 0 0 11.3 4C10.3 4 10 5.5 10 8z"/>
+                  </svg>
+                  <span>{{ card_gift }}</span>
+                </div>
+                {% endif %}
+              </div>
+
+              <div class="dl-flash-progress-wrap">
+                <div class="dl-flash-bar">
+                  <span class="dl-flash-fill" style="width: {{ pct }}%;"></span>
+                </div>
+                <div class="dl-flash-sold"><strong>{{ s_num }}</strong> sản phẩm đã bán</div>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        <p class="dl-empty-note">Chưa có sản phẩm Flash Sale đang mở bán.</p>
+      {% endif %}
+    </div>
+    <button type="button" class="dl-flash-next" data-dl-flash-next aria-label="Xem sản phẩm Flash Sale tiếp theo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+    </div>
+  </div>
+</div>

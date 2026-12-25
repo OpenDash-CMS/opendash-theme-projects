@@ -1,0 +1,29 @@
+<div class="km-cat-carousel" data-km-cat-carousel>
+  <div class="km-cat-grid" data-km-cat-track>
+    {% for item in items %}
+    <a class="km-cat-card" href="{{ item.url | default('/shop', true) }}">
+      <div class="km-cat-media">
+        {% if item.image %}
+          {{ od_image(item.image, alt=item.title, class="km-cat-img", loading="eager") }}
+        {% else %}
+          <div class="km-cat-placeholder" aria-hidden="true"></div>
+        {% endif %}
+      </div>
+      <div class="km-cat-tray">
+        <svg class="km-cat-arch" viewBox="0 0 330 38" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,38 Q165,-4 330,38 Z" fill="#e6e6e6"/>
+        </svg>
+        <div class="km-cat-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+        <div class="km-cat-body">
+          <h3 class="km-cat-title">{{ item.title }}</h3>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  <button type="button" class="km-cat-next-btn" data-km-cat-next aria-label="Xem thêm danh mục">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+</div>

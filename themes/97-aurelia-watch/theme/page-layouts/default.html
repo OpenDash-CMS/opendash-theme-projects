@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text aw-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="site-main aw-main subpage-main">
+    {% if entry %}
+      <div class="od-section od-section-boxed aw-page-crumbs-wrap">
+        <div class="od-section-inner">
+          <nav class="od-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Trang chủ</a>
+            <span class="aw-crumb-sep" aria-hidden="true">»</span>
+            <span aria-current="page">{{ entry.title }}</span>
+          </nav>
+        </div>
+      </div>
+    {% endif %}
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"aw-layout-def-head","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":8}},"meta":{"class_name":"aw-page-title-sec","name":"Tiêu đề trang"}} -->
+    <!-- od:core/row {"id":"aw-layout-def-hrow","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"aw-layout-def-hcol","props":{"span":12}} -->
+    <!-- od:core/entry-title {"id":"aw-layout-def-title","props":{"tag":"h1","size":"3xl"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"aw-layout-def-body","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":44}},"meta":{"class_name":"aw-page-body-sec","name":"Nội dung trang"}} -->
+    <!-- od:core/row {"id":"aw-layout-def-brow","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"aw-layout-def-bcol","props":{"span":12}} -->
+    <!-- od:core/entry-content {"id":"aw-layout-def-content","props":{"prose_style":"none"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

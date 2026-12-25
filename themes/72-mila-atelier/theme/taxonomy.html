@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mila-body mila-blog-page bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="mila-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mila-tax-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"bottom":8}},"meta":{"class_name":"mila-route-crumbs"}} -->
+<!-- od:core/row {"id":"mila-tax-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-tax-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"mila-tax-crumbs","props":{"separator":"slash","hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mila-tax-title-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":10,"bottom":10}},"meta":{"class_name":"mila-tax-title-sec"}} -->
+<!-- od:core/row {"id":"mila-tax-title-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-tax-title-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mila-tax-head-stack","props":{"direction":"column","gap":8}} -->
+<!-- od:core/archive-title {"id":"mila-tax-title","props":{"tag":"h1","size":"3xl","weight":"semibold","align":"center"}} /-->
+<!-- od:core/archive-description {"id":"mila-tax-desc","props":{"font_size":"base","align":"center","hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mila-tax-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":36}},"meta":{"class_name":"mila-archive-body"}} -->
+<!-- od:core/row {"id":"mila-tax-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-tax-body-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mila-tax-body-stack","props":{"direction":"column","gap":24}} -->
+<!-- od:core/archive-loop {"id":"mila-tax-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"show_taxonomy_filter":false,"empty_message":"Chưa có nội dung trong danh mục này."},"meta":{"class_name":"mila-post-grid"}} -->
+<!-- od:core/loop-item {"id":"mila-tax-card","props":{"layout":"vertical","surface":"none","radius":"xl","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"mila-post-card"}} -->
+<!-- od:core/entry-featured-image {"id":"mila-tax-card-img","props":{"aspect_ratio":"4_5","radius":"xl","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"mila-tax-card-title","props":{"tag":"h2","size":"md","weight":"medium","align":"center","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-meta {"id":"mila-tax-card-meta","props":{"items":["published_date"],"date_format":"dmy_slash","separator":"dot","show_icons":false,"align":"center"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"mila-tax-pag","props":{"pagination_mode":"numbers","appearance":"plain","prev_label":"‹","next_label":"›","align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

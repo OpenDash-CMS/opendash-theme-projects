@@ -1,0 +1,44 @@
+<div class="dv-footer-badges-block">
+  <div class="dv-social-icons" aria-label="Kênh kết nối Dặm Việt">
+    <a href="/lien-he" class="dv-social-icon-link" aria-label="Facebook Dặm Việt">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.6v3h2.7v8h3.2Z"/></svg>
+    </a>
+    <a href="/lien-he" class="dv-social-icon-link" aria-label="YouTube Dặm Việt">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9A28.4 28.4 0 0 0 2 12a28.4 28.4 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8ZM10 15.1V8.9L15.4 12 10 15.1Z"/></svg>
+    </a>
+    <a href="/lien-he" class="dv-social-icon-link" aria-label="Twitter Dặm Việt">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M22 5.9a8.2 8.2 0 0 1-2.4.7 4.2 4.2 0 0 0 1.8-2.3 8.3 8.3 0 0 1-2.6 1 4.1 4.1 0 0 0-7 3.7A11.7 11.7 0 0 1 3.4 4.7a4.1 4.1 0 0 0 1.3 5.5 4 4 0 0 1-1.9-.5v.1a4.1 4.1 0 0 0 3.3 4 4.1 4.1 0 0 1-1.8.1 4.1 4.1 0 0 0 3.8 2.8A8.3 8.3 0 0 1 2 18.4a11.7 11.7 0 0 0 6.3 1.8c7.5 0 11.6-6.2 11.6-11.6v-.5A8.4 8.4 0 0 0 22 5.9Z"/></svg>
+    </a>
+    <a href="/lien-he" class="dv-social-icon-link" aria-label="Instagram Dặm Việt">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="/lien-he" class="dv-social-icon-link" aria-label="Google Dặm Việt">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12.2 10.6v3.3h4.6c-.2 1.1-1.3 3.2-4.6 3.2-2.8 0-5-2.3-5-5.1s2.2-5.1 5-5.1c1.6 0 2.6.7 3.2 1.3l2.2-2.1C16.2 4.8 14.4 4 12.2 4 7.7 4 4 7.7 4 12.2s3.7 8.2 8.2 8.2c4.7 0 7.9-3.3 7.9-8 0-.5-.1-.9-.1-1.4h-7.8Z"/></svg>
+    </a>
+  </div>
+  {% if app_heading %}
+  <div class="dv-footer-sub-group">
+    <h3 class="dv-footer-col-title dv-footer-sub-title">{{ app_heading }}</h3>
+    <div class="dv-app-badges">
+      <a href="/lien-he" class="dv-app-badge-link" aria-label="Tải ứng dụng trên App Store">
+        <span class="dv-app-badge-sprite dv-app-apple" role="img" aria-label="App Store"></span>
+      </a>
+      <a href="/lien-he" class="dv-app-badge-link" aria-label="Tải ứng dụng trên Google Play">
+        <span class="dv-app-badge-sprite dv-app-gplay" role="img" aria-label="Google Play"></span>
+      </a>
+    </div>
+  </div>
+  {% endif %}
+  {% if payment_heading %}
+  <div class="dv-footer-sub-group">
+    <h3 class="dv-footer-col-title dv-footer-sub-title">{{ payment_heading }}</h3>
+    <div class="dv-payment-icons" aria-label="Các hình thức thanh toán được chấp nhận">
+      <span class="dv-pay-sprite dv-pay-1" role="img" aria-label="VNPAY QR"></span>
+      <span class="dv-pay-sprite dv-pay-2" role="img" aria-label="JCB"></span>
+      <span class="dv-pay-sprite dv-pay-3" role="img" aria-label="Ví điện tử"></span>
+      <span class="dv-pay-sprite dv-pay-4" role="img" aria-label="Visa"></span>
+      <span class="dv-pay-sprite dv-pay-5" role="img" aria-label="Mastercard"></span>
+    </div>
+  </div>
+  {% endif %}
+</div>

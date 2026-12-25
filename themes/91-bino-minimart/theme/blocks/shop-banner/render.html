@@ -1,0 +1,16 @@
+<div class="bm-shop-banner-box">
+  {% if bg_image %}
+  {{ od_image(bg_image, alt=heading | default('Khuyến mãi Bino Minimart', true), class="bm-shop-banner-bg", loading="eager") }}
+  {% elif theme_assets["assets/images/shop-promo-bg.jpg"] %}
+  <img src="{{ theme_assets['assets/images/shop-promo-bg.jpg'] }}" alt="{{ heading | default('Khuyến mãi Bino Minimart', true) }}" class="bm-shop-banner-bg" loading="eager">
+  {% endif %}
+  <div class="bm-shop-banner-content">
+    {% if eyebrow %}<span class="bm-shop-banner-eyebrow">{{ eyebrow }}</span>{% endif %}
+    <h2 class="bm-shop-banner-title">{{ heading | default('FLASH SALE ĐỒNG GIÁ TỪ 19K', true) }}</h2>
+    {% if badge_text %}<span class="bm-shop-banner-pill">{{ badge_text }}</span>{% endif %}
+    {% if subtitle %}<p class="bm-shop-banner-sub">{{ subtitle }}</p>{% endif %}
+    {% if cta_label %}
+    <a href="{{ cta_url | default('/khuyen-mai', true) }}" class="bm-shop-banner-cta">{{ cta_label }}</a>
+    {% endif %}
+  </div>
+</div>

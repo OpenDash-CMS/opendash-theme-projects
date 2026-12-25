@@ -1,0 +1,95 @@
+{% set lim = limit | default(4, true) | int %}
+{% set cols_d = columns_desktop | default(4, true) | int %}
+{% set cols_m = columns_mobile | default(2, true) | int %}
+{% set cols_t = 3 if cols_d > 3 else cols_d %}
+{% set btn_txt = cta_label | default('Thêm vào giỏ', true) %}
+{% set show_badges = show_status_badges if show_status_badges is defined else true %}
+{% set ns = namespace(new_s=',', best_s=',', fast_s=',', flash_s=',', pre_s=',') %}
+{% if od_products is defined %}
+  {% if category_slug and tag_slug %}
+    {% set items = od_products(category=category_slug, tag=tag_slug, limit=lim) %}
+  {% elif category_slug %}
+    {% set items = od_products(category=category_slug, limit=lim) %}
+  {% elif tag_slug %}
+    {% set items = od_products(tag=tag_slug, limit=lim) %}
+  {% else %}
+    {% set items = od_products(limit=lim) %}
+  {% endif %}
+  {% if show_badges %}
+    {% for x in od_products(tag='hang-moi', limit=48) %}{% set ns.new_s = ns.new_s ~ x.slug ~ ',' %}{% endfor %}
+    {% for x in od_products(tag='ban-chay', limit=48) %}{% set ns.best_s = ns.best_s ~ x.slug ~ ',' %}{% endfor %}
+    {% for x in od_products(tag='giao-nhanh-24h', limit=48) %}{% set ns.fast_s = ns.fast_s ~ x.slug ~ ',' %}{% endfor %}
+    {% for x in od_products(tag='flash-sale', limit=48) %}{% set ns.flash_s = ns.flash_s ~ x.slug ~ ',' %}{% endfor %}
+    {% for x in od_products(tag='dat-hang-truoc', limit=48) %}{% set ns.pre_s = ns.pre_s ~ x.slug ~ ',' %}{% endfor %}
+  {% endif %}
+{% else %}
+  {% set items = [] %}
+{% endif %}
+<div class="od-product-list tl-pgrid-root" data-tl-product-grid>
+  {% if items and items|length > 0 %}
+  <div class="od-cols-grid od-product-list-grid tl-pgrid-grid" style="--od-cols-d:{{ cols_d }};--od-cols-t:{{ cols_t }};--od-cols-m:{{ cols_m }};--od-grid-gap-d:20px;--od-grid-gap-t:16px;--od-grid-gap-m:12px;">
+    {% for p in items %}
+    {% set slug_tok = ',' ~ p.slug ~ ',' %}
+    {% set is_new = show_badges and (slug_tok in ns.new_s) %}
+    {% set is_best = show_badges and (slug_tok in ns.best_s) %}
+    {% set is_fast = show_badges and (slug_tok in ns.fast_s) %}
+    {% set is_flash = show_badges and (slug_tok in ns.flash_s) %}
+    {% set is_pre = show_badges and (slug_tok in ns.pre_s) %}
+    <article class="od-product-card tl-pcard">
+      <div class="tl-pcard-media">
+        <a href="{{ p.url | default('/shop', true) }}" class="tl-pcard-thumb-link">
+          {% if p.thumbnail_url %}
+          <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" class="tl-pcard-img" loading="eager">
+          {% else %}
+          <span class="tl-pcard-placeholder" aria-hidden="true"></span>
+          {% endif %}
+        </a>
+        {% if is_new or is_best %}
+        <div class="tl-pcard-badges-left">
+          {% if is_new %}<span class="tl-pbadge tl-pbadge-new">Hàng mới</span>{% endif %}
+          {% if is_best %}<span class="tl-pbadge tl-pbadge-best">Bán chạy</span>{% endif %}
+        </div>
+        {% endif %}
+        {% if p.discount_percent %}
+        <span class="tl-pbadge-sale">-{{ p.discount_percent }}%</span>
+        {% endif %}
+        {% if is_fast %}
+        <span class="tl-pcard-sticker tl-ptag-fastship" aria-label="Giao nhanh 24H"></span>
+        {% elif is_flash %}
+        <span class="tl-pcard-sticker tl-ptag-flashsale" aria-label="Flash Sale"></span>
+        {% endif %}
+        {% if is_pre %}
+        <span class="tl-pcard-sticker tl-ptag-preorder" aria-label="Đặt hàng trước"></span>
+        {% endif %}
+      </div>
+      <div class="tl-pcard-body">
+        <h3 class="tl-pcard-title">
+          <a href="{{ p.url | default('/shop', true) }}">{{ p.title }}</a>
+        </h3>
+        <div class="tl-pcard-bottom">
+          <div class="tl-pcard-price-row">
+            <span class="tl-pcard-price">{{ p.price_formatted }}</span>
+            {% if p.compare_at_formatted %}
+            <del class="tl-pcard-compare">{{ p.compare_at_formatted }}</del>
+            {% endif %}
+          </div>
+          {% if not p.in_stock %}
+          <a href="{{ p.url | default('/shop', true) }}" class="tl-pcard-btn tl-pcard-btn-link">Xem chi tiết</a>
+          {% elif is_pre and p.default_variant_id %}
+          <button type="button" class="tl-pcard-btn" data-od-quick-add="{{ p.default_variant_id }}">Đặt hàng trước</button>
+          {% elif p.product_kind == 'variable' %}
+          <a href="{{ p.url | default('/shop', true) }}" class="tl-pcard-btn tl-pcard-btn-link">Xem chi tiết</a>
+          {% elif p.default_variant_id %}
+          <button type="button" class="tl-pcard-btn" data-od-quick-add="{{ p.default_variant_id }}">{{ btn_txt }}</button>
+          {% else %}
+          <a href="{{ p.url | default('/shop', true) }}" class="tl-pcard-btn tl-pcard-btn-link">Xem chi tiết</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="tl-pgrid-empty">Danh sách sản phẩm theo {{ category_slug or tag_slug or 'cửa hàng' }}</div>
+  {% endif %}
+</div>

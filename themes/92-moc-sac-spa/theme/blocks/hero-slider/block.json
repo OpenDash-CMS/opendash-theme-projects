@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "moc-sac-spa/hero-slider",
+  "title": "Banner Hero Slider",
+  "category": "marketing",
+  "icon": "image",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "slides",
+      "label": "Danh sách slide Hero",
+      "type": "repeater",
+      "default": [
+        {
+          "title_line_1": "Lan tỏa vẻ đẹp mới",
+          "title_prefix": "Làn da",
+          "title_pill_image": "",
+          "title_suffix": "mới",
+          "subtitle": "Spa là không gian thư giãn và chăm sóc sức khỏe, nơi kết hợp nghệ thuật chăm sóc cơ thể và tinh thần bằng liệu pháp thảo mộc tự nhiên, giúp bạn tái tạo năng lượng.",
+          "cta_label": "Tìm hiểu thêm",
+          "cta_url": "/goi-dich-vu",
+          "image": "",
+          "mobile_image": ""
+        }
+      ],
+      "fields": [
+        { "key": "title_line_1", "label": "Tiêu đề dòng 1", "type": "text", "default": "Lan tỏa vẻ đẹp mới" },
+        { "key": "title_prefix", "label": "Tiêu đề dòng 2 (trước ảnh)", "type": "text", "default": "Làn da" },
+        { "key": "title_pill_image", "label": "Ảnh oval nhỏ giữa tiêu đề", "type": "media", "media_kind": "image" },
+        { "key": "title_suffix", "label": "Tiêu đề dòng 2 (sau ảnh)", "type": "text", "default": "mới" },
+        { "key": "subtitle", "label": "Mô tả ngắn", "type": "textarea", "default": "Không gian thư giãn với liệu trình thảo mộc chuyên sâu và chăm sóc da toàn diện." },
+        { "key": "cta_label", "label": "Nhãn nút CTA", "type": "text", "default": "Tìm hiểu thêm" },
+        { "key": "cta_url", "label": "Đường dẫn nút CTA", "type": "url", "default": "/goi-dich-vu" },
+        { "key": "image", "label": "Ảnh nền Desktop (tỉ lệ rộng)", "type": "media", "media_kind": "image" },
+        { "key": "mobile_image", "label": "Ảnh nền Mobile (tùy chọn)", "type": "media", "media_kind": "image" }
+      ]
+    },
+    {
+      "key": "autoplay_seconds",
+      "label": "Tự chuyển slide (giây, 0 = tắt)",
+      "type": "number",
+      "default": 6
+    }
+  ]
+}

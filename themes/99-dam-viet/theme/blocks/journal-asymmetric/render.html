@@ -1,0 +1,87 @@
+{% set guide_cat = guide_category | default('cam-nang-du-lich', true) %}
+{% set news_cat = news_category | default('tin-tuc', true) %}
+{% set guide_posts = od_query(type="post", taxonomy="category", term=guide_cat, limit=5, sort="id_asc") %}
+{% set news_posts = od_query(type="post", taxonomy="category", term=news_cat, limit=4, sort="id_asc") %}
+{% if not guide_posts or (guide_posts | length == 0) %}
+  {% set guide_posts = od_query(type="post", limit=5, sort="id_asc") %}
+{% endif %}
+{% if not news_posts or (news_posts | length == 0) %}
+  {% set news_posts = od_query(type="post", limit=4, offset=5, sort="id_asc") %}
+{% endif %}
+
+<div class="dv-journal-grid">
+  <div class="dv-journal-col dv-journal-col-guide">
+    <div class="dv-journal-head">
+      <a href="{{ guide_url | default('/category/cam-nang-du-lich', true) }}" class="dv-journal-pill">{{ guide_heading | default('Cẩm nang du lịch', true) }}</a>
+    </div>
+    {% if guide_posts and (guide_posts | length > 0) %}
+      {% set lead = guide_posts[0] %}
+      <div class="dv-journal-guide-split">
+        <article class="dv-journal-featured">
+          {% set lead_img = lead.cover_media or lead.featured_image or lead.cover_url %}
+          <a href="{{ lead.url }}" class="dv-journal-feat-media" aria-label="{{ lead.title }}">
+            {% if lead_img %}
+              {{ od_image(lead_img, alt=lead.title, class="dv-journal-feat-img", loading="eager") }}
+            {% else %}
+              <div class="dv-journal-thumb-fallback" aria-hidden="true"></div>
+            {% endif %}
+          </a>
+          <h3 class="dv-journal-feat-title"><a href="{{ lead.url }}">{{ lead.title }}</a></h3>
+          {% if lead.excerpt %}<p class="dv-journal-feat-excerpt">{{ lead.excerpt }}</p>{% endif %}
+          <a href="{{ lead.url }}" class="dv-journal-readmore">
+            <span>Tìm hiểu thêm</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+          </a>
+        </article>
+        <div class="dv-journal-stack">
+          {% for p in guide_posts[1:] %}
+            {% set p_img = p.cover_media or p.featured_image or p.cover_url %}
+            <article class="dv-journal-mini">
+              <a href="{{ p.url }}" class="dv-journal-mini-thumb" aria-label="{{ p.title }}">
+                {% if p_img %}
+                  {{ od_image(p_img, alt=p.title, class="dv-journal-mini-img", loading="eager") }}
+                {% else %}
+                  <div class="dv-journal-thumb-fallback" aria-hidden="true"></div>
+                {% endif %}
+              </a>
+              <div class="dv-journal-mini-body">
+                <h3 class="dv-journal-mini-title"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+                {% if p.excerpt %}<p class="dv-journal-mini-excerpt">{{ p.excerpt }}</p>{% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <p class="dv-empty-note">Cẩm nang du lịch đang được cập nhật.</p>
+    {% endif %}
+  </div>
+
+  <div class="dv-journal-col dv-journal-col-news">
+    <div class="dv-journal-head">
+      <a href="{{ news_url | default('/tin-tuc', true) }}" class="dv-journal-pill">{{ news_heading | default('Tin tức mới nhất', true) }}</a>
+    </div>
+    {% if news_posts and (news_posts | length > 0) %}
+      <div class="dv-journal-stack">
+        {% for p in news_posts %}
+          {% set p_img = p.cover_media or p.featured_image or p.cover_url %}
+          <article class="dv-journal-mini">
+            <a href="{{ p.url }}" class="dv-journal-mini-thumb" aria-label="{{ p.title }}">
+              {% if p_img %}
+                {{ od_image(p_img, alt=p.title, class="dv-journal-mini-img", loading="eager") }}
+              {% else %}
+                <div class="dv-journal-thumb-fallback" aria-hidden="true"></div>
+              {% endif %}
+            </a>
+            <div class="dv-journal-mini-body">
+              <h3 class="dv-journal-mini-title"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+              {% if p.excerpt %}<p class="dv-journal-mini-excerpt">{{ p.excerpt }}</p>{% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="dv-empty-note">Tin tức du lịch đang được cập nhật.</p>
+    {% endif %}
+  </div>
+</div>

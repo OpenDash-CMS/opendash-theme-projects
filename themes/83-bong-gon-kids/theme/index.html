@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bgk-body">
+{{ od_part("header") }}
+<main id="main-content" class="bgk-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bgk-idx-hero-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":18}},"meta":{"class_name":"bgk-hero-sec","name":"Hero mặc định"}} -->
+<!-- od:core/row {"id":"bgk-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bgk-idx-hero-col","props":{"span":12}} -->
+<!-- od:core/banner {"id":"bgk-idx-hero-banner","props":{"tone":"contrast","bg_color":"#af1713","min_height":380,"radius":"2xl","h_align":"start","v_align":"center","text_scheme":"light","padding":{"top":40,"right":32,"bottom":40,"left":32}}} -->
+<!-- od:core/heading {"id":"bgk-idx-h1","props":{"level":"h1","text":"Bông Gòn Kids — Thế giới đồ chơi chính hãng","size":"4xl"}} /-->
+<!-- od:core/text {"id":"bgk-idx-lead","props":{"content":"<p>Đồ chơi lắp ghép, mô hình giáo dục và quà tặng an toàn cho bé mọi lứa tuổi.</p>","font_size":"lg"}} /-->
+<!-- od:core/button {"id":"bgk-idx-cta","props":{"link_source":"custom","variant":"secondary","size":"md","cta":{"url":"/shop","label":"Khám phá cửa hàng","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/banner -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bgk-idx-prod-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":24}},"meta":{"name":"Sản phẩm mới"}} -->
+<!-- od:core/row {"id":"bgk-idx-prod-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bgk-idx-prod-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"bgk-idx-prod-h","props":{"level":"h2","text":"Sản phẩm nổi bật","size":"2xl"}} /-->
+<!-- od:core/product-list {"id":"bgk-idx-products","props":{"query_mode":"dynamic","sort":"newest","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":12},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":false,"show_wishlist":true,"hide_if_empty":false,"empty_message":"Cửa hàng đang cập nhật sản phẩm mới."}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bgk-idx-post-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":28}},"meta":{"name":"Tin tức"}} -->
+<!-- od:core/row {"id":"bgk-idx-post-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bgk-idx-post-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"bgk-idx-post-h","props":{"level":"h2","text":"Tin tức mới nhất","size":"2xl"}} /-->
+<!-- od:core/list {"id":"bgk-idx-posts","props":{"type_key":"post","query_mode":"dynamic","limit":4,"columns":4,"gap":16,"pagination_mode":"none","readmore_label":"Đọc tiếp ›"}} -->
+<!-- od:core/loop-item {"id":"bgk-idx-loop-item","props":{"surface":"bordered","radius":"lg","padding":{"top":14,"right":14,"bottom":14,"left":14}}} -->
+<!-- od:core/entry-featured-image {"id":"bgk-idx-loop-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"bgk-idx-loop-title","props":{"tag":"h3","size":"md","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"bgk-idx-loop-excerpt","props":{"max_chars":110,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

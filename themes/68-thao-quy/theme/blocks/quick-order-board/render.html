@@ -1,0 +1,98 @@
+{% set groups = categories | default([], true) %}
+{% set cart = od_cart() %}
+<div class="tq-qo-wrap" data-tq-qo-root>
+  <aside class="tq-qo-nav tq-sidebar-col" aria-label="{{ sidebar_title | default('Nhóm sản phẩm', true) }}">
+    <div class="tq-qo-nav-card">
+      <ul class="tq-qo-nav-list">
+        {% for g in groups %}
+          <li>
+            <a href="#tq-qo-sec-{{ g.slug }}" class="tq-qo-nav-link{% if loop.first %} is-active{% endif %}" data-tq-qo-link="{{ g.slug }}">{{ g.label }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+
+  <div class="tq-qo-main">
+    {% for g in groups %}
+      {% set items = od_products(category=g.slug, sort='newest', limit=g.limit | default(8, true)) %}
+      {% if items | length > 0 %}
+        <section class="tq-qo-group" id="tq-qo-sec-{{ g.slug }}">
+          <h2 class="tq-qo-group-head">{{ g.label }}</h2>
+          <div class="tq-qo-group-list">
+            {% for p in items %}
+              {% set href = p.url | default('#', true) %}
+              <article class="tq-qo-row">
+                <a href="{{ href }}" class="tq-qo-thumb">
+                  {% if p.thumbnail_url %}
+                    <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" loading="eager" decoding="async">
+                  {% endif %}
+                </a>
+                <div class="tq-qo-info">
+                  <h3 class="tq-qo-title"><a href="{{ href }}">{{ p.title }}</a></h3>
+                  <div class="tq-qo-price-line">
+                    <span class="tq-qo-price">{{ p.price_formatted | replace(' đ', '\u00a0₫') | replace(' ₫', '\u00a0₫') }}</span>
+                    {% if p.compare_at_formatted %}
+                      <del class="tq-qo-old">{{ p.compare_at_formatted | replace(' đ', '\u00a0₫') | replace(' ₫', '\u00a0₫') }}</del>
+                    {% endif %}
+                  </div>
+                </div>
+                <div class="tq-qo-action">
+                  {% if p.default_variant_id %}
+                    <button
+                      type="button"
+                      class="tq-qo-add-btn"
+                      data-tq-qo-add="{{ p.default_variant_id }}"
+                      aria-label="Thêm {{ p.title }} vào giỏ"
+                      title="Thêm nhanh vào giỏ"
+                    >+</button>
+                  {% else %}
+                    <a href="{{ href }}" class="tq-qo-add-btn" aria-label="Chọn phân loại {{ p.title }}">+</a>
+                  {% endif %}
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </section>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <aside class="tq-qo-cart-col tq-sidebar-col" aria-label="{{ cart_title | default('Giỏ hàng của bạn', true) }}">
+    <div class="tq-qo-cart-card" data-tq-qo-cart>
+      <div class="tq-qo-cart-head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="w-7 h-7" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/>
+        </svg>
+        <p class="tq-qo-cart-title">{{ cart_title | default('Giỏ hàng của bạn', true) }} (<span data-tq-qo-count>{{ cart.item_count | default(0) }}</span>)</p>
+      </div>
+
+      <div class="tq-qo-cart-items" data-tq-qo-items data-empty-text="{{ empty_cart_text | default('Giỏ hàng của bạn đang trống', true) }}">
+        {% if (cart.items | default([])) | length > 0 %}
+          {% for it in cart.items %}
+            <div class="tq-qo-cart-item" data-variant-id="{{ it.variant_id }}">
+              <div class="tq-qo-ci-main">
+                <span class="tq-qo-ci-name">{{ it.title }}</span>
+                <span class="tq-qo-ci-meta">{{ it.qty }} &times; {{ od_money(it.unit_price_minor) }}</span>
+              </div>
+              <button type="button" class="tq-qo-ci-del" data-tq-qo-remove="{{ it.variant_id }}" aria-label="Xóa {{ it.title }}">&times;</button>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p class="tq-qo-cart-empty" data-tq-qo-empty>{{ empty_cart_text | default('Giỏ hàng của bạn đang trống', true) }}</p>
+        {% endif %}
+      </div>
+
+      <div class="tq-qo-cart-foot">
+        <div class="tq-qo-subtotal-row">
+          <span>Tạm tính:</span>
+          <strong data-tq-qo-subtotal>{{ od_money(cart.subtotal_minor | default(0)) }}</strong>
+        </div>
+        <div class="tq-qo-cart-actions">
+          <a href="{{ checkout_url | default('/checkout', true) }}" class="tq-qo-checkout-btn">{{ checkout_label | default('Thanh toán', true) }}</a>
+          <a href="/cart" class="tq-qo-viewcart-link">Xem giỏ hàng</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>

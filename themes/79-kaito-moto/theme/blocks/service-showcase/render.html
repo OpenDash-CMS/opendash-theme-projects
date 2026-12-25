@@ -1,0 +1,38 @@
+<div class="km-service-wrap" data-km-service-tabs>
+  <div class="km-service-left">
+    <h2 class="km-section-title km-align-left"><span>{{ heading_prefix }}</span> <strong class="km-title-accent">{{ heading_highlight }}</strong></h2>
+    {% if subtitle %}
+    <p class="km-service-sub">{{ subtitle }}</p>
+    {% endif %}
+    <div class="km-service-tablist" role="tablist" aria-label="Dịch vụ nổi bật">
+      {% for item in items %}
+      <button type="button"
+        class="km-service-tab{% if loop.first %} is-active{% endif %}"
+        role="tab"
+        aria-selected="{{ 'true' if loop.first else 'false' }}"
+        data-km-svc-tab="{{ loop.index0 }}">
+        <span class="km-service-icon">
+          {% if item.icon_asset %}
+          <img src="/themes/kaito-moto/{{ item.icon_asset }}" alt="" width="44" height="44" loading="eager">
+          {% endif %}
+        </span>
+        <span class="km-service-label">{{ item.title }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="km-service-right">
+    {% for item in items %}
+    <div class="km-service-panel{% if loop.first %} is-active{% endif %}"
+      role="tabpanel"
+      data-km-svc-panel="{{ loop.index0 }}"
+      {% if not loop.first %}hidden{% endif %}>
+      {% if item.photo %}
+        {{ od_image(item.photo, alt=item.title, class="km-service-photo", loading="eager") }}
+      {% else %}
+        <div class="km-service-photo-empty">{{ item.title }}</div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>

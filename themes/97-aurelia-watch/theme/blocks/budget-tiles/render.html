@@ -1,0 +1,13 @@
+<div class="aw-budget-wrap">
+  {% if heading %}
+    <h2 class="aw-sec-heading">{{ heading }}</h2>
+  {% endif %}
+  <div class="aw-budget-grid">
+    {% for tile in tiles or [] %}
+      <a class="aw-budget-tile" href="{{ tile.url | default('/shop', true) }}" style="background-color: {{ tile.bg_color | default('#dfe3ee', true) }};">
+        <span class="aw-budget-eyebrow" style="color: {{ tile.accent_color | default('#375b7e', true) }};">{{ tile.eyebrow | default('Giá dưới', true) }}</span>
+        <span class="aw-budget-amount" style="color: {{ tile.accent_color | default('#375b7e', true) }};">{{ tile.amount }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</div>

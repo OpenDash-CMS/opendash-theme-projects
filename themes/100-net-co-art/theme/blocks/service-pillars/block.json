@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "net-co-art/service-pillars",
+  "title": "Danh sách cam kết dịch vụ",
+  "category": "content",
+  "icon": "check-circle",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "items",
+      "label": "Các hạng mục cam kết",
+      "type": "repeater",
+      "default": [
+        {
+          "icon_type": "shipping",
+          "title": "Miễn Phí Vận Chuyển",
+          "description": "Đơn hàng trị giá trên 3.000.000Đ"
+        },
+        {
+          "icon_type": "support",
+          "title": "Hỗ Trợ Trực Tuyến",
+          "description": "Luôn hỗ trợ khách hàng 24/24 giờ các ngày trong tuần"
+        },
+        {
+          "icon_type": "returns",
+          "title": "Đổi Hàng Dễ Dàng",
+          "description": "Miễn phí đổi trả trong vòng 14 ngày đầu tiên"
+        }
+      ],
+      "fields": [
+        {
+          "key": "icon_type",
+          "label": "Biểu tượng",
+          "type": "select",
+          "default": "shipping",
+          "options": [
+            { "label": "Vận chuyển (Xe tải)", "value": "shipping" },
+            { "label": "Hỗ trợ (Tai nghe)", "value": "support" },
+            { "label": "Đổi trả (Hoàn trả)", "value": "returns" }
+          ]
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề",
+          "type": "text",
+          "default": "Miễn Phí Vận Chuyển",
+          "max_chars": 80
+        },
+        {
+          "key": "description",
+          "label": "Mô tả ngắn",
+          "type": "textarea",
+          "default": "Đơn hàng trị giá trên 3.000.000Đ",
+          "max_chars": 200
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "id": "oslo-wood/coupon-strip",
+  "title": "Dải mã giảm giá khía vé",
+  "category": "marketing",
+  "icon": "tag",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh sách mã giảm giá",
+      "type": "repeater",
+      "button_label": "Thêm mã giảm giá",
+      "item_label_field": "title",
+      "default": [
+        {
+          "title": "FREESHIP",
+          "description": "Miễn phí vận chuyển đơn từ 500k",
+          "code": "OSLOFREE",
+          "expiry": "HSD: 31/12/2026",
+          "button_label": "Sao chép"
+        },
+        {
+          "title": "GIẢM 200K",
+          "description": "Áp dụng cho đơn nội thất từ 2 triệu",
+          "code": "OSLO200",
+          "expiry": "HSD: 31/12/2026",
+          "button_label": "Sao chép"
+        },
+        {
+          "title": "GIẢM 30%",
+          "description": "Ưu đãi đơn bàn ghế từ 5 triệu",
+          "code": "OSLO30",
+          "expiry": "HSD: 31/12/2026",
+          "button_label": "Sao chép"
+        },
+        {
+          "title": "GIẢM 40%",
+          "description": "Combo phòng khách trọn bộ",
+          "code": "OSLO40",
+          "expiry": "HSD: 31/12/2026",
+          "button_label": "Sao chép"
+        }
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tiêu đề ưu đãi",
+          "type": "text",
+          "required": true,
+          "default": "FREESHIP",
+          "max_chars": 40
+        },
+        {
+          "key": "description",
+          "label": "Mô tả điều kiện",
+          "type": "text",
+          "default": "Miễn phí vận chuyển đơn từ 500k",
+          "max_chars": 120
+        },
+        {
+          "key": "code",
+          "label": "Mã khuyến mãi",
+          "type": "text",
+          "required": true,
+          "default": "OSLOFREE",
+          "max_chars": 32
+        },
+        {
+          "key": "expiry",
+          "label": "Hạn sử dụng",
+          "type": "text",
+          "default": "HSD: 31/12/2026",
+          "max_chars": 40
+        },
+        {
+          "key": "button_label",
+          "label": "Nhãn nút sao chép",
+          "type": "text",
+          "default": "Sao chép",
+          "max_chars": 24
+        }
+      ]
+    }
+  ]
+}

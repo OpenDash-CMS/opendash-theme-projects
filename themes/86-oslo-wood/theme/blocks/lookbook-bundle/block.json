@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "id": "oslo-wood/lookbook-bundle",
+  "title": "Khối Lookbook Bộ Sưu Tập & Hotspot",
+  "category": "marketing",
+  "icon": "layers",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề danh sách sản phẩm",
+      "type": "text",
+      "required": true,
+      "default": "BST Phòng Khách",
+      "max_chars": 80
+    },
+    {
+      "key": "image",
+      "label": "Ảnh phối cảnh Lookbook",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút hành động chính",
+      "type": "text",
+      "default": "Khám phá bộ sưu tập Phòng khách · 39.730.000₫",
+      "max_chars": 100
+    },
+    {
+      "key": "cta_url",
+      "label": "Liên kết nút hành động",
+      "type": "url",
+      "default": "/product-category/phong-khach"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách sản phẩm trong bộ",
+      "type": "repeater",
+      "button_label": "Thêm sản phẩm",
+      "item_label_field": "title",
+      "default": [
+        {
+          "title": "Sofa Băng Oslo Classic Vải Dệt",
+          "price": "32.400.000₫",
+          "variant_label": "Be Cát — 32.400.000₫",
+          "url": "/product/sofa-bang-oslo-classic"
+        },
+        {
+          "title": "Đèn Bàn Thủy Tinh Khói Nordic",
+          "price": "5.280.000₫",
+          "variant_label": "Xanh Rêu — 5.280.000₫",
+          "url": "/product/den-ban-thuy-tinh"
+        },
+        {
+          "title": "Ghế Đẩu Gỗ Sồi Forma",
+          "price": "3.250.000₫",
+          "variant_label": "Gỗ Sồi Tự Nhiên — 3.250.000₫",
+          "url": "/product/ghe-dau-forma"
+        }
+      ],
+      "fields": [
+        {
+          "key": "image",
+          "label": "Ảnh sản phẩm",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "title",
+          "label": "Tên sản phẩm",
+          "type": "text",
+          "required": true,
+          "default": "Sofa Băng Oslo Classic Vải Dệt",
+          "max_chars": 100
+        },
+        {
+          "key": "price",
+          "label": "Giá bán",
+          "type": "text",
+          "default": "32.400.000₫",
+          "max_chars": 32
+        },
+        {
+          "key": "variant_label",
+          "label": "Phân loại hiển thị",
+          "type": "text",
+          "default": "Be Cát — 32.400.000₫",
+          "max_chars": 64
+        },
+        {
+          "key": "url",
+          "label": "Liên kết sản phẩm",
+          "type": "url",
+          "default": "/shop"
+        }
+      ]
+    },
+    {
+      "key": "hotspots",
+      "label": "Điểm chạm sản phẩm trên ảnh",
+      "type": "repeater",
+      "button_label": "Thêm điểm sản phẩm",
+      "item_label_field": "product_name",
+      "default": [
+        {
+          "x": 38,
+          "y": 32,
+          "product_name": "Sofa Băng Oslo Classic Vải Dệt",
+          "price": "32.400.000₫",
+          "url": "/product/sofa-bang-oslo-classic"
+        },
+        {
+          "x": 77,
+          "y": 42,
+          "product_name": "Đèn Bàn Thủy Tinh Khói Nordic",
+          "price": "5.280.000₫",
+          "url": "/product/den-ban-thuy-tinh"
+        },
+        {
+          "x": 19,
+          "y": 73,
+          "product_name": "Ghế Đẩu Gỗ Sồi Forma",
+          "price": "3.250.000₫",
+          "url": "/product/ghe-dau-forma"
+        }
+      ],
+      "fields": [
+        {
+          "key": "x",
+          "label": "Vị trí ngang (%)",
+          "type": "number",
+          "default": 50,
+          "min": 5,
+          "max": 95
+        },
+        {
+          "key": "y",
+          "label": "Vị trí dọc (%)",
+          "type": "number",
+          "default": 50,
+          "min": 5,
+          "max": 95
+        },
+        {
+          "key": "product_name",
+          "label": "Tên sản phẩm",
+          "type": "text",
+          "required": true,
+          "default": "Sofa Băng Oslo Classic",
+          "max_chars": 80
+        },
+        {
+          "key": "price",
+          "label": "Giá hiển thị",
+          "type": "text",
+          "default": "32.400.000₫",
+          "max_chars": 32
+        },
+        {
+          "key": "url",
+          "label": "Liên kết sản phẩm",
+          "type": "url",
+          "default": "/shop"
+        }
+      ]
+    }
+  ]
+}

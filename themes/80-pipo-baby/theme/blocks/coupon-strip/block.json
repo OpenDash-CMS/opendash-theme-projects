@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "pipo-baby/coupon-strip",
+  "title": "Dải voucher giảm giá",
+  "category": "marketing",
+  "icon": "badge-percent",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối voucher",
+      "type": "text",
+      "default": "Voucher giảm giá"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách mã giảm giá",
+      "type": "repeater",
+      "max_items": 8,
+      "fields": [
+        { "key": "code", "label": "Mã giảm giá", "type": "text" },
+        { "key": "description", "label": "Điều kiện áp dụng", "type": "text" },
+        { "key": "expiry", "label": "Hạn sử dụng", "type": "text" }
+      ],
+      "default": [
+        { "code": "PIPO50", "description": "Giảm 15% cho đơn hàng giá trị tối thiểu 500k. Mã giảm tối đa 250K", "expiry": "28/12/2026" },
+        { "code": "PIPOT10", "description": "Giảm 15% cho đơn hàng giá trị tối thiểu 500k. Mã giảm tối đa 250K", "expiry": "Hết hạn sau 19 giờ" },
+        { "code": "FREESHIP", "description": "Mã giảm 99k cho đơn hàng tối thiểu 1 triệu. Tối đa 1 mã giảm giá...", "expiry": "30/12/2026" },
+        { "code": "PIPO500K", "description": "Miễn phí vận chuyển cho đơn hàng từ 500k. Áp dụng khu vực nội thành", "expiry": "31/12/2026" }
+      ]
+    }
+  ]
+}

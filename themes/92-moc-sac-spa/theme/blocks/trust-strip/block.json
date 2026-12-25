@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "moc-sac-spa/trust-strip",
+  "title": "Dải Cam Kết & Chứng Nhận",
+  "category": "marketing",
+  "icon": "award",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "key": "stat_number", "label": "Con số nổi bật", "type": "text", "default": "80.000" },
+    { "key": "stat_caption", "label": "Mô tả con số", "type": "text", "default": "lượt khách hài lòng" },
+    {
+      "key": "badges",
+      "label": "Danh sách 3 chứng nhận",
+      "type": "repeater",
+      "default": [
+        { "badge_short": "ISO", "title": "Chứng nhận ISO 9001" },
+        { "badge_short": "HERB", "title": "Dược liệu chuẩn sạch" },
+        { "badge_short": "24/7", "title": "Tư vấn đặt lịch 24/7" }
+      ],
+      "fields": [
+        { "key": "badge_short", "label": "Ký hiệu trong huy hiệu", "type": "text", "default": "ISO" },
+        { "key": "title", "label": "Tên cam kết", "type": "text", "default": "Chứng nhận ISO 9001" }
+      ]
+    }
+  ]
+}

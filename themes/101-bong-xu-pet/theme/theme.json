@@ -1,0 +1,148 @@
+{
+  "assets": [
+    "assets/files/baloo-2-latin-ext-wght-normal.woff2",
+    "assets/files/baloo-2-latin-wght-normal.woff2",
+    "assets/files/baloo-2-vietnamese-wght-normal.woff2",
+    "assets/files/be-vietnam-pro-latin-400-normal.woff2",
+    "assets/files/be-vietnam-pro-latin-500-normal.woff2",
+    "assets/files/be-vietnam-pro-latin-600-normal.woff2",
+    "assets/files/be-vietnam-pro-latin-700-normal.woff2",
+    "assets/files/be-vietnam-pro-latin-ext-400-normal.woff2",
+    "assets/files/be-vietnam-pro-latin-ext-500-normal.woff2",
+    "assets/files/be-vietnam-pro-latin-ext-600-normal.woff2",
+    "assets/files/be-vietnam-pro-latin-ext-700-normal.woff2",
+    "assets/files/be-vietnam-pro-vietnamese-400-normal.woff2",
+    "assets/files/be-vietnam-pro-vietnamese-500-normal.woff2",
+    "assets/files/be-vietnam-pro-vietnamese-600-normal.woff2",
+    "assets/files/be-vietnam-pro-vietnamese-700-normal.woff2",
+    "assets/site.mjs",
+    "assets/style.css",
+    "assets/files/cat-shop-24.jpg",
+    "assets/files/cat-shop-25.jpg",
+    "assets/files/cat-shop-26.jpg",
+    "assets/files/cat-shop-27.jpg",
+    "assets/files/cat-shop-28.jpg",
+    "assets/files/cat-shop-29.jpg",
+    "assets/files/cat-shop-30.jpg",
+    "assets/files/cat-shop-31.jpg",
+    "assets/files/post-295.jpg",
+    "assets/files/post-296.jpg",
+    "assets/files/post-297.jpg",
+    "assets/files/post-298.jpg",
+    "assets/files/post-guide-28.jpg",
+    "assets/files/post-guide-29.jpg"
+  ],
+  "author": "Bông Xù Pet",
+  "description": "Cửa hàng đồ dùng và dinh dưỡng cho chó mèo",
+  "design_tokens": {
+    "colors": {
+      "ink": "#18181b",
+      "primary": "#1e396f",
+      "surface": "#ffffff",
+      "accent": "#82bd49",
+      "text": "#172c53"
+    },
+    "fonts": {
+      "body": "\"Be Vietnam Pro\", sans-serif",
+      "heading": "\"Baloo 2 Variable\", sans-serif"
+    },
+    "radii": {
+      "md": "0.5rem"
+    }
+  },
+  "manifest_version": 1,
+  "name": "Bông Xù Pet",
+  "parts": {
+    "footer": "template-part/footer.html",
+    "header": "template-part/header.html"
+  },
+  "styles": [
+    {
+      "handle": "main",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "file": "index.html",
+      "kind": "index"
+    },
+    {
+      "file": "page.html",
+      "kind": "page"
+    },
+    {
+      "file": "single.html",
+      "kind": "single"
+    },
+    {
+      "file": "single-product.html",
+      "kind": "single",
+      "content_type": "product"
+    },
+    {
+      "file": "archive.html",
+      "kind": "archive"
+    },
+    {
+      "file": "search.html",
+      "kind": "search"
+    },
+    {
+      "file": "404.html",
+      "kind": "not_found"
+    },
+    {
+      "file": "archive-product.html",
+      "kind": "archive",
+      "content_type": "product"
+    }
+  ],
+  "theme_id": "bong-xu-pet",
+  "version": "0.1.0",
+  "default_locale": "vi",
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "landing",
+      "label": "Trang chủ",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "pet",
+      "src": "assets/site.mjs",
+      "module": true,
+      "strategy": "defer",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer"
+  ]
+}

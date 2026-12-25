@@ -1,0 +1,44 @@
+{% if display_mode == "top_ribbon" %}
+  <div class="ptm-hotline-ribbon">
+    <div class="ptm-hotline-item">
+      <span>Tư vấn mua hàng</span>
+      <strong class="ptm-hotline-num">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02L6.6 10.8Z"/></svg>
+        {{ hotline_consult }}
+      </strong>
+    </div>
+    <div class="ptm-hotline-item">
+      <span>Bán hàng 7:00 - 21:30</span>
+      <strong class="ptm-hotline-num">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02L6.6 10.8Z"/></svg>
+        {{ hotline_sales }}
+      </strong>
+    </div>
+    <div class="ptm-hotline-item">
+      <span>Khiếu nại 7:30 - 21:00</span>
+      <strong class="ptm-hotline-num">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="14" height="14" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.12.37 2.33.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02L6.6 10.8Z"/></svg>
+        {{ hotline_support }}
+      </strong>
+    </div>
+  </div>
+{% else %}
+  <div class="ptm-footer-bottom-wrap">
+    <div class="ptm-footer-qr-row">
+      <div class="ptm-lang-pill" aria-label="Ngôn ngữ hiển thị">
+        <svg viewBox="0 0 24 16" width="18" height="12" aria-hidden="true"><rect width="24" height="16" rx="2" fill="#da251d"/><polygon points="12,3 13.4,7.2 17.8,7.2 14.2,9.8 15.6,14 12,11.4 8.4,14 9.8,9.8 6.2,7.2 10.6,7.2" fill="#ffff00"/></svg>
+        <span>VI</span>
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M4 6l4 4 4-4H4z"/></svg>
+      </div>
+      <div class="ptm-qr-card">
+        <img src="/themes/pho-thi-mart/assets/images/qr-mua-nhanh.jpg" alt="Mã QR đặt hàng nhanh Phố Thị Mart" width="56" height="56" decoding="async" class="ptm-qr-img">
+        <div class="ptm-qr-copy">
+          <strong class="ptm-qr-title">{{ qr_title }}</strong>
+          <span class="ptm-qr-label">{{ qr_label }}</span>
+        </div>
+      </div>
+      <span class="ptm-lang-spacer" aria-hidden="true"></span>
+    </div>
+    <p class="ptm-copyright-note">{{ copyright_text }}</p>
+  </div>
+{% endif %}

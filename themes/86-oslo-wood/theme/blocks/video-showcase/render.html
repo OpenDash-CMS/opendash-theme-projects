@@ -1,0 +1,10 @@
+<div class="ow-video-showcase">
+  {% if image %}
+    {{ od_image(image, alt=title, class="ow-video-showcase-img", loading="eager") }}
+  {% else %}
+    <div class="ow-video-showcase-img ow-media-empty" aria-hidden="true"></div>
+  {% endif %}
+  <button type="button" class="ow-play-btn ow-play-btn-lg" data-ow-reel-title="{{ title }}" data-ow-reel-url="{{ target_url | default('/gioi-thieu', true) }}" aria-label="{{ title }}">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+  </button>
+</div>

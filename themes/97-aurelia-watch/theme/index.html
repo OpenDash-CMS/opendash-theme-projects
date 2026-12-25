@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text aw-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="site-main aw-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"aw-idx-hero-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":32,"bottom":32}},"meta":{"class_name":"aw-empty-hero","name":"Giới thiệu mặc định"}} -->
+    <!-- od:core/row {"id":"aw-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+    <!-- od:core/column {"id":"aw-idx-hero-col","props":{"span":12}} -->
+    <!-- od:core/heading {"id":"aw-idx-h1","props":{"level":"h1","text":"Aurelia Watch — Đồng hồ & Phụ kiện chính hãng","size":"3xl"}} /-->
+    <!-- od:core/text {"id":"aw-idx-lead","props":{"content":"<p>Khám phá bộ sưu tập đồng hồ cơ, đồng hồ thông minh, phụ kiện dây đeo và cẩm nang chọn size chuẩn tại Aurelia Watch.</p>","font_size":"lg","tone":"muted"}} /-->
+    <!-- od:core/button {"id":"aw-idx-cta","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Khám phá cửa hàng","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"aw-idx-loop-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":40}},"meta":{"name":"Danh sách mặc định"}} -->
+    <!-- od:core/row {"id":"aw-idx-loop-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"aw-idx-loop-col","props":{"span":12}} -->
+    <!-- od:core/archive-loop {"id":"aw-idx-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":16,"mobile":16},"hide_if_empty":false,"empty_message":"Chưa có bài viết hoặc sản phẩm nào được xuất bản."}} -->
+    <!-- od:core/loop-item {"id":"aw-idx-item","props":{"surface":"flat","card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"aw-idx-img","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"aw-idx-title","props":{"tag":"h2","size":"lg","link_to_entry":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"aw-idx-excerpt","props":{"max_chars":140,"font_size":"sm"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

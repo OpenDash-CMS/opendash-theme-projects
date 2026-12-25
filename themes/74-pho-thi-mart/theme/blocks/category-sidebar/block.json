@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "pho-thi-mart/category-sidebar",
+  "title": "Thanh danh mục siêu thị",
+  "category": "layout",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "heading_label",
+      "label": "Nhãn tiêu đề",
+      "type": "text",
+      "default": "Danh mục"
+    },
+    {
+      "key": "brand_sub",
+      "label": "Thương hiệu phụ",
+      "type": "text",
+      "default": "Phố Thị Mart"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách danh mục",
+      "type": "repeater",
+      "max_items": 16,
+      "default": [
+        { "label": "Khuyến mãi", "href": "/shop", "icon_file": "cat-khuyen-mai.png", "has_sub": false },
+        { "label": "Thế giới trái cây", "href": "/product-category/trai-cay-cac-loai", "icon_file": "cat-trai-cay.png", "has_sub": true },
+        { "label": "Rau củ quả", "href": "/product-category/rau-cu-nam-cac-loai", "icon_file": "cat-rau-cu.png", "has_sub": true },
+        { "label": "Thịt, cá, trứng, hải sản", "href": "/product-category/thit-ca-trung-hai-san", "icon_file": "cat-thit-ca.png", "has_sub": false },
+        { "label": "Sữa, bơ, phô mai", "href": "/product-category/sua-cac-loai", "icon_file": "cat-sua-bo.png", "has_sub": false },
+        { "label": "Thực phẩm đông lạnh", "href": "/product-category/kem-thuc-pham-dong-lanh", "icon_file": "cat-dong-lanh.png", "has_sub": false },
+        { "label": "Bánh kẹo, Ngũ cốc", "href": "/product-category/banh-keo-cac-loai", "icon_file": "cat-banh-keo.png", "has_sub": false },
+        { "label": "Dầu ăn, nước chấm, gia vị", "href": "/product-category/dau-an-nuoc-cham-gia-vi", "icon_file": "cat-gia-vi.png", "has_sub": false },
+        { "label": "Gạo, đậu, bột, đồ khô", "href": "/product-category/gao-bot-do-kho", "icon_file": "cat-gao-kho.png", "has_sub": false },
+        { "label": "Đồ hộp, xúc xích, lạp xưởng", "href": "/product-category/do-hop-cac-loai", "icon_file": "cat-do-hop.png", "has_sub": false },
+        { "label": "Mì, miến, cháo, phở", "href": "/product-category/mi-mien-chao-pho", "icon_file": "cat-mi-pho.png", "has_sub": false },
+        { "label": "Bia, Nước giải khát", "href": "/product-category/bia-nuoc-giai-khat", "icon_file": "cat-do-uong.png", "has_sub": false }
+      ],
+      "fields": [
+        { "key": "label", "label": "Tên danh mục", "type": "text" },
+        { "key": "href", "label": "Đường dẫn", "type": "url" },
+        { "key": "icon_file", "label": "Tên tệp ảnh icon", "type": "text" },
+        { "key": "has_sub", "label": "Có danh mục con", "type": "boolean" }
+      ]
+    }
+  ]
+}

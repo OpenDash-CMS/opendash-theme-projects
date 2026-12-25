@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="rd-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="rd-main rd-tax-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"rd-tax-crumb-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":8}},"meta":{"class_name":"rd-crumb-sec"}} -->
+    <!-- od:core/row {"id":"rd-tax-crumb-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"rd-tax-crumb-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"rd-tax-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"rd-tax-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":40}},"meta":{"class_name":"rd-blog-body-sec"}} -->
+    <!-- od:core/row {"id":"rd-tax-body-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"rd-tax-body-col","props":{"span":12}} -->
+    <!-- od:core/archive-title {"id":"rd-tax-title","props":{"tag":"h1","size":"3xl"}} /-->
+    <!-- od:core/archive-description {"id":"rd-tax-desc","props":{"hide_if_empty":true}} /-->
+    <!-- od:core/archive-loop {"id":"rd-tax-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":20,"mobile":16},"empty_message":"Chưa có bài viết nào trong chuyên mục này."}} -->
+    <!-- od:core/loop-item {"id":"rd-tax-item","props":{"surface":"bordered","radius":"lg","card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"rd-tax-item-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"rd-tax-item-title","props":{"tag":"h2","size":"lg","link_to_entry":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"rd-tax-item-ex","props":{"max_chars":140,"font_size":"sm"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"rd-tax-pag","props":{"pagination_mode":"numbers","appearance":"outlined","align":"center"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

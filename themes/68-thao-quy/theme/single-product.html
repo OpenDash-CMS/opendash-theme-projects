@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tq-body">
+{{ od_part("header") }}
+<main id="main-content" class="tq-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tq-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":8}},"meta":{"class_name":"tq-crumbs-sec","name":"Đường dẫn sản phẩm"}} -->
+<!-- od:core/row {"id":"tq-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"tq-prod-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"tq-prod-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tq-prod-main-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":24}},"meta":{"class_name":"tq-prod-main-sec","name":"Chi tiết sản phẩm"}} -->
+<!-- od:core/row {"id":"tq-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":22,"tablet":18,"mobile":14},"v_align":"start"},"meta":{"class_name":"tq-prod-hero-row"}} -->
+<!-- od:core/column {"id":"tq-prod-gallery-col","props":{"span":{"desktop":5,"mobile":12}},"meta":{"class_name":"tq-prod-gallery-col"}} -->
+<!-- od:core/product-gallery {"id":"tq-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"lg"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tq-prod-buy-col","props":{"span":{"desktop":4,"mobile":12}},"meta":{"class_name":"tq-prod-buy-col"}} -->
+<!-- od:core/stack {"id":"tq-prod-buy-stack","props":{"direction":"column","gap":12}} -->
+<!-- od:core/entry-title {"id":"tq-prod-title","props":{"tag":"h1","size":"2xl"}} /-->
+<!-- od:core/product-buy-box {"id":"tq-prod-buy-box","props":{"show_sku":true,"show_stock":true,"show_buy_now":true,"button_label":"Thêm vào giỏ","buy_now_label":"Mua ngay","sticky_mobile":false}} /-->
+<!-- od:core/stack {"id":"tq-prod-store-cta","props":{"direction":"row","justify":"between","align":"center","gap":10,"wrap":true},"meta":{"class_name":"tq-prod-share-row"}} -->
+<!-- od:core/button {"id":"tq-prod-find-store","props":{"link_source":"custom","variant":"link","size":"sm","icon":"map-pin","icon_pos":"left","cta":{"url":"/he-thong-cua-hang","label":"Tìm cửa hàng gần bạn nhất","new_tab":false,"nofollow":false}}} /-->
+<!-- od:core/social-share {"id":"tq-prod-share","props":{"display_style":"icon_only","show_facebook":true,"show_x":true,"show_linkedin":false,"show_email":true,"show_copy_link":true,"align":"right"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tq-prod-aside-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"tq-sidebar-col tq-prod-aside"}} -->
+<!-- od:core/stack {"id":"tq-prod-promo-box","props":{"direction":"column","gap":0},"meta":{"class_name":"tq-side-box tq-side-catbox-maroon tq-prod-promo-box"}} -->
+<!-- od:core/heading {"id":"tq-prod-promo-h","props":{"level":"h2","text":"KHUYẾN MÃI - ƯU ĐÃI","size":"sm"}} /-->
+<!-- od:core/feature-list {"id":"tq-prod-promo-list","props":{"columns":1,"variant":"compact","icon_default":"check","items":[{"title":"Giảm 200.000₫ cho đơn từ 699K khi nhập mã HELLO","description":"","icon":"check"},{"title":"Miễn phí vận chuyển toàn quốc với mã FREESHIP","description":"","icon":"check"},{"title":"Giảm thêm 50.000₫ khi nhập mã THAOQUY50","description":"","icon":"check"}]}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"tq-prod-policy-box","props":{"direction":"column","gap":0},"meta":{"class_name":"tq-side-box tq-side-catbox-maroon tq-prod-policy-box"}} -->
+<!-- od:core/heading {"id":"tq-prod-policy-h","props":{"level":"h2","text":"CHÍNH SÁCH HỖ TRỢ","size":"sm"}} /-->
+<!-- od:core/feature-list {"id":"tq-prod-policy-list","props":{"columns":1,"variant":"compact","icon_default":"shield","items":[{"title":"Miễn phí vận chuyển nội thành TP.HCM","description":"","icon":"truck"},{"title":"Bảo hành chính hãng toàn quốc","description":"","icon":"award"},{"title":"Cam kết chính hãng 100%, hoàn tiền nếu phát hiện hàng giả","description":"","icon":"shield"},{"title":"Hỗ trợ đổi trả nhanh trong 7 ngày","description":"","icon":"refresh-cw"}]}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tq-prod-detail-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":24}},"meta":{"class_name":"tq-prod-detail-sec","name":"Mô tả và tin nổi bật"}} -->
+<!-- od:core/row {"id":"tq-prod-detail-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":16},"v_align":"start"}} -->
+<!-- od:core/column {"id":"tq-prod-tabs-col","props":{"span":{"desktop":8,"mobile":12}},"meta":{"class_name":"tq-prod-tabs-paper"}} -->
+<!-- od:core/tabs {"id":"tq-prod-tabs","props":{"style":"pills","tab_align":"left","default_tab":1,"aria_label":"Thông tin chi tiết sản phẩm"}} -->
+<!-- od:core/tab-panel {"id":"tq-prod-tab-desc","props":{"title":"Mô tả sản phẩm"}} -->
+<!-- od:core/entry-content {"id":"tq-prod-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"tq-prod-tab-guide","props":{"title":"Hướng dẫn mua hàng"}} -->
+<!-- od:core/text {"id":"tq-prod-guide-txt","props":{"content":"<h3>Đặt hàng trực tuyến nhanh chóng</h3><p>Quý khách chọn quy cách khối lượng và số lượng phù hợp, nhấn <strong>Thêm vào giỏ</strong> hoặc <strong>Mua ngay</strong> để chuyển tới bước thanh toán.</p><ul><li>Giao hỏa tốc nội thành TP.HCM, Hà Nội trong 2–4 giờ; toàn quốc từ 1–3 ngày làm việc.</li><li>Kiểm tra tem niêm phong, mã lô kiểm định trước khi thanh toán.</li><li>Tổng đài tư vấn dược liệu miễn phí: <strong>1900 6868</strong> (08:00 – 21:00 hằng ngày).</li></ul>","font_size":"sm"}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"tq-prod-tab-rev","props":{"title":"Đánh giá"}} -->
+<!-- od:core/product-reviews {"id":"tq-prod-reviews","props":{"heading":"Đánh giá sản phẩm","limit":10,"show_form":true}} /-->
+<!-- /od:core/tab-panel -->
+<!-- /od:core/tabs -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tq-prod-news-col","props":{"span":{"desktop":4,"mobile":12}},"meta":{"class_name":"tq-sidebar-col tq-side-posts"}} -->
+<!-- od:core/stack {"id":"tq-prod-news-box","props":{"direction":"column","gap":10},"meta":{"class_name":"tq-side-box"}} -->
+<!-- od:core/heading {"id":"tq-prod-news-h","props":{"level":"h2","text":"Tin tức nổi bật","size":"lg"}} /-->
+<!-- od:core/list {"id":"tq-prod-news-list","props":{"type_key":"post","query_mode":"dynamic","limit":5,"layout":"list","columns":1,"pagination_mode":"none","show_image":true,"aspect_ratio":"4_3","show_taxonomy":false,"show_date":true,"show_author":false,"show_excerpt":false,"readmore_label":""}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tq-prod-social-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":20}},"meta":{"class_name":"tq-prod-shelf-sec","name":"Sản phẩm liên quan"}} -->
+<!-- od:core/row {"id":"tq-prod-social-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"tq-prod-social-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tq-prod-rel-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/related-products {"id":"tq-prod-related","props":{"source_mode":"current","limit":4,"columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":14,"tablet":12,"mobile":10},"aspect_ratio":"1_1","show_quick_add":false,"show_badges":true,"show_rating":false}} /-->
+<!-- od:core/button {"id":"tq-prod-rel-more","props":{"link_source":"custom","variant":"primary","size":"sm","align":"center","cta":{"url":"/shop","label":"Xem thêm →","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tq-prod-tier-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":36}},"meta":{"class_name":"tq-prod-shelf-sec","name":"Cùng phân khúc giá"}} -->
+<!-- od:core/row {"id":"tq-prod-tier-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"tq-prod-tier-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tq-prod-tier-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/heading {"id":"tq-prod-tier-h","props":{"level":"h2","text":"Cùng Phân Khúc Giá","size":"2xl"}} /-->
+<!-- od:core/product-list {"id":"tq-prod-tier-list","props":{"query_mode":"dynamic","sort":"price_desc","limit":4,"show_pagination":false,"layout":"grid","columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":14,"tablet":12,"mobile":10},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":false,"show_badges":true,"show_rating":false,"show_category":false}} /-->
+<!-- od:core/button {"id":"tq-prod-tier-more","props":{"link_source":"custom","variant":"primary","size":"sm","align":"center","cta":{"url":"/shop","label":"Xem thêm →","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

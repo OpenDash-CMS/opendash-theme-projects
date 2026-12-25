@@ -1,0 +1,33 @@
+<div class="ps-delivery-media" data-ps-delivery-media>
+  {% if image and image.url %}
+    <figure class="od-image">
+      <img src="{{ image.url }}" alt="{{ image_alt or 'Dịch vụ giao nước Pura Spring tận nơi' }}" class="w-full object-contain" loading="eager">
+    </figure>
+  {% endif %}
+  {% if show_play %}
+    <button type="button" class="ps-delivery-play-btn" data-ps-delivery-open aria-label="Xem {{ modal_title or 'quy trình giao nước' }}">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/>
+      </svg>
+    </button>
+    <dialog class="ps-delivery-modal" data-ps-delivery-dialog aria-label="{{ modal_title or 'Quy trình giao nước Pura Spring' }}">
+      <div class="ps-delivery-modal-card">
+        <div class="ps-delivery-modal-head">
+          <h3>{{ modal_title or "Quy trình giao nước nhanh 60 phút" }}</h3>
+          <button type="button" class="ps-delivery-modal-close" data-ps-delivery-close aria-label="Đóng">×</button>
+        </div>
+        <ol class="ps-delivery-steps">
+          {% for step in (steps or []) %}
+            <li>
+              <strong>{{ step.title }}</strong>
+              <p>{{ step.description }}</p>
+            </li>
+          {% endfor %}
+        </ol>
+        {% if cta_label %}
+          <a class="ps-delivery-modal-cta" href="{{ cta_url or '/dat-nuoc-ngay' }}">{{ cta_label }}</a>
+        {% endif %}
+      </div>
+    </dialog>
+  {% endif %}
+</div>

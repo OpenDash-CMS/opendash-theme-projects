@@ -1,0 +1,27 @@
+<div class="dv-exp-wrap">
+  <div class="dv-exp-intro">
+    {% if eyebrow %}<span class="dv-eyebrow">{{ eyebrow }}</span>{% endif %}
+    {% if heading %}<h2 class="dv-sec-title">{{ heading }}</h2>{% endif %}
+    {% if description %}<p class="dv-exp-desc">{{ description }}</p>{% endif %}
+    {% if cta_label %}
+      <a class="dv-sec-more-link" href="{{ cta_url | default('/tour', true) }}">
+        <span>{{ cta_label }}</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+    {% endif %}
+  </div>
+  <div class="dv-exp-grid">
+    {% for it in (items | default([], true)) %}
+      <a class="dv-exp-card" href="{{ it.url | default('/tour', true) }}">
+        <div class="dv-exp-icon-box">
+          {% if it.image %}
+            {{ od_image(it.image, alt=it.label, class="dv-exp-icon", loading="eager") }}
+          {% else %}
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="#0396ff" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 2 2 6 4-8Z"/></svg>
+          {% endif %}
+        </div>
+        <span class="dv-exp-label">{{ it.label }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</div>

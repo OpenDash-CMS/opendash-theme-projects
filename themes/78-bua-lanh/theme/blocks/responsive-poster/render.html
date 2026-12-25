@@ -1,0 +1,21 @@
+<div class="bl-responsive-poster">
+  {% if desktop_image and desktop_image.url %}
+  <figure class="bl-responsive-poster-fig">
+    <a href="{{ href | default('/shop') }}" aria-label="{{ aria_label | default(alt | default('Xem ưu đãi')) }}" class="bl-responsive-poster-link">
+      <picture>
+        {% if mobile_image and mobile_image.url %}
+        <source media="(max-width: 1023px)" srcset="{{ mobile_image.url }}">
+        {% endif %}
+        <img
+          src="{{ desktop_image.url }}"
+          alt="{{ alt | default('Ưu đãi nổi bật') }}"
+          {% if desktop_image.width %}width="{{ desktop_image.width }}"{% endif %}
+          {% if desktop_image.height %}height="{{ desktop_image.height }}"{% endif %}
+          loading="eager"
+          decoding="async"
+        >
+      </picture>
+    </a>
+  </figure>
+  {% endif %}
+</div>

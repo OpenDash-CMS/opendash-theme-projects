@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="pb-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="pb-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"pb-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":8}}} -->
+    <!-- od:core/row {"id":"pb-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"pb-prod-crumbs-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"pb-prod-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pb-prod-main-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":6,"bottom":20}}} -->
+    <!-- od:core/row {"id":"pb-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":24,"mobile":16},"v_align":"start"},"meta":{"class_name":"pb-product-detail-card"}} -->
+    <!-- od:core/column {"id":"pb-prod-gallery-col","props":{"span":{"desktop":5,"tablet":6,"mobile":12}}} -->
+    <!-- od:core/product-gallery {"id":"pb-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"lg"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"pb-prod-buy-col","props":{"span":{"desktop":7,"tablet":6,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"pb-prod-buy-stack","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/entry-title {"id":"pb-prod-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/product-buy-box {"id":"pb-prod-buy-box","props":{"button_label":"Thêm vào giỏ","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"Mua ngay","sticky_mobile":true}} /-->
+    <!-- od:pipo-baby/product-promo {"id":"pb-prod-promo","props":{"gift_title":"Quà tặng khuyến mãi","hotline":"1900 8866","channel_name":"Pipo Baby Channel"}} /-->
+    <!-- od:core/feature-list {"id":"pb-prod-perks","props":{"columns":{"desktop":2,"tablet":2,"mobile":1},"variant":"compact","items":[{"icon":"truck","title":"Giao hàng nội thành 4 giờ","description":"Miễn phí vận chuyển cho đơn từ 500.000₫ trên toàn quốc."},{"icon":"refresh-cw","title":"Đổi trả miễn phí 30 ngày","description":"Áp dụng nếu sản phẩm lỗi kỹ thuật từ nhà sản xuất."},{"icon":"shield-check","title":"Chính hãng 100% Pipo Baby","description":"Tem phụ rõ ràng, kiểm định nguồn gốc trước khi xuất kho."},{"icon":"phone","title":"Tư vấn mẹ & bé: 1900 8866","description":"Hỗ trợ đặt hàng và giải đáp từ 8h00 – 20h00 mỗi ngày."}]}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pb-prod-desc-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":16}}} -->
+    <!-- od:core/row {"id":"pb-prod-desc-row","props":{"columns":1,"layout_mode":"equal","gap":12},"meta":{"class_name":"pb-product-desc-card"}} -->
+    <!-- od:core/column {"id":"pb-prod-desc-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"pb-prod-desc-stack","props":{"direction":"column","gap":12}} -->
+    <!-- od:core/heading {"id":"pb-prod-desc-h","props":{"level":"h2","text":"Đặc điểm nổi bật","size":"xl","weight":"bold"}} /-->
+    <!-- od:core/entry-content {"id":"pb-prod-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"pb-prod-social-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":36}}} -->
+    <!-- od:core/row {"id":"pb-prod-social-row","props":{"columns":1,"layout_mode":"equal","gap":20}} -->
+    <!-- od:core/column {"id":"pb-prod-social-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"pb-prod-social-stack","props":{"direction":"column","gap":20}} -->
+    <!-- od:core/product-reviews {"id":"pb-prod-reviews","props":{"heading":"Đánh giá sản phẩm","limit":10,"show_form":true}} /-->
+    <!-- od:core/stack {"id":"pb-prod-related-wrap","props":{"direction":"column","gap":12},"meta":{"class_name":"pb-prod-shelf-card pb-prod-related-card"}} -->
+    <!-- od:core/related-products {"id":"pb-prod-related","props":{"source_mode":"current","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":12,"mobile":10},"aspect_ratio":"1_1","show_quick_add":true,"show_badges":true,"show_rating":true,"card_surface":"flat"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"pb-prod-segment-wrap","props":{"direction":"column","gap":14},"meta":{"class_name":"pb-prod-shelf-card pb-prod-segment-card"}} -->
+    <!-- od:core/heading {"id":"pb-prod-segment-h","props":{"level":"h2","text":"Sản phẩm cùng phân khúc","size":"2xl","weight":"bold","align":"center"}} /-->
+    <!-- od:core/product-list {"id":"pb-prod-segment","props":{"query_mode":"dynamic","sort":"best_selling","limit":5,"offset":4,"show_pagination":false,"layout":"grid","columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":12,"mobile":10},"aspect_ratio":"1_1","show_category":false,"show_rating":true,"show_badges":true,"show_quick_add":true,"card_surface":"flat"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

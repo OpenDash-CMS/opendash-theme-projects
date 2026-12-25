@@ -1,0 +1,215 @@
+<section class="od-commerce-taxonomy-archive gs-tax-archive gs-shop-archive" data-od-shop-page>
+  <div class="gs-sub-banner gs-sub-banner--bleed">
+    <nav class="od-breadcrumbs" aria-label="{{ 'Điều hướng đường dẫn' }}">
+      <ol class="flex flex-wrap items-center gap-1.5 text-xs list-none p-0 justify-center">
+        <li><a href="/">{{ commerce.labels.home | d('Trang chủ') }}</a></li>
+        <li class="inline-flex items-center" aria-hidden="true">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </li>
+        <li aria-current="page">{{ commerce.page_title | d('Cửa hàng') }}</li>
+      </ol>
+    </nav>
+  </div>
+
+  <div class="gs-tax-container">
+    <div class="gs-tax-layout">
+      <aside class="gs-sidebar gs-shop-sidebar" data-gs-mobile-sidebar>
+        {% set hidden_attr_cats = ['go', 'vai', 'da-tu-nhien', 'da', 'san-pham-moi', 'uu-dai-dac-biet'] %}
+        {% if commerce.categories | length > 0 %}
+        <div class="gs-sidebar-box gs-sidebar-cats">
+          <h3 class="od-heading text-lg font-bold">{{ commerce.labels.categories | d('Danh mục sản phẩm') }}</h3>
+          <div class="od-cat-pills">
+            {% for cat in commerce.categories %}
+            {% if not (cat.slug in hidden_attr_cats) %}
+            <a href="/product-category/{{ cat.slug }}" class="od-cat-pill{% if commerce.filters.category == cat.slug or commerce.page_title == cat.name %} is-active{% endif %}">
+              <span>{{ cat.name }}</span>
+            </a>
+            {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="gs-sidebar-box gs-sidebar-filters">
+          <h3 class="od-heading text-lg font-bold">Bộ lọc nâng cao</h3>
+          <form method="get" action="{{ commerce.catalog_base_url | d('/shop') }}" data-od-facets class="od-commerce-facets space-y-3">
+            <label class="flex flex-col gap-1 text-xs font-medium">
+              <span>{{ commerce.labels.search | d('Tìm kiếm') }}</span>
+              <input type="search" name="q" value="{{ commerce.filters.q }}" placeholder="{{ commerce.labels.search_placeholder | d('Tên sản phẩm...') }}" class="h-10 rounded-lg border border-od-border bg-od-surface px-3 text-sm">
+            </label>
+
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex flex-col gap-1 text-xs font-medium">
+                <span>{{ commerce.labels.min_price | d('Giá từ') }}</span>
+                <input type="number" min="0" step="any" name="min_price" value="{{ commerce.filters.min_price }}" class="h-9 rounded-lg border border-od-border bg-od-surface px-2.5 text-sm">
+              </label>
+              <label class="flex flex-col gap-1 text-xs font-medium">
+                <span>{{ commerce.labels.max_price | d('Giá đến') }}</span>
+                <input type="number" min="0" step="any" name="max_price" value="{{ commerce.filters.max_price }}" class="h-9 rounded-lg border border-od-border bg-od-surface px-2.5 text-sm">
+              </label>
+            </div>
+
+            {% for facet in commerce.facets %}
+            {% set facet_choices = facet["options"] %}
+            <fieldset class="space-y-1.5 text-xs">
+              <legend class="font-semibold text-od-muted mb-1">{{ facet.label }}</legend>
+              {% if facet.single %}
+              <select name="{{ facet.key }}" class="w-full h-9 rounded-lg border border-od-border bg-od-surface px-2.5 text-sm">
+                <option value="">—</option>
+                {% for opt in facet_choices %}
+                <option value="{{ opt.code }}"{% if opt.selected %} selected{% endif %}>{{ opt.label }}</option>
+                {% endfor %}
+              </select>
+              {% else %}
+                {% for opt in facet_choices %}
+                <label class="flex items-center gap-2 text-sm">
+                  <input type="checkbox" name="{{ facet.key }}" value="{{ opt.code }}"{% if opt.selected %} checked{% endif %}>
+                  <span>{{ opt.label }} ({{ opt.count }})</span>
+                </label>
+                {% endfor %}
+              {% endif %}
+            </fieldset>
+            {% endfor %}
+
+            <label class="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>
+              <span>{{ commerce.labels.in_stock_only | d('Chỉ hiện còn hàng') }}</span>
+            </label>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button type="submit" class="px-4 py-2 rounded-lg bg-od-primary text-sm font-medium text-od-primary-text hover:opacity-90">{{ commerce.labels.filter | d('Lọc') }}</button>
+              {% if commerce.has_active_filters %}
+              <a href="{{ commerce.catalog_base_url | d('/shop') }}" class="text-xs underline text-od-muted hover:text-od-text">{{ commerce.labels.clear_filters | d('Xóa lọc') }}</a>
+              {% endif %}
+            </div>
+          </form>
+        </div>
+      </aside>
+
+      <div class="gs-shop-main-col">
+        <header class="gs-tax-header">
+          <div class="gs-tax-title-wrap">
+            <h1 class="gs-tax-h1">{{ commerce.page_title | d('Cửa hàng') }}</h1>
+            <span class="gs-tax-count">{{ '(' ~ commerce.total ~ ' ' ~ (commerce.labels.items_unit | d('sản phẩm')) ~ ')' }}</span>
+          </div>
+          <div class="gs-tax-tools">
+            <form method="get" action="{{ commerce.catalog_base_url | d('/shop') }}" class="gs-tax-sort-form">
+              {% if commerce.filters.q %}<input type="hidden" name="q" value="{{ commerce.filters.q }}">{% endif %}
+              {% if commerce.filters.min_price %}<input type="hidden" name="min_price" value="{{ commerce.filters.min_price }}">{% endif %}
+              {% if commerce.filters.max_price %}<input type="hidden" name="max_price" value="{{ commerce.filters.max_price }}">{% endif %}
+              {% if commerce.filters.in_stock == "1" %}<input type="hidden" name="in_stock" value="1">{% endif %}
+              <label for="gs-shop-sort-sel" class="gs-tax-sort-label">{{ commerce.labels.sort | d('Sắp xếp') }}</label>
+              <select id="gs-shop-sort-sel" name="sort" class="border border-od-border rounded-lg px-3 py-1.5 text-sm bg-od-surface">
+                <option value=""{% if not commerce.filters.sort or commerce.filters.sort == "newest" %} selected{% endif %}>{{ commerce.labels.sort_newest | d('Mới nhất') }}</option>
+                <option value="price_asc"{% if commerce.filters.sort == "price_asc" %} selected{% endif %}>{{ commerce.labels.sort_price_asc | d('Giá tăng dần') }}</option>
+                <option value="price_desc"{% if commerce.filters.sort == "price_desc" %} selected{% endif %}>{{ commerce.labels.sort_price_desc | d('Giá giảm dần') }}</option>
+                <option value="best_selling"{% if commerce.filters.sort == "best_selling" %} selected{% endif %}>{{ commerce.labels.sort_best | d('Bán chạy') }}</option>
+              </select>
+            </form>
+            <button type="button" class="gs-mobile-filter-btn" data-gs-mobile-filter-toggle aria-expanded="false" aria-label="{{ commerce.labels.filters | d('Bộ lọc sản phẩm') }}">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            </button>
+          </div>
+        </header>
+
+        {% if commerce.has_active_filters %}
+        <div class="gs-tax-subbar">
+          <nav data-od-active-filters class="od-active-filters flex flex-wrap items-center gap-2 text-xs">
+            <a href="{{ commerce.catalog_base_url | d('/shop') }}" class="underline">{{ commerce.labels.clear_filters | d('Xóa lọc') }}</a>
+          </nav>
+        </div>
+        {% endif %}
+
+        {% if commerce.products | length == 0 %}
+        <div class="rounded-lg border border-od-border p-10 text-center space-y-3">
+          <p class="text-od-muted">{{ commerce.labels.empty_shop | d('Không tìm thấy sản phẩm phù hợp.') }}</p>
+          <a href="{{ commerce.catalog_base_url | d('/shop') }}" class="inline-block rounded border border-od-border px-4 py-2 text-xs font-medium no-underline">{{ commerce.labels.clear_filters | d('Xóa lọc') }}</a>
+        </div>
+        {% else %}
+        <div class="gs-tax-grid">
+          {% for item in commerce.products %}
+          {% set full = od_product(item.entry_id) if item.entry_id is defined else none %}
+          {% set href = item.url | default('/product/' ~ item.slug, true) %}
+          <article class="od-product-card gs-card gs-card--cream" data-od-product-card data-gs-card>
+            <div class="gs-card-media">
+              {% if not item.in_stock %}
+                <span class="od-product-badge gs-card-badge od-badge-soldout">{{ commerce.labels.sold_out | d('Hết hàng') }}</span>
+              {% elif item.discount_percent %}
+                <span class="od-product-badge gs-card-badge">{{ '- ' ~ item.discount_percent ~ '%' }}</span>
+              {% endif %}
+              <a class="gs-card-media-link" href="{{ href }}" tabindex="-1">
+                {% if item.thumbnail_url %}
+                  <img class="gs-card-img" data-gs-main-img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">
+                {% endif %}
+              </a>
+            </div>
+            <div class="gs-card-body">
+              {% set dot_ns = namespace(dots=[], seen=[]) %}
+              {% if full and full.variants %}
+                {% for vr in full.variants %}
+                  {% set val = vr.option1 | default('', true) %}
+                  {% if val and not (val in dot_ns.seen) and (dot_ns.dots | length) < 5 %}
+                    {% set dot_ns.seen = dot_ns.seen + [val] %}
+                    {% set lower_val = val | lower %}
+                    {% set color_ns = namespace(hex='#b57952') %}
+                    {% if 'kem' in lower_val %}{% set color_ns.hex = '#ebe2d7' %}
+                    {% elif 'trắng' in lower_val %}{% set color_ns.hex = '#f5f4f0' %}
+                    {% elif 'be' in lower_val or 'cát' in lower_val %}{% set color_ns.hex = '#d8c5b4' %}
+                    {% elif 'cổ vịt' in lower_val or 'ngọc' in lower_val %}{% set color_ns.hex = '#1e5b6e' %}
+                    {% elif 'rêu' in lower_val or 'olive' in lower_val or 'xanh lá' in lower_val %}{% set color_ns.hex = '#6c7e74' %}
+                    {% elif 'navy' in lower_val or 'xanh dương' in lower_val %}{% set color_ns.hex = '#354b5e' %}
+                    {% elif 'hồng' in lower_val %}{% set color_ns.hex = '#d4a3a7' %}
+                    {% elif 'caramel' in lower_val or 'cognac' in lower_val or 'bò' in lower_val %}{% set color_ns.hex = '#ba774d' %}
+                    {% elif 'nâu' in lower_val or 'socola' in lower_val or 'óc chó' in lower_val %}{% set color_ns.hex = '#6a4b3a' %}
+                    {% elif 'sồi' in lower_val or 'tre' in lower_val or 'keo' in lower_val or 'vàng' in lower_val %}{% set color_ns.hex = '#c8a57d' %}
+                    {% elif 'xám' in lower_val or 'ghi' in lower_val %}{% set color_ns.hex = '#999da2' %}
+                    {% elif 'đen' in lower_val or 'than' in lower_val %}{% set color_ns.hex = '#2a2827' %}
+                    {% endif %}
+                    {% set v_img = vr.image_url or item.thumbnail_url %}
+                    {% set dot_ns.dots = dot_ns.dots + [{'label': val, 'hex': color_ns.hex, 'img': v_img}] %}
+                  {% endif %}
+                {% endfor %}
+              {% endif %}
+              {% if (dot_ns.dots | length) > 0 %}
+              <div class="gs-color-dots" aria-label="{{ 'Tùy chọn màu sắc' }}">
+                {% for d in dot_ns.dots %}
+                  <button type="button" class="gs-dot-btn{% if loop.first %} is-active{% endif %}" style="--dot-color: {{ d.hex }};" title="{{ d.label }}" aria-label="{{ 'Màu' }} {{ d.label }}"{% if d.img %} data-gs-swatch-img="{{ d.img }}"{% endif %}></button>
+                {% endfor %}
+              </div>
+              {% else %}
+              <div class="gs-color-dots gs-color-dots--empty" aria-hidden="true"></div>
+              {% endif %}
+              <h3 class="od-product-title gs-card-title">
+                <a href="{{ href }}">{{ item.title }}</a>
+              </h3>
+              <div class="gs-card-price-row">
+                <span class="od-product-price gs-card-price tabular-nums">{{ item.price_formatted }}</span>
+                {% if item.compare_at_formatted %}
+                  <del class="od-product-compare-price gs-card-compare">{{ item.compare_at_formatted }}</del>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if commerce.total_pages > 1 %}
+        <nav class="od-pagination gs-tax-pagination" aria-label="{{ 'Phân trang sản phẩm' }}">
+          <ol>
+            {% if commerce.prev_url %}<li><a href="{{ commerce.prev_url }}" aria-label="{{ commerce.labels.prev | d('Trang trước') }}">«</a></li>{% endif %}
+            {% for p in range(1, commerce.total_pages + 1) %}
+              {% if p == commerce.page %}
+                <li><span aria-current="page">{{ p }}</span></li>
+              {% else %}
+                <li><a href="{{ commerce.catalog_base_url | d('/shop') }}?page={{ p }}{% if commerce.filters.sort %}&sort={{ commerce.filters.sort }}{% endif %}{% if commerce.filters.q %}&q={{ commerce.filters.q }}{% endif %}{% if commerce.filters.min_price %}&min_price={{ commerce.filters.min_price }}{% endif %}{% if commerce.filters.max_price %}&max_price={{ commerce.filters.max_price }}{% endif %}{% if commerce.filters.in_stock == '1' %}&in_stock=1{% endif %}">{{ p }}</a></li>
+              {% endif %}
+            {% endfor %}
+            {% if commerce.next_url %}<li><a href="{{ commerce.next_url }}" aria-label="{{ commerce.labels.next | d('Trang sau') }}">»</a></li>{% endif %}
+          </ol>
+        </nav>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

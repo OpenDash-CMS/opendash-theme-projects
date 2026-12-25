@@ -1,0 +1,15 @@
+<div class="gs-ig-grid">
+  {% if images and images | length > 0 %}
+    {% for img in images[:6] %}
+      <a class="gs-ig-item" href="{{ link_url | default('/tin-tuc', true) }}" aria-label="{{ alt_prefix | default('Không gian Gian Sống', true) }} {{ loop.index }}">
+        {{ od_image(img, alt=(alt_prefix ~ ' ' ~ loop.index), class="gs-ig-img", loading="lazy") }}
+      </a>
+    {% endfor %}
+  {% else %}
+    {% for idx in [1, 2, 3, 4, 5, 6] %}
+      <a class="gs-ig-item" href="{{ link_url | default('/tin-tuc', true) }}" aria-label="{{ alt_prefix | default('Không gian Gian Sống', true) }} {{ idx }}">
+        <span class="gs-ig-ph gs-ig-ph--{{ idx }}" role="img" aria-label="{{ alt_prefix | default('Không gian Gian Sống', true) }} {{ idx }}"></span>
+      </a>
+    {% endfor %}
+  {% endif %}
+</div>

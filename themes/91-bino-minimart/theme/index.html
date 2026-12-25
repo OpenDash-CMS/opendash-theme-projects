@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text bm-body">
+{{ od_part("header") }}
+<main id="main-content" class="bm-main bm-index-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bm-idx-hero-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":32,"bottom":24}},"meta":{"class_name":"bm-idx-hero"}} -->
+<!-- od:core/row {"id":"bm-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"bm-idx-hero-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"bm-idx-h1","props":{"level":"h1","text":"Bino Minimart — Siêu thị mini tiện lợi","size":"4xl","weight":"bold"}} /-->
+<!-- od:core/text {"id":"bm-idx-intro","props":{"content":"<p>Nhu yếu phẩm tươi ngon, chăm sóc gia đình và đồ dùng nhà bếp giao nhanh mỗi ngày.</p>","font_size":"lg"}} /-->
+<!-- od:core/button {"id":"bm-idx-cta","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Khám phá cửa hàng","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bm-idx-prod-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":32}}} -->
+<!-- od:core/row {"id":"bm-idx-prod-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bm-idx-prod-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"bm-idx-prod-h","props":{"level":"h2","text":"Sản phẩm nổi bật","size":"2xl"}} /-->
+<!-- od:core/product-list {"id":"bm-idx-prod-list","props":{"query_mode":"dynamic","sort":"newest","limit":12,"layout":"grid","columns":{"desktop":6,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":10,"mobile":8},"aspect_ratio":"1_1","card_surface":"flat","show_category":false,"show_rating":false,"show_badges":true,"show_quick_add":true,"empty_message":"Chưa có sản phẩm nào. Hãy nhập dữ liệu mẫu hoặc thêm sản phẩm trong Admin."}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bm-idx-post-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":40}}} -->
+<!-- od:core/row {"id":"bm-idx-post-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bm-idx-post-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"bm-idx-post-h","props":{"level":"h2","text":"Tin tức & Mẹo hay","size":"2xl"}} /-->
+<!-- od:core/archive-loop {"id":"bm-idx-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":16,"tablet":12,"mobile":10}}} -->
+<!-- od:core/loop-item {"id":"bm-idx-loop-item","props":{"surface":"bordered"}} -->
+<!-- od:core/entry-featured-image {"id":"bm-idx-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"bm-idx-title","props":{"tag":"h3","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"bm-idx-excerpt","props":{"max_chars":120,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

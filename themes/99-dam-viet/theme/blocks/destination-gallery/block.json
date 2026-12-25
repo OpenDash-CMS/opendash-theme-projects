@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "dam-viet/destination-gallery",
+  "title": "Bộ sưu tập Điểm đến yêu thích (3 + 6)",
+  "category": "media",
+  "icon": "map",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề mục",
+      "type": "text",
+      "default": "Điểm đến yêu thích"
+    },
+    {
+      "key": "view_all_label",
+      "label": "Nhãn xem thêm",
+      "type": "text",
+      "default": "Xem thêm"
+    },
+    {
+      "key": "view_all_url",
+      "label": "Đường dẫn xem thêm",
+      "type": "url",
+      "default": "/tour"
+    },
+    {
+      "key": "featured_combos",
+      "label": "Hàng trên: 3 combo nổi bật",
+      "type": "repeater",
+      "fields": [
+        { "key": "title", "label": "Tiêu đề", "type": "text", "default": "Chốt kèo Thái - Sing" },
+        { "key": "subtitle", "label": "Phụ đề", "type": "text", "default": "Deal du lịch - Combo hot" },
+        { "key": "image", "label": "Ảnh nền", "type": "media" },
+        { "key": "url", "label": "Đường dẫn", "type": "url", "default": "/tour" }
+      ],
+      "default": [
+        { "title": "Chốt kèo Thái - Sing", "subtitle": "Deal du lịch - Combo hot", "url": "/tour_region/thai-lan" },
+        { "title": "Combo du lịch Ý", "subtitle": "Deal du lịch - Combo hot", "url": "/tour_region/tour-nuoc-ngoai" },
+        { "title": "Vi vu Châu Âu", "subtitle": "Deal du lịch - Combo hot", "url": "/tour_region/tour-nuoc-ngoai" }
+      ]
+    },
+    {
+      "key": "destinations",
+      "label": "Hàng dưới: 6 điểm đến chân dung",
+      "type": "repeater",
+      "fields": [
+        { "key": "title", "label": "Tên điểm đến", "type": "text", "default": "Hà Nội" },
+        { "key": "image", "label": "Ảnh điểm đến", "type": "media" },
+        { "key": "url", "label": "Đường dẫn", "type": "url", "default": "/tour" }
+      ],
+      "default": [
+        { "title": "Hà Nội", "url": "/tour_region/tour-trong-nuoc" },
+        { "title": "Bangkok", "url": "/tour_region/thai-lan" },
+        { "title": "Phú Quốc", "url": "/tour_region/phu-quoc" },
+        { "title": "Nhật Bản", "url": "/tour_region/tour-nuoc-ngoai" },
+        { "title": "Pháp", "url": "/tour_region/tour-nuoc-ngoai" },
+        { "title": "Đà Nẵng", "url": "/tour_region/da-nang" }
+      ]
+    }
+  ]
+}

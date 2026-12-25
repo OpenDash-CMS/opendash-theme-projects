@@ -1,0 +1,21 @@
+<div class="mila-footer-payment-wrap">
+  <ul class="mila-footer-payment-grid">
+    <li><img src="/themes/mila-atelier/assets/images/payment-01.svg" alt="Thanh toán thẻ nội địa" width="60" height="38" loading="eager"></li>
+    <li><img src="/themes/mila-atelier/assets/images/payment-02.svg" alt="ZaloPay" width="60" height="38" loading="eager"></li>
+    <li><img src="/themes/mila-atelier/assets/images/payment-03.svg" alt="VNPay" width="60" height="38" loading="eager"></li>
+    <li><img src="/themes/mila-atelier/assets/images/payment-04.svg" alt="Ví điện tử" width="60" height="38" loading="eager"></li>
+    <li><img src="/themes/mila-atelier/assets/images/payment-05.svg" alt="OnePay" width="60" height="38" loading="eager"></li>
+    <li><img src="/themes/mila-atelier/assets/images/payment-06.svg" alt="ATM" width="60" height="38" loading="eager"></li>
+    <li><img src="/themes/mila-atelier/assets/images/payment-07.svg" alt="MoMo" width="60" height="38" loading="eager"></li>
+    <li><img src="/themes/mila-atelier/assets/images/payment-08.svg" alt="Visa / Master" width="60" height="38" loading="eager"></li>
+    <li><img src="/themes/mila-atelier/assets/images/payment-09.svg" alt="Apple Pay" width="60" height="38" loading="eager"></li>
+    <li><img src="/themes/mila-atelier/assets/images/payment-10.svg" alt="Google Pay" width="60" height="38" loading="eager"></li>
+  </ul>
+  <a href="{{ qr_url | default('/shop', true) }}" class="mila-footer-qr-card">
+    <img src="/themes/mila-atelier/assets/images/zalo-mini-qr.jpg" alt="{{ qr_title | default('Zalo Mini Apps', true) }}" width="80" height="80" class="mila-footer-qr-img" loading="eager">
+    <div class="mila-footer-qr-copy">
+      <p class="mila-footer-qr-title">{{ qr_title | default("Zalo Mini Apps", true) }}</p>
+      <p class="mila-footer-qr-desc">{{ qr_desc | default("Quét mã QR để mua hàng nhanh chóng", true) }}</p>
+    </div>
+  </a>
+</div>

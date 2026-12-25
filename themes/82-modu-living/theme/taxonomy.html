@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ml-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="ml-main py-6">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ml-tax-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":16}}} -->
+    <!-- od:core/row {"id":"ml-tax-head-row","props":{"columns":1,"layout_mode":"equal","gap":10}} -->
+    <!-- od:core/column {"id":"ml-tax-head-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ml-tax-head-stack","props":{"direction":"column","gap":8}} -->
+    <!-- od:core/breadcrumbs {"id":"ml-tax-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- od:core/archive-title {"id":"ml-tax-title","props":{"tag":"h1","size":"2xl"}} /-->
+    <!-- od:core/archive-description {"id":"ml-tax-desc","props":{"hide_if_empty":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ml-tax-loop-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":36}}} -->
+    <!-- od:core/row {"id":"ml-tax-loop-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":20}}} -->
+    <!-- od:core/column {"id":"ml-tax-loop-col","props":{"span":{"desktop":9,"tablet":12,"mobile":12}},"meta":{"class_name":"ml-blog-cards"}} -->
+    <!-- od:core/stack {"id":"ml-tax-loop-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/archive-loop {"id":"ml-tax-loop","props":{"columns":{"desktop":2,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":16},"empty_message":"Chưa có nội dung thuộc chuyên mục này."}} -->
+    <!-- od:core/loop-item {"id":"ml-tax-item","props":{"surface":"flat","radius":"none","padding":{"top":0,"right":0,"bottom":12,"left":0},"card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"ml-tax-img","props":{"aspect_ratio":"3_2","link_to_entry":true,"radius":"none","hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"ml-tax-item-title","props":{"tag":"h2","size":"md","weight":"bold","max_lines":"2","link_to_entry":true}} /-->
+    <!-- od:core/entry-meta {"id":"ml-tax-item-meta","props":{"items":["published_date","author"],"show_icons":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"ml-tax-item-excerpt","props":{"max_chars":135,"max_lines":"3","font_size":"sm"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"ml-tax-pag","props":{"pagination_mode":"numbers","prev_label":"«","next_label":"»","appearance":"outlined","align":"center"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ml-tax-side-col","props":{"span":{"desktop":3,"tablet":12,"mobile":12}},"meta":{"class_name":"ml-blog-sidebar"}} -->
+    <!-- od:core/stack {"id":"ml-tax-side-stack","props":{"direction":"column","gap":20}} -->
+    <!-- od:core/heading {"id":"ml-tax-side-h","props":{"level":"h2","text":"Danh mục Blog","size":"md","weight":"bold"},"meta":{"class_name":"ml-sidebar-heading"}} /-->
+    <!-- od:core/term-list {"id":"ml-tax-terms","props":{"taxonomy_key":"category","hide_empty":true,"show_count":false},"meta":{"class_name":"ml-sidebar-terms"}} /-->
+    <!-- od:core/heading {"id":"ml-tax-consult-h","props":{"level":"h2","text":"Bạn cần tư vấn?","size":"md","weight":"bold"},"meta":{"class_name":"ml-sidebar-heading"}} /-->
+    <!-- od:core/template-part {"id":"ml-tax-consult","props":{"part_key":"blog-consult"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

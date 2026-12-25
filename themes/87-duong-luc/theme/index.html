@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text dl-body">
+  <header id="site-header" class="dl-site-header">{{ od_part("header") }}</header>
+  <main id="main-content" class="dl-main dl-index-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"dl-idx-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":28,"bottom":16}}} -->
+    <!-- od:core/row {"id":"dl-idx-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+    <!-- od:core/column {"id":"dl-idx-head-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"dl-idx-head-stack","props":{"direction":"column","gap":8}} -->
+    <!-- od:core/heading {"id":"dl-idx-h1","props":{"level":"h1","text":"Dưỡng Lực — Dinh dưỡng thể thao & thể hình","size":"3xl","weight":"bold"}} /-->
+    <!-- od:core/text {"id":"dl-idx-sub","props":{"content":"<p>Khám phá thực phẩm bổ sung, phụ kiện tập gym và kiến thức dinh dưỡng chính hãng.</p>","tone":"muted"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+
+    <!-- od:core/section {"id":"dl-idx-loop-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":36}}} -->
+    <!-- od:core/row {"id":"dl-idx-loop-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"dl-idx-loop-col","props":{"span":12}} -->
+    <!-- od:core/archive-loop {"id":"dl-idx-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":14},"empty_message":"Chưa có bài viết nào được xuất bản."}} -->
+    <!-- od:core/loop-item {"id":"dl-idx-item","props":{"surface":"bordered","padding":{"top":14,"bottom":14,"left":14,"right":14}}} -->
+    <!-- od:core/entry-featured-image {"id":"dl-idx-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"dl-idx-title","props":{"tag":"h2","size":"lg","link_to_entry":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"dl-idx-excerpt","props":{"max_chars":140,"font_size":"sm"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  <footer id="site-footer" class="dl-site-footer">{{ od_part("footer") }}</footer>
+  {{ od_part("mobile-nav") }}
+  {{ od_footer() }}
+</body>
+</html>

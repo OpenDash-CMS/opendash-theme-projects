@@ -1,0 +1,22 @@
+{% set fb_href = site_options.social_facebook or facebook_url | default('/lien-he#facebook', true) %}
+{% set zalo_href = zalo_url | default('/lien-he#zalo', true) %}
+{% set ig_href = site_options.social_instagram or instagram_url | default('/lien-he#instagram', true) %}
+{% set yt_href = site_options.social_youtube or youtube_url | default('/lien-he#youtube', true) %}
+{% set tt_href = site_options.social_tiktok or tiktok_url | default('/lien-he#tiktok', true) %}
+<nav aria-label="Mạng xã hội Oslo Wood" class="ow-social-row">
+  <a href="{{ fb_href }}" class="ow-soc ow-soc-fb" aria-label="Facebook">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M14.2 8.2H17V4.5h-3.1C10.5 4.5 9 6.6 9 9.5V12H6.2v3.7H9V22h3.8v-6.3h3.2l.5-3.7h-3.7V9.8c0-1 .3-1.6 1.4-1.6z"/></svg>
+  </a>
+  <a href="{{ zalo_href }}" class="ow-soc ow-soc-zalo" aria-label="Zalo">
+    <span class="ow-soc-zalo-badge" aria-hidden="true">Zalo</span>
+  </a>
+  <a href="{{ ig_href }}" class="ow-soc ow-soc-ig" aria-label="Instagram">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor" stroke="none"/></svg>
+  </a>
+  <a href="{{ yt_href }}" class="ow-soc ow-soc-yt" aria-label="YouTube">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M8.2 5.4c0-.9 1-1.4 1.7-.9l9.2 6.6a1.1 1.1 0 0 1 0 1.8l-9.2 6.6c-.7.5-1.7 0-1.7-.9V5.4z"/></svg>
+  </a>
+  <a href="{{ tt_href }}" class="ow-soc ow-soc-tt" aria-label="TikTok">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><path d="M15.4 3h2.9c.25 2.05 1.55 3.45 3.7 3.75v3.05a6.8 6.8 0 0 1-3.7-1.15v6.85a5.9 5.9 0 1 1-5.15-5.88v3.1a2.85 2.85 0 1 0 2.25 2.78V3z"/></svg>
+  </a>
+</nav>

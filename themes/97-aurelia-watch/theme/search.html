@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text aw-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="site-main aw-main subpage-main">
+    <div class="od-section od-section-boxed aw-page-crumbs-wrap">
+      <div class="od-section-inner">
+        <nav class="od-breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Trang chủ</a>
+          <span class="aw-crumb-sep" aria-hidden="true">»</span>
+          <span aria-current="page">Tìm kiếm</span>
+        </nav>
+      </div>
+    </div>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"aw-search-form-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":12}},"meta":{"name":"Thanh tìm kiếm"}} -->
+    <!-- od:core/row {"id":"aw-search-form-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+    <!-- od:core/column {"id":"aw-search-form-col","props":{"span":12}} -->
+    <!-- od:core/heading {"id":"aw-search-h1","props":{"level":"h1","text":"Tìm kiếm","size":"3xl"}} /-->
+    <!-- od:core/search-form {"id":"aw-search-form","props":{"placeholder":"Nhập tên đồng hồ, thương hiệu hoặc bài viết...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label":"Từ khóa tìm kiếm","label_source":"custom"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"aw-search-res-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":24}},"meta":{"name":"Kết quả tìm kiếm"}} -->
+    <!-- od:core/row {"id":"aw-search-res-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"aw-search-res-col","props":{"span":12}} -->
+    <!-- od:core/search-results {"id":"aw-search-results","props":{"show_facets":true,"show_excerpt":true,"empty_message":"Không tìm thấy đồng hồ hoặc bài viết phù hợp với từ khóa của bạn.","empty_message_source":"custom","pagination_style":"numbers"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"aw-search-catalog-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":44}},"meta":{"name":"Sản phẩm gợi ý"}} -->
+    <!-- od:core/row {"id":"aw-search-catalog-row","props":{"columns":1,"layout_mode":"equal","gap":14}} -->
+    <!-- od:core/column {"id":"aw-search-catalog-col","props":{"span":12}} -->
+    <!-- od:core/heading {"id":"aw-search-catalog-h2","props":{"level":"h2","text":"Sản phẩm gợi ý","size":"2xl"}} /-->
+    <!-- od:core/product-list {"id":"aw-search-catalog","props":{"query_mode":"dynamic","sort":"best_selling","limit":8,"layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":12},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":false,"show_badges":true,"show_rating":false,"show_category":false}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+    <div id="aw-search-entries-data" hidden>
+      {% for item in entries or [] %}
+        <span data-url="{{ item.url }}" data-img="{{ item.cover_url | default('', true) }}"></span>
+      {% endfor %}
+    </div>
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

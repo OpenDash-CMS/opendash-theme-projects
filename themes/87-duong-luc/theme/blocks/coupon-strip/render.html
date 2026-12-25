@@ -1,0 +1,27 @@
+{% set coupon_list = items | default([], true) %}
+{% if coupon_list | length > 0 %}
+<div class="dl-coupons-wrap">
+  <div class="dl-coupons-grid">
+    {% for item in coupon_list %}
+    {% set c_code = item.code | default("DL10", true) %}
+    {% set c_desc = item.description | default("", true) %}
+    {% set c_copy = item.copy_label | default("Sao chép mã", true) %}
+    {% set c_cond = item.condition_label | default("Điều kiện", true) %}
+    {% set c_detail = item.condition_detail | default("", true) %}
+    <article class="dl-coupon-card">
+      <div class="dl-coupon-body">
+        <div class="dl-coupon-head">
+          <h3 class="dl-coupon-title">Nhập mã: {{ c_code }}</h3>
+          <p class="dl-coupon-desc">{{ c_desc }}</p>
+        </div>
+        <div class="dl-coupon-actions">
+          <button type="button" class="dl-coupon-copy" data-dl-copy-code="{{ c_code }}" data-dl-copy-default="{{ c_copy }}">
+            <span>{{ c_copy }}</span>
+          </button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

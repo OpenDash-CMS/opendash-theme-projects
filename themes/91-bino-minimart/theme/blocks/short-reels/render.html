@@ -1,0 +1,43 @@
+<div class="bm-reels-wrap" data-bm-reels>
+  <div class="bm-sec-head">
+    <h2 class="bm-sec-title">
+      <a href="{{ heading_url | default('/shop', true) }}">{{ heading | default('Bino Minimart Short', true) }}</a>
+    </h2>
+  </div>
+  <div class="bm-reels-grid">
+    {% for item in items %}
+    <article class="bm-reel-card">
+      <button type="button" class="bm-reel-trigger" data-bm-reel-open="{{ loop.index0 }}">
+        <span class="bm-reel-media">
+          {% if item.image %}
+          {{ od_image(item.image, alt=item.title, class="bm-reel-img", loading="eager") }}
+          {% else %}
+          <span class="bm-reel-placeholder" aria-hidden="true"></span>
+          {% endif %}
+          <span class="bm-reel-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M8 5.14v14l11-7-11-7Z"/></svg>
+          </span>
+        </span>
+        <span class="bm-reel-caption">{{ item.title }}</span>
+      </button>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+<dialog class="bm-reel-dialog" data-bm-reel-dialog aria-label="Bino Minimart Short">
+  <div class="bm-reel-dlg-box">
+    <div class="bm-reel-dlg-img" data-bm-reel-dlg-img></div>
+    {% for item in items %}
+    <div class="bm-reel-dlg-pane" data-bm-reel-pane="{{ loop.index0 }}" hidden>
+      <div class="bm-coupon-dlg-head">
+        <h3>{{ item.title }}</h3>
+        <button type="button" class="bm-dlg-close" data-bm-dlg-close aria-label="Đóng">×</button>
+      </div>
+      <p class="bm-coupon-dlg-body">{{ item.summary | default('', true) }}</p>
+      <div class="bm-coupon-dlg-foot">
+        <a href="{{ item.url | default('/shop', true) }}" class="bm-coupon-btn bm-coupon-btn-solid">Xem sản phẩm liên quan</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</dialog>

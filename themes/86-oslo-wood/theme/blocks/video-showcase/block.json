@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "oslo-wood/video-showcase",
+  "title": "Ảnh lớn trình diễn không gian",
+  "category": "media",
+  "icon": "play",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "image",
+      "label": "Ảnh nền trình diễn",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "title",
+      "label": "Mô tả truy cập (Alt / Tiêu đề)",
+      "type": "text",
+      "default": "Khám phá bộ sưu tập phụ kiện gỗ sồi tự nhiên Oslo Wood",
+      "max_chars": 120
+    },
+    {
+      "key": "target_url",
+      "label": "Liên kết khi mở",
+      "type": "url",
+      "default": "/gioi-thieu"
+    }
+  ]
+}

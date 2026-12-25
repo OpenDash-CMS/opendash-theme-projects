@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "mila-atelier/promo-marquee",
+  "title": "Dải Chữ Chạy Khuyến Mãi",
+  "category": "marketing",
+  "icon": "megaphone",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "items",
+      "label": "Các cụm thông điệp chạy ngang",
+      "type": "repeater",
+      "item_label_field": "text",
+      "min_items": 1,
+      "max_items": 10,
+      "default": [
+        {
+          "text": "PRICE DOWN",
+          "url": "/shop"
+        },
+        {
+          "text": "HURRY UP!",
+          "url": "/shop"
+        }
+      ],
+      "fields": [
+        {
+          "key": "text",
+          "label": "Nội dung",
+          "type": "text",
+          "default": "PRICE DOWN",
+          "max_chars": 60
+        },
+        {
+          "key": "url",
+          "label": "Đường dẫn",
+          "type": "url",
+          "default": "/shop"
+        }
+      ]
+    }
+  ]
+}

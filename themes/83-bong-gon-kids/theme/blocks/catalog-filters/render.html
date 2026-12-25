@@ -1,0 +1,81 @@
+{% set target_url = action_url | default("/shop", true) %}
+{% set sum_label = summary_label | default("Lọc sản phẩm", true) %}
+{% set btn_label = submit_label | default("Áp dụng bộ lọc", true) %}
+{% set clr_label = clear_label | default("Xóa bộ lọc", true) %}
+<form method="get" action="{{ target_url }}" data-od-facets data-bgk-catalog-filters class="od-commerce-facets bgk-facets-form">
+  <details open class="bgk-facets-details">
+    <summary class="bgk-facets-summary">{{ sum_label }}</summary>
+    <div class="bgk-facets-body">
+      <div class="bgk-facet-group">
+        <label class="bgk-facet-title" for="bgk-filter-q">Tìm theo tên</label>
+        <input id="bgk-filter-q" type="search" name="q" value="" placeholder="VD: robot, lắp ráp, búp bê..." class="bgk-facet-input">
+      </div>
+
+      <div class="bgk-facet-group">
+        <div class="bgk-facet-title">Chọn mức giá</div>
+        <div class="bgk-facet-price-list">
+          <a href="{{ target_url }}?min_price=0&amp;max_price=300000" class="bgk-facet-check-link" data-bgk-price="0-300000">Dưới 300.000₫</a>
+          <a href="{{ target_url }}?min_price=300000&amp;max_price=600000" class="bgk-facet-check-link" data-bgk-price="300000-600000">Từ 300.000₫ – 600.000₫</a>
+          <a href="{{ target_url }}?min_price=600000&amp;max_price=1000000" class="bgk-facet-check-link" data-bgk-price="600000-1000000">Từ 600.000₫ – 1.000.000₫</a>
+          <a href="{{ target_url }}?min_price=1000000" class="bgk-facet-check-link" data-bgk-price="1000000-">Trên 1.000.000₫</a>
+        </div>
+        <div class="bgk-facet-range-row">
+          <label class="bgk-facet-mini-label">
+            <span>Giá từ</span>
+            <input type="number" min="0" step="10000" name="min_price" value="" placeholder="0" class="bgk-facet-input">
+          </label>
+          <label class="bgk-facet-mini-label">
+            <span>Đến</span>
+            <input type="number" min="0" step="10000" name="max_price" value="" placeholder="2.000.000" class="bgk-facet-input">
+          </label>
+        </div>
+      </div>
+
+      <div class="bgk-facet-group">
+        <div class="bgk-facet-title">Độ tuổi</div>
+        <div class="bgk-facet-chips">
+          <a href="/product-category/tuoi-0-12-thang" class="bgk-facet-chip" data-bgk-cat="tuoi-0-12-thang">0 – 12 tháng</a>
+          <a href="/product-category/tuoi-1-3" class="bgk-facet-chip" data-bgk-cat="tuoi-1-3">1 – 3 tuổi</a>
+          <a href="/product-category/tuoi-3-6" class="bgk-facet-chip" data-bgk-cat="tuoi-3-6">3 – 6 tuổi</a>
+          <a href="/product-category/tuoi-6-12" class="bgk-facet-chip" data-bgk-cat="tuoi-6-12">6 – 12 tuổi</a>
+          <a href="/product-category/tuoi-12-tro-len" class="bgk-facet-chip" data-bgk-cat="tuoi-12-tro-len">12+ tuổi</a>
+        </div>
+      </div>
+
+      <div class="bgk-facet-group">
+        <div class="bgk-facet-title">Đối tượng / Phong cách</div>
+        <div class="bgk-facet-chips">
+          <a href="/product-category/be-trai" class="bgk-facet-chip" data-bgk-cat="be-trai">Bé trai</a>
+          <a href="/product-category/be-gai" class="bgk-facet-chip" data-bgk-cat="be-gai">Bé gái</a>
+          <a href="/product-category/unisex" class="bgk-facet-chip" data-bgk-cat="unisex">Unisex</a>
+        </div>
+      </div>
+
+      <div class="bgk-facet-group">
+        <div class="bgk-facet-title">Bộ sưu tập &amp; Nổi bật</div>
+        <div class="bgk-facet-chips">
+          <a href="{{ target_url }}?tag=flash-sale" class="bgk-facet-chip" data-bgk-tag="flash-sale">Flash Sale</a>
+          <a href="{{ target_url }}?tag=noi-bat" class="bgk-facet-chip" data-bgk-tag="noi-bat">Nổi bật</a>
+          <a href="{{ target_url }}?tag=ban-chay" class="bgk-facet-chip" data-bgk-tag="ban-chay">Bán chạy</a>
+        </div>
+      </div>
+
+      <div class="bgk-facet-group">
+        <div class="bgk-facet-title">Trạng thái hàng</div>
+        <label class="bgk-facet-checkbox">
+          <input type="checkbox" name="on_sale" value="1">
+          <span>Đang giảm giá</span>
+        </label>
+        <label class="bgk-facet-checkbox">
+          <input type="checkbox" name="in_stock" value="1">
+          <span>Chỉ hiện còn hàng</span>
+        </label>
+      </div>
+
+      <div class="bgk-facet-actions">
+        <button type="submit" class="bgk-facet-submit">{{ btn_label }}</button>
+        <a href="{{ target_url }}" class="bgk-facet-clear">{{ clr_label }}</a>
+      </div>
+    </div>
+  </details>
+</form>

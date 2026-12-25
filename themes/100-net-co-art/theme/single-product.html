@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nca-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="nca-main nca-subpage-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"nca-prod-crumb-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"nca-breadcrumb-sec"}} -->
+    <!-- od:core/row {"id":"nca-prod-crumb-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"nca-prod-crumb-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"nca-prod-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"nca-prod-main-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"right":0,"bottom":36,"left":0}},"meta":{"class_name":"nca-product-detail-sec"}} -->
+    <!-- od:core/row {"id":"nca-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":24,"mobile":18},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"nca-prod-gallery-col","props":{"span":{"desktop":5,"tablet":6,"mobile":12}}} -->
+    <!-- od:core/product-gallery {"id":"nca-prod-gallery","props":{"source_mode":"current","aspect_ratio":"1_1","radius":"md","show_thumbnails":true,"enable_lightbox":true}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"nca-prod-buy-col","props":{"span":{"desktop":7,"tablet":6,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"nca-prod-buy-stack","props":{"direction":"column","gap":12,"align":"stretch"}} -->
+    <!-- od:core/entry-title {"id":"nca-prod-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/product-buy-box {"id":"nca-prod-buy-box","props":{"source_mode":"current","button_label":"Thêm vào giỏ hàng","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"Mua ngay","sticky_mobile":false}} /-->
+    <!-- od:net-co-art/product-trust {"id":"nca-prod-trust","props":{}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"nca-prod-tabs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"right":0,"bottom":36,"left":0}},"meta":{"class_name":"nca-product-tabs-sec"}} -->
+    <!-- od:core/row {"id":"nca-prod-tabs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"nca-prod-tabs-col","props":{"span":12}} -->
+    <!-- od:core/tabs {"id":"nca-prod-tabs","props":{"style":"pills","tab_align":"left","default_tab":1,"aria_label":"Thông tin sản phẩm"}} -->
+    <!-- od:core/tab-panel {"id":"nca-prod-tab-desc","props":{"title":"Mô tả sản phẩm"}} -->
+    <!-- od:core/entry-content {"id":"nca-prod-desc-content","props":{"prose_style":"none"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"nca-prod-tab-guide","props":{"title":"Hướng dẫn mua hàng"}} -->
+    <!-- od:core/text {"id":"nca-prod-guide-text","props":{"content":"<p>Chọn kích thước hoặc mẫu khung phù hợp, nhấn <strong>Thêm vào giỏ hàng</strong> hoặc <strong>Mua ngay</strong>. Đội ngũ Nét Cọ Art hỗ trợ tư vấn treo lắp, kiểm tra hàng trước khi thanh toán và bảo hành 1 đổi 1 trong 14 ngày nếu có lỗi vận chuyển.</p>"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"nca-prod-tab-rev","props":{"title":"Đánh giá khách hàng"}} -->
+    <!-- od:core/product-reviews {"id":"nca-prod-reviews","props":{"source_mode":"current","heading":"Đánh giá sản phẩm","limit":10,"show_form":true}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- /od:core/tabs -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"nca-prod-rel-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"nca-related-sec"}} -->
+    <!-- od:core/row {"id":"nca-prod-rel-row","props":{"columns":1,"layout_mode":"equal","gap":20}} -->
+    <!-- od:core/column {"id":"nca-prod-rel-col","props":{"span":12}} -->
+    <!-- od:core/heading {"id":"nca-prod-rel-h2","props":{"level":"h2","text":"Sản Phẩm Cùng Loại","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/related-products {"id":"nca-prod-rel-grid","props":{"source_mode":"current","limit":4,"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"1_1","show_rating":false,"show_badges":true,"show_quick_add":false,"show_wishlist":false,"card_surface":"flat"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "kaito-moto/policy-strip",
+  "title": "Dải chính sách 4 cột nền đỏ",
+  "category": "marketing",
+  "icon": "shield-check",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Danh sách chính sách",
+      "default": [
+        { "title": "Miễn phí vận chuyển", "description": "Cho tất cả đơn hàng trong nội thành Hồ Chí Minh", "icon_asset": "assets/images/policy-1.png" },
+        { "title": "Miễn phí đổi - trả", "description": "Đối với sản phẩm lỗi sản xuất hoặc vận chuyển", "icon_asset": "assets/images/policy-2.png" },
+        { "title": "Hỗ trợ nhanh chóng", "description": "Gọi Hotline: 1900 6750 để được hỗ trợ ngay lập tức", "icon_asset": "assets/images/policy-3.png" },
+        { "title": "Ưu đãi thành viên", "description": "Đăng ký thành viên để nhận được nhiều khuyến mãi", "icon_asset": "assets/images/policy-4.png" }
+      ],
+      "fields": [
+        { "key": "title", "type": "text", "label": "Tiêu đề", "default": "Miễn phí vận chuyển" },
+        { "key": "description", "type": "text", "label": "Mô tả", "default": "Cho tất cả đơn hàng nội thành" },
+        { "key": "icon_asset", "type": "text", "label": "Đường dẫn icon theme", "default": "assets/images/policy-1.png" }
+      ]
+    }
+  ]
+}

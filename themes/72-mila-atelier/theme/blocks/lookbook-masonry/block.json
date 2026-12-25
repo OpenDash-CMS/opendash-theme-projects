@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "mila-atelier/lookbook-masonry",
+  "title": "Lưới Lookbook Masonry",
+  "category": "media",
+  "icon": "image",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "items",
+      "label": "Bộ ảnh Lookbook",
+      "type": "repeater",
+      "item_label_field": "alt",
+      "min_items": 1,
+      "max_items": 15,
+      "default": [
+        {
+          "image": "",
+          "alt": "Khám phá phong cách mới nhất",
+          "url": "/mila-infinite"
+        }
+      ],
+      "fields": [
+        {
+          "key": "image",
+          "label": "Ảnh Lookbook",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "alt",
+          "label": "Mô tả ảnh",
+          "type": "text",
+          "default": "Khám phá phong cách mới nhất",
+          "max_chars": 160
+        },
+        {
+          "key": "url",
+          "label": "Đường dẫn",
+          "type": "url",
+          "default": "/mila-infinite"
+        }
+      ]
+    }
+  ]
+}

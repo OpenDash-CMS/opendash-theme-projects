@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "duong-luc/coupon-strip",
+  "title": "Dải mã giảm giá",
+  "category": "marketing",
+  "icon": "tag",
+  "render": "render.html",
+  "fields": [
+    {
+      "type": "repeater",
+      "key": "items",
+      "label": "Danh sách mã giảm giá",
+      "min_items": 1,
+      "max_items": 8,
+      "button_label": "Thêm mã ưu đãi",
+      "item_label_field": "code",
+      "default": [
+        {
+          "code": "DL10",
+          "description": "Mã giảm 10% cho đơn hàng từ 500k trở lên.",
+          "copy_label": "Sao chép mã",
+          "condition_label": "Điều kiện",
+          "condition_detail": "Áp dụng cho đơn hàng từ 500.000₫ trên toàn hệ thống Dưỡng Lực."
+        },
+        {
+          "code": "DL15",
+          "description": "Mã giảm 15% cho đơn hàng từ 1 triệu trở lên.",
+          "copy_label": "Sao chép mã",
+          "condition_label": "Điều kiện",
+          "condition_detail": "Áp dụng cho đơn hàng từ 1.000.000₫ trở lên, không cộng dồn Flash Sale."
+        },
+        {
+          "code": "DL99K",
+          "description": "Mã giảm 99k cho đơn hàng từ 700k trở lên.",
+          "copy_label": "Sao chép mã",
+          "condition_label": "Điều kiện",
+          "condition_detail": "Áp dụng cho đơn hàng từ 700.000₫ tại website và showroom Dưỡng Lực."
+        },
+        {
+          "code": "DLFREE",
+          "description": "Mã miễn phí vận chuyển cho đơn hàng từ 500k trở lên.",
+          "copy_label": "Sao chép mã",
+          "condition_label": "Điều kiện",
+          "condition_detail": "Hỗ trợ phí vận chuyển toàn quốc cho đơn hàng từ 500.000₫."
+        }
+      ],
+      "fields": [
+        {
+          "type": "text",
+          "key": "code",
+          "label": "Mã ưu đãi",
+          "default": "DL10",
+          "max_chars": 32
+        },
+        {
+          "type": "text",
+          "key": "description",
+          "label": "Mô tả ngắn",
+          "default": "Mã giảm 10% cho đơn hàng từ 500k trở lên.",
+          "max_chars": 160
+        },
+        {
+          "type": "text",
+          "key": "copy_label",
+          "label": "Nhãn nút sao chép",
+          "default": "Sao chép mã",
+          "max_chars": 32
+        },
+        {
+          "type": "text",
+          "key": "condition_label",
+          "label": "Nhãn điều kiện",
+          "default": "Điều kiện",
+          "max_chars": 32
+        },
+        {
+          "type": "text",
+          "key": "condition_detail",
+          "label": "Chi tiết điều kiện",
+          "default": "Áp dụng cho đơn hàng hợp lệ tại Dưỡng Lực.",
+          "max_chars": 240
+        }
+      ]
+    }
+  ]
+}

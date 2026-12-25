@@ -1,0 +1,203 @@
+{
+  "manifest_version": 1,
+  "theme_id": "net-co-art",
+  "name": "Nét Cọ Art",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "net-co-art",
+  "description": "Giao diện thương mại điện tử tranh treo tường, tranh tráng gương pha lê và trang trí nội thất Nét Cọ Art.",
+  "author": {
+    "name": "Nét Cọ Art Studio"
+  },
+  "license": "Open Source",
+  "tags": [
+    "commerce",
+    "decor",
+    "wall-art",
+    "interior"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "design_tokens": {
+    "colors": {
+      "primary": "#ca9236",
+      "primary-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#f5f3eb",
+      "text": "#181818",
+      "muted": "#555555",
+      "border": "#e5e0d5",
+      "contrast": "#121212",
+      "contrast-text": "#ffffff",
+      "accent": "#d2564f"
+    },
+    "fonts": {
+      "heading": "\"Roboto\", system-ui, -apple-system, sans-serif",
+      "body": "\"Roboto\", system-ui, -apple-system, sans-serif",
+      "sans": "\"Roboto\", system-ui, -apple-system, sans-serif",
+      "display": "\"Roboto\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "sm": "4px",
+      "md": "6px",
+      "lg": "8px",
+      "card": "6px",
+      "button": "9999px"
+    },
+    "spacing": {
+      "section-y": "3.25rem",
+      "container-narrow": "48rem",
+      "container-boxed": "1410px",
+      "container-wide": "1440px",
+      "container-gutter": "1.5rem"
+    }
+  },
+  "assets": [
+    "assets/screenshot.png",
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/roboto-vietnamese.woff2",
+    "assets/fonts/roboto-latin-ext.woff2",
+    "assets/fonts/roboto-latin.woff2",
+    "assets/images/banner-promo-bg.jpg",
+    "assets/images/banner-collection-bg.jpg",
+    "assets/images/testimonials-bg.jpg",
+    "assets/images/tab-brush-bg.png",
+    "assets/images/btn-brush.png",
+    "assets/images/btn-brush-hover.png",
+    "assets/images/icon-service-1.png",
+    "assets/images/icon-service-2.png",
+    "assets/images/icon-service-3.png",
+    "assets/images/trustbadge-1.png",
+    "assets/images/trustbadge-2.png",
+    "assets/images/trustbadge-3.png",
+    "assets/images/trustbadge-4.png",
+    "assets/images/trustbadge-5.png",
+    "assets/images/policises-1.png",
+    "assets/images/policises-2.png",
+    "assets/images/policises-3.png",
+    "assets/images/policises-4.png",
+    "assets/images/social-facebook.png",
+    "assets/images/social-twitter.png",
+    "assets/images/social-linkedin.png",
+    "assets/images/social-youtube.png",
+    "assets/images/social-instagram.png"
+  ],
+  "styles": [
+    {
+      "handle": "netcoart-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "netcoart-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer",
+    "footer_products"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "blog-sidebar": "template-part/blog-sidebar.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "blog-sidebar": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang Nét Cọ Art",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Nhận tin & Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "landing",
+      "label": "Trang chủ toàn màn hình",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "default",
+      "label": "Trang nội dung chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Khung rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Trang trống",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

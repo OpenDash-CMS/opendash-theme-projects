@@ -1,0 +1,15 @@
+<div class="ddl-process-grid">
+  {% for step in steps %}
+  <div class="ddl-process-item">
+    <div class="ddl-process-icon">
+      {% if step.image %}
+      {{ od_image(step.image, alt=step.title, loading="eager") }}
+      {% else %}
+      <span class="ddl-process-num">0{{ loop.index }}</span>
+      {% endif %}
+    </div>
+    <h3 class="ddl-process-title">{{ step.title }}</h3>
+    <p class="ddl-process-desc">{{ step.description }}</p>
+  </div>
+  {% endfor %}
+</div>

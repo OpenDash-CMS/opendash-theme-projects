@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ps-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ps-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ps-404-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"lg","padding":{"top":56,"bottom":64}},"meta":{"class_name":"ps-subpage-hero ps-404-box","name":"Trang 404"}} -->
+<!-- od:core/row {"id":"ps-404-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ps-404-col","props":{"span":12,"text_align":"center"}} -->
+<!-- od:core/stack {"id":"ps-404-stack","props":{"direction":"column","gap":14,"align":"center"}} -->
+<!-- od:core/heading {"id":"ps-404-h1","props":{"level":"h1","text":"Không tìm thấy trang","size":"4xl","align":"center"}} /-->
+<!-- od:core/text {"id":"ps-404-text","props":{"content":"<p>Đường dẫn bạn truy cập không tồn tại hoặc đã được thay đổi. Vui lòng quay lại trang chủ hoặc xem danh mục sản phẩm của Pura Spring.</p>","font_size":"lg","align":"center"}} /-->
+<!-- od:core/stack {"id":"ps-404-actions","props":{"direction":"row","gap":12,"justify":"center","align":"center","wrap":true}} -->
+<!-- od:core/button {"id":"ps-404-home","props":{"link_source":"custom","variant":"primary","size":"md","radius":"full","cta":{"url":"/","label":"Về trang chủ","new_tab":false,"nofollow":false}}} /-->
+<!-- od:core/button {"id":"ps-404-shop","props":{"link_source":"custom","variant":"outline","size":"md","radius":"full","cta":{"url":"/shop","label":"Xem sản phẩm","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

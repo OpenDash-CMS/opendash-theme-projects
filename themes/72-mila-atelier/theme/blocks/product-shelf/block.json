@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "mila-atelier/product-shelf",
+  "title": "Kệ sản phẩm Mila Atelier",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "use_field_set": "core/product_query",
+      "key": "query",
+      "label": "Nguồn dữ liệu sản phẩm"
+    },
+    {
+      "key": "layout_mode",
+      "label": "Kiểu hiển thị",
+      "type": "select",
+      "default": "grid",
+      "options": [
+        { "label": "Lưới sản phẩm", "value": "grid" },
+        { "label": "Khung Flash Sale nền trắng", "value": "flash_panel" },
+        { "label": "Băng trượt ngang", "value": "slider" },
+        { "label": "Gợi ý mua kèm", "value": "bundle" }
+      ]
+    },
+    {
+      "key": "cols_desktop",
+      "label": "Số cột Desktop",
+      "type": "number",
+      "default": 5,
+      "min": 2,
+      "max": 5,
+      "step": 1
+    },
+    {
+      "key": "cols_mobile",
+      "label": "Số cột Mobile",
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 3,
+      "step": 1
+    },
+    {
+      "key": "show_track_bar",
+      "label": "Hiện thanh trượt chỉ báo",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "show_dots",
+      "label": "Hiện dấu chấm chuyển trang",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "filter_category",
+      "label": "Lọc nhanh theo slug danh mục",
+      "type": "text",
+      "default": "",
+      "max_chars": 80
+    },
+    {
+      "key": "category_from_entry",
+      "label": "Tự lọc theo danh mục sản phẩm hiện tại",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "offset",
+      "label": "Bỏ qua N sản phẩm đầu (tránh trùng kệ)",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 40,
+      "step": 1
+    }
+  ]
+}

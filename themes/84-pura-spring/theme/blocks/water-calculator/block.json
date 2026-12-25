@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "pura-spring/water-calculator",
+  "title": "Công cụ tính lượng nước uống mỗi ngày",
+  "category": "interactive",
+  "icon": "droplets",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề bảng tính",
+      "type": "text",
+      "default": "TÍNH LƯỢNG NƯỚC UỐNG MỖI NGÀY",
+      "max_chars": 80
+    },
+    {
+      "key": "default_weight",
+      "label": "Cân nặng mặc định (kg)",
+      "type": "number",
+      "min": 25,
+      "max": 180,
+      "default": 60
+    },
+    {
+      "key": "default_height",
+      "label": "Chiều cao mặc định (cm)",
+      "type": "number",
+      "min": 100,
+      "max": 220,
+      "default": 168
+    },
+    {
+      "key": "button_label",
+      "label": "Nhãn nút tính",
+      "type": "text",
+      "default": "TÍNH NGAY",
+      "max_chars": 40
+    }
+  ]
+}

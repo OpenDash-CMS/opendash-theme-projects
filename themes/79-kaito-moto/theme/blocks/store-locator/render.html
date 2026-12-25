@@ -1,0 +1,106 @@
+<div class="km-sloc-grid" data-km-store-locator>
+  <div class="km-sloc-side">
+    <div class="km-sloc-filters">
+      <div class="km-sloc-field">
+        <label for="km-sloc-district-select">{{ filter_label }}</label>
+        <select id="km-sloc-district-select" data-km-sloc-district>
+          <option value="">{{ all_label }}</option>
+          {% for item in items %}
+          {% if item.district %}
+          <option value="{{ item.district }}">{{ item.district }}</option>
+          {% endif %}
+          {% endfor %}
+        </select>
+      </div>
+      <div class="km-sloc-field">
+        <label for="km-sloc-search-input">{{ search_label }}</label>
+        <input id="km-sloc-search-input" type="search" placeholder="{{ search_placeholder }}" data-km-sloc-query>
+      </div>
+    </div>
+
+    <div class="km-sloc-list" role="list">
+      {% for item in items %}
+      <div class="km-sloc-card{% if loop.first %} is-active{% endif %}"
+           role="listitem"
+           data-km-sloc-item="{{ loop.index0 }}"
+           data-district="{{ item.district }}"
+           data-search="{{ item.name }} {{ item.address }} {{ item.district }}">
+        <div class="km-sloc-card-head">
+          <span class="km-sloc-pin-num">{{ loop.index }}</span>
+          <strong class="km-sloc-name">{{ item.name }}</strong>
+        </div>
+        <p class="km-sloc-line">{{ item.address }}</p>
+        <p class="km-sloc-meta">Hotline: {{ item.hotline }} · {{ item.hours }}</p>
+        <p class="km-sloc-services">{{ item.services }}</p>
+        <div class="km-sloc-card-foot">
+          <button type="button"
+                  class="km-sloc-map-btn"
+                  data-km-sloc-trigger="{{ loop.index0 }}"
+                  aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">Xem chi tiết</button>
+          <a href="{{ item.cta_url | d('/lien-he') }}" class="km-sloc-cta">Đặt lịch hẹn</a>
+        </div>
+      </div>
+      {% endfor %}
+      <p class="km-sloc-empty" data-km-sloc-empty hidden>Không tìm thấy chi nhánh phù hợp với từ khóa vừa nhập.</p>
+    </div>
+  </div>
+
+  <div class="km-sloc-map-panel">
+    <div class="km-sloc-map-head">
+      <h2 class="km-sloc-map-title">Hệ thống showroom &amp; xưởng dịch vụ Kaito Moto TP.HCM</h2>
+      <span class="km-sloc-map-badge">TP. Hồ Chí Minh · {{ items | length }} điểm phục vụ</span>
+    </div>
+
+    <div class="km-sloc-tabs" role="tablist" aria-label="Chọn chi nhánh Kaito Moto">
+      {% for item in items %}
+      <button type="button"
+              class="km-sloc-marker km-sloc-tab{% if loop.first %} is-active{% endif %}"
+              data-km-sloc-marker="{{ loop.index0 }}"
+              aria-label="Chọn {{ item.name }}">
+        <span class="km-sloc-marker-dot">{{ loop.index }}</span>
+        <span class="km-sloc-marker-tag">{{ item.district }}</span>
+      </button>
+      {% endfor %}
+    </div>
+
+    <div class="km-sloc-spotlight-wrap" role="region" aria-label="Thông tin chi nhánh đang chọn">
+      {% for item in items %}
+      {% set img_file = 'showroom-q11.jpg' %}
+      {% if loop.index0 == 1 %}{% set img_file = 'showroom-q7.jpg' %}{% elif loop.index0 == 2 %}{% set img_file = 'showroom-binh-thanh.jpg' %}{% endif %}
+      <article class="km-sloc-spotlight" data-km-sloc-detail="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+        <div class="km-sloc-photo-frame">
+          <img class="km-sloc-photo" src="/themes/kaito-moto/assets/images/{{ img_file }}" alt="{{ item.name }}" width="720" height="405" loading="eager">
+        </div>
+        <div class="km-sloc-spotlight-body">
+          <div class="km-sloc-spotlight-head">
+            <div>
+              <span class="km-sloc-spotlight-kicker">Chi nhánh #{{ loop.index }} · {{ item.district }}</span>
+              <h3>{{ item.name }}</h3>
+            </div>
+            <span class="km-sloc-status-pill">Mở cửa hằng ngày</span>
+          </div>
+          <p class="km-sloc-spotlight-addr"><strong>Địa chỉ:</strong> {{ item.address }}</p>
+          <div class="km-sloc-info-grid">
+            <div class="km-sloc-info-tile">
+              <span class="km-sloc-tile-label">Hotline tư vấn</span>
+              <strong>{{ item.hotline }}</strong>
+            </div>
+            <div class="km-sloc-info-tile">
+              <span class="km-sloc-tile-label">Giờ phục vụ</span>
+              <strong>{{ item.hours }}</strong>
+            </div>
+          </div>
+          <div class="km-sloc-service-box">
+            <span class="km-sloc-tile-label">Dịch vụ tại showroom</span>
+            <p>{{ item.services }}</p>
+          </div>
+          <div class="km-sloc-spotlight-actions">
+            <a href="{{ item.cta_url | d('/lien-he') }}" class="km-sloc-detail-btn">Liên hệ chi nhánh</a>
+            <a href="/lien-he" class="km-sloc-secondary-btn">Đăng ký lái thử &amp; bảo dưỡng</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>

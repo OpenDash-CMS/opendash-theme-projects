@@ -1,0 +1,78 @@
+<div class="ml-spotlight" data-ml-spotlight>
+  <div class="ml-spotlight-media">
+    {% if image %}
+      {{ od_image(image, alt=title | default("Sản phẩm tiêu điểm Modu Living", true), class="ml-spotlight-img", loading="lazy") }}
+    {% else %}
+      <div class="ml-spotlight-placeholder" aria-hidden="true">
+        <span>Modu Living Spotlight</span>
+      </div>
+    {% endif %}
+    {% if hotspots %}
+      <div class="ml-hotspot-layer">
+        {% for hs in hotspots %}
+          <div class="ml-hotspot-item" style="left: {{ hs.x | default(50, true) }}%; top: {{ hs.y | default(50, true) }}%;">
+            <button type="button" class="ml-hotspot-pin" aria-expanded="false" aria-label="{{ hs.title | default('Chi tiết', true) }}" data-ml-hotspot-btn>
+              <span class="ml-hotspot-dot"></span>
+            </button>
+            <div class="ml-hotspot-popover" hidden>
+              <p class="ml-hotspot-title">{{ hs.title }}</p>
+              {% if hs.detail %}<p class="ml-hotspot-detail">{{ hs.detail }}</p>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="ml-spotlight-info">
+    {% if badges %}
+      <ul class="ml-spot-badges">
+        {% for b in badges %}
+          <li>{{ b.text }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <h2 class="ml-spot-title">
+      <a href="{{ product_url | default('/shop', true) }}">{{ title | default("Sản phẩm tiêu điểm", true) }}</a>
+    </h2>
+
+    <div class="ml-spot-meta">
+      {% if brand %}<span class="ml-spot-brand">{{ brand }}</span>{% endif %}
+      <div class="ml-spot-meta-row">
+        {% if category_label %}<span><strong>Dòng sản phẩm:</strong> {{ category_label }}</span>{% endif %}
+        {% if sku %}<span><strong>Mã sản phẩm:</strong> {{ sku }}</span>{% endif %}
+      </div>
+    </div>
+
+    <div class="ml-spot-price-row">
+      {% if compare_price %}<del class="ml-spot-compare">{{ compare_price }}</del>{% endif %}
+      {% if sale_price %}<span class="ml-spot-sale">{{ sale_price }}</span>{% endif %}
+      {% if save_badge %}<span class="ml-spot-save">{{ save_badge }}</span>{% endif %}
+    </div>
+
+    {% if specs %}
+      <dl class="ml-spot-specs">
+        {% for row in specs %}
+          <div class="ml-spot-spec-row">
+            <dt>{{ row.label }}</dt>
+            <dd>{{ row.value }}</dd>
+          </div>
+        {% endfor %}
+      </dl>
+    {% endif %}
+
+    {% if description %}
+      <p class="ml-spot-desc">{{ description }}</p>
+    {% endif %}
+
+    <div class="ml-spot-more-wrap">
+      <a class="ml-spot-more-link" href="{{ product_url | default('/shop', true) }}">{{ more_label | default("XEM THÊM VỀ SẢN PHẨM", true) }}</a>
+    </div>
+
+    <div class="ml-spot-actions">
+      <a class="ml-btn ml-btn-primary ml-spot-btn-pri" href="{{ product_url | default('/shop', true) }}">{{ primary_cta_label | default("XEM CHI TIẾT", true) }}</a>
+      <a class="ml-btn ml-btn-outline ml-spot-btn-sec" href="{{ secondary_cta_url | default('/shop', true) }}">{{ secondary_cta_label | default("MUA NGAY TẠI SHOP", true) }}</a>
+    </div>
+  </div>
+</div>

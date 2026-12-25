@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ml-body ml-product-view">
+  {{ od_part("header") }}
+  <main id="main-content" class="ml-main py-6">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ml-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":12}}} -->
+    <!-- od:core/row {"id":"ml-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"ml-prod-crumbs-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"ml-prod-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ml-prod-main-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":28}}} -->
+    <!-- od:core/row {"id":"ml-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":16}}} -->
+    <!-- od:core/column {"id":"ml-prod-gallery-col","props":{"span":{"desktop":12,"tablet":12,"mobile":12}},"meta":{"class_name":"ml-prod-gallery-col"}} -->
+    <!-- od:core/product-gallery {"id":"ml-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"none"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ml-prod-buy-col","props":{"span":{"desktop":12,"tablet":12,"mobile":12}},"meta":{"class_name":"ml-prod-buy-col"}} -->
+    <!-- od:core/stack {"id":"ml-prod-buy-stack","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/text {"id":"ml-prod-flash-bar","props":{"content":"<div class=\"ml-prod-flash-strip\"><span class=\"ml-prod-flash-badge\">FLASH SALE</span><span class=\"ml-prod-flash-msg\">Ưu đãi nội thất thông minh hôm nay</span><a href=\"/shop?on_sale=1\">Xem toàn bộ ưu đãi</a></div>","font_size":"sm"}} /-->
+    <!-- od:core/entry-title {"id":"ml-prod-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/product-buy-box {"id":"ml-prod-buy-box","props":{"button_label":"Thêm vào giỏ","buy_now_label":"Mua ngay","show_sku":true,"show_stock":true,"show_buy_now":true,"show_wishlist":false,"sticky_mobile":true}} /-->
+    <!-- od:core/stack {"id":"ml-prod-support-btns","props":{"direction":"row","gap":12,"wrap":true},"meta":{"class_name":"ml-prod-support-row"}} -->
+    <!-- od:core/button {"id":"ml-prod-consult-btn","props":{"link_source":"custom","variant":"outline","size":"sm","cta":{"url":"/lien-he","label":"Tư vấn thiết kế","new_tab":false,"nofollow":false}}} /-->
+    <!-- od:core/button {"id":"ml-prod-showroom-btn","props":{"link_source":"custom","variant":"primary","size":"sm","cta":{"url":"/gioi-thieu","label":"Hệ thống Showroom","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/social-share {"id":"ml-prod-share","props":{"heading":"Chia sẻ:","show_facebook":true,"show_x":false,"show_linkedin":true,"show_telegram":true,"show_email":true,"show_copy_link":true,"display_style":"icon_only","align":"left"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ml-prod-desc-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"}} -->
+    <!-- od:core/row {"id":"ml-prod-desc-row","props":{"columns":1,"layout_mode":"equal","gap":20}} -->
+    <!-- od:core/column {"id":"ml-prod-desc-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ml-prod-desc-stack","props":{"direction":"column","gap":18}} -->
+    <!-- od:core/heading {"id":"ml-prod-desc-h","props":{"level":"h2","text":"Mô tả sản phẩm","size":"xl","weight":"bold"},"meta":{"class_name":"ml-sec-title-left ml-prod-section-bar"}} /-->
+    <!-- od:core/entry-content {"id":"ml-prod-content","props":{"prose_style":"none"}} /-->
+    <!-- od:core/accordion {"id":"ml-prod-policies","props":{"source":"manual"},"meta":{"class_name":"ml-prod-accordions"}} -->
+    <!-- od:core/accordion-item {"id":"ml-prod-pol-1","props":{"title":"CHÍNH SÁCH BẢO MẬT","open_by_default":false}} -->
+    <!-- od:core/text {"id":"ml-prod-pol-1-txt","props":{"content":"<p>Modu Living cam kết bảo mật tuyệt đối thông tin đơn hàng, địa chỉ giao lắp và dữ liệu liên hệ của khách hàng theo tiêu chuẩn an toàn dữ liệu.</p><p><a href=\"/chinh-sach-bao-mat\">Xem chi tiết Chính sách bảo mật</a></p>","font_size":"sm"}} /-->
+    <!-- /od:core/accordion-item -->
+    <!-- od:core/accordion-item {"id":"ml-prod-pol-2","props":{"title":"CHÍNH SÁCH ĐỔI TRẢ","open_by_default":false}} -->
+    <!-- od:core/text {"id":"ml-prod-pol-2-txt","props":{"content":"<p>Hỗ trợ kiểm tra ngoại quan khi giao nhận và đổi mới 1-1 miễn phí trong 7 ngày nếu có lỗi kỹ thuật, trầy xước vận chuyển hoặc giao sai quy cách.</p><p><a href=\"/chinh-sach-doi-tra\">Xem chi tiết Chính sách đổi trả</a></p>","font_size":"sm"}} /-->
+    <!-- /od:core/accordion-item -->
+    <!-- od:core/accordion-item {"id":"ml-prod-pol-3","props":{"title":"ĐIỀU KHOẢN DỊCH VỤ","open_by_default":false}} -->
+    <!-- od:core/text {"id":"ml-prod-pol-3-txt","props":{"content":"<p>Giá bán niêm yết đã bao gồm VAT, miễn phí vận chuyển và lắp đặt nội thành với hệ tủ quần áo module tiêu chuẩn, bảo hành chính hãng 24 tháng tại nhà.</p><p><a href=\"/dieu-khoan-dich-vu\">Xem chi tiết Điều khoản dịch vụ</a></p>","font_size":"sm"}} /-->
+    <!-- /od:core/accordion-item -->
+    <!-- /od:core/accordion -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ml-prod-rel-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"}} -->
+    <!-- od:core/row {"id":"ml-prod-rel-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"ml-prod-rel-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ml-prod-rel-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/heading {"id":"ml-prod-rel-h","props":{"level":"h2","text":"Sản phẩm liên quan","size":"xl","weight":"bold"},"meta":{"class_name":"ml-sec-title-left"}} /-->
+    <!-- od:core/related-products {"id":"ml-prod-related","props":{"source_mode":"current","limit":4,"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":16,"tablet":12,"mobile":12},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":false,"show_badges":true,"show_rating":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

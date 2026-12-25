@@ -1,0 +1,19 @@
+<div class="ddl-about-highlights">
+  {% if items %}
+  <ul class="ddl-about-list">
+    {% for it in items %}
+    {% set itype = it.icon_type | default("road", true) %}
+    <li class="ddl-about-list-item">
+      <span class="ddl-about-icon ddl-about-icon--{{ itype }}" aria-hidden="true"></span>
+      <span>{{ it.label }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% if stat_number %}
+  <div class="ddl-about-stat">
+    <span class="ddl-about-stat-num">{{ stat_number }}</span>
+    <span class="ddl-about-stat-cap">{{ stat_caption }}</span>
+  </div>
+  {% endif %}
+</div>

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "duong-luc/product-showcase",
+  "title": "Lưới sản phẩm Dưỡng Lực",
+  "category": "marketing",
+  "icon": "shopping-bag",
+  "render": "render.html",
+  "fields": [
+    {
+      "type": "text",
+      "key": "heading",
+      "label": "Tiêu đề nhóm sản phẩm",
+      "default": "",
+      "max_chars": 120
+    },
+    {
+      "type": "select",
+      "key": "layout_variant",
+      "label": "Kiểu thẻ",
+      "default": "vertical",
+      "options": [
+        { "label": "Thẻ dọc (5 cột)", "value": "vertical" },
+        { "label": "Thẻ ngang (3 cột)", "value": "horizontal" }
+      ]
+    },
+    {
+      "type": "number",
+      "key": "columns_desktop",
+      "label": "Số cột Desktop",
+      "default": 5,
+      "min": 2,
+      "max": 6
+    },
+    {
+      "type": "text",
+      "key": "cta_label",
+      "label": "Nhãn nút Xem tất cả",
+      "default": "Xem tất cả >",
+      "max_chars": 48
+    },
+    {
+      "type": "url",
+      "key": "cta_url",
+      "label": "Đường dẫn nút Xem tất cả",
+      "default": "/shop"
+    },
+    {
+      "type": "text",
+      "key": "gift_notes",
+      "label": "Ghi chú quà tặng (phân tách dấu |)",
+      "default": "",
+      "max_chars": 400
+    },
+    {
+      "use_field_set": "core/product_query",
+      "key": "query",
+      "label": "Nguồn dữ liệu sản phẩm"
+    }
+  ]
+}

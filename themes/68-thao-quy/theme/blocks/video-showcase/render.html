@@ -1,0 +1,32 @@
+<div class="tq-video-panel" data-tq-video-root>
+  <div class="tq-sec-head tq-sec-head-left tq-sec-head-light">
+    <h2 class="tq-sec-title">{{ title_prefix | default('Giải Thưởng', true) }} <span class="tq-sec-title-accent">{{ title_accent | default('Danh Giá', true) }}</span></h2>
+    {% if subtitle %}<p class="tq-sec-sub">{{ subtitle }}</p>{% endif %}
+  </div>
+  <div class="tq-video-grid">
+    {% for v in (videos | default([])) %}
+      <button
+        type="button"
+        class="tq-video-card{% if loop.first %} tq-video-card-lead{% endif %}"
+        data-tq-video-open
+        data-tq-video-title="{{ v.title }}"
+        data-tq-video-desc="{{ v.caption }}"
+        data-tq-video-url="{{ v.url | default('/gioi-thieu', true) }}"
+        aria-label="Xem {{ v.title }}"
+      >
+        {% if v.poster and v.poster.url %}
+          {{ od_image(v.poster, alt=v.title | default('Giải thưởng Thảo Quý', true), class="tq-video-poster", loading="lazy") }}
+        {% endif %}
+        <span class="tq-video-play" aria-hidden="true">▶</span>
+      </button>
+    {% endfor %}
+  </div>
+  <dialog class="tq-video-dialog" data-tq-video-dialog aria-label="Thông tin giải thưởng">
+    <div class="tq-video-dialog-inner">
+      <button type="button" class="tq-video-dialog-close" data-tq-video-close aria-label="Đóng">✕</button>
+      <h3 class="tq-video-dialog-title" data-tq-video-dtitle></h3>
+      <p class="tq-video-dialog-desc" data-tq-video-ddesc></p>
+      <a href="/gioi-thieu" class="tq-btn-maroon" data-tq-video-dlink>Xem câu chuyện thương hiệu →</a>
+    </div>
+  </dialog>
+</div>

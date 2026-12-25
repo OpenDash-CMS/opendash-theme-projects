@@ -1,0 +1,58 @@
+{% set items = od_query(type="service", sort="menu_order_asc", limit=(limit or 4), offset=(offset or 0)) %}
+<div class="mss-deal-section">
+  <div class="mss-deal-header">
+    <div class="mss-deal-countdown-wrap">
+      <span class="mss-deal-eyebrow">{{ eyebrow_note or "Nhanh lên nào! Ưu đãi kết thúc sau" }}</span>
+      <div class="mss-countdown" data-mss-countdown-hours="{{ countdown_hours or 12 }}">
+        <div class="mss-cd-box"><strong data-cd="h">12</strong><span>Giờ</span></div>
+        <div class="mss-cd-box"><strong data-cd="m">23</strong><span>Phút</span></div>
+        <div class="mss-cd-box"><strong data-cd="s">37</strong><span>Giây</span></div>
+      </div>
+    </div>
+    <h2 class="mss-deal-heading">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+      <span>{{ heading or "GIỜ VÀNG ƯU ĐÃI" }}</span>
+    </h2>
+  </div>
+  <div class="mss-deal-grid">
+    {% for item in items %}
+    {% set f = item.fields or {} %}
+    {% set booked = (f.sold_count or 18) | int %}
+    {% set pct = (booked if booked <= 95 else 95) %}
+    <article class="mss-service-card mss-deal-card">
+      <a class="mss-service-thumb" href="{{ item.url or '/goi-dich-vu' }}" aria-label="{{ item.title }}">
+        {% if item.cover_media %}
+        {{ od_image(item.cover_media, class="mss-service-img", alt=item.title) }}
+        {% elif item.cover_url %}
+        <img class="mss-service-img" src="{{ item.cover_url }}" alt="{{ item.title }}" loading="lazy">
+        {% endif %}
+        {% if f.promo_badge %}
+        <span class="mss-service-promo-tag">{{ f.promo_badge }}</span>
+        {% endif %}
+      </a>
+      <div class="mss-service-body">
+        {% if f.gift_note %}
+        <span class="mss-service-gift">{{ f.gift_note }}</span>
+        {% endif %}
+        <h3 class="mss-service-title"><a href="{{ item.url or '/goi-dich-vu' }}">{{ item.title }}</a></h3>
+        <div class="mss-service-meta-row">
+          <span class="mss-service-provider">{{ f.provider_name or "Mộc Sắc Spa" }}</span>
+          {% if f.discount_badge %}
+          <span class="mss-service-discount">{{ f.discount_badge }}</span>
+          {% endif %}
+        </div>
+        <div class="mss-service-prices">
+          <span class="mss-service-price">{{ f.price_label or "Liên hệ" }}</span>
+          {% if f.compare_price_label %}
+          <del class="mss-service-compare">{{ f.compare_price_label }}</del>
+          {% endif %}
+        </div>
+        <div class="mss-deal-progress">
+          <span class="mss-deal-booked">{% if booked >= 40 %}Đã đặt {{ booked }} suất{% else %}Vừa mở lịch{% endif %}</span>
+          <div class="mss-deal-bar" aria-hidden="true"><span style="width: {{ pct }}%"></span></div>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>

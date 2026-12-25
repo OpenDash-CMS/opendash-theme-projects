@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text km-body km-single-product">
+  {{ od_part("header") }}
+  <main id="main-content" class="km-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"km-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":14,"right":0,"bottom":10,"left":0}},"meta":{"class_name":"km-crumbs-sec"}} -->
+    <!-- od:core/row {"id":"km-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"km-prod-crumbs-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"km-prod-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"km-prod-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":18,"right":0,"bottom":12,"left":0}},"meta":{"class_name":"km-prod-head-sec"}} -->
+    <!-- od:core/row {"id":"km-prod-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"km-prod-head-col","props":{"span":12}} -->
+    <!-- od:core/entry-title {"id":"km-prod-title","props":{"tag":"h1","size":"2xl","weight":"bold"},"meta":{"class_name":"km-prod-h1"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"km-prod-main-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":16,"right":0,"bottom":32,"left":0}}} -->
+    <!-- od:core/row {"id":"km-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":16}},"meta":{"class_name":"km-prod-main-row"}} -->
+    <!-- od:core/column {"id":"km-prod-gallery-col","props":{"span":{"desktop":5,"tablet":6,"mobile":12}},"meta":{"class_name":"km-prod-gallery-col"}} -->
+    <!-- od:core/stack {"id":"km-prod-gallery-stack","props":{"direction":"column","gap":18,"align":"stretch"}} -->
+    <!-- od:core/product-gallery {"id":"km-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"4_3","radius":"lg"},"meta":{"class_name":"km-prod-gallery-card"}} /-->
+    <!-- od:kaito-moto/product-guarantees {"id":"km-prod-benefits","props":{"variant":"benefits","title":"Ưu đãi tại Kaito Moto","note":"Hỗ trợ thủ tục đăng ký biển số trong ngày tại TP.HCM.","items":[{"icon_asset":"assets/images/km-product-2.png","title":"Trả góp 0% lãi suất","description":"duyệt nhanh trong 15 phút với căn cước công dân."},{"icon_asset":"assets/images/km-product-2.png","title":"Combo quà tặng chính hãng","description":"gồm nón bảo hiểm đạt chuẩn và áo mưa Kaito Moto."},{"icon_asset":"assets/images/km-product-2.png","title":"Kiểm tra 18 hạng mục miễn phí","description":"trong 12 tháng đầu tại 3 showroom TP.HCM."}]}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"km-prod-buy-col","props":{"span":{"desktop":4,"tablet":6,"mobile":12}},"meta":{"class_name":"km-prod-buy-col"}} -->
+    <!-- od:core/stack {"id":"km-prod-buy-stack","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+    <!-- od:core/product-buy-box {"id":"km-prod-buy-box","props":{"show_sku":true,"show_stock":true,"show_buy_now":true,"show_wishlist":true,"sticky_mobile":false,"button_label":"Thêm vào giỏ","buy_now_label":"Mua ngay"}} /-->
+    <!-- od:core/button {"id":"km-prod-hotline-btn","props":{"link_source":"custom","variant":"primary","size":"md","full_width":true,"cta":{"url":"/lien-he","label":"Liên hệ tư vấn 1900 6750","new_tab":false,"nofollow":false}},"meta":{"class_name":"km-prod-hotline-btn"}} /-->
+    <!-- od:kaito-moto/product-guarantees {"id":"km-prod-promos","props":{"variant":"promotions","title":"Danh sách khuyến mãi","note":"Áp dụng đồng thời tại tất cả showroom Kaito Moto.","items":[{"icon_asset":"assets/images/km-product-1.png","title":"Bảo hành chính hãng","description":"3 năm hoặc 30.000 km trên toàn quốc."},{"icon_asset":"assets/images/km-product-1.png","title":"Giao xe tận nhà","description":"miễn phí vận chuyển nội thành TP.HCM."},{"icon_asset":"assets/images/km-product-1.png","title":"Ưu đãi bảo dưỡng","description":"tặng lần thay nhớt đầu và giảm 30% vệ sinh buồng đốt."}]}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"km-prod-right-col","props":{"span":{"desktop":3,"tablet":12,"mobile":12}},"meta":{"class_name":"km-prod-right-col"}} -->
+    <!-- od:core/stack {"id":"km-prod-right-stack","props":{"direction":"column","gap":18,"align":"stretch"}} -->
+    <!-- od:kaito-moto/product-guarantees {"id":"km-prod-commitments","props":{"variant":"commitments","title":"Cam kết bán hàng"}} /-->
+    <!-- od:core/stack {"id":"km-prod-side-card","props":{"direction":"column","gap":0,"align":"stretch"},"meta":{"class_name":"km-prod-side-card"}} -->
+    <!-- od:core/heading {"id":"km-prod-side-h","props":{"level":"h2","text":"Cùng thương hiệu","size":"md","weight":"bold"},"meta":{"class_name":"km-prod-side-head"}} /-->
+    <!-- od:core/related-products {"id":"km-prod-side-list","props":{"source_mode":"current","limit":2,"columns":{"desktop":1,"tablet":2,"mobile":2},"gap":{"desktop":12,"tablet":12,"mobile":10},"aspect_ratio":"4_3","show_quick_add":false,"show_badges":false,"show_wishlist":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"km-prod-type-card","props":{"direction":"column","gap":0,"align":"stretch"},"meta":{"class_name":"km-prod-side-card km-prod-type-card"}} -->
+    <!-- od:core/heading {"id":"km-prod-type-h","props":{"level":"h2","text":"Cùng loại","size":"md","weight":"bold"},"meta":{"class_name":"km-prod-side-head"}} /-->
+    <!-- od:core/product-list {"id":"km-prod-type-list","props":{"query_mode":"dynamic","category_ids":[3],"exclude_ids":[16],"sort":"title_asc","limit":2,"columns":{"desktop":1,"tablet":2,"mobile":2},"gap":{"desktop":12,"tablet":12,"mobile":10},"aspect_ratio":"4_3","show_quick_add":false,"show_badges":false,"show_wishlist":true,"show_rating":false,"show_category":false},"meta":{"class_name":"km-prod-type-list"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"km-prod-desc-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":12,"right":0,"bottom":48,"left":0}}} -->
+    <!-- od:core/row {"id":"km-prod-desc-row","props":{"columns":1,"layout_mode":"equal","gap":24}} -->
+    <!-- od:core/column {"id":"km-prod-desc-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"km-prod-desc-stack","props":{"direction":"column","gap":28,"align":"stretch"}} -->
+    <!-- od:core/stack {"id":"km-prod-tabs-box","props":{"direction":"column","gap":0,"align":"stretch"},"meta":{"class_name":"km-prod-tabs-box"}} -->
+    <!-- od:core/heading {"id":"km-prod-tabs-h","props":{"level":"h2","text":"Thông tin sản phẩm","size":"2xl","weight":"bold","align":"center"},"meta":{"class_name":"km-prod-tabs-heading"}} /-->
+    <!-- od:core/tabs {"id":"km-prod-tabs","props":{"style":"pills","tab_align":"left","tab_wrap":true,"default_tab":1,"aria_label":"Thông tin sản phẩm"}} -->
+    <!-- od:core/tab-panel {"id":"km-prod-tab-desc","props":{"title":"Mô tả sản phẩm","padding":{"top":8,"right":0,"bottom":0,"left":0}}} -->
+    <!-- od:core/entry-content {"id":"km-prod-content","props":{"prose_style":"default"},"meta":{"class_name":"km-prod-prose"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"km-prod-tab-rev","props":{"title":"Đánh giá sản phẩm","padding":{"top":8,"right":0,"bottom":0,"left":0}}} -->
+    <!-- od:core/product-reviews {"id":"km-prod-reviews","props":{"limit":10,"show_form":true}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- /od:core/tabs -->
+    <!-- /od:core/stack -->
+    <!-- od:kaito-moto/section-title {"id":"km-prod-related-h","props":{"prefix":"Sản phẩm","highlight":"liên quan","level":"h2","align":"left"}} /-->
+    <!-- od:core/related-products {"id":"km-prod-related","props":{"source_mode":"current","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":12},"aspect_ratio":"4_3","show_quick_add":false,"show_badges":true,"show_wishlist":true},"meta":{"class_name":"km-prod-related-list"}} /-->
+    <!-- od:kaito-moto/section-title {"id":"km-prod-segment-h","props":{"prefix":"Cùng","highlight":"phân khúc giá","level":"h2","align":"left"}} /-->
+    <!-- od:core/product-list {"id":"km-prod-segment","props":{"query_mode":"dynamic","category_ids":[1],"exclude_ids":[16],"sort":"price_desc","offset":1,"limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":12},"aspect_ratio":"4_3","show_quick_add":false,"show_badges":true,"show_wishlist":true,"show_rating":false,"show_category":false},"meta":{"class_name":"km-prod-segment-list"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

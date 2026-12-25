@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text bm-body">
+{{ od_part("header") }}
+<main id="main-content" class="bm-main bm-single-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bm-single-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":8}},"meta":{"class_name":"bm-crumbs-sec"}} -->
+<!-- od:core/row {"id":"bm-single-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bm-single-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"bm-single-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bm-single-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":48}},"meta":{"class_name":"bm-single-body"}} -->
+<!-- od:core/row {"id":"bm-single-body-row","props":{"layout_mode":"grid_12","v_align":"start","gap":{"desktop":28,"tablet":20,"mobile":16}},"meta":{"class_name":"bm-blog-layout-row"}} -->
+<!-- od:core/column {"id":"bm-single-main-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"bm-article-card"}} -->
+<!-- od:core/stack {"id":"bm-single-head-wrap","props":{"direction":"column","gap":10},"meta":{"class_name":"bm-article-container"}} -->
+<!-- od:core/entry-title {"id":"bm-single-title","props":{"tag":"h1","size":"3xl"}} /-->
+<!-- od:core/entry-meta {"id":"bm-single-meta","props":{"items":["published_date","reading_time","primary_category"],"date_format":"dmy_slash"}} /-->
+<!-- od:core/entry-featured-image {"id":"bm-single-img","props":{"aspect_ratio":"16_9","hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"bm-single-prose-wrap","props":{"direction":"column","gap":12},"meta":{"class_name":"bm-article-container"}} -->
+<!-- od:core/entry-content {"id":"bm-single-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+<!-- od:core/text {"id":"bm-single-tags-share","props":{"content":"<div class=\"bm-article-tags-share\"><div class=\"bm-article-tag-list\"><strong>Từ khóa:</strong> <a href=\"/product-category/cham-soc-gia-dinh\">Chăm sóc gia đình</a> <a href=\"/product-tag/nuoc-lau-san\">Nước lau sàn</a> <a href=\"/product-tag/nuoc-giat\">Nước giặt</a> <a href=\"/product-category/do-dung-nha-bep\">Đồ dùng nhà bếp</a></div><div class=\"bm-share-bar\" data-bm-share-bar><strong>Chia sẻ:</strong> <a href=\"mailto:?subject=Bino%20Minimart\" class=\"bm-share-pill\">Email</a></div></div>","font_size":"sm"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"bm-single-rec-wrap","props":{"direction":"column","gap":12},"meta":{"class_name":"bm-article-container bm-article-rec-wrap"}} -->
+<!-- od:core/heading {"id":"bm-single-rec-h","props":{"level":"h2","text":"Sản phẩm gợi ý cho gia đình","size":"xl"}} /-->
+<!-- od:core/product-list {"id":"bm-single-rec-list","props":{"query_mode":"dynamic","sort":"price_desc","offset":1,"limit":4,"layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":12,"tablet":10,"mobile":8},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":false,"show_category":false}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"bm-single-side-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"bm-sidebar bm-blog-sidebar"}} -->
+<!-- od:core/heading {"id":"bm-single-side-cats-h","props":{"level":"h3","text":"Danh mục","size":"lg"}} /-->
+<!-- od:core/term-list {"id":"bm-single-side-cats","props":{"query_mode":"dynamic","taxonomy_key":"category","hide_empty":true,"show_count":true}} /-->
+<!-- od:core/heading {"id":"bm-single-side-posts-h","props":{"level":"h3","text":"Tin tức nổi bật","size":"lg"}} /-->
+<!-- od:core/list {"id":"bm-single-side-posts","props":{"query_mode":"dynamic","type_key":"post","limit":3,"pagination_mode":"none","layout":"list","show_image":true,"aspect_ratio":"16_9","show_date":true,"show_excerpt":false,"show_taxonomy":false,"readmore_label":""}} /-->
+<!-- od:core/entry-related {"id":"bm-single-side-rel","props":{"heading":"Bài viết liên quan","limit":3,"columns":1,"gap":10,"hide_if_empty":true}} -->
+<!-- od:core/loop-item {"id":"bm-single-side-rel-item","props":{"layout":"horizontal","surface":"none","padding":{"top":0,"right":0,"bottom":8,"left":0},"card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"bm-single-side-rel-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"bm-single-side-rel-title","props":{"tag":"h4","size":"sm","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-meta {"id":"bm-single-side-rel-meta","props":{"items":["published_date"],"date_format":"dmy_slash"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/entry-related -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

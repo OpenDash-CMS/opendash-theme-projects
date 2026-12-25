@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "bino-minimart/store-locator",
+  "title": "Hệ thống cửa hàng tương tác",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối chi nhánh",
+      "type": "text",
+      "default": "Hệ thống cửa hàng Bino Minimart"
+    },
+    {
+      "key": "intro",
+      "label": "Mô tả ngắn",
+      "type": "text",
+      "default": "Chọn khu vực để xem địa chỉ, giờ mở cửa và điểm nhận hàng hỏa tốc."
+    },
+    {
+      "key": "branches",
+      "label": "Danh sách chi nhánh",
+      "type": "repeater",
+      "fields": [
+        {
+          "key": "region",
+          "label": "Khu vực",
+          "type": "text",
+          "default": "Quận 3"
+        },
+        {
+          "key": "name",
+          "label": "Tên chi nhánh",
+          "type": "text",
+          "default": "Bino Minimart Nguyễn Thị Minh Khai"
+        },
+        {
+          "key": "address",
+          "label": "Địa chỉ chi tiết",
+          "type": "text",
+          "default": "128 Nguyễn Thị Minh Khai, P. Võ Thị Sáu, Q.3, TP. HCM"
+        },
+        {
+          "key": "hours",
+          "label": "Giờ mở cửa",
+          "type": "text",
+          "default": "07:30 – 21:30 (T2 – CN)"
+        },
+        {
+          "key": "phone",
+          "label": "Số điện thoại",
+          "type": "text",
+          "default": "1900 6750"
+        },
+        {
+          "key": "note",
+          "label": "Ghi chú dịch vụ",
+          "type": "text",
+          "default": "Nhận đơn hỏa tốc 4h & đổi trả trực tiếp tại quầy"
+        }
+      ],
+      "default": [
+        {
+          "region": "Quận 3",
+          "name": "Bino Minimart Trung tâm Quận 3",
+          "address": "128 Nguyễn Thị Minh Khai, P. Võ Thị Sáu, Quận 3, TP. HCM",
+          "hours": "07:30 – 21:30 (Thứ 2 – Chủ nhật)",
+          "phone": "1900 6750",
+          "note": "Kho trung tâm: giao hỏa tốc 4h nội thành & đổi trả trực tiếp"
+        },
+        {
+          "region": "Quận 7",
+          "name": "Bino Minimart Phú Mỹ Hưng",
+          "address": "46 Nguyễn Văn Linh, P. Tân Phong, Quận 7, TP. HCM",
+          "hours": "07:30 – 21:30 (Thứ 2 – Chủ nhật)",
+          "phone": "1900 6750",
+          "note": "Có bãi giữ xe ô tô, quầy thực phẩm hữu cơ tươi mỗi sáng"
+        },
+        {
+          "region": "TP. Thủ Đức",
+          "name": "Bino Minimart Thảo Điền",
+          "address": "102 Xuân Thủy, P. Thảo Điền, TP. Thủ Đức, TP. HCM",
+          "hours": "07:30 – 22:00 (Thứ 2 – Chủ nhật)",
+          "phone": "1900 6750",
+          "note": "Hỗ trợ nhận hàng đặt online trong 2 giờ tại cửa hàng"
+        },
+        {
+          "region": "Bình Thạnh",
+          "name": "Bino Minimart Phan Đăng Lưu",
+          "address": "215 Phan Đăng Lưu, P. 1, Quận Phú Nhuận – Bình Thạnh, TP. HCM",
+          "hours": "07:30 – 21:30 (Thứ 2 – Chủ nhật)",
+          "phone": "1900 6750",
+          "note": "Đầy đủ nhóm hàng gia dụng bếp, mẹ & bé và văn phòng phẩm"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<div class="tl-mosaic-wrap">
+  {% if heading %}
+  <h2 class="tl-section-title">{{ heading }}</h2>
+  {% endif %}
+  {% if items and items|length > 0 %}
+  <div class="tl-mosaic-grid">
+    {% for item in items[:6] %}
+    {% set idx = loop.index %}
+    <a class="tl-mosaic-tile tl-mosaic-tile-{{ idx }}" href="{{ item.url | default('/shop', true) }}">
+      {% if item.image %}
+      {{ od_image(item.image, alt=item.title|default('Khuyến mãi', true), class="tl-mosaic-img", sizes="(max-width:767px) 50vw, 28vw") }}
+      {% else %}
+      <span class="tl-mosaic-fallback" aria-hidden="true"></span>
+      {% endif %}
+      <span class="tl-mosaic-overlay">
+        <span class="tl-mosaic-title">{{ item.title }}</span>
+        {% if item.cta_label %}
+        <span class="tl-mosaic-cta">{{ item.cta_label }}</span>
+        {% endif %}
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

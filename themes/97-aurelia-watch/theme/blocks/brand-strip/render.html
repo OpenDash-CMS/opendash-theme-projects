@@ -1,0 +1,25 @@
+<div class="aw-brand-strip-wrap">
+  {% if heading %}
+    <h2 class="aw-sec-heading aw-sec-heading--center">{{ heading }}</h2>
+  {% endif %}
+  <div class="aw-carousel-wrap" data-aw-carousel>
+    <button type="button" class="aw-carousel-btn aw-carousel-prev" data-aw-carousel-prev aria-label="Thương hiệu trước">&lsaquo;</button>
+    <div class="aw-brand-strip-grid" data-aw-carousel-track>
+      {% for item in items or [] %}
+        <a class="aw-brand-logo-tile" href="{{ item.url | default('/shop', true) }}" aria-label="{{ item.name }}">
+          {% if item.image %}
+            {{ od_image(item.image, alt=item.name, class="aw-brand-logo-img", sizes="140px", loading="eager") }}
+          {% elif item.asset_path %}
+            <img src="{{ theme_assets[item.asset_path] | default('/themes/aurelia-watch/' ~ item.asset_path, true) }}" alt="{{ item.name }}" class="aw-brand-logo-img" loading="eager">
+          {% else %}
+            <span class="aw-brand-logo-text">{{ item.name }}</span>
+          {% endif %}
+        </a>
+      {% endfor %}
+    </div>
+    <button type="button" class="aw-carousel-btn aw-carousel-next" data-aw-carousel-next aria-label="Thương hiệu tiếp theo">&rsaquo;</button>
+  </div>
+  <div class="aw-mobile-dots" aria-hidden="true">
+    <span class="is-active"></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>

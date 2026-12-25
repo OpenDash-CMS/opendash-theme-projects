@@ -1,0 +1,72 @@
+{% set max_items = (limit or 4) | int %}
+{% set skip_offset = (offset or 0) | int %}
+{% set pool = od_query(type="service", sort="id_desc", limit=16, exclude_current=true) %}
+{% set cur_terms = [] %}
+{% if entry is defined and entry and entry.terms is defined and entry.terms and entry.terms.service_cat is defined %}
+  {% set cur_ns = namespace(slugs=[]) %}
+  {% for t in entry.terms.service_cat %}
+    {% if t.slug %}{% set cur_ns.slugs = cur_ns.slugs + [t.slug] %}{% endif %}
+  {% endfor %}
+  {% set cur_terms = cur_ns.slugs %}
+{% endif %}
+{% set pick = namespace(disjoint=[], fallback=[], items=[]) %}
+{% for cand in pool %}
+  {% set cf = cand.fields or {} %}
+  {% set overlap = namespace(hit=false) %}
+  {% if (cur_terms | length) > 0 and cand.terms is defined and cand.terms and cand.terms.service_cat is defined %}
+    {% for ct in cand.terms.service_cat %}
+      {% if ct.slug in cur_terms %}{% set overlap.hit = true %}{% endif %}
+    {% endfor %}
+  {% endif %}
+  {% if overlap.hit %}
+    {% set pick.fallback = pick.fallback + [cand] %}
+  {% else %}
+    {% set pick.disjoint = pick.disjoint + [cand] %}
+  {% endif %}
+{% endfor %}
+{% set ordered = (pick.disjoint + pick.fallback) if ((cur_terms | length) > 0) else pool %}
+{% set items = ordered[skip_offset:(skip_offset + max_items)] %}
+{% if items and (items | length) > 0 %}
+<div class="mss-service-shelf">
+  {% if heading %}
+  <h2 class="mss-section-title mss-shelf-title">{{ heading }}</h2>
+  {% endif %}
+  <div class="mss-deal-grid">
+    {% for item in items %}
+    {% set f = item.fields or {} %}
+    <article class="mss-service-card">
+      <a class="mss-service-thumb" href="{{ item.url or '/goi-dich-vu' }}" aria-label="{{ item.title }}">
+        {% if item.cover_media %}
+        {{ od_image(item.cover_media, class="mss-service-img", alt=item.title) }}
+        {% elif item.cover_url %}
+        <img class="mss-service-img" src="{{ item.cover_url }}" alt="{{ item.title }}" loading="lazy">
+        {% else %}
+        <span class="mss-service-placeholder" aria-hidden="true"></span>
+        {% endif %}
+        {% if f.promo_badge %}
+        <span class="mss-service-promo-tag">{{ f.promo_badge }}</span>
+        {% endif %}
+      </a>
+      <div class="mss-service-body">
+        {% if f.gift_note %}
+        <span class="mss-service-gift">{{ f.gift_note }}</span>
+        {% endif %}
+        <h3 class="mss-service-title"><a href="{{ item.url or '/goi-dich-vu' }}">{{ item.title }}</a></h3>
+        <div class="mss-service-meta-row">
+          <span class="mss-service-provider">{{ f.provider_name or "Mộc Sắc Spa" }}</span>
+          {% if f.discount_badge %}
+          <span class="mss-service-discount">{{ f.discount_badge }}</span>
+          {% endif %}
+        </div>
+        <div class="mss-service-prices">
+          <span class="mss-service-price">{{ f.price_label or "Liên hệ" }}</span>
+          {% if f.compare_price_label %}
+          <del class="mss-service-compare">{{ f.compare_price_label }}</del>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

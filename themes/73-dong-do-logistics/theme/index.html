@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ddl-body">
+  <a class="ddl-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "dong-do-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ddl-main ddl-main-index">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ddl-empty-hero-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"class_name":"ddl-empty-hero-section","name":"Empty Hero"}} -->
+    <!-- od:core/row {"id":"ddl-empty-hero-row","props":{"layout_mode":"equal","columns":1,"gap":16}} -->
+    <!-- od:core/column {"id":"ddl-empty-hero-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ddl-empty-hero-stack","props":{"direction":"column","gap":16,"align":"start"}} -->
+    <!-- od:core/badge {"id":"ddl-empty-eyebrow","props":{"text":"Đông Đô Logistics","variant":"subtle","tone":"primary","size":"sm"},"meta":{"class_name":"ddl-eyebrow-pill"}} /-->
+    <!-- od:core/heading {"id":"ddl-empty-title","props":{"level":"h1","text":"Giải Pháp Logistic Toàn Diện","size":"4xl","weight":"bold"}} /-->
+    <!-- od:core/text {"id":"ddl-empty-desc","props":{"content":"<p>Hệ thống vận tải đa phương thức, kho bãi và khai báo hải quan chuyên nghiệp dành cho doanh nghiệp Việt Nam.</p>","font_size":"lg"}} /-->
+    <!-- od:core/stack {"id":"ddl-empty-actions","props":{"direction":"row","gap":12,"wrap":true}} -->
+    <!-- od:core/button {"id":"ddl-empty-svc-btn","props":{"link_source":"custom","cta":{"url":"/dich-vu","label":"Khám phá dịch vụ","new_tab":false,"nofollow":false},"variant":"primary","size":"md","radius":"lg"}} /-->
+    <!-- od:core/button {"id":"ddl-empty-quote-btn","props":{"link_source":"custom","cta":{"url":"/lien-he","label":"Yêu cầu báo giá","new_tab":false,"nofollow":false},"variant":"outline","size":"md","radius":"lg"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ddl-index-posts-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"class_name":"ddl-archive-section","name":"Latest Posts"}} -->
+    <!-- od:core/row {"id":"ddl-index-posts-row","props":{"layout_mode":"equal","columns":1,"gap":24}} -->
+    <!-- od:core/column {"id":"ddl-index-posts-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ddl-index-posts-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/heading {"id":"ddl-index-posts-heading","props":{"level":"h2","text":"Tin tức & Hoạt động mới nhất","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/archive-loop {"id":"ddl-index-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16}},"meta":{"class_name":"ddl-core-blog-grid"}} -->
+    <!-- od:core/loop-item {"id":"ddl-index-card","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":16,"right":16,"bottom":16,"left":16},"card_link_to_entry":true},"meta":{"class_name":"ddl-core-blog-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"ddl-index-img","props":{"aspect_ratio":"16_9","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-meta {"id":"ddl-index-meta","props":{"items":["published_date"],"date_format":"site_default","separator":"dot","show_icons":false}} /-->
+    <!-- od:core/entry-title {"id":"ddl-index-card-title","props":{"tag":"h3","size":"lg","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"ddl-index-excerpt","props":{"max_chars":140,"font_size":"sm","max_lines":"3","hide_if_empty":true}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"ddl-index-pag","props":{"pagination_mode":"numbers","appearance":"plain"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

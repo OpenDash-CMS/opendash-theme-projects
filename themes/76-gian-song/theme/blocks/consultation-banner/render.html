@@ -1,0 +1,33 @@
+<div class="gs-consult">
+  <div class="gs-consult-media">
+    {% if bg_image %}
+      {{ od_image(bg_image, alt=heading, class="gs-consult-img", picture_class="gs-consult-pic", loading="eager") }}
+    {% else %}
+      <span class="gs-consult-img gs-consult-img--fallback" role="img" aria-label="{{ heading | default('Gian Sống Tư Vấn', true) }}"></span>
+    {% endif %}
+    <a class="gs-consult-play" href="{{ cta_url | default('/lien-he', true) }}" aria-label="Xem giới thiệu và đặt lịch tư vấn">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </a>
+  </div>
+  <div class="gs-consult-card-wrap">
+    <div class="gs-consult-card">
+      <div class="gs-consult-copy">
+        <h2 class="gs-consult-title">{{ heading | default('Liên hệ với Gian Sống để được tư vấn', true) }}</h2>
+        <p class="gs-consult-desc">{{ description | default('Bạn cần thiết kế, thi công nội thất hay tìm kiếm sản phẩm nội thất cao cấp? Đội ngũ chuyên gia của Gian Sống luôn sẵn sàng tư vấn và hỗ trợ bạn tận tình.', true) }}</p>
+      </div>
+      <div class="gs-consult-actions">
+        <a class="gs-consult-phone" href="tel:{{ hotline | default('19006750', true) }}">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 0 1 18 0v4a2 2 0 0 1-2 2h-1.5a1.5 1.5 0 0 1-1.5-1.5v-3a1.5 1.5 0 0 1 1.5-1.5H21"/>
+            <path d="M3 12v4a2 2 0 0 0 2 2h1.5A1.5 1.5 0 0 0 8 16.5v-3A1.5 1.5 0 0 0 6.5 12H3"/>
+            <path d="M12 20a4 4 0 0 0 4-2"/>
+          </svg>
+          <span>{{ hotline | default('19006750', true) }}</span>
+        </a>
+        <a class="gs-consult-btn od-btn" href="{{ cta_url | default('/lien-he', true) }}">{{ cta_label | default('LIÊN HỆ NGAY', true) }}</a>
+      </div>
+    </div>
+  </div>
+</div>

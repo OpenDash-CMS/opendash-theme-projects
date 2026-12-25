@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mila-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="mila-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mila-404-sec","props":{"tag":"section","content_width":"narrow","spacing_y":"xl"},"meta":{"class_name":"mila-not-found"}} -->
+<!-- od:core/row {"id":"mila-404-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-404-col","props":{"span":12,"text_align":"center"}} -->
+<!-- od:core/stack {"id":"mila-404-stack","props":{"direction":"column","align":"center","justify":"center","gap":16}} -->
+<!-- od:core/badge {"id":"mila-404-badge","props":{"text":"404","variant":"subtle"}} /-->
+<!-- od:core/heading {"id":"mila-404-heading","props":{"level":"h1","text":"Không tìm thấy trang bạn yêu cầu","size":"3xl","weight":"semibold","align":"center"}} /-->
+<!-- od:core/text {"id":"mila-404-desc","props":{"content":"<p>Đường dẫn có thể đã thay đổi hoặc tạm ngưng. Bạn có thể quay về Trang chủ hoặc tìm sản phẩm yêu thích ngay bên dưới.</p>","font_size":"base","align":"center"}} /-->
+<!-- od:core/search-form {"id":"mila-404-search","props":{"placeholder":"Tìm kiếm sản phẩm, bộ sưu tập...","submit_label":"Tìm","show_type_filter":false,"label":"Tìm kiếm trên Mila Atelier"}} /-->
+<!-- od:core/button {"id":"mila-404-home-btn","props":{"link_source":"custom","variant":"primary","size":"md","radius":"full","cta":{"url":"/","label":"Quay về Trang chủ","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

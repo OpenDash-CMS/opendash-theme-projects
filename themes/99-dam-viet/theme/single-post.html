@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="dv-body dv-body-single-post">
+  <a class="dv-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="dv-main" data-ods-root>
+    <div class="dv-breadcrumb-banner">
+      <div class="dv-inner">
+        <nav class="od-breadcrumbs dv-breadcrumbs" aria-label="Đường dẫn">
+          <a href="/">Trang chủ</a>
+          <span class="dv-bc-sep" aria-hidden="true">›</span>
+          <a href="/tin-tuc">Tin tức</a>
+          <span class="dv-bc-sep" aria-hidden="true">›</span>
+          <span aria-current="page">{{ entry.title }}</span>
+        </nav>
+      </div>
+    </div>
+
+    <section class="od-section od-section-boxed dv-archive-section">
+      <div class="od-section-inner dv-archive-layout">
+        {% include "partials/sidebar-blog.html" %}
+        <article class="dv-article-main">
+          <h1 class="dv-article-h1">{{ entry.title }}</h1>
+          <div class="dv-article-meta">
+            <span>{{ entry.published_at | date_format("%d/%m/%Y") }}</span>
+            <span>·</span>
+            <span>Ban biên tập Dặm Việt</span>
+          </div>
+          {% set cover = entry.cover_media or entry.featured_image or entry.cover_url %}
+          {% if cover %}
+            <div class="dv-article-cover">
+              {{ od_image(cover, alt=entry.title, class="dv-article-cover-img", loading="eager") }}
+            </div>
+          {% endif %}
+          <div class="dv-article-prose">
+            {{ od_content() }}
+          </div>
+          {% set pf = entry.fields | default({}, true) %}
+          {% set agal = pf.article_gallery | default([], true) %}
+          {% if agal and (agal | length > 0) %}
+            <div class="dv-article-gallery">
+              {% for pimg in agal %}
+                <figure class="dv-article-inline-fig">
+                  {{ od_image(pimg, alt=entry.title, class="dv-article-inline-img", loading="lazy") }}
+                </figure>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if related_entries and (related_entries | length > 0) %}
+            <div class="dv-related-posts">
+              <h2 class="dv-sec-title">Tin liên quan</h2>
+              <div class="dv-blog-grid dv-blog-grid-3">
+                {% for rel in related_entries[:3] %}
+                  {% set rimg = rel.cover_media or rel.featured_image or rel.cover_url %}
+                  <article class="dv-blog-card">
+                    <a href="{{ rel.url }}" class="dv-blog-card-media" aria-label="{{ rel.title }}">
+                      {% if rimg %}{{ od_image(rimg, alt=rel.title, class="dv-blog-card-img", loading="lazy") }}{% endif %}
+                    </a>
+                    <div class="dv-blog-card-body">
+                      <div class="dv-blog-meta">{{ rel.published_at | date_format("%d/%m/%Y") }}</div>
+                      <h3 class="dv-blog-card-title"><a href="{{ rel.url }}">{{ rel.title }}</a></h3>
+                      {% if rel.excerpt %}<p class="dv-blog-card-excerpt">{{ rel.excerpt }}</p>{% endif %}
+                    </div>
+                  </article>
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+        </article>
+      </div>
+    </section>
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

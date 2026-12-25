@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bgk-body">
+{{ od_part("header") }}
+<main id="main-content" class="bgk-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bgk-prod-crumb-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":10,"bottom":10}},"meta":{"class_name":"bgk-crumb-bar"}} -->
+<!-- od:core/row {"id":"bgk-prod-crumb-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bgk-prod-crumb-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"bgk-prod-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bgk-prod-main-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":28}}} -->
+<!-- od:core/row {"id":"bgk-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":16},"v_align":"start"}} -->
+<!-- od:core/column {"id":"bgk-prod-gallery-col","props":{"span":{"desktop":5,"mobile":12}}} -->
+<!-- od:core/product-gallery {"id":"bgk-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"lg"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"bgk-prod-buy-col","props":{"span":{"desktop":7,"mobile":12}},"meta":{"class_name":"bgk-prod-buy-col"}} -->
+<!-- od:core/entry-title {"id":"bgk-prod-title","props":{"tag":"h1","size":"2xl"}} /-->
+<!-- od:core/product-buy-box {"id":"bgk-prod-buy-box","props":{"button_label":"THÊM VÀO GIỎ","buy_now_label":"MUA NGAY","show_sku":true,"show_stock":true,"show_buy_now":true,"sticky_mobile":true}} /-->
+<!-- od:bong-gon-kids/coupon-strip {"id":"bgk-prod-coupons","props":{"variant":"chips"}} /-->
+<!-- od:core/card {"id":"bgk-prod-trust-card","props":{"surface":"bordered","radius":"lg","padding":{"top":14,"right":16,"bottom":14,"left":16}},"meta":{"class_name":"bgk-trust-box"}} -->
+<!-- od:core/heading {"id":"bgk-prod-trust-h","props":{"level":"h2","text":"Cam kết của chúng tôi","size":"md"}} /-->
+<!-- od:core/row {"id":"bgk-prod-trust-row","props":{"columns":{"desktop":2,"mobile":1},"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"bgk-prod-trust-c1","props":{"span":6}} -->
+<!-- od:core/text {"id":"bgk-prod-trust-t1","props":{"content":"<ul><li>Cam kết 100% chính hãng</li><li>Giao tận tay khách hàng</li><li>Hỗ trợ tư vấn 24/7</li></ul>","font_size":"sm"},"meta":{"class_name":"bgk-trust-list"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"bgk-prod-trust-c2","props":{"span":6}} -->
+<!-- od:core/text {"id":"bgk-prod-trust-t2","props":{"content":"<ul><li>Hoàn tiền nếu lỗi nhà sản xuất</li><li>Mở hộp kiểm tra khi nhận</li><li>Đổi trả linh hoạt trong 7 ngày</li></ul>","font_size":"sm"},"meta":{"class_name":"bgk-trust-list"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/card -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bgk-prod-desc-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":24}},"meta":{"class_name":"bgk-prod-desc-sec"}} -->
+<!-- od:core/row {"id":"bgk-prod-desc-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bgk-prod-desc-col","props":{"span":12}} -->
+<!-- od:core/tabs {"id":"bgk-prod-tabs","props":{"style":"pills","default_tab":1,"aria_label":"Thông tin chi tiết sản phẩm"},"meta":{"class_name":"bgk-prod-tabs"}} -->
+<!-- od:core/tab-panel {"id":"bgk-prod-tab-1","props":{"title":"Mô tả sản phẩm"}} -->
+<!-- od:core/entry-content {"id":"bgk-prod-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"bgk-prod-tab-2","props":{"title":"Hướng dẫn mua hàng"}} -->
+<!-- od:core/text {"id":"bgk-prod-guide-txt","props":{"content":"<p>Chọn số lượng hoặc phiên bản sản phẩm, nhấn <strong>Thêm vào giỏ</strong> hoặc <strong>Mua ngay</strong> để chuyển tới bước xác nhận giao hàng và thanh toán COD / chuyển khoản.</p><ul><li>Giao hỏa tốc 4 giờ nội thành TP.HCM và Hà Nội cho đơn trước 17:00.</li><li>Miễn phí giao hàng tiêu chuẩn toàn quốc với đơn hàng từ 500.000₫.</li><li>Hỗ trợ kiểm tra ngoại quan kiện hàng trước khi thanh toán.</li></ul>","font_size":"base"}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"bgk-prod-tab-3","props":{"title":"Đánh giá sản phẩm"}} -->
+<!-- od:core/product-reviews {"id":"bgk-prod-reviews","props":{"heading":"Đánh giá từ phụ huynh","limit":10,"show_form":true}} /-->
+<!-- /od:core/tab-panel -->
+<!-- /od:core/tabs -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bgk-prod-rel-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":24}},"meta":{"class_name":"bgk-prod-rel-sec"}} -->
+<!-- od:core/row {"id":"bgk-prod-rel-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bgk-prod-rel-col","props":{"span":12}} -->
+<!-- od:core/related-products {"id":"bgk-prod-related","props":{"source_mode":"current","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":12},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":false,"show_wishlist":true}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bgk-prod-segment-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":36}},"meta":{"class_name":"bgk-prod-segment-sec"}} -->
+<!-- od:core/row {"id":"bgk-prod-seg-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bgk-prod-seg-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"bgk-prod-seg-h","props":{"level":"h2","text":"Cùng phân khúc giá","size":"2xl"}} /-->
+<!-- od:core/product-list {"id":"bgk-prod-segment","props":{"query_mode":"dynamic","sort":"best_selling","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":12},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":false,"show_wishlist":true,"show_pagination":false}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

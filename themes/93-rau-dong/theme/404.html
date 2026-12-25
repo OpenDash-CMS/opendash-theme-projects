@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="rd-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="rd-main rd-404-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"rd-404-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"bottom":56}},"meta":{"class_name":"rd-404-sec"}} -->
+    <!-- od:core/row {"id":"rd-404-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"rd-404-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/text {"id":"rd-404-code","props":{"content":"<p class=\"rd-404-badge\">404</p>","align":"center"}} /-->
+    <!-- od:core/heading {"id":"rd-404-h1","props":{"level":"h1","text":"Không tìm thấy trang bạn yêu cầu","size":"3xl","weight":"bold","align":"center"}} /-->
+    <!-- od:core/text {"id":"rd-404-text","props":{"content":"<p>Liên kết có thể đã thay đổi hoặc tạm thời không khả dụng. Hãy tìm kiếm hoặc quay về Trang chủ Rau Đồng.</p>","align":"center"}} /-->
+    <!-- od:core/search-form {"id":"rd-404-search","props":{"placeholder":"Tìm sản phẩm nông sản sạch...","submit_label":"Tìm kiếm","label":"Tìm kiếm"}} /-->
+    <!-- od:core/stack {"id":"rd-404-actions","props":{"direction":"row","justify":"center","align":"center","gap":12,"wrap":true}} -->
+    <!-- od:core/button {"id":"rd-404-home-btn","props":{"link_source":"custom","variant":"primary","size":"md","radius":"full","cta":{"url":"/","label":"Về Trang chủ","new_tab":false,"nofollow":false}}} /-->
+    <!-- od:core/button {"id":"rd-404-shop-btn","props":{"link_source":"custom","variant":"outline","size":"md","radius":"full","cta":{"url":"/shop","label":"Xem Cửa hàng","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% set logos = [
+  {"cls": "rd-brand-logo-1", "alt": "Nông trại VietGAP Đà Lạt"},
+  {"cls": "rd-brand-logo-2", "alt": "Hợp tác xã Rau Sạch Miền Đông"},
+  {"cls": "rd-brand-logo-3", "alt": "Trang trại Hữu Cơ Đồng Bằng"},
+  {"cls": "rd-brand-logo-4", "alt": "Chuỗi cung ứng Xanh Bền Vững"},
+  {"cls": "rd-brand-logo-5", "alt": "Chứng nhận An Toàn Thực Phẩm"},
+  {"cls": "rd-brand-logo-6", "alt": "Liên minh Nông Sản Sạch Việt"}
+] %}
+<div class="rd-brands-wrap" data-rd-scroll-rail>
+  <div class="rd-brands-head rd-head-with-arrows">
+    {% if heading %}
+    <h2 class="rd-sec-heading rd-brands-title">{{ heading }}</h2>
+    {% endif %}
+    <div class="rd-shelf-arrows">
+      <button type="button" class="rd-circle-arrow" aria-label="Thương hiệu trước" data-rd-scroll-prev>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" class="rd-circle-arrow" aria-label="Thương hiệu tiếp" data-rd-scroll-next>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="rd-brands-grid" data-rd-scroll-track>
+    {% for item in logos %}
+    <div class="rd-brand-tile">
+      <span class="rd-brand-logo {{ item.cls }}" role="img" aria-label="{{ item.alt }}"></span>
+    </div>
+    {% endfor %}
+  </div>
+</div>

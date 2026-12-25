@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mss-body">
+<a class="mss-skip" href="#main-content">{{ __("Chuyển tới nội dung chính", "moc-sac-spa") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="mss-main mss-search-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"section-search-crumbs","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"mss-crumbs-band","name":"Breadcrumb"}} -->
+<!-- od:core/breadcrumbs {"id":"el-search-bc","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"mss-breadcrumbs"}} /-->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"section-search-head","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"right":0,"bottom":20,"left":0}},"meta":{"class_name":"mss-search-head","name":"Tìm kiếm"}} -->
+<!-- od:core/row {"id":"row-search-head","props":{"columns":1,"gap":16}} -->
+<!-- od:core/column {"id":"col-search-head","props":{"span":12}} -->
+<!-- od:core/stack {"id":"stack-search-head","props":{"direction":"column","gap":14,"align":"start"}} -->
+<!-- od:core/heading {"id":"el-search-h1","props":{"level":"h1","text":"Tìm kiếm","size":"4xl","font_family":"heading"},"meta":{"class_name":"mss-page-h1"}} /-->
+<!-- od:core/search-form {"id":"el-search-form","props":{"placeholder":"Nhập tên liệu trình, dịch vụ hoặc bài viết...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label":"Tìm kiếm nội dung","label_source":"custom"},"meta":{"class_name":"mss-search-box"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+{{ od_part("search-results") }}
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

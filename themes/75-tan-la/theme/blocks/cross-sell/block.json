@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "tan-la/cross-sell",
+  "title": "Sản phẩm mua kèm Tán Lá",
+  "category": "marketing",
+  "icon": "shopping-bag",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối mua kèm",
+      "type": "text",
+      "default": "Sản phẩm mua kèm",
+      "max_chars": 80
+    },
+    {
+      "key": "category_slug",
+      "label": "Slug danh mục gợi ý mua kèm",
+      "type": "text",
+      "default": "chau-cay",
+      "max_chars": 80
+    },
+    {
+      "key": "limit",
+      "label": "Số sản phẩm gợi ý",
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 4
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút thêm vào giỏ",
+      "type": "text",
+      "default": "Thêm vào giỏ",
+      "max_chars": 40
+    }
+  ]
+}

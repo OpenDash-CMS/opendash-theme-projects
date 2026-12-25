@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "gian-song/store-locator",
+  "title": "Hệ thống cửa hàng & Showroom",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "stat_stores_title",
+      "label": "Thống kê 1 - Tiêu đề",
+      "type": "text",
+      "default": "Hệ thống 4 showroom"
+    },
+    {
+      "key": "stat_stores_sub",
+      "label": "Thống kê 1 - Mô tả",
+      "type": "text",
+      "default": "Tại Hà Nội & TP.HCM"
+    },
+    {
+      "key": "stat_staff_title",
+      "label": "Thống kê 2 - Tiêu đề",
+      "type": "text",
+      "default": "Hơn 100 nhân viên"
+    },
+    {
+      "key": "stat_staff_sub",
+      "label": "Thống kê 2 - Mô tả",
+      "type": "text",
+      "default": "Để phục vụ quý khách"
+    },
+    {
+      "key": "stat_hours_title",
+      "label": "Thống kê 3 - Tiêu đề",
+      "type": "text",
+      "default": "Mở cửa 8h – 21h"
+    },
+    {
+      "key": "stat_hours_sub",
+      "label": "Thống kê 3 - Mô tả",
+      "type": "text",
+      "default": "Từ Thứ 2 – Chủ nhật"
+    },
+    {
+      "key": "preview_image",
+      "label": "Ảnh minh họa Showroom",
+      "type": "media"
+    },
+    {
+      "key": "showrooms",
+      "label": "Danh sách showroom",
+      "type": "repeater",
+      "max_items": 12,
+      "fields": [
+        { "key": "name", "label": "Tên showroom", "type": "text", "default": "Gian Sống Thanh Xuân" },
+        { "key": "city", "label": "Tỉnh / Thành phố", "type": "text", "default": "Hà Nội" },
+        { "key": "district", "label": "Quận / Huyện", "type": "text", "default": "Thanh Xuân" },
+        { "key": "address", "label": "Địa chỉ chi tiết", "type": "text", "default": "128 Nguyễn Trãi, Thanh Xuân, Hà Nội" },
+        { "key": "hotline", "label": "Hotline", "type": "text", "default": "1900 6750" },
+        { "key": "hours", "label": "Giờ mở cửa", "type": "text", "default": "08:00 – 21:00 (Thứ 2 – Chủ nhật)" }
+      ],
+      "default": [
+        {
+          "name": "Gian Sống Thanh Xuân – Hà Nội",
+          "city": "Hà Nội",
+          "district": "Thanh Xuân",
+          "address": "128 Nguyễn Trãi, Thanh Xuân, Hà Nội",
+          "hotline": "1900 6750",
+          "hours": "08:00 – 21:00 (Thứ 2 – Chủ nhật)"
+        },
+        {
+          "name": "Gian Sống Cầu Giấy – Hà Nội",
+          "city": "Hà Nội",
+          "district": "Cầu Giấy",
+          "address": "238 Hoàng Quốc Việt, Cầu Giấy, Hà Nội",
+          "hotline": "1900 6750",
+          "hours": "08:00 – 21:00 (Thứ 2 – Chủ nhật)"
+        },
+        {
+          "name": "Gian Sống Quận 1 – TP. Hồ Chí Minh",
+          "city": "TP. Hồ Chí Minh",
+          "district": "Quận 1",
+          "address": "72 Lê Thánh Tôn, Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+          "hotline": "1900 6750",
+          "hours": "08:30 – 21:30 (Thứ 2 – Chủ nhật)"
+        },
+        {
+          "name": "Gian Sống Thủ Đức – TP. Hồ Chí Minh",
+          "city": "TP. Hồ Chí Minh",
+          "district": "Thủ Đức",
+          "address": "36 Thảo Điền, TP. Thủ Đức, TP. Hồ Chí Minh",
+          "hotline": "1900 6750",
+          "hours": "08:30 – 21:30 (Thứ 2 – Chủ nhật)"
+        }
+      ]
+    }
+  ]
+}

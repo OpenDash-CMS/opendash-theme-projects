@@ -1,0 +1,12 @@
+<div class="gs-steps">
+  {% for step in (steps | default([])) %}
+    <div class="gs-step-item">
+      <div class="gs-step-icon-wrap">
+        <span class="gs-step-num">{{ step.number | default(loop.index, true) }}</span>
+        <span class="gs-step-icon gs-step-icon--{{ step.icon_index | default(loop.index, true) }}" aria-hidden="true"></span>
+      </div>
+      <h3 class="gs-step-title">{{ step.title }}</h3>
+      <p class="gs-step-desc">{{ step.description }}</p>
+    </div>
+  {% endfor %}
+</div>

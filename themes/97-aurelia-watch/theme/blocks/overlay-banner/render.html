@@ -1,0 +1,11 @@
+<a class="aw-overlay-banner" href="{{ url | default('/shop', true) }}">
+  {% if image %}
+    {{ od_image(image, alt=title, class="aw-overlay-banner-img", sizes="(max-width:767px) 100vw, 570px", loading="eager") }}
+  {% else %}
+    <div class="aw-overlay-banner-placeholder" aria-hidden="true"></div>
+  {% endif %}
+  <div class="aw-overlay-banner-bar">
+    <span class="aw-overlay-banner-cta">{{ cta_label | default('Xem tất cả', true) }} <span aria-hidden="true">→</span></span>
+    <h3 class="aw-overlay-banner-title">{{ title }}</h3>
+  </div>
+</a>

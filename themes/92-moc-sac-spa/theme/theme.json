@@ -1,0 +1,256 @@
+{
+  "manifest_version": 1,
+  "theme_id": "moc-sac-spa",
+  "name": "Mộc Sắc Spa",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "moc-sac-spa",
+  "description": "Giao diện spa trị liệu thảo mộc và dưỡng sinh Mộc Sắc Spa với bảng màu kem, lavender, cam và tím đậm.",
+  "author": {
+    "name": "OpenDash Studio"
+  },
+  "license": "Open Source",
+  "tags": ["spa", "beauty", "wellness", "vietnamese"],
+  "screenshot": "assets/screenshot.webp",
+  "tailwind": "core",
+  "recent_posts_limit": 6,
+  "design_tokens": {
+    "colors": {
+      "primary": "#f26334",
+      "primary-text": "#ffffff",
+      "surface": "#ffefe4",
+      "surface-alt": "#f1e4f0",
+      "text": "#1f1f1f",
+      "muted": "#5e5654",
+      "border": "#f0d8ca",
+      "contrast": "#2b195c",
+      "contrast-text": "#ffffff",
+      "accent": "#ec6580"
+    },
+    "fonts": {
+      "heading": "Prata, serif",
+      "body": "Quicksand, sans-serif"
+    },
+    "radii": {
+      "card": "16px",
+      "button": "9999px"
+    },
+    "spacing": {
+      "container-narrow": "840px",
+      "container-boxed": "1320px",
+      "container-wide": "1440px",
+      "container-gutter": "12px"
+    },
+    "shadows": {
+      "card": "0 8px 24px rgba(43, 25, 92, 0.06)"
+    }
+  },
+  "menus": [
+    "primary",
+    "footer"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "search-results": "template-part/search-results.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "search-results": "html"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Mặc định",
+      "file": "page-layouts/default.html"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ Landing",
+      "file": "page-layouts/landing.html"
+    }
+  ],
+  "templates": [
+    { "kind": "index", "file": "index.html" },
+    { "kind": "page", "file": "page.html" },
+    { "kind": "single", "file": "single.html" },
+    { "kind": "single", "file": "single-post.html", "content_type": "post" },
+    { "kind": "single", "file": "single-service.html", "content_type": "service" },
+    { "kind": "archive", "file": "archive.html" },
+    { "kind": "archive", "file": "archive-post.html", "content_type": "post" },
+    { "kind": "archive", "file": "archive-service.html", "content_type": "service" },
+    { "kind": "taxonomy", "file": "taxonomy.html" },
+    { "kind": "taxonomy", "file": "taxonomy-service_cat.html", "taxonomy": "service_cat" },
+    { "kind": "search", "file": "search.html" },
+    { "kind": "not_found", "file": "404.html" }
+  ],
+  "declarations": {
+    "content_types": [
+      {
+        "key": "service",
+        "label": "Gói dịch vụ",
+        "singular_label": "Dịch vụ",
+        "description": "Các liệu trình và gói chăm sóc tại Mộc Sắc Spa",
+        "taxonomies": ["service_cat"],
+        "rewrite_base": "goi-dich-vu",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "builder", "featured_image", "excerpt", "menu_order"]
+        }
+      },
+      {
+        "key": "combo",
+        "label": "Combo thư giãn",
+        "singular_label": "Combo",
+        "description": "Các gói combo trị liệu kết hợp nhiều bước",
+        "settings": {
+          "public": true,
+          "has_archive": false,
+          "exclude_from_sitemap": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt", "menu_order"]
+        }
+      },
+      {
+        "key": "branch",
+        "label": "Hệ thống chi nhánh",
+        "singular_label": "Chi nhánh",
+        "description": "Danh sách chi nhánh Mộc Sắc Spa",
+        "settings": {
+          "public": true,
+          "has_archive": false,
+          "exclude_from_sitemap": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "menu_order"]
+        }
+      },
+      {
+        "key": "faq",
+        "label": "Câu hỏi thường gặp",
+        "singular_label": "Câu hỏi",
+        "description": "Danh sách giải đáp thắc mắc khách hàng",
+        "settings": {
+          "public": true,
+          "has_archive": false,
+          "exclude_from_sitemap": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "menu_order"]
+        }
+      }
+    ],
+    "taxonomy_definitions": [
+      {
+        "key": "service_cat",
+        "label": "Danh mục dịch vụ",
+        "hierarchical": true,
+        "public": true,
+        "rewrite_base": "danh-muc-dich-vu"
+      }
+    ],
+    "field_groups": [
+      {
+        "local_key": "service_details",
+        "title": "Thông tin liệu trình",
+        "target_types": ["service"],
+        "fields": [
+          { "key": "provider_name", "label": "Đơn vị thực hiện", "type": "text", "default": "Mộc Sắc Spa", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "price_label", "label": "Giá tham khảo", "type": "text", "default": "550.000đ", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "compare_price_label", "label": "Giá gốc niêm yết", "type": "text", "default": "", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "discount_badge", "label": "Nhãn ưu đãi (%)", "type": "text", "default": "", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "promo_badge", "label": "Nhãn nổi bật trên ảnh", "type": "text", "default": "", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "gift_note", "label": "Quà tặng kèm", "type": "text", "default": "", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "duration_label", "label": "Thời lượng", "type": "text", "default": "90 phút", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "steps_count", "label": "Số bước chăm sóc", "type": "text", "default": "06", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "sold_count", "label": "Lượt đặt giữ chỗ", "type": "number", "default": 28, "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "is_featured", "label": "Hiển thị nổi bật", "type": "boolean", "default": false, "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "is_flash_deal", "label": "Ưu đãi giờ vàng", "type": "boolean", "default": false, "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "gallery_images", "label": "Thư viện ảnh", "type": "gallery", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "highlights_list", "label": "Ưu đãi đính kèm", "type": "textarea", "default": "", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } }
+        ]
+      },
+      {
+        "local_key": "combo_details",
+        "title": "Thông số Combo",
+        "target_types": ["combo"],
+        "fields": [
+          { "key": "category_label", "label": "Nhóm gói", "type": "text", "default": "Gói Massage", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "duration_short", "label": "Thời gian", "type": "text", "default": "140p", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "steps_short", "label": "Bước chăm sóc", "type": "text", "default": "06", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "price_short", "label": "Giá ưu đãi", "type": "text", "default": "1.350K", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "bullet_1", "label": "Điểm nổi bật 1", "type": "text", "default": "", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "bullet_2", "label": "Điểm nổi bật 2", "type": "text", "default": "", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "bullet_3", "label": "Điểm nổi bật 3", "type": "text", "default": "", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } }
+        ]
+      },
+      {
+        "local_key": "branch_details",
+        "title": "Thông tin chi nhánh",
+        "target_types": ["branch"],
+        "fields": [
+          { "key": "city", "label": "Tỉnh / Thành phố", "type": "text", "default": "TP. Hồ Chí Minh", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "district", "label": "Quận / Huyện", "type": "text", "default": "", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "address", "label": "Địa chỉ", "type": "text", "default": "", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "phone", "label": "Hotline", "type": "text", "default": "1900 6750", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "hours", "label": "Giờ mở cửa", "type": "text", "default": "08:30 – 21:00", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "map_note", "label": "Ghi chú vị trí", "type": "text", "default": "", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } }
+        ]
+      }
+    ]
+  },
+  "styles": [
+    {
+      "handle": "moc-sac-spa-main",
+      "src": "assets/style.css",
+      "conditions": ["all"]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "moc-sac-spa-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": ["all"]
+    }
+  ],
+  "assets": [
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/screenshot.webp",
+    "assets/images/logo-brand.svg",
+    "assets/images/logo-brand-inverse.svg",
+    "assets/images/logo-emblem.svg",
+    "assets/images/logo-emblem-inverse.svg",
+    "assets/images/payment-methods.svg",
+    "assets/images/policies-floral-bg.png",
+    "assets/images/before-after-bg.png",
+    "assets/fonts/prata-400-latin.woff2",
+    "assets/fonts/prata-400-vietnamese.woff2",
+    "assets/fonts/quicksand-latin.woff2",
+    "assets/fonts/quicksand-vietnamese.woff2",
+    "assets/fonts/FONT-LICENSES.txt"
+  ]
+}

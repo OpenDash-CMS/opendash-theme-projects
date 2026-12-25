@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ps-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ps-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ps-index-hero","props":{"tag":"section","content_width":"boxed","surface":"alt","spacing_y":"md","padding":{"top":48,"right":24,"bottom":48,"left":24}},"meta":{"class_name":"ps-empty-hero","name":"Hero mặc định"}} -->
+<!-- od:core/row {"id":"ps-index-hero-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ps-index-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ps-index-hero-stack","props":{"direction":"column","gap":12,"align":"start"}} -->
+<!-- od:core/heading {"id":"ps-index-h1","props":{"level":"h1","text":"Vị ngon của sự tinh khiết","size":"4xl","weight":"bold"}} /-->
+<!-- od:core/text {"id":"ps-index-lead","props":{"content":"<p>Nước uống tinh khiết &amp; khoáng kiềm Pura Spring chuẩn an toàn thực phẩm, giao tận nơi nhanh chóng.</p>","font_size":"lg"}} /-->
+<!-- od:core/button {"id":"ps-index-cta","props":{"link_source":"custom","variant":"primary","size":"md","radius":"full","cta":{"url":"/shop","label":"Đặt hàng ngay","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ps-index-products-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"name":"Sản phẩm nổi bật"}} -->
+<!-- od:core/row {"id":"ps-index-products-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ps-index-products-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ps-index-products-stack","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+<!-- od:core/heading {"id":"ps-index-products-h2","props":{"level":"h2","text":"Sản phẩm nổi bật","size":"2xl","align":"center"}} /-->
+<!-- od:core/product-list {"id":"ps-index-products","props":{"query_mode":"dynamic","layout":"grid","columns":{"desktop":3,"tablet":2,"mobile":2},"gap":{"desktop":24,"tablet":16,"mobile":12},"limit":6,"aspect_ratio":"1_1","show_badges":true,"show_rating":false,"show_category":false,"show_quick_add":false,"show_wishlist":true,"card_surface":"flat","empty_message":"Chưa có sản phẩm nào được xuất bản."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

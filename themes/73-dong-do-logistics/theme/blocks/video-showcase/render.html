@@ -1,0 +1,33 @@
+<div class="ddl-video-box" data-ddl-video-box>
+  {% if cover_image %}
+  {{ od_image(cover_image, alt=video_title, class="ddl-video-cover", loading="eager") }}
+  {% else %}
+  <div class="ddl-video-cover ddl-video-cover-fallback" aria-hidden="true"></div>
+  {% endif %}
+  <button
+    type="button"
+    class="ddl-video-play-btn"
+    data-ddl-video-trigger
+    data-youtube-id="{{ youtube_id | default('9Jhuvm0-9F4', true) }}"
+    data-video-title="{{ video_title | default('Video giới thiệu Đông Đô Logistics', true) }}"
+    aria-label="Phát video: {{ video_title | default('Video giới thiệu Đông Đô Logistics', true) }}"
+  >
+    <span class="ddl-video-play-icon" aria-hidden="true"></span>
+  </button>
+  <dialog class="ddl-video-dialog" data-ddl-video-dialog aria-label="{{ video_title | default('Video giới thiệu', true) }}">
+    <div class="ddl-video-dialog-inner">
+      <div class="ddl-video-dialog-head">
+        <span>{{ video_title | default('Video giới thiệu Đông Đô Logistics', true) }}</span>
+        <button type="button" class="ddl-dialog-close" data-ddl-dialog-close aria-label="Đóng video">×</button>
+      </div>
+      <div class="ddl-video-frame-wrap">
+        <div class="ddl-video-dialog-poster-slot" data-ddl-video-poster></div>
+        <div class="ddl-video-dialog-bar">
+          <span>Giới thiệu quy trình vận tải &amp; khai thác kho bãi Đông Đô Logistics</span>
+          {% set yt = youtube_id | default('9Jhuvm0-9F4', true) %}
+          <a href="https://www.youtube.com/watch?v={{ yt }}" target="_blank" rel="noopener noreferrer" class="ddl-btn ddl-btn-primary ddl-btn-sm">Mở trên YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</div>

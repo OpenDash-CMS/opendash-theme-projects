@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "kaito-moto/review-grid",
+  "title": "Đánh giá khách hàng nền đỏ",
+  "category": "marketing",
+  "icon": "quote",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "heading",
+      "type": "text",
+      "label": "Tiêu đề mục",
+      "default": "Đánh giá khách hàng"
+    },
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Danh sách đánh giá",
+      "default": [
+        {
+          "quote": "Tôi rất ưng khi mua xe tại đây, từ chất lượng xe, phụ tùng, thái độ của nhân viên rất vui vẻ và nhiệt tình, tôi sẽ luôn ủng hộ cửa hàng.",
+          "author_name": "Hoàng Dung",
+          "author_role": "Khách hàng thành viên",
+          "avatar": ""
+        },
+        {
+          "quote": "Dịch vụ bảo dưỡng định kỳ nhanh chóng, phụ tùng chính hãng rõ nguồn gốc và nhân viên kỹ thuật tư vấn rất tận tâm.",
+          "author_name": "Sở Bình",
+          "author_role": "Khách hàng thành viên",
+          "avatar": ""
+        }
+      ],
+      "fields": [
+        { "key": "quote", "type": "textarea", "label": "Nội dung đánh giá", "default": "Dịch vụ tận tâm và xe chính hãng." },
+        { "key": "author_name", "type": "text", "label": "Tên khách hàng", "default": "Hoàng Dung" },
+        { "key": "author_role", "type": "text", "label": "Vai trò", "default": "Khách hàng thành viên" },
+        { "key": "avatar", "type": "media", "label": "Ảnh đại diện" }
+      ]
+    }
+  ]
+}

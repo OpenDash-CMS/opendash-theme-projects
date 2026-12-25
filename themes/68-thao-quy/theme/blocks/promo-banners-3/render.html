@@ -1,0 +1,15 @@
+<div class="tq-banners3-grid">
+  {% for b in (banners | default([])) %}
+    <div class="tq-banner3-card">
+      {% if b.image and b.image.url %}
+        {{ od_image(b.image, alt=b.title | default('Thảo Quý', true), class="tq-banner3-bg", loading="lazy") }}
+      {% endif %}
+      <div class="tq-banner3-body">
+        {% if b.eyebrow %}<span class="tq-banner3-eyebrow">{{ b.eyebrow }}</span>{% endif %}
+        <h3 class="tq-banner3-title">{{ b.title }}</h3>
+        {% if b.subtitle %}<p class="tq-banner3-sub">{{ b.subtitle }}</p>{% endif %}
+        <a href="{{ b.url | default('/shop', true) }}" class="tq-banner3-btn">{{ b.cta_label | default('Xem thêm →', true) }}</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>

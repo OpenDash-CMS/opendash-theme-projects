@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ow-body">
+{{ od_part("header") }}
+<main id="main-content" class="ow-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ow-404-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":56,"bottom":64}}} -->
+<!-- od:core/row {"id":"ow-404-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ow-404-col","props":{"span":12,"text_align":"center"}} -->
+<!-- od:core/stack {"id":"ow-404-stack","props":{"direction":"column","align":"center","gap":16}} -->
+<!-- od:core/heading {"id":"ow-404-h1","props":{"level":"h1","text":"404 — Không tìm thấy trang","size":"4xl","align":"center"}} /-->
+<!-- od:core/text {"id":"ow-404-txt","props":{"content":"<p>Đường dẫn bạn truy cập không tồn tại hoặc sản phẩm đã được chuyển sang danh mục mới.</p>","font_size":"lg","align":"center","tone":"muted"}} /-->
+<!-- od:core/button {"id":"ow-404-cta","props":{"link_source":"custom","variant":"primary","size":"md","align":"center","cta":{"url":"/shop","label":"Quay lại cửa hàng","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

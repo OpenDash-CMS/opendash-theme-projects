@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bl-body bl-body-landing min-h-screen flex flex-col">
+<a class="od-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "bua-lanh") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="bl-main bl-landing flex-1" tabindex="-1">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/entry-content {"id":"bl-layout-landing-content","props":{"prose_style":"none"},"meta":{"class_name":"od-route-content"}} /-->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% set v_mode = variant | default("cards", true) %}
+{% set ar = aspect | default("3_4", true) %}
+{% set dcols = cols_desktop | default(6) | int %}
+{% if ar == "1_1" %}
+  {% set ar_css = "1 / 1" %}
+{% elif ar == "4_5" %}
+  {% set ar_css = "4 / 5" %}
+{% else %}
+  {% set ar_css = "3 / 4" %}
+{% endif %}
+{% if v_mode == "gallery" %}
+<div class="mila-cat-gallery-grid" style="--mila-gal-cols: {{ dcols }}; --mila-gal-ar: {{ ar_css }};">
+  {% for item in items | default([]) %}
+    {% set fb_key = item.fallback_asset | default("assets/images/about-gal-01.jpg", true) %}
+    {% set fb_src = theme_assets[fb_key] if (theme_assets is defined and fb_key in theme_assets) else ("/themes/mila-atelier/" ~ fb_key) %}
+    {% set alt_txt = item.label | default("Mila Atelier Lookbook", true) %}
+    <div class="mila-cat-gallery-tile">
+      {% if item.url %}<a href="{{ item.url }}" class="mila-cat-gallery-link">{% endif %}
+      {% if item.image %}
+        {{ od_image(item.image, alt=alt_txt, class="mila-cat-gallery-img", loading="eager") }}
+      {% else %}
+        <img src="{{ fb_src }}" alt="{{ alt_txt }}" class="mila-cat-gallery-img" loading="eager">
+      {% endif %}
+      {% if item.url %}</a>{% endif %}
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="mila-cat-strip-grid">
+  {% for item in items | default([]) %}
+    {% set fb_key = item.fallback_asset | default("assets/images/cat-nam.jpg", true) %}
+    {% set fb_src = theme_assets[fb_key] if (theme_assets is defined and fb_key in theme_assets) else ("/themes/mila-atelier/" ~ fb_key) %}
+    <a href="{{ item.url | default('/shop', true) }}" class="mila-cat-thumb-card">
+      {% if item.image %}
+        {{ od_image(item.image, alt=item.label | default("Danh mục", true), class="mila-cat-thumb-img", loading="eager") }}
+      {% else %}
+        <img src="{{ fb_src }}" alt="{{ item.label | default('Danh mục', true) }}" class="mila-cat-thumb-img" loading="eager">
+      {% endif %}
+      {% if item.label %}<span class="mila-cat-thumb-label">{{ item.label }}</span>{% endif %}
+    </a>
+  {% endfor %}
+</div>
+{% endif %}

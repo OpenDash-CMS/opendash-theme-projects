@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "oslo-wood/product-grid",
+  "title": "Lưới sản phẩm & Swatch Oslo Wood",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "category_slug",
+      "label": "Slug danh mục sản phẩm (để trống = tất cả)",
+      "type": "text",
+      "default": "",
+      "max_chars": 80
+    },
+    {
+      "key": "sort",
+      "label": "Thứ tự sắp xếp",
+      "type": "select",
+      "default": "price_desc",
+      "options": [
+        {"value": "price_desc", "label": "Giá cao đến thấp"},
+        {"value": "price_asc", "label": "Giá thấp đến cao"},
+        {"value": "newest", "label": "Mới nhất"},
+        {"value": "title_asc", "label": "Tên A-Z"}
+      ]
+    },
+    {
+      "key": "offset",
+      "label": "Vị trí bắt đầu (offset)",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 48
+    },
+    {
+      "key": "limit",
+      "label": "Số sản phẩm hiển thị",
+      "type": "number",
+      "default": 8,
+      "min": 1,
+      "max": 24
+    },
+    {
+      "key": "columns_desktop",
+      "label": "Số cột Desktop",
+      "type": "number",
+      "default": 4,
+      "min": 2,
+      "max": 6
+    },
+    {
+      "key": "columns_mobile",
+      "label": "Số cột Mobile",
+      "type": "number",
+      "default": 2,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "key": "mobile_carousel",
+      "label": "Cuộn ngang trên Mobile",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "show_swatches",
+      "label": "Hiện chấm màu biến thể (Swatches)",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "show_rating",
+      "label": "Hiện 5 sao đánh giá",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "featured_stars_count",
+      "label": "Số thẻ đầu tô vàng đầy sao mặc định",
+      "type": "number",
+      "default": 4,
+      "min": 0,
+      "max": 8
+    },
+    {
+      "key": "show_bestseller_badge",
+      "label": "Hiện nhãn Bán chạy trên thẻ đầu",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "exclude_current",
+      "label": "Loại trừ sản phẩm hiện tại",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}

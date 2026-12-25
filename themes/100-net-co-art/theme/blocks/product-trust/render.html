@@ -1,0 +1,48 @@
+<div class="nca-product-trust">
+  <div class="nca-promo-callout">
+    <div class="nca-promo-callout-head">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20 7h-2.18A3 3 0 0 0 15 3c-1.26 0-2.34.77-2.82 1.87L12 5.3l-.18-.43A3 3 0 0 0 9 3a3 3 0 0 0-2.82 4H4a2 2 0 0 0-2 2v2a1 1 0 0 0 1 1h1v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 1-1V9a2 2 0 0 0-2-2zm-5-2a1 1 0 0 1 0 2h-1.6l.53-1.24A1 1 0 0 1 15 5zM9 5a1 1 0 0 1 1.07.76L10.6 7H9a1 1 0 0 1 0-2zm-3 7h5v7H6v-7zm7 7v-7h5v7h-5z"/></svg>
+      <span>{{ promo_title | default("Khuyến mại được áp dụng", true) }}</span>
+    </div>
+    <ul>
+      <li>{{ promo_line_1 | default("Đơn hàng trên 2.500.000₫: Tặng 1 tranh đơn kích thước 40×60cm kèm phiếu ưu đãi 100.000₫", true) }}</li>
+      <li>{{ promo_line_2 | default("Đơn hàng trên 5.000.000₫: Tặng 1 tranh treo tường 60×120cm kèm phiếu ưu đãi 200.000₫", true) }}</li>
+      <li>{{ promo_line_3 | default("Miễn phí vận chuyển và hỗ trợ kiểm tra trước khi thanh toán cho đơn trên 1.000.000₫", true) }}</li>
+    </ul>
+  </div>
+
+  <div class="nca-payment-methods">
+    <p class="nca-trust-label">{{ payment_label | default("Phương thức thanh toán", true) }}</p>
+    <div class="nca-trust-logos">
+      <span class="nca-tb-badge nca-tb-1" role="img" aria-label="Visa"></span>
+      <span class="nca-tb-badge nca-tb-2" role="img" aria-label="Mastercard"></span>
+      <span class="nca-tb-badge nca-tb-3" role="img" aria-label="JCB"></span>
+      <span class="nca-tb-badge nca-tb-4" role="img" aria-label="VNPAY"></span>
+      <span class="nca-tb-badge nca-tb-5" role="img" aria-label="MoMo"></span>
+    </div>
+  </div>
+
+  <div class="nca-policy-grid">
+    <div class="nca-policy-item">
+      <span class="nca-pol-icon nca-pol-1" aria-hidden="true"></span>
+      <span>Giao hàng toàn quốc</span>
+    </div>
+    <div class="nca-policy-item">
+      <span class="nca-pol-icon nca-pol-2" aria-hidden="true"></span>
+      <span>Tích điểm tất cả sản phẩm</span>
+    </div>
+    <div class="nca-policy-item">
+      <span class="nca-pol-icon nca-pol-3" aria-hidden="true"></span>
+      <span>Miễn phí vận chuyển đơn từ 3 triệu</span>
+    </div>
+    <div class="nca-policy-item">
+      <span class="nca-pol-icon nca-pol-4" aria-hidden="true"></span>
+      <span>Cam kết chất lượng chuẩn xưởng</span>
+    </div>
+  </div>
+
+  <div class="nca-hotline-box">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    <span>{{ hotline_label | default("Hotline hỗ trợ tư vấn 24/7:", true) }} <strong class="nca-hotline-num">{{ hotline_number | default("19006750", true) }}</strong> liên hệ để được tư vấn thêm</span>
+  </div>
+</div>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="dv-body dv-body-search">
+  <a class="dv-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="dv-main" data-ods-root>
+    <div class="dv-breadcrumb-banner">
+      <div class="dv-inner">
+        <nav class="od-breadcrumbs dv-breadcrumbs" aria-label="Đường dẫn">
+          <a href="/">Trang chủ</a>
+          <span class="dv-bc-sep" aria-hidden="true">›</span>
+          <span aria-current="page">Tìm kiếm</span>
+        </nav>
+      </div>
+    </div>
+
+    <section class="od-section od-section-boxed dv-search-page-section">
+      <div class="od-section-inner">
+        <div class="dv-search-heading-wrap">
+          <h1 class="dv-page-h1">Tìm kiếm</h1>
+          {% if search and search.has_query %}
+            <p class="dv-search-sub">Tìm thấy <strong>{{ search.total_items }}</strong> kết quả cho từ khóa “<strong>{{ search.query }}</strong>”</p>
+          {% else %}
+            <p class="dv-search-sub">Tìm kiếm nhanh hành trình tour du lịch, điểm đến hoặc cẩm nang kinh nghiệm tại Dặm Việt.</p>
+          {% endif %}
+        </div>
+
+        <div class="dv-search-page-form-wrap">
+          <form method="get" action="{{ search.action_url | default('/', true) if search else '/' }}" class="od-search-form dv-search-page-form" role="search">
+            <input type="search" name="s" value="{{ search.query if search and search.has_query else '' }}" placeholder="Nhập tên tour, điểm đến hoặc bài viết..." aria-label="Từ khóa tìm kiếm" maxlength="200">
+            <select name="type" aria-label="Loại nội dung">
+              <option value=""{% if not search or not search.type_filter %} selected{% endif %}>Tất cả</option>
+              <option value="tour"{% if search and search.type_filter == 'tour' %} selected{% endif %}>Tour du lịch</option>
+              <option value="post"{% if search and search.type_filter == 'post' %} selected{% endif %}>Bài viết</option>
+            </select>
+            <button type="submit" class="dv-search-submit">Tìm kiếm</button>
+          </form>
+        </div>
+
+        {% if search and search.has_query %}
+          {% if search.facets and (search.facets | length > 0) %}
+            <nav class="dv-search-facets" aria-label="Lọc kết quả theo loại">
+              <div class="dv-tab-pills">
+                <a href="{{ search.clear_type_url }}" class="dv-tab-pill{% if not search.type_filter %} is-active{% endif %}"{% if not search.type_filter %} aria-current="page"{% endif %}>Tất cả</a>
+                {% for facet in search.facets %}
+                  <a href="{{ facet.url }}" class="dv-tab-pill{% if facet.is_active %} is-active{% endif %}"{% if facet.is_active %} aria-current="page"{% endif %}>{{ facet.label }} ({{ facet.count }})</a>
+                {% endfor %}
+              </div>
+            </nav>
+          {% endif %}
+
+          {% if entries and (entries | length > 0) %}
+            <div class="dv-tour-grid dv-tour-grid-4 dv-search-cards-grid">
+              {% for item in entries %}
+                {% if item.type_key == 'tour' %}
+                  {% include "partials/tour-grid-card.html" %}
+                {% else %}
+                  {% set cover = item.cover_media or item.featured_image or item.cover_url %}
+                  <article class="dv-blog-card dv-search-editorial-card">
+                    <a href="{{ item.url }}" class="dv-blog-card-media" aria-label="{{ item.title }}">
+                      {% if cover %}
+                        {{ od_image(cover, alt=item.title, class="dv-blog-card-img", loading="lazy") }}
+                      {% else %}
+                        <div class="dv-journal-thumb-fallback" aria-hidden="true"></div>
+                      {% endif %}
+                    </a>
+                    <div class="dv-blog-card-body">
+                      <div class="dv-blog-meta">{{ item.type_label | default('Bài viết', true) }}{% if item.published_at %} · {{ item.published_at | date_format("%d/%m/%Y") }}{% endif %}</div>
+                      <h2 class="dv-blog-card-title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+                      {% if item.excerpt %}<p class="dv-blog-card-excerpt">{{ item.excerpt }}</p>{% endif %}
+                    </div>
+                  </article>
+                {% endif %}
+              {% endfor %}
+            </div>
+
+            {% if pagination and pagination.total_pages > 1 %}
+              <nav class="dv-pagination" aria-label="Phân trang kết quả tìm kiếm">
+                {% if pagination.prev_url %}<a href="{{ pagination.prev_url }}" class="dv-page-link">‹</a>{% endif %}
+                {% for pg in pagination.pages %}
+                  <a href="{{ pg.url }}" class="dv-page-link{% if pg.is_current %} is-active{% endif %}">{{ pg.number }}</a>
+                {% endfor %}
+                {% if pagination.next_url %}<a href="{{ pagination.next_url }}" class="dv-page-link">›</a>{% endif %}
+              </nav>
+            {% endif %}
+          {% else %}
+            <div class="dv-empty-box dv-search-empty-box">
+              <p>Không tìm thấy kết quả phù hợp cho từ khóa “<strong>{{ search.query }}</strong>”. Vui lòng thử lại với từ khóa khác hoặc khám phá các hành trình nổi bật tại Dặm Việt.</p>
+              <div class="dv-404-actions">
+                <a class="dv-btn-primary" href="/tour">Khám phá Tour du lịch</a>
+                <a class="dv-outline-rect-btn" href="/">Về Trang chủ</a>
+              </div>
+            </div>
+          {% endif %}
+        {% else %}
+          {% set suggested_tours = od_query(type="tour", limit=4, sort="id_asc") %}
+          {% if suggested_tours and (suggested_tours | length > 0) %}
+            <div class="dv-search-suggested">
+              <h2 class="dv-sec-title">Tour gợi ý nổi bật</h2>
+              <div class="dv-tour-grid dv-tour-grid-4 dv-search-cards-grid">
+                {% for item in suggested_tours %}
+                  {% include "partials/tour-grid-card.html" %}
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+    </section>
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

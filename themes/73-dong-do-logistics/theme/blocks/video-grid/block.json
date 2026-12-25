@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "dong-do-logistics/video-grid",
+  "title": "Lưới Video Giới Thiệu (Lightbox)",
+  "category": "media",
+  "icon": "video",
+  "render": "render.html",
+  "allowed_contexts": ["*"],
+  "fields": [
+    {
+      "key": "videos",
+      "type": "repeater",
+      "label": "Danh sách video",
+      "default": [
+        { "title": "Vận chuyển đường biển quốc tế FCL & LCL", "youtube_id": "9Jhuvm0-9F4" },
+        { "title": "Quy trình bảo hiểm & giám định hàng hóa", "youtube_id": "9Jhuvm0-9F4" },
+        { "title": "Khai báo hải quan điện tử thông quan nhanh", "youtube_id": "9Jhuvm0-9F4" },
+        { "title": "Vận tải hàng không quốc tế đa tuyến", "youtube_id": "9Jhuvm0-9F4" },
+        { "title": "Nâng hạ lắp đặt thiết bị siêu trường siêu trọng", "youtube_id": "9Jhuvm0-9F4" },
+        { "title": "Hệ thống kho bãi 300.000 m³ & phân phối", "youtube_id": "9Jhuvm0-9F4" }
+      ],
+      "fields": [
+        { "key": "cover_image", "type": "media", "media_kind": "image", "label": "Ảnh bìa video" },
+        { "key": "title", "type": "text", "label": "Tiêu đề video", "default": "Video hoạt động Đông Đô Logistics" },
+        { "key": "youtube_id", "type": "text", "label": "Mã video YouTube", "default": "9Jhuvm0-9F4" }
+      ]
+    }
+  ]
+}

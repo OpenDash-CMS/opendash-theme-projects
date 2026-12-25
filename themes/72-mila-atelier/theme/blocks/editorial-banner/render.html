@@ -1,0 +1,34 @@
+{% set mode = display_mode | default("blog_page", true) %}
+{% if mode == "post_strip" %}
+  {% set strip_assets = [
+    {"asset": "assets/images/article-strip-01.jpg", "alt": "Phối áo thun đen công sở năng động Mila Atelier"},
+    {"asset": "assets/images/article-strip-02.jpg", "alt": "Áo thun phối quần trắng thanh thoát Mila Atelier"},
+    {"asset": "assets/images/article-strip-03.jpg", "alt": "Áo thun tối giản kết hợp jeans ống loe Mila Atelier"},
+    {"asset": "assets/images/article-strip-04.jpg", "alt": "Áo thun phối denim dạo phố Mila Atelier"}
+  ] %}
+  <div class="mila-article-top-wrap">
+    <div class="mila-article-top-strip">
+      {% for sa in strip_assets %}
+        {% set src = theme_assets[sa.asset] if (theme_assets is defined and sa.asset in theme_assets) else ("/themes/mila-atelier/" ~ sa.asset) %}
+        <div class="mila-article-strip-tile">
+          <img src="{{ src }}" alt="{{ sa.alt }}" class="mila-article-strip-img" loading="eager" decoding="sync">
+        </div>
+      {% endfor %}
+    </div>
+    <div class="mila-article-strip-track" aria-hidden="true"><span class="mila-article-strip-thumb"></span></div>
+  </div>
+{% else %}
+  {% if custom_image %}
+    <div class="mila-blog-hero-banner">
+      {{ od_image(custom_image, alt=alt | default("Tạp chí phong cách Mila Atelier", true), class="mila-blog-hero-img", loading="eager", decoding="sync") }}
+    </div>
+  {% else %}
+    {% set slug_key = page_slug | default("tin-tuc", true) %}
+    {% set pg = od_entry(type="page", slug=slug_key) %}
+    {% if pg and (pg.featured_image or pg.cover_url) %}
+      <div class="mila-blog-hero-banner">
+        {{ od_image(pg.featured_image | default(pg.cover_url, true), alt=pg.title | default(alt | default("Tạp chí phong cách Mila Atelier", true), true), class="mila-blog-hero-img", loading="eager", decoding="sync") }}
+      </div>
+    {% endif %}
+  {% endif %}
+{% endif %}

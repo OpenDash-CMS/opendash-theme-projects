@@ -1,0 +1,209 @@
+{
+  "manifest_version": 1,
+  "theme_id": "pho-thi-mart",
+  "name": "Phố Thị Mart",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "pho-thi-mart",
+  "description": "Theme thương mại điện tử siêu thị trực tuyến Phố Thị Mart với thanh danh mục cố định, tìm kiếm nổi bật và giỏ hàng nhanh.",
+  "author": "OpenDash Theme Studio",
+  "license": "MIT",
+  "tags": [
+    "commerce",
+    "supermarket",
+    "storefront",
+    "vietnamese"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "recent_posts_limit": 4,
+  "design_tokens": {
+    "colors": {
+      "primary": "#ff7b18",
+      "accent": "#3280f6",
+      "surface": "#ffffff",
+      "surface_alt": "#f8fafc",
+      "border": "#e2e8f0",
+      "text": "#111827",
+      "muted": "#64748b"
+    },
+    "fonts": {
+      "sans": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "display": "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    },
+    "radii": {
+      "sm": "4px",
+      "md": "8px",
+      "lg": "12px"
+    },
+    "spacing": {
+      "section_y": "16px",
+      "container_wide": "1440px",
+      "container_boxed": "1440px",
+      "container_gutter": "0px"
+    }
+  },
+  "assets": [
+    "assets/screenshot.png",
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/inter-latin-vietnamese.woff2",
+    "assets/images/logo-phothimart.svg",
+    "assets/images/cat-banh-keo.png",
+    "assets/images/cat-do-hop.png",
+    "assets/images/cat-do-uong.png",
+    "assets/images/cat-dong-lanh.png",
+    "assets/images/cat-gao-kho.png",
+    "assets/images/cat-gia-vi.png",
+    "assets/images/cat-khuyen-mai.png",
+    "assets/images/cat-mi-pho.png",
+    "assets/images/cat-rau-cu.png",
+    "assets/images/cat-sua-bo.png",
+    "assets/images/cat-thit-ca.png",
+    "assets/images/cat-trai-cay.png",
+    "assets/images/tab-trai-cay-mua.jpg",
+    "assets/images/tab-troi-mua.png",
+    "assets/images/tab-uu-dai-ban-moi.jpg",
+    "assets/images/qr-mua-nhanh.jpg",
+    "assets/images/payment-01.svg",
+    "assets/images/payment-02.svg",
+    "assets/images/payment-03.svg",
+    "assets/images/payment-04.svg",
+    "assets/images/payment-05.svg",
+    "assets/images/payment-06.svg",
+    "assets/images/payment-07.svg",
+    "assets/images/payment-08.svg",
+    "assets/images/payment-09.svg",
+    "assets/images/payment-10.svg",
+    "assets/images/social-fb.svg",
+    "assets/images/social-insta.svg",
+    "assets/images/social-lazada.svg",
+    "assets/images/social-shopee.svg",
+    "assets/images/social-tiktok.svg",
+    "assets/images/promo-shop-01.jpg",
+    "assets/images/promo-shop-02.jpg",
+    "assets/images/promo-shop-mb-01.jpg",
+    "assets/images/promo-article-bo-034.jpg"
+  ],
+  "styles": [
+    {
+      "handle": "pho-thi-mart-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "pho-thi-mart-script",
+      "src": "assets/site.mjs",
+      "module": true,
+      "location": "footer",
+      "strategy": "defer",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer_about",
+    "footer_policy",
+    "footer_info"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "category-sidebar": "template-part/category-sidebar.html",
+    "shop-promo": "template-part/shop-promo.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "category-sidebar": "blocks",
+    "shop-promo": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang Phố Thị Mart",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang Phố Thị Mart",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "category-sidebar": {
+      "label": "Thanh danh mục trái",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "shop-promo": {
+      "label": "Khuyến mãi đầu trang cửa hàng",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Mặc định có thanh danh mục",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn màn hình",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "mart_home",
+      "label": "Trang chủ siêu thị",
+      "file": "page-layouts/mart-home.html",
+      "chrome": "default"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

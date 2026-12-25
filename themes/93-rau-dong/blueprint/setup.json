@@ -1,0 +1,80 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Rau Đồng",
+    "tagline": "Nông sản & thực phẩm hữu cơ tươi sạch mỗi ngày",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "permalinks": {
+    "post_structure": "/posts/%postname%"
+  },
+  "commerce": {
+    "enabled": true,
+    "settings": {
+      "currency": {
+        "code": "VND",
+        "symbol": "₫",
+        "symbol_position": "after",
+        "decimal_digits": 0,
+        "thousand_sep": ".",
+        "decimal_sep": ","
+      },
+      "payments": {
+        "cod_enabled": true,
+        "cod_label": "Thanh toán khi nhận hàng (COD)",
+        "bank_transfer_enabled": true,
+        "bank_transfer_label": "Chuyển khoản ngân hàng",
+        "bank_bin": "",
+        "bank_name": "Ngân hàng Nông Sản Việt",
+        "account_number": "190067500001",
+        "account_name": "CONG TY RAU DONG"
+      },
+      "reviews": {
+        "enabled": true,
+        "require_verified_purchase": false,
+        "auto_approve_verified": true
+      }
+    },
+    "shipping_zones": [
+      {
+        "name": "Toàn quốc (Nội địa)",
+        "countries": [
+          "VN"
+        ],
+        "rates": [
+          {
+            "label": "Giao nhanh nội thành 2h",
+            "kind": "flat",
+            "amount_minor": 25000
+          },
+          {
+            "label": "Miễn phí vận chuyển (từ 500.000₫)",
+            "kind": "free_over_subtotal",
+            "min_subtotal_minor": 500000
+          }
+        ]
+      }
+    ],
+    "discounts": [
+      {
+        "code": "RAUDONG10",
+        "kind": "percentage",
+        "value_minor": 1000,
+        "min_subtotal_minor": 150000,
+        "max_uses": 500
+      },
+      {
+        "code": "FREESHIP",
+        "kind": "free_shipping",
+        "value_minor": 0,
+        "min_subtotal_minor": 300000,
+        "max_uses": 500
+      }
+    ]
+  },
+  "theme": {
+    "activate": "folder:rau-dong"
+  }
+}

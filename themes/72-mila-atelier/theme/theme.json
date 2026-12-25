@@ -1,0 +1,156 @@
+{
+  "manifest_version": 1,
+  "theme_id": "mila-atelier",
+  "name": "Mila Atelier",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "mila-atelier",
+  "description": "Giao diện thương mại điện tử thời trang phong cách hiện đại với header overlay, hero toàn màn, marquee ưu đãi, flash sale, bộ sưu tập theo tab và lookbook masonry.",
+  "author": "Mila Atelier Studio",
+  "license": "Open Source",
+  "tags": [
+    "commerce",
+    "fashion",
+    "storefront",
+    "editorial"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "design_tokens": {
+    "colors": {
+      "primary": "#ac1f23",
+      "primary-text": "#ffffff",
+      "accent": "#f9ae6c",
+      "surface": "#ffffff",
+      "surface-alt": "#fde4ce",
+      "text": "#444444",
+      "muted": "#666666",
+      "border": "#e5e7eb",
+      "contrast": "#2e2e2e",
+      "contrast-text": "#ffffff"
+    },
+    "fonts": {
+      "heading": "\"Montserrat\", system-ui, -apple-system, sans-serif",
+      "body": "\"Montserrat\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "16px",
+      "button": "9999px",
+      "input": "8px"
+    },
+    "spacing": {
+      "container-narrow": "760px",
+      "container-boxed": "1320px",
+      "container-wide": "1320px",
+      "container-gutter": "12px"
+    }
+  },
+  "assets": [
+    "assets/screenshot.png",
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/montserrat-italic-latin-ext.woff2",
+    "assets/fonts/montserrat-italic-latin.woff2",
+    "assets/fonts/montserrat-italic-vietnamese.woff2",
+    "assets/fonts/montserrat-normal-latin-ext.woff2",
+    "assets/fonts/montserrat-normal-latin.woff2",
+    "assets/fonts/montserrat-normal-vietnamese.woff2",
+    "assets/images/flash-sale-title.png",
+    "assets/images/banner-shop-hero.jpg",
+    "assets/images/banner-category-hero.jpg",
+    "assets/images/cat-nam.jpg",
+    "assets/images/cat-nu.jpg",
+    "assets/images/cat-tre-em.jpg",
+    "assets/images/cat-khuyen-mai.jpg",
+    "assets/images/cat-polo-cool.jpg",
+    "assets/images/cat-sport.jpg",
+    "assets/images/icon-mail.svg",
+    "assets/images/icon-phone.svg",
+    "assets/images/icon-pin.svg",
+    "assets/images/payment-01.svg",
+    "assets/images/payment-02.svg",
+    "assets/images/payment-03.svg",
+    "assets/images/payment-04.svg",
+    "assets/images/payment-05.svg",
+    "assets/images/payment-06.svg",
+    "assets/images/payment-07.svg",
+    "assets/images/payment-08.svg",
+    "assets/images/payment-09.svg",
+    "assets/images/payment-10.svg",
+    "assets/images/product-frame-1.png",
+    "assets/images/product-frame-2.png",
+    "assets/images/social-facebook.svg",
+    "assets/images/social-instagram.svg",
+    "assets/images/social-lazada.svg",
+    "assets/images/social-shopee.svg",
+    "assets/images/social-tiktok.svg",
+    "assets/images/zalo-mini-qr.jpg"
+  ],
+  "styles": [
+    {
+      "handle": "mila-main",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "mila-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer_about",
+    "footer_policy",
+    "footer_info"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang (Header)",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang (Footer)",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Mặc định",
+      "file": "page-layouts/default.html"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ / Landing",
+      "file": "page-layouts/landing.html"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html"
+    }
+  ]
+}

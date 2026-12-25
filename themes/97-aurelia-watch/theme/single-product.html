@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text aw-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="site-main aw-main subpage-main">
+    {% if entry %}
+      <div class="od-section od-section-boxed aw-page-crumbs-wrap">
+        <div class="od-section-inner">
+          <nav class="od-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Trang chủ</a>
+            <span class="aw-crumb-sep" aria-hidden="true">»</span>
+            <a href="/shop">Sản phẩm</a>
+            <span class="aw-crumb-sep" aria-hidden="true">»</span>
+            <span aria-current="page">{{ entry.title }}</span>
+          </nav>
+        </div>
+      </div>
+    {% endif %}
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"aw-prod-main-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":28}},"meta":{"class_name":"aw-prod-main-sec","name":"Chi tiết sản phẩm"}} -->
+    <!-- od:core/row {"id":"aw-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":18},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"aw-prod-gallery-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+    <!-- od:core/product-gallery {"id":"aw-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"md"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"aw-prod-buy-col","props":{"span":{"desktop":6,"mobile":12}},"meta":{"class_name":"aw-prod-buy-col"}} -->
+    <!-- od:core/entry-title {"id":"aw-prod-title","props":{"tag":"h1","size":"2xl"}} /-->
+    <!-- od:core/product-buy-box {"id":"aw-prod-buy-box","props":{"button_label":"THÊM VÀO GIỎ","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"MUA NGAY","sticky_mobile":false}} /-->
+    <!-- od:aurelia-watch/service-strip {"id":"aw-prod-services","props":{}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"aw-prod-desc-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":16}},"meta":{"class_name":"aw-prod-desc-sec","name":"Thông tin chi tiết sản phẩm"}} -->
+    <!-- od:core/row {"id":"aw-prod-desc-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+    <!-- od:core/column {"id":"aw-prod-desc-col","props":{"span":12}} -->
+    <!-- od:core/heading {"id":"aw-prod-desc-h","props":{"level":"h2","text":"Thông tin sản phẩm & Thông số kỹ thuật","size":"xl"}} /-->
+    <!-- od:core/entry-content {"id":"aw-prod-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"aw-prod-rel-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":32}},"meta":{"class_name":"aw-prod-rel-sec","name":"Đánh giá & Sản phẩm tương tự"}} -->
+    <!-- od:core/row {"id":"aw-prod-rel-row","props":{"columns":1,"layout_mode":"equal","gap":18}} -->
+    <!-- od:core/column {"id":"aw-prod-rel-col","props":{"span":12}} -->
+    <!-- od:core/product-reviews {"id":"aw-prod-reviews","props":{"heading":"Đánh giá sản phẩm","limit":4,"show_form":false}} /-->
+    <!-- od:core/related-products {"id":"aw-prod-related","props":{"source_mode":"current","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":12,"mobile":10},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":false,"show_badges":true,"show_rating":false}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

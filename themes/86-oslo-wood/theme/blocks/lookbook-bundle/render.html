@@ -1,0 +1,57 @@
+<div class="ow-lb-bundle">
+  <div class="ow-lb-bundle-left">
+    {% if heading %}
+    <h2 class="ow-lb-bundle-heading">{{ heading }}</h2>
+    {% endif %}
+    <div class="ow-lb-items">
+      {% for item in items %}
+      <div class="ow-lb-item">
+        <span class="ow-lb-step" aria-hidden="true">{{ loop.index }}</span>
+        <a href="{{ item.url | default('/shop', true) }}" class="ow-lb-thumb-link">
+          {% if item.image %}
+            {{ od_image(item.image, alt=item.title, class="ow-lb-thumb-img", loading="eager") }}
+          {% else %}
+            <div class="ow-lb-thumb-img ow-media-empty" aria-hidden="true"></div>
+          {% endif %}
+        </a>
+        <div class="ow-lb-item-meta">
+          <h3 class="ow-lb-item-title">
+            <a href="{{ item.url | default('/shop', true) }}">{{ item.title }}</a>
+          </h3>
+          {% if item.price %}
+          <p class="ow-lb-item-price">{{ item.price }}</p>
+          {% endif %}
+          {% if item.variant_label %}
+          <a href="{{ item.url | default('/shop', true) }}" class="ow-lb-item-var">{{ item.variant_label }}</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if cta_label %}
+    <a href="{{ cta_url | default('/product-category/phong-khach', true) }}" class="ow-lb-bundle-cta">{{ cta_label }}</a>
+    {% endif %}
+  </div>
+  <div class="ow-lb-bundle-right">
+    <div class="ow-lb-stage">
+      {% if image %}
+        {{ od_image(image, alt=heading, class="ow-lb-stage-img", loading="eager") }}
+      {% else %}
+        <div class="ow-lb-stage-img ow-media-empty" aria-hidden="true"></div>
+      {% endif %}
+      {% for spot in hotspots %}
+      <div class="ow-hotspot-wrap" style="left:{{ spot.x | default(50) }}%;top:{{ spot.y | default(50) }}%;">
+        <button type="button" class="ow-hotspot-dot" aria-expanded="false" aria-label="{{ spot.product_name }}">
+          <span aria-hidden="true">+</span>
+        </button>
+        <div class="ow-hotspot-pop" hidden>
+          <a href="{{ spot.url | default('/shop', true) }}" class="ow-hotspot-link">
+            <span class="ow-hotspot-name">{{ spot.product_name }}</span>
+            {% if spot.price %}<span class="ow-hotspot-price">{{ spot.price }}</span>{% endif %}
+          </a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

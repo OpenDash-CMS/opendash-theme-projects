@@ -1,0 +1,25 @@
+<div class="tq-ftr-brand">
+  <a href="/" class="tq-ftr-logo">
+    <span class="tq-logo-wordmark">
+      <strong>{{ brand_name | default('Thảo Quý', true) }}</strong>
+      <span>{{ brand_sub | default('Đông Trùng', true) }}</span>
+    </span>
+    <svg class="tq-logo-sprig" viewBox="0 0 36 42" width="28" height="32" fill="none" aria-hidden="true">
+      <path d="M18 39c-1-9-1-17 0-26M13 38c-2-7-4-14-3-22M23 38c2-7 4-15 3-23M9 36c-3-5-4-10-2-16M27 36c3-5 4-11 2-17" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+      <ellipse cx="18" cy="10" rx="2.5" ry="5" fill="#ffb700"></ellipse>
+    </svg>
+  </a>
+  {% if intro %}<p class="tq-ftr-intro">{{ intro }}</p>{% endif %}
+  <ul class="tq-ftr-contact">
+    <li><strong>Địa chỉ:</strong> {{ address | default('72 Nguyễn Văn Cừ, P. Cầu Kho, Q.1, TP.HCM', true) }}</li>
+    <li><strong>Điện thoại:</strong> <a href="tel:{{ (phone | default('1900 6868', true)) | replace(' ', '') }}">{{ phone | default('1900 6868', true) }}</a></li>
+    <li><strong>Email:</strong> <a href="mailto:{{ email | default('lienhe@thaoquy.vn', true) }}">{{ email | default('lienhe@thaoquy.vn', true) }}</a></li>
+  </ul>
+  <div class="tq-ftr-socials">
+    <a href="/gioi-thieu" class="tq-soc-ico tq-soc-fb" aria-label="Facebook Thảo Quý"></a>
+    <a href="/gioi-thieu" class="tq-soc-ico tq-soc-ig" aria-label="Instagram Thảo Quý"></a>
+    <a href="/shop" class="tq-soc-ico tq-soc-shopee" aria-label="Shopee Thảo Quý"></a>
+    <a href="/shop" class="tq-soc-ico tq-soc-lazada" aria-label="Lazada Thảo Quý"></a>
+    <a href="/tin-tuc" class="tq-soc-ico tq-soc-tiktok" aria-label="TikTok Thảo Quý"></a>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="ddl-footer-gallery" data-ddl-footer-gallery>
+  {% if images and (images | length > 0) %}
+    {% for img in images[:6] %}
+    <div class="ddl-footer-gallery-item">
+      {{ od_image(img, alt=alt_prefix | default("Hoạt động vận tải Đông Đô Logistics", true), loading="eager") }}
+    </div>
+    {% endfor %}
+  {% else %}
+    {% for n in range(1, 7) %}
+    <div class="ddl-footer-gallery-item">
+      <span class="ddl-footer-gallery-thumb ddl-footer-gallery-thumb--{{ n }}" role="img" aria-label="{{ alt_prefix | default('Hoạt động vận tải Đông Đô Logistics', true) }} {{ n }}"></span>
+    </div>
+    {% endfor %}
+  {% endif %}
+</div>

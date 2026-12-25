@@ -1,0 +1,212 @@
+<section class="od-commerce-taxonomy-archive km-shop km-cat-archive" data-od-shop-page>
+  <nav class="od-breadcrumbs km-cat-crumbs" aria-label="Điều hướng đường dẫn">
+    <ol class="flex flex-wrap items-center gap-1.5 text-xs text-od-muted list-none p-0 m-0 justify-start">
+      <li><a href="/" class="hover:text-od-text">Trang chủ</a></li>
+      <li class="inline-flex items-center" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5"><path d="m9 18 6-6-6-6"/></svg>
+      </li>
+      <li aria-current="page" class="font-medium text-od-text">{{ commerce.page_title }}</li>
+    </ol>
+  </nav>
+
+  <header class="km-cat-head">
+    <h1 class="km-shop-page-title">{{ commerce.page_title }}</h1>
+  </header>
+
+  <div class="km-cat-layout">
+    <aside class="km-shop-sidebar km-cat-sidebar" data-km-filter-drawer aria-label="Danh mục và bộ lọc sản phẩm">
+      <div class="km-filter-drawer-panel" id="km-cat-filter-panel" data-km-filter-panel>
+        <div class="km-filter-drawer-head">
+          <strong>Bộ lọc sản phẩm</strong>
+          <button type="button" class="km-filter-drawer-close" data-km-filter-close aria-label="Đóng bộ lọc">×</button>
+        </div>
+        <div class="km-shop-sidebar-stack">
+          {% if commerce.categories | length > 0 %}
+          <section class="od-product-categories min-w-0 km-shop-cats-box">
+            <h2 class="text-2xl font-bold">Danh mục sản phẩm</h2>
+            <div class="od-cat-pills flex flex-wrap">
+              {% for cat in commerce.categories %}
+              <a href="/product-category/{{ cat.slug }}" class="od-cat-pill{% if commerce.filters.category == cat.slug %} is-active{% endif %}"><span>{{ cat.name | replace('Xe Côn tay', 'Xe côn tay') }}</span></a>
+              {% endfor %}
+            </div>
+          </section>
+          {% endif %}
+
+          <div class="km-filter-box" data-km-filter-box>
+            <h2 class="km-filter-heading">Bộ lọc sản phẩm</h2>
+            <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="od-commerce-facets km-filter-form">
+              <fieldset class="km-filter-group">
+                <legend class="km-filter-legend">Chọn mức giá</legend>
+                <div class="km-filter-chips">
+                  <a href="{{ commerce.catalog_base_url }}?max_price=1000000" class="km-filter-chip{% if commerce.filters.max_price == '1000000' and not commerce.filters.min_price %} is-active{% endif %}">Dưới 1 triệu</a>
+                  <a href="{{ commerce.catalog_base_url }}?min_price=15000000&amp;max_price=30000000" class="km-filter-chip{% if commerce.filters.min_price == '15000000' and commerce.filters.max_price == '30000000' %} is-active{% endif %}">15 – 30 triệu</a>
+                  <a href="{{ commerce.catalog_base_url }}?min_price=30000000&amp;max_price=50000000" class="km-filter-chip{% if commerce.filters.min_price == '30000000' and commerce.filters.max_price == '50000000' %} is-active{% endif %}">30 – 50 triệu</a>
+                  <a href="{{ commerce.catalog_base_url }}?min_price=50000000" class="km-filter-chip{% if commerce.filters.min_price == '50000000' and not commerce.filters.max_price %} is-active{% endif %}">Trên 50 triệu</a>
+                </div>
+                <div class="km-filter-price-row">
+                  <label class="km-filter-price-field">
+                    <span>Từ (₫)</span>
+                    <input type="number" min="0" step="100000" name="min_price" value="{{ commerce.filters.min_price }}" placeholder="0" inputmode="numeric">
+                  </label>
+                  <label class="km-filter-price-field">
+                    <span>Đến (₫)</span>
+                    <input type="number" min="0" step="100000" name="max_price" value="{{ commerce.filters.max_price }}" placeholder="110.000.000" inputmode="numeric">
+                  </label>
+                </div>
+              </fieldset>
+
+              {% for facet in commerce.facets %}
+              <fieldset class="km-filter-group">
+                <legend class="km-filter-legend">{{ facet.label }}</legend>
+                {% if facet.single %}
+                <select name="{{ facet.key }}" class="w-full border border-od-border rounded-lg px-2.5 py-1.5 text-sm bg-od-surface">
+                  <option value="">Tất cả</option>
+                  {% for option in facet.options %}
+                  <option value="{{ option.code }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>
+                  {% endfor %}
+                </select>
+                {% else %}
+                <ul class="km-filter-list">
+                  {% for option in facet.options %}
+                  <li><label class="km-filter-check"><input type="checkbox" name="{{ facet.key }}" value="{{ option.code }}"{% if option.selected %} checked{% endif %}> <span>{{ option.label }} ({{ option.count }})</span></label></li>
+                  {% endfor %}
+                </ul>
+                {% endif %}
+              </fieldset>
+              {% endfor %}
+
+              <fieldset class="km-filter-group">
+                <legend class="km-filter-legend">Tình trạng</legend>
+                <ul class="km-filter-list">
+                  <li><label class="km-filter-check"><input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}> <span>Còn hàng</span></label></li>
+                </ul>
+              </fieldset>
+
+              <fieldset class="km-filter-group">
+                <legend class="km-filter-legend">Tìm trong danh mục</legend>
+                <input type="search" name="q" value="{{ commerce.filters.q }}" placeholder="Tìm tên xe, phụ tùng..." class="km-filter-search-input">
+              </fieldset>
+
+              {% if commerce.filters.sort %}<input type="hidden" name="sort" value="{{ commerce.filters.sort }}">{% endif %}
+
+              <div class="km-filter-actions">
+                <button type="submit" class="km-filter-submit">Áp dụng bộ lọc</button>
+                {% if commerce.has_active_filters %}
+                <a href="{{ commerce.catalog_base_url }}" class="km-filter-reset">Xóa bộ lọc</a>
+                {% endif %}
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="km-shop-main-col km-cat-main">
+      <div class="km-shop-banners">
+        <a href="/product-category/xe-so" class="km-shop-banner-item km-shop-banner-primary">
+          <img src="/themes/kaito-moto/assets/images/banner-shop-01.jpg" alt="Khuyến mãi xe số Honda thể thao tại Kaito Moto" width="600" height="240" loading="eager">
+        </a>
+        <a href="/product-category/xe-tay-ga" class="km-shop-banner-item km-shop-banner-secondary">
+          <img src="/themes/kaito-moto/assets/images/banner-shop-02.jpg" alt="Ưu đãi xe tay ga và xe phổ thông chính hãng" width="600" height="240" loading="eager">
+        </a>
+      </div>
+
+      <div class="km-shop-toolbar km-cat-toolbar">
+        <div class="km-sort-bar" role="navigation" aria-label="Sắp xếp sản phẩm">
+          <button type="button" class="km-filter-drawer-toggle km-sort-filter-btn" data-km-filter-toggle aria-expanded="false" aria-controls="km-cat-filter-panel">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 3H2l8 9.46V19l4 2v-8.54L22 3z"/></svg>
+            <span>Bộ lọc</span>
+          </button>
+          <span class="km-sort-label">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="m21 8-4-4-4 4"/><path d="M17 4v16"/></svg>
+            Xếp theo:
+          </span>
+          <div class="km-sort-pills">
+            <a href="{{ commerce.catalog_base_url }}" class="km-sort-pill{% if not commerce.filters.sort or commerce.filters.sort == 'newest' %} is-active{% endif %}">Hàng mới</a>
+            <a href="{{ commerce.catalog_base_url }}?sort=best_selling" class="km-sort-pill{% if commerce.filters.sort == 'best_selling' %} is-active{% endif %}">Bán chạy</a>
+            <a href="{{ commerce.catalog_base_url }}?sort=price_asc" class="km-sort-pill{% if commerce.filters.sort == 'price_asc' %} is-active{% endif %}">Giá thấp đến cao</a>
+            <a href="{{ commerce.catalog_base_url }}?sort=price_desc" class="km-sort-pill{% if commerce.filters.sort == 'price_desc' %} is-active{% endif %}">Giá cao xuống thấp</a>
+            <a href="{{ commerce.catalog_base_url }}?sort=title_asc" class="km-sort-pill{% if commerce.filters.sort == 'title_asc' %} is-active{% endif %}">Tên A–Z</a>
+          </div>
+        </div>
+        {% if commerce.has_active_filters %}
+        <nav data-od-active-filters class="od-active-filters km-cat-active-filters">
+          {% if commerce.filters.q %}<span class="km-active-chip">Tìm: {{ commerce.filters.q }}</span>{% endif %}
+          {% if commerce.filters.min_price or commerce.filters.max_price %}<span class="km-active-chip">Giá đã lọc</span>{% endif %}
+          {% if commerce.filters.in_stock == "1" %}<span class="km-active-chip">Còn hàng</span>{% endif %}
+          <a href="{{ commerce.catalog_base_url }}" class="km-active-clear">Xóa bộ lọc</a>
+        </nav>
+        {% endif %}
+      </div>
+
+      {% if commerce.products | length == 0 %}
+      <div class="km-empty-state">
+        <p>{{ commerce.labels.empty_shop }}</p>
+        <a href="{{ commerce.catalog_base_url }}" class="km-outline-link">Xóa bộ lọc</a>
+      </div>
+      {% else %}
+      <div class="od-product-list od-product-grid min-w-0">
+        <div class="od-cols-grid od-product-list-grid" style="--od-cols-d:4;--od-cols-t:3;--od-cols-m:2;--od-grid-gap:16px;--od-grid-gap-d:16px;--od-grid-gap-t:14px;--od-grid-gap-m:10px;">
+          {% for item in commerce.products %}
+          <article class="od-product-card group border border-od-border bg-od-surface rounded-lg overflow-hidden flex flex-col">
+            <div class="relative aspect-square overflow-hidden bg-od-surface-alt">
+              {% if item.url %}<a href="{{ item.url }}" class="block w-full h-full">{% endif %}
+                {% if item.thumbnail_url %}
+                <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                {% else %}
+                <div class="w-full h-full flex items-center justify-center text-od-muted/40" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-12 w-12"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/></svg>
+                </div>
+                {% endif %}
+              {% if item.url %}</a>{% endif %}
+              {% if not item.in_stock or item.discount_percent %}
+              <div class="od-card-badges">
+                {% if not item.in_stock %}
+                <span class="od-status-badge od-badge-soldout">{{ commerce.labels.sold_out }}</span>
+                {% elif item.discount_percent %}
+                <span class="od-status-badge od-badge-sale">{{ item.discount_percent }}%</span>
+                {% endif %}
+              </div>
+              {% endif %}
+              <div class="od-card-actions">
+                <button type="button" class="od-wishlist-btn" data-od-wishlist-toggle data-entry-id="{{ item.entry_id }}"{% if item.product_kind == "simple" and item.default_variant_id %} data-variant-id="{{ item.default_variant_id }}"{% endif %} aria-pressed="false" aria-label="Thêm vào yêu thích">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="p-4 space-y-2 flex-1 flex flex-col justify-between">
+              <div class="space-y-1">
+                <h3 class="font-semibold text-base leading-snug">
+                  {% if item.url %}<a href="{{ item.url }}" class="hover:underline">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+                </h3>
+              </div>
+              <div class="space-y-2.5 pt-1">
+                <div class="text-sm font-semibold tabular-nums">{{ item.price_formatted }}{% if item.compare_at_formatted %} <del class="text-xs opacity-60">{{ item.compare_at_formatted }}</del>{% endif %}</div>
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if commerce.total_pages > 1 %}
+      <nav class="od-commerce-pagination od-pagination mt-8 flex items-center justify-center gap-2 border-t border-od-border pt-6" aria-label="Phân trang sản phẩm">
+        {% if commerce.prev_url %}<a href="{{ commerce.prev_url }}" rel="prev">← Trước</a>{% endif %}
+        <ol>
+          {% for p in range(1, commerce.total_pages + 1) %}
+          <li>
+            {% if p == commerce.page %}
+            <span aria-current="page">{{ p }}</span>
+            {% else %}
+            <a href="{{ commerce.catalog_base_url }}?page={{ p }}">{{ p }}</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+        {% if commerce.next_url %}<a href="{{ commerce.next_url }}" rel="next">Sau →</a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text tl-body">
+{{ od_part("header") }}
+<main id="main-content" class="tl-main tl-search-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tl-search-form-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":28,"bottom":24}},"meta":{"class_name":"tl-search-head-band"}} -->
+<!-- od:core/row {"id":"tl-search-form-row","props":{"columns":1,"layout_mode":"equal","gap":14}} -->
+<!-- od:core/column {"id":"tl-search-form-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tl-search-head-stack","props":{"direction":"column","gap":14,"align":"stretch"}} -->
+<!-- od:core/heading {"id":"tl-search-h1","props":{"level":"h1","text":"Tìm Kiếm Sản Phẩm & Bài Viết","size":"3xl"}} /-->
+<!-- od:core/search-form {"id":"tl-search-form","props":{"placeholder":"Nhập tên cây cảnh, chậu cây hoặc bài viết...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label":"Từ khóa tìm kiếm","label_source":"custom"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tl-search-res-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":52}}} -->
+<!-- od:core/row {"id":"tl-search-res-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"tl-search-res-col","props":{"span":12}} -->
+<!-- od:core/search-results {"id":"tl-search-results","props":{"show_facets":true,"show_excerpt":true,"empty_message":"Không tìm thấy kết quả phù hợp. Hãy thử từ khóa khác như sen đá, xương rồng hoặc cây văn phòng.","empty_message_source":"custom","pagination_style":"numbers"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

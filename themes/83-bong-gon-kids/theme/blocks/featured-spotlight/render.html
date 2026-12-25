@@ -1,0 +1,35 @@
+{% set target_url = cta_url | default("/shop", true) %}
+{% set badge = badge_label | default("LỰA CHỌN NỔI BẬT", true) %}
+{% set btn_lbl = cta_label | default("Xem chi tiết", true) %}
+<a href="{{ target_url }}" class="bgk-spotlight-card">
+  {% if badge %}
+    <div class="bgk-spotlight-badge-row">
+      <span class="bgk-spotlight-pill">{{ badge }}</span>
+    </div>
+  {% endif %}
+  <div class="bgk-spotlight-media">
+    {% if image %}
+      {{ od_image(image, alt=title | default("Sản phẩm nổi bật", true), class="bgk-spotlight-img", loading="eager") }}
+    {% else %}
+      <div class="bgk-spotlight-placeholder" aria-hidden="true">{{ od_icon("star", "w-10 h-10") }}</div>
+    {% endif %}
+  </div>
+  <div class="bgk-spotlight-info">
+    <div class="bgk-spotlight-perks">
+      <span class="bgk-spotlight-perk">Chính hãng</span>
+      <span class="bgk-spotlight-perk">Nhựa ABS</span>
+      <span class="bgk-spotlight-perk">Giao 4H</span>
+    </div>
+    {% if sku %}
+      <div class="bgk-spotlight-sku">{{ sku }}</div>
+    {% endif %}
+    <h3 class="bgk-spotlight-title">{{ title | default("Sản phẩm nổi bật Bông Gòn Kids", true) }}</h3>
+    <div class="bgk-spotlight-price-box">
+      <span class="bgk-spotlight-sale">{{ sale_price | default("400.000₫", true) }}</span>
+      {% if regular_price %}
+        <span class="bgk-spotlight-regular">{{ regular_price }}</span>
+      {% endif %}
+    </div>
+    <span class="bgk-spotlight-cta">{{ btn_lbl }}</span>
+  </div>
+</a>

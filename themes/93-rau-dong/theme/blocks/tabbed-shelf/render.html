@@ -1,0 +1,166 @@
+{% set variant = shelf_variant | default("side-banner", true) %}
+{% set is_duo = (variant == "duo-banners") %}
+{% set pos = banner_position | default("left", true) %}
+{% set limit_count = 4 if is_duo else (8 if rows == "2" else 4) %}
+{% set slug_prefix = ((heading if is_duo else banner_heading) | default("shelf", true)) | slugify %}
+{% set raw_tabs = [
+  {"label": tab1_label, "cat": tab1_cat},
+  {"label": tab2_label, "cat": tab2_cat},
+  {"label": tab3_label, "cat": tab3_cat},
+  {"label": tab4_label, "cat": tab4_cat}
+] %}
+
+{% if is_duo %}
+<div class="rd-shelf-box rd-duo-shelf rd-duo-{{ pos }}" data-rd-tab-shelf>
+  <div class="rd-duo-header">
+    <h2 class="rd-sec-heading"><a href="{{ heading_url | default('/shop', true) }}">{{ heading | default("Thịt nhập khẩu", true) }}</a></h2>
+    <div class="rd-duo-controls">
+      <div class="rd-pill-tabs" role="tablist" aria-label="{{ heading }}">
+        {% for t in raw_tabs %}
+        {% if t.label %}
+        <button type="button" role="tab" id="rd-t-{{ slug_prefix }}-{{ loop.index0 }}" aria-controls="rd-p-{{ slug_prefix }}-{{ loop.index0 }}" class="rd-pill-tab{% if loop.first %} is-active{% endif %}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-rd-tab-btn="{{ loop.index0 }}">{{ t.label }}</button>
+        {% endif %}
+        {% endfor %}
+      </div>
+      <div class="rd-shelf-arrows rd-duo-arrows">
+        <button type="button" class="rd-circle-arrow" aria-label="Danh mục trước" data-rd-shelf-prev>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="rd-circle-arrow" aria-label="Danh mục tiếp" data-rd-shelf-next>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="rd-duo-body">
+    <div class="rd-duo-banners">
+      {% if banner_top %}
+      <a href="{{ heading_url | default('/shop', true) }}" class="rd-duo-banner-card">
+        {{ od_image(banner_top, alt=heading, class="rd-duo-banner-img", loading="eager") }}
+      </a>
+      {% endif %}
+      {% if banner_bottom %}
+      <a href="{{ heading_url | default('/shop', true) }}" class="rd-duo-banner-card">
+        {{ od_image(banner_bottom, alt=heading, class="rd-duo-banner-img", loading="eager") }}
+      </a>
+      {% endif %}
+    </div>
+    <div class="rd-duo-products">
+{% else %}
+<div class="rd-shelf-box rd-side-shelf rd-side-{{ pos }}" data-rd-tab-shelf>
+  <div class="rd-side-banner">
+    {% if banner_image %}
+    {{ od_image(banner_image, alt=banner_heading, class="rd-side-banner-bg", loading="eager") }}
+    {% endif %}
+    <div class="rd-side-banner-inner">
+      <h2 class="rd-side-banner-title">{{ banner_heading | default("Bán chạy nhất hàng ngày", true) }}</h2>
+      {% if banner_eyebrow %}<p class="rd-side-banner-eyebrow">{{ banner_eyebrow }}</p>{% endif %}
+      {% if banner_highlight %}<p class="rd-side-banner-hl">{{ banner_highlight }}</p>{% endif %}
+      {% if banner_note %}<p class="rd-side-banner-note">{{ banner_note }}</p>{% endif %}
+      {% if banner_cta_label %}
+      <a href="{{ banner_cta_url | default('/shop', true) }}" class="rd-side-banner-btn">{{ banner_cta_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="rd-shelf-main">
+    <div class="rd-shelf-bar">
+      <div class="rd-shelf-arrows">
+        <button type="button" class="rd-circle-arrow" aria-label="Sản phẩm trước" data-rd-shelf-prev>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="rd-circle-arrow" aria-label="Sản phẩm tiếp" data-rd-shelf-next>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="rd-slash-tabs" role="tablist" aria-label="{{ banner_heading }}">
+        {% for t in raw_tabs %}
+        {% if t.label %}
+        <button type="button" role="tab" id="rd-t-{{ slug_prefix }}-{{ loop.index0 }}" aria-controls="rd-p-{{ slug_prefix }}-{{ loop.index0 }}" class="rd-slash-tab{% if loop.first %} is-active{% endif %}" aria-selected="{{ 'true' if loop.first else 'false' }}" data-rd-tab-btn="{{ loop.index0 }}">{{ t.label }}</button>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+{% endif %}
+      <div class="rd-shelf-panels">
+        {% for t in raw_tabs %}
+        {% if t.label %}
+        {% if is_duo %}
+          {% set items = od_products(category=t.cat, limit=limit_count) %}
+        {% else %}
+          {% set qtag = query_tag | default("", true) %}
+{% set qsort = query_sort | default("best_selling", true) %}
+{% if qtag %}
+  {% set items = od_products(category=t.cat, tag=qtag, limit=limit_count, sort=qsort) %}
+  {% if not items or (items | length) == 0 %}
+    {% set items = od_products(category=t.cat, limit=limit_count, sort=qsort) %}
+  {% endif %}
+{% else %}
+  {% set items = od_products(category=t.cat, limit=limit_count, sort=qsort) %}
+{% endif %}
+        {% endif %}
+        {% if not items or (items | length) == 0 %}
+          {% set items = od_products(limit=limit_count) %}
+        {% endif %}
+        <div id="rd-p-{{ slug_prefix }}-{{ loop.index0 }}" aria-labelledby="rd-t-{{ slug_prefix }}-{{ loop.index0 }}" class="rd-shelf-panel{% if loop.first %} is-active{% endif %}" role="tabpanel" data-rd-tab-panel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+          {% if items and (items | length) > 0 %}
+          <div class="rd-prod-grid rd-cols-4">
+            {% for item in items %}
+            {% set href = item.url | default('/shop', true) %}
+            {% set badge_new = (not is_duo) and (loop.index == 2) %}
+            <article class="rd-prod-card">
+              <div class="rd-prod-thumb">
+                {% if item.discount_percent or badge_new or not item.in_stock %}
+                <div class="rd-prod-badges">
+                  {% if not item.in_stock %}
+                  <span class="rd-badge rd-badge-out">Hết hàng</span>
+                  {% else %}
+                  {% if item.discount_percent %}<span class="rd-badge rd-badge-sale">-{{ item.discount_percent }}%</span>{% endif %}
+                  {% if badge_new %}<span class="rd-badge rd-badge-new">Mới</span>{% endif %}
+                  {% endif %}
+                </div>
+                {% endif %}
+                <a href="{{ href }}" class="rd-prod-img-link">
+                  {% if item.thumbnail_url %}
+                  <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">
+                  {% else %}
+                  <span class="rd-prod-placeholder" aria-hidden="true"></span>
+                  {% endif %}
+                </a>
+              </div>
+              <div class="rd-prod-body">
+                <h3 class="rd-prod-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+                <div class="rd-prod-price-row">
+                  {% if item.compare_at_formatted %}<del class="rd-prod-old">{{ item.compare_at_formatted }}</del>{% endif %}
+                  <span class="rd-prod-price">{{ item.price_formatted }}</span>
+                </div>
+                <div class="rd-prod-cta">
+                  {% if not item.in_stock %}
+                  <button type="button" class="rd-card-btn rd-card-btn-disabled" disabled>Hết hàng</button>
+                  {% elif item.product_kind == 'simple' and item.default_variant_id %}
+                  <button type="button" class="rd-card-btn" data-od-quick-add="{{ item.default_variant_id }}">Thêm vào giỏ</button>
+                  {% else %}
+                  <a href="{{ href }}" class="rd-card-btn rd-card-btn-link">Tùy chọn</a>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% else %}
+          <p class="rd-empty-note">Đang cập nhật sản phẩm mới cho {{ t.label }}.</p>
+          {% endif %}
+        </div>
+        {% endif %}
+        {% endfor %}
+      </div>
+      <div class="rd-shelf-more">
+        <a href="{{ more_url | default('/shop', true) }}" class="rd-btn-outline-pill">{{ more_label | default("Xem tất cả", true) }}</a>
+      </div>
+{% if is_duo %}
+    </div>
+  </div>
+</div>
+{% else %}
+  </div>
+</div>
+{% endif %}

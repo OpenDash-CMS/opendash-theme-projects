@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="gs-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="gs-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"gs-idx-hero-sec","props":{"tag":"section","content_width":"full","surface":"contrast","text_scheme":"light","padding":{"top":0,"bottom":0}},"meta":{"class_name":"gs-hero-section gs-hero-fallback","name":"Hero mặc định"}} -->
+    <!-- od:core/row {"id":"gs-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"gs-idx-hero-col","props":{"span":12}} -->
+    <!-- od:core/banner {"id":"gs-idx-hero-banner","props":{"tone":"contrast","text_scheme":"light","min_height":520,"content_layout":"stacked","v_align":"center","h_align":"center","radius":"none","padding":{"top":120,"right":24,"bottom":72,"left":24}}} -->
+    <!-- od:core/stack {"id":"gs-idx-hero-stack","props":{"direction":"column","align":"center","gap":16,"max_width":"lg","center_box":true}} -->
+    <!-- od:core/badge {"id":"gs-idx-hero-eyebrow","props":{"text":"CHÀO MỪNG BẠN ĐẾN VỚI GIAN SỐNG","variant":"eyebrow","tone":"primary"}} /-->
+    <!-- od:core/heading {"id":"gs-idx-hero-h1","props":{"level":"h1","text":"Gian Sống – Chuyên Thi Công & Cung Cấp Sản Phẩm Nội Thất Cao Cấp","size":"4xl","align":"center","weight":"bold"}} /-->
+    <!-- od:core/text {"id":"gs-idx-hero-lead","props":{"content":"<p>Đơn vị chuyên nghiệp trong lĩnh vực thi công nội thất trọn gói và cung cấp sản phẩm nội thất cao cấp, mang đến không gian sống hoàn hảo cho khách hàng.</p>","font_size":"lg","align":"center"}} /-->
+    <!-- od:core/button {"id":"gs-idx-hero-cta","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Khám phá sản phẩm","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/banner -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"gs-idx-prod-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"name":"Sản phẩm nổi bật"}} -->
+    <!-- od:core/row {"id":"gs-idx-prod-row","props":{"columns":1,"layout_mode":"equal","gap":24}} -->
+    <!-- od:core/column {"id":"gs-idx-prod-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"gs-idx-prod-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/heading {"id":"gs-idx-prod-h2","props":{"level":"h2","text":"Sản phẩm bán chạy","size":"3xl","align":"center","weight":"bold"}} /-->
+    <!-- od:core/product-list {"id":"gs-idx-prod-list","props":{"query_mode":"dynamic","sort":"newest","limit":8,"layout":"grid","columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":24,"tablet":18,"mobile":12},"aspect_ratio":"1_1","card_surface":"flat","show_badges":true,"show_rating":false,"show_category":false,"show_quick_add":true,"hide_if_empty":false,"empty_message":"Danh mục sản phẩm sẽ hiển thị sau khi khởi tạo dữ liệu mẫu."}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"gs-idx-blog-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"name":"Tin tức nội thất"}} -->
+    <!-- od:core/row {"id":"gs-idx-blog-row","props":{"columns":1,"layout_mode":"equal","gap":24}} -->
+    <!-- od:core/column {"id":"gs-idx-blog-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"gs-idx-blog-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/heading {"id":"gs-idx-blog-h2","props":{"level":"h2","text":"Tin tức và xu hướng nội thất","size":"3xl","align":"center","weight":"bold"}} /-->
+    <!-- od:core/list {"id":"gs-idx-blog-list","props":{"type_key":"post","query_mode":"dynamic","limit":3,"columns":3,"gap":24,"pagination_mode":"none","show_image":true,"aspect_ratio":"16_9","show_date":true,"show_author":true,"show_excerpt":true,"show_taxonomy":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

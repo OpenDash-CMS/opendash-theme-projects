@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "pura-spring/alkaline-banner",
+  "title": "Banner khoáng kiềm pH 9.0",
+  "category": "marketing",
+  "icon": "layers",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề chính",
+      "type": "text",
+      "default": "NƯỚC KHOÁNG KIỀM THIÊN NHIÊN",
+      "max_chars": 80
+    },
+    {
+      "key": "subheading",
+      "label": "Dòng mô tả",
+      "type": "text",
+      "default": "CHỨA CÁC KHOÁNG CHẤT CẦN THIẾT GIÚP TƯƠI TRẺ MỖI NGÀY",
+      "max_chars": 140
+    },
+    {
+      "key": "ph_label",
+      "label": "Giá trị pH trung tâm",
+      "type": "text",
+      "default": "pH 9.0",
+      "max_chars": 20
+    },
+    {
+      "key": "ions_left",
+      "label": "3 ion bên trái",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 4,
+      "item_label_field": "symbol",
+      "default": [
+        { "symbol": "K+", "benefit": "Duy trì hoạt động của hệ thần kinh và ổn định huyết áp" },
+        { "symbol": "H2SiO3", "benefit": "Giúp da sáng khỏe, khớp linh hoạt mỗi ngày" },
+        { "symbol": "HCO3-", "benefit": "Hỗ trợ hệ tiêu hóa khỏe mạnh, giảm axit dư" }
+      ],
+      "fields": [
+        { "key": "symbol", "label": "Ký hiệu ion", "type": "text", "default": "K+", "max_chars": 20 },
+        { "key": "benefit", "label": "Công dụng", "type": "text", "default": "Hỗ trợ sức khỏe", "max_chars": 120 }
+      ]
+    },
+    {
+      "key": "ions_right",
+      "label": "3 ion bên phải",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 4,
+      "item_label_field": "symbol",
+      "default": [
+        { "symbol": "Ca2+", "benefit": "Tạo hệ xương cứng chắc và cơ bắp khỏe mạnh" },
+        { "symbol": "Mg2+", "benefit": "Giảm căng thẳng và cải thiện chất lượng giấc ngủ" },
+        { "symbol": "Na+", "benefit": "Cân bằng điện giải và ngăn ngừa mất nước" }
+      ],
+      "fields": [
+        { "key": "symbol", "label": "Ký hiệu ion", "type": "text", "default": "Ca2+", "max_chars": 20 },
+        { "key": "benefit", "label": "Công dụng", "type": "text", "default": "Tăng cường khoáng chất", "max_chars": 120 }
+      ]
+    }
+  ]
+}

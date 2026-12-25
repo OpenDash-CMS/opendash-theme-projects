@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "rau-dong/category-menu-btn",
+  "title": "Nút danh mục sản phẩm",
+  "category": "layout",
+  "icon": "menu",
+  "render": "render.html",
+  "allowed_contexts": ["!loop_item"],
+  "fields": [
+    {
+      "key": "button_label",
+      "label": "Nhãn nút danh mục",
+      "type": "text",
+      "default": "Danh mục sản phẩm"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách nhóm hiển thị",
+      "type": "repeater",
+      "default": [
+        { "label": "Rau củ quả", "url": "/product-category/rau-cu-qua", "icon_asset": "assets/images/megamenu-1.png" },
+        { "label": "Trái cây", "url": "/product-category/trai-cay", "icon_asset": "assets/images/megamenu-2.png" },
+        { "label": "Thịt nhập khẩu", "url": "/product-category/thit-nhap-khau", "icon_asset": "assets/images/megamenu-3.png" },
+        { "label": "Hải sản tươi", "url": "/product-category/hai-san", "icon_asset": "assets/images/megamenu-4.png" },
+        { "label": "Đồ khô", "url": "/product-category/do-kho", "icon_asset": "assets/images/megamenu-6.png" },
+        { "label": "Đồ uống", "url": "/product-category/do-uong", "icon_asset": "assets/images/megamenu-5.png" }
+      ],
+      "fields": [
+        { "key": "label", "label": "Tên danh mục", "type": "text", "default": "Rau củ quả" },
+        { "key": "url", "label": "Đường dẫn", "type": "url", "default": "/shop" },
+        { "key": "icon_asset", "label": "Đường dẫn icon theme", "type": "text", "default": "assets/images/megamenu-1.png" }
+      ]
+    }
+  ]
+}

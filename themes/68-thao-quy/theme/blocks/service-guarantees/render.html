@@ -1,0 +1,14 @@
+<div class="tq-services-grid">
+  {% for it in (items | default([])) %}
+    {% set icon_n = it.icon_num | default('01', true) %}
+    <div class="tq-service-card">
+      <div class="tq-service-ribbon">
+        <span class="tq-ser-ico tq-ser-{{ icon_n }}" aria-hidden="true"></span>
+      </div>
+      <div class="tq-service-text">
+        <strong>{{ it.title }}</strong>
+        <p>{{ it.subtitle }}</p>
+      </div>
+    </div>
+  {% endfor %}
+</div>

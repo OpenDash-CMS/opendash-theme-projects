@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "mila-atelier/store-locator",
+  "title": "Hệ thống cửa hàng Mila Atelier",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "city_placeholder",
+      "label": "Nhãn chọn Tỉnh / Thành",
+      "type": "text",
+      "default": "Chọn tỉnh thành",
+      "max_chars": 80
+    },
+    {
+      "key": "district_placeholder",
+      "label": "Nhãn chọn Quận / Huyện",
+      "type": "text",
+      "default": "Chọn quận/huyện",
+      "max_chars": 80
+    },
+    {
+      "key": "ward_placeholder",
+      "label": "Nhãn chọn Phường / Xã",
+      "type": "text",
+      "default": "Chọn phường/xã",
+      "max_chars": 80
+    },
+    {
+      "key": "stores",
+      "label": "Danh sách chi nhánh",
+      "type": "repeater",
+      "item_label_field": "name",
+      "min_items": 1,
+      "max_items": 30,
+      "default": [
+        {
+          "name": "Mila Atelier Sài Gòn",
+          "city": "TP. Hồ Chí Minh",
+          "district": "Quận 11",
+          "ward": "Phường 15",
+          "address": "Tầng 3, 70 Lữ Gia, Phường 15, Quận 11, Thành phố Hồ Chí Minh",
+          "phone": "1800 6750"
+        },
+        {
+          "name": "Mila Atelier Hà Nội",
+          "city": "Hà Nội",
+          "district": "Quận Ba Đình",
+          "ward": "Phường Liễu Giai",
+          "address": "Tầng 6, Tòa nhà Ladeco, 265 Đội Cấn, Quận Ba Đình, TP Hà Nội",
+          "phone": "1800 6750"
+        },
+        {
+          "name": "Mila Atelier Đà Nẵng",
+          "city": "Đà Nẵng",
+          "district": "Quận Cẩm Lệ",
+          "ward": "Phường Khuê Trung",
+          "address": "Số 83 Đường Xô Viết Nghệ Tĩnh, Phường Khuê Trung, Quận Cẩm Lệ, TP Đà Nẵng",
+          "phone": "1800 6750"
+        }
+      ],
+      "fields": [
+        {
+          "key": "name",
+          "label": "Tên chi nhánh",
+          "type": "text",
+          "default": "Mila Atelier Flagship",
+          "max_chars": 120
+        },
+        {
+          "key": "city",
+          "label": "Tỉnh / Thành phố",
+          "type": "text",
+          "default": "TP. Hồ Chí Minh",
+          "max_chars": 80
+        },
+        {
+          "key": "district",
+          "label": "Quận / Huyện",
+          "type": "text",
+          "default": "Quận 11",
+          "max_chars": 80
+        },
+        {
+          "key": "ward",
+          "label": "Phường / Xã",
+          "type": "text",
+          "default": "Phường 15",
+          "max_chars": 80
+        },
+        {
+          "key": "address",
+          "label": "Địa chỉ chi tiết",
+          "type": "text",
+          "default": "70 Lữ Gia, Phường 15, Quận 11, TP. Hồ Chí Minh",
+          "max_chars": 240
+        },
+        {
+          "key": "phone",
+          "label": "Số điện thoại",
+          "type": "text",
+          "default": "1800 6750",
+          "max_chars": 40
+        }
+      ]
+    }
+  ]
+}

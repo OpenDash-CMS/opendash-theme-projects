@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "rau-dong/service-pillars",
+  "title": "Dải cam kết dịch vụ",
+  "category": "marketing",
+  "icon": "shield",
+  "render": "render.html",
+  "allowed_contexts": ["!loop_item"],
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh sách cam kết",
+      "type": "repeater",
+      "default": [
+        { "title": "Vận chuyển miễn phí", "subtitle": "Hóa đơn trên 5 triệu", "icon_asset": "assets/images/service-shipping.png" },
+        { "title": "Đổi trả miễn phí", "subtitle": "Trong vòng 7 ngày", "icon_asset": "assets/images/service-return.png" },
+        { "title": "100% Hoàn tiền", "subtitle": "Nếu sản phẩm lỗi", "icon_asset": "assets/images/service-refund.png" },
+        { "title": "Hotline: 1900 6750", "subtitle": "Hỗ trợ 24/7", "icon_asset": "assets/images/service-support.png" }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tiêu đề", "type": "text", "default": "Vận chuyển miễn phí" },
+        { "key": "subtitle", "label": "Mô tả ngắn", "type": "text", "default": "Hóa đơn trên 5 triệu" },
+        { "key": "icon_asset", "label": "Icon theme", "type": "text", "default": "assets/images/service-shipping.png" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface-alt text-od-text ms-body">
+{{ od_part("header") }}
+<main id="main-content" class="ms-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ms-shop-crumbs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"bottom":4}},"meta":{"class_name":"ms-crumbs-sec"}} -->
+<!-- od:core/row {"id":"ms-shop-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ms-shop-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ms-shop-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ms-shop-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":2,"bottom":6}},"meta":{"class_name":"ms-shop-head-sec"}} -->
+<!-- od:core/row {"id":"ms-shop-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ms-shop-head-col","props":{"span":12}} -->
+<!-- od:core/archive-title {"id":"ms-shop-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ms-shop-banners-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":2,"bottom":10}},"meta":{"class_name":"ms-shop-banners-sec"}} -->
+<!-- od:core/row {"id":"ms-shop-banners-row","props":{"layout_mode":"grid_12","gap":{"desktop":16,"tablet":12,"mobile":10}}} -->
+<!-- od:core/column {"id":"ms-shop-banner-col-1","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/stack {"id":"ms-shop-banner-card-1","props":{"direction":"column","gap":8,"align":"end","justify":"end"},"meta":{"class_name":"ms-shop-promo-card is-left"}} -->
+<!-- od:core/button {"id":"ms-shop-banner-btn-1","props":{"link_source":"custom","variant":"outline","size":"sm","cta":{"url":"/product-category/gaming-gear","label":"Gaming Gear & Build PC →","new_tab":false,"nofollow":false}},"meta":{"class_name":"ms-shop-promo-cta"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ms-shop-banner-col-2","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/stack {"id":"ms-shop-banner-card-2","props":{"direction":"column","gap":8,"align":"end","justify":"end"},"meta":{"class_name":"ms-shop-promo-card is-right"}} -->
+<!-- od:core/button {"id":"ms-shop-banner-btn-2","props":{"link_source":"custom","variant":"outline","size":"sm","cta":{"url":"/product-category/bo-pc","label":"PC Siêu Tốc & Case RGB →","new_tab":false,"nofollow":false}},"meta":{"class_name":"ms-shop-promo-cta"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ms-shop-feat-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":6,"bottom":12}},"meta":{"class_name":"ms-shop-feat-sec"}} -->
+<!-- od:core/row {"id":"ms-shop-feat-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ms-shop-feat-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ms-shop-feat-stk","props":{"direction":"column","gap":14},"meta":{"class_name":"ms-shop-featured-panel"}} -->
+<!-- od:core/heading {"id":"ms-shop-feat-h2","props":{"level":"h2","text":"SẢN PHẨM NỔI BẬT","size":"2xl","weight":"bold","align":"center"},"meta":{"class_name":"ms-flash-title ms-shop-feat-title"}} /-->
+<!-- od:core/product-list {"id":"ms-shop-feat-list","props":{"query_mode":"dynamic","sort":"best_selling","on_sale_only":true,"limit":6,"show_pagination":false,"layout":"grid","columns":{"desktop":6,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":10,"mobile":10},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_wishlist":true,"show_compare":true,"show_badges":true,"show_rating":false,"show_category":false,"hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ms-shop-cats-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":6,"bottom":10}},"meta":{"class_name":"ms-shop-cats-sec"}} -->
+<!-- od:core/row {"id":"ms-shop-cats-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ms-shop-cats-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ms-shop-cats-stk","props":{"direction":"column","gap":12},"meta":{"class_name":"ms-shop-cats-panel"}} -->
+<!-- od:core/heading {"id":"ms-shop-cats-h2","props":{"level":"h2","text":"Danh mục sản phẩm","size":"lg","weight":"bold"},"meta":{"class_name":"ms-panel-orange-title"}} /-->
+<!-- od:core/product-categories {"id":"ms-shop-cats","props":{"query_mode":"dynamic","parent_only":false,"hide_empty":true,"limit":8,"show_count":true,"show_thumbnail":true,"layout":"grid","columns":{"desktop":6,"tablet":4,"mobile":2},"gap":{"desktop":10,"tablet":10,"mobile":8}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ms-shop-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":6,"bottom":24}},"meta":{"class_name":"ms-shop-layout"}} -->
+<!-- od:core/row {"id":"ms-shop-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ms-shop-main-col","props":{"span":12},"meta":{"class_name":"ms-shop-main"}} -->
+<!-- od:core/stack {"id":"ms-shop-main-stk","props":{"direction":"column","gap":14}} -->
+<!-- od:core/stack {"id":"ms-shop-filter-box","props":{"direction":"column","gap":10},"meta":{"class_name":"ms-shop-filters-panel"}} -->
+<!-- od:core/heading {"id":"ms-shop-filter-h2","props":{"level":"h2","text":"Bộ lọc sản phẩm","size":"lg","weight":"bold"},"meta":{"class_name":"ms-panel-orange-title"}} /-->
+<!-- od:core/product-filters {"id":"ms-shop-filters","props":{"label":"Bộ lọc sản phẩm"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"ms-shop-toolbar","props":{"direction":"row","wrap":true,"align":"center","justify":"between","gap":12},"meta":{"class_name":"ms-shop-toolbar"}} -->
+<!-- od:core/product-active-filters {"id":"ms-shop-active-filters","props":{}} /-->
+<!-- od:core/product-sort {"id":"ms-shop-sort","props":{"label":"Xếp theo"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/product-list {"id":"ms-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":26,"show_pagination":true,"layout":"grid","columns":{"desktop":6,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":12,"mobile":10},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_wishlist":true,"show_compare":true,"show_badges":true,"show_rating":false,"show_category":false,"empty_message":"Không có sản phẩm phù hợp với bộ lọc hiện tại."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

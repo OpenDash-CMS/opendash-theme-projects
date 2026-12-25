@@ -1,0 +1,82 @@
+<div class="tq-hero-section{% if show_mosaic is defined and not show_mosaic %} tq-sub-banners-only{% endif %}">
+  <div class="tq-container">
+    {% if show_mosaic is not defined or show_mosaic %}
+    <div class="tq-hero-mosaic{% if not show_sidebar %} tq-hero-no-sidebar{% endif %}">
+      {% if show_sidebar %}
+        <aside class="tq-hero-cats" aria-label="Danh mục sản phẩm">
+          <ul class="tq-hero-cats-list">
+            {% for c in (categories | default([])) %}
+              {% set icon_n = c.icon_num | default('01', true) %}
+              <li>
+                <a href="{{ c.url | default('/shop', true) }}" class="tq-hero-cat-link">
+                  <span class="tq-hero-cat-ico tq-cate-ico-{{ icon_n }}" aria-hidden="true"></span>
+                  <span class="tq-hero-cat-txt">{{ c.label }}</span>
+                  <span class="tq-hero-cat-chev" aria-hidden="true">›</span>
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </aside>
+      {% endif %}
+
+      <div class="tq-hero-slider" data-tq-hero-slider>
+        <div class="tq-hero-slides">
+          {% for sl in (slides | default([])) %}
+            <div class="tq-hero-slide{% if loop.first %} is-active{% endif %}" data-tq-slide="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+              {% if sl.image and sl.image.url %}
+                {{ od_image(sl.image, alt=sl.title | default('Đông trùng hạ thảo Thảo Quý', true), class="tq-hero-slide-img", loading="eager") }}
+              {% else %}
+                <div class="tq-hero-slide-fallback" aria-hidden="true"></div>
+              {% endif %}
+              <div class="tq-hero-slide-overlay">
+                <div class="tq-hero-slide-content">
+                  {% if sl.eyebrow %}<p class="tq-hero-eyebrow">{{ sl.eyebrow }}</p>{% endif %}
+                  {% if loop.first %}
+                    <h1 class="tq-hero-title">{{ sl.title }}</h1>
+                  {% else %}
+                    <h2 class="tq-hero-title">{{ sl.title }}</h2>
+                  {% endif %}
+                  {% if sl.cta_label %}
+                    <a href="{{ sl.cta_url | default('/shop', true) }}" class="tq-hero-cta">{{ sl.cta_label }}</a>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+        {% if (slides | default([])) | length > 1 %}
+          <button type="button" class="tq-hero-arrow tq-hero-prev" data-tq-hero-prev aria-label="Slide trước">‹</button>
+          <button type="button" class="tq-hero-arrow tq-hero-next" data-tq-hero-next aria-label="Slide sau">›</button>
+          <div class="tq-hero-dots" role="group" aria-label="Chọn slide">
+            {% for sl in slides %}
+              <button type="button" class="tq-hero-dot{% if loop.first %} is-active{% endif %}" data-tq-hero-dot="{{ loop.index0 }}" aria-label="Slide {{ loop.index }}"></button>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="tq-hero-sides">
+        {% for sb in (side_banners | default([])) %}
+          <a href="{{ sb.url | default('/shop', true) }}" class="tq-hero-side-card">
+            {% if sb.image and sb.image.url %}
+              {{ od_image(sb.image, alt=sb.alt | default('Ưu đãi Thảo Quý', true), class="tq-hero-side-img", loading="eager") }}
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if sub_banners %}
+      <div class="tq-sub-banners">
+        {% for sub in sub_banners %}
+          <a href="{{ sub.url | default('/shop', true) }}" class="tq-sub-banner-card">
+            {% if sub.image and sub.image.url %}
+              {{ od_image(sub.image, alt=sub.alt | default('Danh mục Thảo Quý', true), class="tq-sub-banner-img", loading="lazy") }}
+            {% endif %}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>

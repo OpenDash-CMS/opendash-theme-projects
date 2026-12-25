@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "dong-do-logistics/about-highlights",
+  "title": "Điểm nổi bật & số liệu giới thiệu",
+  "category": "content",
+  "icon": "award",
+  "render": "render.html",
+  "allowed_contexts": ["*"],
+  "fields": [
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Các phương thức vận tải",
+      "default": [
+        { "icon_type": "road", "label": "Vận chuyển hàng hóa đường bộ" },
+        { "icon_type": "air", "label": "Vận chuyển hàng hóa đường không" },
+        { "icon_type": "sea", "label": "Vận chuyển hàng hóa đường biển" }
+      ],
+      "fields": [
+        {
+          "key": "icon_type",
+          "type": "select",
+          "label": "Loại biểu tượng",
+          "default": "road",
+          "options": [
+            { "value": "road", "label": "Đường bộ" },
+            { "value": "air", "label": "Đường không" },
+            { "value": "sea", "label": "Đường biển" }
+          ]
+        },
+        {
+          "key": "label",
+          "type": "text",
+          "label": "Nội dung mô tả",
+          "default": "Vận chuyển hàng hóa đường bộ"
+        }
+      ]
+    },
+    {
+      "key": "stat_number",
+      "type": "text",
+      "label": "Con số thành tựu",
+      "default": "1500+"
+    },
+    {
+      "key": "stat_caption",
+      "type": "text",
+      "label": "Chú thích thành tựu",
+      "default": "Đơn hàng chúng tôi vận chuyển thành công"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+<div class="ddl-history-timeline-wrap">
+  <div class="ddl-history-head">
+    {% if eyebrow %}
+    <span class="ddl-eyebrow-pill ddl-eyebrow-history">{{ eyebrow }}</span>
+    {% endif %}
+    {% if heading %}
+    <h2 class="ddl-history-heading">{{ heading }}</h2>
+    {% endif %}
+    {% if subtitle %}
+    <p class="ddl-history-subtitle">{{ subtitle }}</p>
+    {% endif %}
+    {% if hero_image %}
+    <div class="ddl-history-hero-art">
+      {{ od_image(hero_image, alt=heading | default("Lịch sử hình thành Đông Đô Logistics", true), loading="eager") }}
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="ddl-history-track">
+    {% for m in milestones %}
+    {% set is_right = (loop.index0 % 2 == 0) %}
+    <div class="ddl-history-row {% if is_right %}is-right{% else %}is-left{% endif %} {% if loop.first %}is-first{% endif %} {% if loop.last %}is-last{% endif %}" style="--ddl-ms-color: {{ m.color | default('#fd5624', true) }};">
+      <div class="ddl-history-side ddl-history-side--left">
+        {% if not is_right %}
+        <div class="ddl-history-card">
+          <p>{{ m.description }}</p>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="ddl-history-center">
+        <div class="ddl-history-road" aria-hidden="true">
+          <svg class="ddl-history-road-svg" viewBox="0 0 260 128" width="260" height="128" fill="none" overflow="visible" focusable="false">
+            {% if loop.first %}
+              <path d="M 152 -24 C 152 -4 140 0 116 0 A 75 64 0 0 0 116 128 L 130.5 128" stroke="#ded9d7" stroke-width="23" stroke-linecap="butt" />
+              <path d="M 152 -24 C 152 -4 140 0 116 0 A 75 64 0 0 0 116 128 L 130 128" stroke="#a8a29e" stroke-width="2.2" stroke-dasharray="8 7" stroke-linecap="butt" />
+            {% elif loop.last and is_right %}
+              <path d="M 129.5 0 L 116 0 A 75 64 0 0 0 116 128 L 144 128 A 75 64 0 0 1 219 192 L 219 224" stroke="#ded9d7" stroke-width="23" stroke-linecap="butt" />
+              <path d="M 130 0 L 116 0 A 75 64 0 0 0 116 128 L 144 128 A 75 64 0 0 1 219 192 L 219 224" stroke="#a8a29e" stroke-width="2.2" stroke-dasharray="8 7" stroke-linecap="butt" />
+            {% elif loop.last %}
+              <path d="M 130.5 0 L 144 0 A 75 64 0 0 1 144 128 L 116 128 A 75 64 0 0 0 41 192 L 41 224" stroke="#ded9d7" stroke-width="23" stroke-linecap="butt" />
+              <path d="M 130 0 L 144 0 A 75 64 0 0 1 144 128 L 116 128 A 75 64 0 0 0 41 192 L 41 224" stroke="#a8a29e" stroke-width="2.2" stroke-dasharray="8 7" stroke-linecap="butt" />
+            {% elif is_right %}
+              <path d="M 129.5 0 L 116 0 A 75 64 0 0 0 116 128 L 130.5 128" stroke="#ded9d7" stroke-width="23" stroke-linecap="butt" />
+              <path d="M 130 0 L 116 0 A 75 64 0 0 0 116 128 L 130 128" stroke="#a8a29e" stroke-width="2.2" stroke-dasharray="8 7" stroke-linecap="butt" />
+            {% else %}
+              <path d="M 130.5 0 L 144 0 A 75 64 0 0 1 144 128 L 129.5 128" stroke="#ded9d7" stroke-width="23" stroke-linecap="butt" />
+              <path d="M 130 0 L 144 0 A 75 64 0 0 1 144 128 L 130 128" stroke="#a8a29e" stroke-width="2.2" stroke-dasharray="8 7" stroke-linecap="butt" />
+            {% endif %}
+          </svg>
+        </div>
+        <div class="ddl-history-node">
+          <span class="ddl-history-ring" aria-hidden="true"></span>
+          <div class="ddl-history-branch">
+            <span class="ddl-history-year-label">Năm <strong>{{ m.year }}</strong></span>
+            <span class="ddl-history-line" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ddl-history-side ddl-history-side--right">
+        {% if is_right %}
+        <div class="ddl-history-card">
+          <p>{{ m.description }}</p>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>

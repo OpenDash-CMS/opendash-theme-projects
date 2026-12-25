@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "pipo-baby/category-sidebar",
+  "title": "Danh mục sản phẩm dọc",
+  "category": "content",
+  "icon": "list",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "title",
+      "label": "Tiêu đề hộp danh mục",
+      "type": "text",
+      "default": "Danh mục sản phẩm"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách danh mục",
+      "type": "repeater",
+      "max_items": 14,
+      "fields": [
+        { "key": "label", "label": "Tên danh mục", "type": "text" },
+        { "key": "url", "label": "Đường dẫn", "type": "url" },
+        { "key": "icon_image", "label": "Ảnh icon tùy chọn", "type": "media" },
+        { "key": "fallback_asset", "label": "Icon mặc định (theme)", "type": "text" }
+      ],
+      "default": [
+        { "label": "Sữa bột cao cấp", "url": "/product-category/sua", "fallback_asset": "assets/images/cat-icon-01.png" },
+        { "label": "Sữa tươi các loại", "url": "/product-category/sua", "fallback_asset": "assets/images/cat-icon-02.png" },
+        { "label": "Bĩm tã khuyến mãi", "url": "/product-category/bim-ta", "fallback_asset": "assets/images/cat-icon-03.png" },
+        { "label": "Ăn dặm, dinh dưỡng", "url": "/product-category/an-dam", "fallback_asset": "assets/images/cat-icon-04.png" },
+        { "label": "Sức khoẻ & Vitamin", "url": "/product-category/suc-khoe-vitamin", "fallback_asset": "assets/images/cat-icon-05.png" },
+        { "label": "Đồ dùng mẹ & bé", "url": "/product-category/do-dung-me-be", "fallback_asset": "assets/images/cat-icon-06.png" },
+        { "label": "Đồ chơi, học tập", "url": "/product-category/do-choi-hoc-tap", "fallback_asset": "assets/images/cat-icon-07.png" },
+        { "label": "Chăm sóc gia đình", "url": "/shop", "fallback_asset": "assets/images/cat-icon-08.png" },
+        { "label": "Thời trang và phụ kiện", "url": "/shop", "fallback_asset": "assets/images/cat-icon-09.png" }
+      ]
+    },
+    {
+      "key": "promo_image",
+      "type": "media",
+      "label": "Banner khuyến mãi dưới danh mục"
+    },
+    {
+      "key": "promo_url",
+      "type": "url",
+      "label": "Liên kết banner dưới danh mục",
+      "default": "/shop"
+    },
+    {
+      "key": "promo_alt",
+      "type": "text",
+      "label": "Mô tả ảnh banner dưới danh mục",
+      "default": "Ưu đãi độc quyền Pipo Baby mua 1 tặng 1"
+    }
+  ]
+}

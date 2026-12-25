@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface-alt text-od-text ms-body">
+{{ od_part("header") }}
+<main id="main-content" class="ms-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ms-idx-hero-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","spacing_y":"md","padding":{"top":32,"right":24,"bottom":32,"left":24}},"meta":{"class_name":"ms-empty-hero","name":"Giới thiệu Mạch Số"}} -->
+<!-- od:core/row {"id":"ms-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ms-idx-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ms-idx-hero-stk","props":{"direction":"column","gap":12,"align":"start"}} -->
+<!-- od:core/heading {"id":"ms-idx-hero-h1","props":{"level":"h1","text":"Mạch Số — PC Gaming, Laptop & Linh kiện chính hãng","size":"3xl","weight":"bold"}} /-->
+<!-- od:core/text {"id":"ms-idx-hero-txt","props":{"content":"<p>Khám phá hệ thống linh kiện máy tính, bộ PC build sẵn, màn hình gaming và phụ kiện chính hãng với chính sách bảo hành minh bạch.</p>","font_size":"base"}} /-->
+<!-- od:core/button {"id":"ms-idx-hero-btn","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Khám phá cửa hàng","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ms-idx-prod-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"name":"Sản phẩm mới nhất"}} -->
+<!-- od:core/row {"id":"ms-idx-prod-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ms-idx-prod-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ms-idx-prod-stk","props":{"direction":"column","gap":16}} -->
+<!-- od:mach-so/section-header {"id":"ms-idx-prod-head","props":{"title":"SẢN PHẨM NỔI BẬT","title_url":"/shop","sublinks":[{"label":"Xem toàn bộ","url":"/shop"}]}} /-->
+<!-- od:core/product-list {"id":"ms-idx-prod-list","props":{"query_mode":"dynamic","sort":"newest","limit":6,"columns":{"desktop":6,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":12,"mobile":10},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":false,"show_category":false,"hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

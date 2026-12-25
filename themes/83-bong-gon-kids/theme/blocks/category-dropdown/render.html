@@ -1,0 +1,43 @@
+{% set label = button_label | default("DANH MỤC SẢN PHẨM", true) %}
+{% set slot_name = menu_slot | default("categories", true) %}
+{% set limit_count = max_items | default(12, true) | int %}
+{% set menu_items = od_menu(slot_name) %}
+{% set cat_terms = od_terms("product_cat", limit=limit_count, parent_only=true, hide_empty=false) %}
+<div class="bgk-cat-dropdown-wrap">
+  <details class="bgk-cat-dropdown">
+    <summary class="bgk-cat-dropdown-btn" aria-haspopup="menu">
+      <span class="bgk-cat-dropdown-ico" aria-hidden="true">{{ od_icon("menu", "w-4 h-4") }}</span>
+      <span>{{ label }}</span>
+      <span class="bgk-cat-dropdown-caret" aria-hidden="true">{{ od_icon("chevron-down", "w-4 h-4") }}</span>
+    </summary>
+    <div class="bgk-cat-dropdown-panel" role="menu">
+      {% if menu_items and menu_items | length > 0 %}
+        <ul class="bgk-cat-dropdown-list">
+          {% for item in menu_items %}
+            <li>
+              <a href="{{ item.url | default('/shop', true) }}" class="bgk-cat-dropdown-link">
+                <span>{{ item.label }}</span>
+                <span aria-hidden="true">{{ od_icon("chevron-right", "w-3.5 h-3.5") }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% elif cat_terms and cat_terms | length > 0 %}
+        <ul class="bgk-cat-dropdown-list">
+          {% for term in cat_terms %}
+            <li>
+              <a href="{{ term.url | default('/product-category/' ~ term.slug, true) }}" class="bgk-cat-dropdown-link">
+                <span>{{ term.name }}</span>
+                <span aria-hidden="true">{{ od_icon("chevron-right", "w-3.5 h-3.5") }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <ul class="bgk-cat-dropdown-list">
+          <li><a href="/shop" class="bgk-cat-dropdown-link"><span>Tất cả sản phẩm</span></a></li>
+        </ul>
+      {% endif %}
+    </div>
+  </details>
+</div>

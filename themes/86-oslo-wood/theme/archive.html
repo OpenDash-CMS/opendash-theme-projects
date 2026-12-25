@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ow-body">
+{{ od_part("header") }}
+<main id="main-content" class="ow-main ow-blog-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ow-arch-crumb-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":8}},"meta":{"class_name":"ow-crumb-sec"}} -->
+<!-- od:core/row {"id":"ow-arch-crumb-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ow-arch-crumb-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ow-arch-crumb","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ow-arch-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":10,"bottom":24}}} -->
+<!-- od:core/row {"id":"ow-arch-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ow-arch-head-col","props":{"span":12}} -->
+<!-- od:core/archive-title {"id":"ow-arch-title","props":{"tag":"h1","size":"3xl","align":"center"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ow-arch-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":56}}} -->
+<!-- od:core/row {"id":"ow-arch-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":36,"tablet":24,"mobile":24},"v_align":"start"}} -->
+<!-- od:core/column {"id":"ow-arch-main-col","props":{"span":{"desktop":8,"mobile":12}},"meta":{"class_name":"ow-blog-main-col"}} -->
+<!-- od:core/stack {"id":"ow-arch-main-stack","props":{"direction":"column","gap":24}} -->
+<!-- od:core/archive-loop {"id":"ow-arch-loop","props":{"columns":{"desktop":1,"tablet":1,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":20}},"meta":{"class_name":"ow-blog-loop"}} -->
+<!-- od:core/loop-item {"id":"ow-arch-item","props":{"layout":"horizontal","surface":"flat","padding":{"top":0,"right":0,"bottom":16,"left":0},"card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"ow-arch-img","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ow-arch-item-title","props":{"tag":"h2","size":"xl","link_to_entry":true}} /-->
+<!-- od:core/entry-meta {"id":"ow-arch-item-meta","props":{"items":["published_date","reading_time"],"separator":"dot","show_icons":true}} /-->
+<!-- od:core/entry-excerpt {"id":"ow-arch-item-excerpt","props":{"max_chars":165,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"ow-arch-pag","props":{"pagination_mode":"numbers","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ow-arch-side-col","props":{"span":{"desktop":4,"mobile":12}},"meta":{"class_name":"ow-blog-sidebar"}} -->
+<!-- od:core/stack {"id":"ow-arch-side-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/heading {"id":"ow-arch-side-h","props":{"level":"h2","text":"DANH MỤC TIN TỨC","size":"sm","weight":"bold"}} /-->
+<!-- od:core/term-list {"id":"ow-arch-cats","props":{"taxonomy_key":"category","hide_empty":false,"limit":10,"show_count":true}} /-->
+<!-- od:core/heading {"id":"ow-arch-feat-h","props":{"level":"h2","text":"TIN NỔI BẬT","size":"sm","weight":"bold"}} /-->
+<!-- od:core/list {"id":"ow-arch-feat-list","props":{"type_key":"post","query_mode":"dynamic","limit":4,"pagination_mode":"none","layout":"list","columns":1,"gap":12},"meta":{"class_name":"ow-blog-featured-list"}} -->
+<!-- od:core/loop-item {"id":"ow-arch-feat-item","props":{"layout":"horizontal","surface":"flat","padding":{"top":0,"right":0,"bottom":6,"left":0},"card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"ow-arch-feat-img","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ow-arch-feat-t","props":{"tag":"h3","size":"sm","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- od:core/heading {"id":"ow-arch-tags-h","props":{"level":"h2","text":"TAGS","size":"sm","weight":"bold"}} /-->
+<!-- od:core/term-list {"id":"ow-arch-tags","props":{"taxonomy_key":"tag","hide_empty":false,"limit":12,"show_count":false},"meta":{"class_name":"ow-blog-tag-cloud"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

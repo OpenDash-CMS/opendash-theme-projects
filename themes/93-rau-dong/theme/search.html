@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="rd-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="rd-main rd-search-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"rd-search-crumb-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":6}},"meta":{"class_name":"rd-crumb-sec"}} -->
+    <!-- od:core/row {"id":"rd-search-crumb-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"rd-search-crumb-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"rd-search-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"rd-search-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":10,"bottom":18}},"meta":{"class_name":"rd-search-head-sec"}} -->
+    <!-- od:core/row {"id":"rd-search-head-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+    <!-- od:core/column {"id":"rd-search-head-col","props":{"span":12}} -->
+    <!-- od:core/heading {"id":"rd-search-h1","props":{"level":"h1","text":"Tìm kiếm","size":"3xl","weight":"bold"}} /-->
+    <!-- od:core/search-form {"id":"rd-search-form","props":{"placeholder":"Nhập từ khóa sản phẩm hoặc bài viết...","submit_label":"Tìm kiếm","preserve_type_filter":true,"show_type_filter":true,"label":"Từ khóa tìm kiếm"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"rd-search-res-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":44}},"meta":{"class_name":"rd-search-res-sec"}} -->
+    <!-- od:core/row {"id":"rd-search-res-row","props":{"columns":1,"layout_mode":"equal","gap":24}} -->
+    <!-- od:core/column {"id":"rd-search-res-col","props":{"span":12}} -->
+    <!-- od:rau-dong/search-product-grid {"id":"rd-search-prods","props":{"heading":"Sản phẩm phù hợp","suggested_heading":"Sản phẩm nổi bật gợi ý","limit":12}} /-->
+    <!-- od:core/search-results {"id":"rd-search-results","props":{"show_facets":true,"show_excerpt":true,"empty_message":"Không tìm thấy kết quả phù hợp. Vui lòng thử từ khóa khác hoặc xem toàn bộ cửa hàng.","empty_message_source":"custom","pagination_style":"numbers"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

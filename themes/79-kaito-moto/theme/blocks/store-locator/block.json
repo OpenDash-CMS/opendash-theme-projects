@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "kaito-moto/store-locator",
+  "title": "Tra cứu hệ thống showroom Kaito Moto",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "filter_label",
+      "type": "text",
+      "label": "Nhãn lọc khu vực",
+      "default": "Tỉnh / Thành & Khu vực"
+    },
+    {
+      "key": "all_label",
+      "type": "text",
+      "label": "Tùy chọn tất cả khu vực",
+      "default": "Tất cả khu vực TP.HCM"
+    },
+    {
+      "key": "search_label",
+      "type": "text",
+      "label": "Nhãn tìm kiếm cửa hàng",
+      "default": "Nhập tên cửa hàng"
+    },
+    {
+      "key": "search_placeholder",
+      "type": "text",
+      "label": "Gợi ý ô tìm kiếm",
+      "default": "Nhập tên cửa hàng hoặc tên đường..."
+    },
+    {
+      "key": "map_title",
+      "type": "text",
+      "label": "Tiêu đề khung bản đồ",
+      "default": "Bản đồ hệ thống showroom & xưởng dịch vụ Kaito Moto TP.HCM"
+    },
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Danh sách chi nhánh",
+      "default": [
+        {
+          "name": "Kaito Moto Quận 11 (Trụ sở chính)",
+          "district": "Quận 11",
+          "address": "70 Lữ Gia, Phường 15, Quận 11, TP.HCM",
+          "hotline": "1900 6750",
+          "hours": "8h00 - 22h00 (Thứ 2 - Chủ nhật)",
+          "services": "Showroom Honda, Yamaha, SYM · Xưởng bảo dưỡng chuẩn · Trả góp 0%",
+          "coord_x": "34%",
+          "coord_y": "44%",
+          "cta_url": "/lien-he"
+        },
+        {
+          "name": "Kaito Moto Quận 7",
+          "district": "Quận 7",
+          "address": "468 Nguyễn Thị Thập, Phường Tân Quy, Quận 7, TP.HCM",
+          "hotline": "1900 6750",
+          "hours": "8h00 - 22h00 (Thứ 2 - Chủ nhật)",
+          "services": "Showroom xe tay ga & phân khối lớn · Bảo hành điện tử chính hãng",
+          "coord_x": "66%",
+          "coord_y": "70%",
+          "cta_url": "/lien-he"
+        },
+        {
+          "name": "Kaito Moto Bình Thạnh",
+          "district": "Bình Thạnh",
+          "address": "245 Điện Biên Phủ, Phường 15, Quận Bình Thạnh, TP.HCM",
+          "hotline": "1900 6750",
+          "hours": "8h00 - 22h00 (Thứ 2 - Chủ nhật)",
+          "services": "Showroom xe côn tay & phụ tùng chính hãng · Kiểm tra 18 hạng mục",
+          "coord_x": "58%",
+          "coord_y": "28%",
+          "cta_url": "/lien-he"
+        }
+      ],
+      "fields": [
+        { "key": "name", "type": "text", "label": "Tên chi nhánh", "default": "Kaito Moto Quận 11" },
+        { "key": "district", "type": "text", "label": "Quận / Khu vực", "default": "Quận 11" },
+        { "key": "address", "type": "text", "label": "Địa chỉ", "default": "70 Lữ Gia, Phường 15, Quận 11, TP.HCM" },
+        { "key": "hotline", "type": "text", "label": "Hotline", "default": "1900 6750" },
+        { "key": "hours", "type": "text", "label": "Giờ mở cửa", "default": "8h00 - 22h00" },
+        { "key": "services", "type": "text", "label": "Dịch vụ nổi bật", "default": "Showroom & Bảo dưỡng chính hãng" },
+        { "key": "coord_x", "type": "text", "label": "Tọa độ ngang (%)", "default": "34%" },
+        { "key": "coord_y", "type": "text", "label": "Tọa độ dọc (%)", "default": "44%" },
+        { "key": "cta_url", "type": "text", "label": "Liên kết đặt lịch", "default": "/lien-he" }
+      ]
+    }
+  ]
+}

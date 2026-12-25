@@ -1,0 +1,96 @@
+{% set sort_key = sort | default("newest") %}
+{% set item_limit = (limit | default(6)) | int %}
+{% set cols_d = (columns_desktop | default(6)) | int %}
+{% set shelf_layout = layout | default("grid") %}
+{% set excl_cur = exclude_current | default(false) %}
+{% if category and tag %}
+  {% set shelf_items = od_products(category=category, tag=tag, sort=sort_key, limit=item_limit, exclude_current=excl_cur) %}
+{% elif category %}
+  {% set shelf_items = od_products(category=category, sort=sort_key, limit=item_limit, exclude_current=excl_cur) %}
+{% elif tag %}
+  {% set shelf_items = od_products(tag=tag, sort=sort_key, limit=item_limit, exclude_current=excl_cur) %}
+{% else %}
+  {% set shelf_items = od_products(sort=sort_key, limit=item_limit, exclude_current=excl_cur) %}
+{% endif %}
+
+<div class="ptm-shelf ptm-shelf--{{ shelf_layout }}{% if cols_d == 5 %} ptm-shelf--cols-5{% elif cols_d == 4 %} ptm-shelf--cols-4{% else %} ptm-shelf--cols-6{% endif %}" data-ptm-shelf role="region" aria-label="{{ aria_label | default('Danh sách sản phẩm') }}">
+  {% if shelf_layout == "slider" %}
+    <button type="button" class="ptm-shelf-next" data-ptm-shelf-next aria-label="Xem sản phẩm tiếp theo">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  {% endif %}
+  <div class="ptm-shelf-track" data-ptm-shelf-track>
+    {% for p in shelf_items %}
+      {% set price_now = (p.price_min_minor | default(0)) | int %}
+      {% set price_cmp = (p.compare_at_min_minor | default(0)) | int %}
+      {% set save_amt = price_cmp - price_now %}
+      {% set price_max = (p.price_max_minor | default(price_now)) | int %}
+      {% set has_range = price_max > price_now %}
+      {% set sv_m = (save_amt / 1000000) | int %}
+      {% set sv_rem = save_amt - sv_m * 1000000 %}
+      {% set sv_k = (sv_rem / 1000) | int %}
+      {% set sv_u = sv_rem - sv_k * 1000 %}
+      {% set sv_k_pad = ("00" ~ sv_k) if sv_k < 10 else (("0" ~ sv_k) if sv_k < 100 else ("" ~ sv_k)) %}
+      {% set sv_u_pad = ("00" ~ sv_u) if sv_u < 10 else (("0" ~ sv_u) if sv_u < 100 else ("" ~ sv_u)) %}
+      {% set save_txt = (sv_m ~ "." ~ sv_k_pad ~ "." ~ sv_u_pad ~ "đ") if sv_m > 0 else ((sv_k ~ "." ~ sv_u_pad ~ "đ") if sv_k > 0 else (sv_u ~ "đ")) %}
+      {% set p_now_txt = p.price_formatted | replace(" ₫", "đ") | replace("₫", "đ") %}
+      {% set p_cmp_txt = (p.compare_at_formatted | default("")) | replace(" ₫", "đ") | replace("₫", "đ") %}
+      <article class="od-product-card ptm-pcard group">
+        <div class="ptm-pcard-media">
+          {% if p.url %}<a href="{{ p.url }}" class="ptm-pcard-img-link">{% endif %}
+            {% if p.thumbnail_url %}
+              <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" loading="eager" decoding="async" class="ptm-pcard-img">
+            {% endif %}
+          {% if p.url %}</a>{% endif %}
+          {% if not p.in_stock %}
+            <div class="od-card-badges ptm-pcard-badges"><span class="ptm-pcard-badge-soldout">Hết hàng</span></div>
+          {% elif p.discount_percent %}
+            <div class="od-card-badges ptm-pcard-badges"><span class="ptm-pcard-badge-sale">{{ p.discount_percent }}%</span></div>
+          {% endif %}
+          <div class="od-card-actions ptm-pcard-actions">
+            <button type="button" class="od-wishlist-btn" data-od-wishlist-toggle data-entry-id="{{ p.entry_id }}"{% if p.product_kind == "simple" and p.default_variant_id %} data-variant-id="{{ p.default_variant_id }}"{% endif %} aria-pressed="false" aria-label="Thêm vào yêu thích">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+            <button type="button" class="od-quick-view-btn" data-od-quick-view="{{ p.entry_id }}" aria-haspopup="dialog" aria-label="Xem nhanh">Xem nhanh</button>
+          </div>
+        </div>
+        <div class="ptm-pcard-body">
+          <div class="ptm-pcard-pricing">
+            <div class="ptm-pcard-price-now tabular-nums">
+              {% if has_range %}
+                {{ p_now_txt }}
+              {% else %}
+                {{ p_now_txt }}
+              {% endif %}
+            </div>
+            {% if save_amt > 0 and p_cmp_txt %}
+              <div class="ptm-pcard-save-row tabular-nums">
+                <del class="ptm-pcard-price-cmp">{{ p_cmp_txt }}</del>
+                <span class="ptm-pcard-savings">Tiết kiệm {{ save_txt }}</span>
+              </div>
+            {% else %}
+              <div class="ptm-pcard-save-row ptm-pcard-save-empty" aria-hidden="true">&nbsp;</div>
+            {% endif %}
+          </div>
+          <h3 class="ptm-pcard-title">
+            {% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}
+          </h3>
+          <div class="ptm-pcard-cta-wrap">
+            {% if not p.in_stock %}
+              <button type="button" disabled class="ptm-pcard-cta is-disabled">Hết hàng</button>
+            {% elif p.product_kind == "simple" and p.default_variant_id %}
+              <button type="button" data-od-quick-add="{{ p.default_variant_id }}" class="ptm-pcard-cta">Thêm vào giỏ</button>
+            {% elif p.url %}
+              <a href="{{ p.url }}" class="ptm-pcard-cta ptm-pcard-cta-link">Chọn phân loại</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% if show_progress_mobile %}
+    <div class="ptm-shelf-progress" aria-hidden="true">
+      <span class="ptm-shelf-progress-bar" data-ptm-shelf-bar></span>
+    </div>
+  {% endif %}
+</div>

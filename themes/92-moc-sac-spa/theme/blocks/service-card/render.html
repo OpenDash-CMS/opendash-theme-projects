@@ -1,0 +1,64 @@
+{% set item = entry if entry is defined and entry else {} %}
+{% set f = item.fields if item.fields is defined and item.fields else {} %}
+{% set tk = item.type_key or "service" %}
+{% set is_svc = (tk == "service") or (f.price_label is defined and f.price_label) %}
+{% set card_url = item.url or ("/goi-dich-vu" if is_svc else "/") %}
+{% set type_labels = {"service": "Dịch vụ", "post": "Cẩm nang", "combo": "Combo", "branch": "Chi nhánh", "faq": "Hỏi đáp", "page": "Thông tin"} %}
+<article class="mss-service-card{% if not is_svc %} mss-entry-search-card{% endif %}">
+  <a class="mss-service-thumb" href="{{ card_url }}" aria-label="{{ item.title or 'Nội dung Mộc Sắc Spa' }}">
+    {% if item.cover_media %}
+    {{ od_image(item.cover_media, class="mss-service-img", alt=item.title or "Mộc Sắc Spa") }}
+    {% elif item.cover_url %}
+    <img class="mss-service-img" src="{{ item.cover_url }}" alt="{{ item.title or 'Mộc Sắc Spa' }}" loading="lazy">
+    {% else %}
+    <span class="mss-service-placeholder mss-entry-card-motif" aria-hidden="true">
+      <span class="mss-entry-card-motif-label">{{ type_labels[tk] or "Mộc Sắc Spa" }}</span>
+    </span>
+    {% endif %}
+    {% if is_svc and show_badges and f.promo_badge %}
+    <span class="mss-service-promo-tag">{{ f.promo_badge }}</span>
+    {% elif not is_svc %}
+    <span class="mss-service-promo-tag">{{ type_labels[tk] or "Cẩm nang" }}</span>
+    {% endif %}
+  </a>
+  <div class="mss-service-body">
+    {% if is_svc %}
+      {% if f.gift_note %}
+      <span class="mss-service-gift">{{ f.gift_note }}</span>
+      {% endif %}
+      <h3 class="mss-service-title">
+        <a href="{{ card_url }}">{{ item.title or "Liệu trình chăm sóc chuyên sâu" }}</a>
+      </h3>
+      {% if show_price %}
+      <div class="mss-service-meta-row">
+        <span class="mss-service-provider">{{ f.provider_name or fallback_provider or "Mộc Sắc Spa" }}</span>
+        {% if show_badges and f.discount_badge %}
+        <span class="mss-service-discount">{{ f.discount_badge }}</span>
+        {% endif %}
+      </div>
+      <div class="mss-service-prices">
+        <span class="mss-service-price">{{ f.price_label or "Liên hệ" }}</span>
+        {% if f.compare_price_label %}
+        <del class="mss-service-compare">{{ f.compare_price_label }}</del>
+        {% endif %}
+      </div>
+      {% endif %}
+    {% else %}
+      <span class="mss-service-gift">{{ type_labels[tk] or "Cẩm nang" }}</span>
+      <h3 class="mss-service-title">
+        <a href="{{ card_url }}">{{ item.title or "Mộc Sắc Spa" }}</a>
+      </h3>
+      {% if item.excerpt %}
+      <p class="mss-entry-card-excerpt">{{ item.excerpt }}</p>
+      {% elif f.address %}
+      <p class="mss-entry-card-excerpt">{{ f.address }}</p>
+      {% endif %}
+      <div class="mss-service-meta-row mss-entry-card-foot">
+        <span class="mss-service-provider">Mộc Sắc Spa</span>
+        {% if f.price_short %}
+        <span class="mss-service-price">{{ f.price_short }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

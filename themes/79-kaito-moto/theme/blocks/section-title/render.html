@@ -1,0 +1,13 @@
+<div class="km-section-title-wrap km-align-{{ align | default('center', true) }}">
+  <{{ level | default('h2', true) }} class="km-section-title">
+    {% if link_url %}
+    <a href="{{ link_url }}" class="km-section-title-link">
+      <span>{{ prefix }}</span> <strong class="km-title-accent">{{ highlight }}</strong>
+      {% if show_flame %}<img class="km-title-flame" src="/themes/kaito-moto/assets/images/hot-deals-icon.png" alt="" width="34" height="34">{% endif %}
+    </a>
+    {% else %}
+    <span>{{ prefix }}</span> <strong class="km-title-accent">{{ highlight }}</strong>
+    {% if show_flame %}<img class="km-title-flame" src="/themes/kaito-moto/assets/images/hot-deals-icon.png" alt="" width="34" height="34">{% endif %}
+    {% endif %}
+  </{{ level | default('h2', true) }}>
+</div>

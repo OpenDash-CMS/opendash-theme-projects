@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "mila-atelier/catalog-banner",
+  "title": "Banner chiến dịch danh mục",
+  "category": "media",
+  "icon": "image",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "image",
+      "label": "Ảnh banner ngang",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "fallback_asset",
+      "label": "Ảnh dự phòng trong gói theme",
+      "type": "text",
+      "default": "assets/images/banner-shop-hero.jpg",
+      "max_chars": 120
+    },
+    {
+      "key": "alt",
+      "label": "Mô tả ảnh (Alt)",
+      "type": "text",
+      "default": "Bộ sưu tập thời trang Mila Atelier",
+      "max_chars": 160
+    },
+    {
+      "key": "url",
+      "label": "Đường dẫn khi bấm",
+      "type": "url",
+      "default": "/business-casual-2025"
+    }
+  ]
+}

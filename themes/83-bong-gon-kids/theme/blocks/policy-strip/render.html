@@ -1,0 +1,16 @@
+{% set policies = items | default([], true) %}
+<div class="bgk-policy-grid">
+  {% for item in policies %}
+    {% set ico = ("/themes/bong-gon-kids/" ~ item.icon_file) if item.icon_file else "" %}
+    <div class="bgk-policy-item">
+      <div class="bgk-policy-ico">
+        {% if ico %}
+          <img src="{{ ico }}" alt="" width="64" height="64" loading="eager">
+        {% else %}
+          {{ od_icon("shield-check", "w-8 h-8") }}
+        {% endif %}
+      </div>
+      <span class="bgk-policy-label">{{ item.title }}</span>
+    </div>
+  {% endfor %}
+</div>

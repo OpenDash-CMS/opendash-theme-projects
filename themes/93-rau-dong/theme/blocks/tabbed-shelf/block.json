@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "rau-dong/tabbed-shelf",
+  "title": "Kệ sản phẩm theo tab kèm banner",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": ["!loop_item"],
+  "fields": [
+    {
+      "key": "shelf_variant",
+      "label": "Kiểu kệ sản phẩm",
+      "type": "select",
+      "default": "side-banner",
+      "options": [
+        { "value": "side-banner", "label": "Banner đứng + thanh tab gạch chéo" },
+        { "value": "duo-banners", "label": "Tiêu đề + 2 banner dọc + pill tabs" }
+      ]
+    },
+    {
+      "key": "banner_position",
+      "label": "Vị trí cột banner",
+      "type": "select",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Bên trái" },
+        { "value": "right", "label": "Bên phải" }
+      ]
+    },
+    {
+      "key": "rows",
+      "label": "Số hàng thẻ sản phẩm (kiểu banner đứng)",
+      "type": "select",
+      "default": "1",
+      "options": [
+        { "value": "1", "label": "1 hàng (4 sản phẩm)" },
+        { "value": "2", "label": "2 hàng (8 sản phẩm)" }
+      ]
+    },
+    { "key": "query_tag", "label": "Lọc theo thẻ sản phẩm (tuỳ chọn)", "type": "text", "default": "" },
+    { "key": "query_sort", "label": "Sắp xếp sản phẩm", "type": "text", "default": "best_selling" },
+    { "key": "heading", "label": "Tiêu đề kệ (kiểu 2 banner)", "type": "text", "default": "Thịt nhập khẩu" },
+    { "key": "heading_url", "label": "Đường dẫn tiêu đề", "type": "url", "default": "/shop" },
+    { "key": "banner_image", "label": "Ảnh nền banner đứng", "type": "media" },
+    { "key": "banner_top", "label": "Ảnh banner trên (kiểu 2 banner)", "type": "media" },
+    { "key": "banner_bottom", "label": "Ảnh banner dưới (kiểu 2 banner)", "type": "media" },
+    { "key": "banner_heading", "label": "Tiêu đề banner đứng", "type": "text", "default": "Bán chạy nhất hàng ngày" },
+    { "key": "banner_eyebrow", "label": "Dòng ưu đãi nghiêng", "type": "text", "default": "Ưu đãi độc quyền - Giảm giá 20%" },
+    { "key": "banner_highlight", "label": "Điểm nhấn giá", "type": "text", "default": "Mua sắm thoải mái chỉ từ 20.000 VNĐ" },
+    { "key": "banner_note", "label": "Ghi chú ngắn", "type": "text", "default": "Chỉ trong tuần này. Đừng bỏ lỡ..." },
+    { "key": "banner_cta_label", "label": "Nhãn nút banner", "type": "text", "default": "Mua ngay" },
+    { "key": "banner_cta_url", "label": "Liên kết banner", "type": "url", "default": "/shop" },
+    { "key": "tab1_label", "label": "Tab 1 - Nhãn", "type": "text", "default": "Rau củ" },
+    { "key": "tab1_cat", "label": "Tab 1 - Slug danh mục", "type": "text", "default": "rau-cu-qua" },
+    { "key": "tab2_label", "label": "Tab 2 - Nhãn", "type": "text", "default": "Trái cây" },
+    { "key": "tab2_cat", "label": "Tab 2 - Slug danh mục", "type": "text", "default": "trai-cay" },
+    { "key": "tab3_label", "label": "Tab 3 - Nhãn", "type": "text", "default": "Đồ khô" },
+    { "key": "tab3_cat", "label": "Tab 3 - Slug danh mục", "type": "text", "default": "do-kho" },
+    { "key": "tab4_label", "label": "Tab 4 - Nhãn (tuỳ chọn)", "type": "text", "default": "" },
+    { "key": "tab4_cat", "label": "Tab 4 - Slug danh mục (tuỳ chọn)", "type": "text", "default": "" },
+    { "key": "more_label", "label": "Nhãn nút Xem tất cả", "type": "text", "default": "Xem tất cả" },
+    { "key": "more_url", "label": "Đường dẫn Xem tất cả", "type": "url", "default": "/shop" }
+  ]
+}

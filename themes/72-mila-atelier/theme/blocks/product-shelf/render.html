@@ -1,0 +1,187 @@
+{% set q = query | default({"query_mode": "dynamic", "sort": "newest", "limit": 5}, true) %}
+{% set sort_val = q.sort | default("newest", true) %}
+{% set lim_val = q.limit | default(5) | int %}
+{% set off_val = offset | default(0) | int %}
+{% set fetch_lim = lim_val + off_val %}
+{% set mode = layout_mode | default("grid", true) %}
+{% set cur_prod = od_product(id=entry.id) if (entry is defined and entry and entry.id is defined and entry.id) else none %}
+{% set resolved_cat = "" %}
+{% if category_from_entry is defined and category_from_entry and cur_prod and cur_prod.categories and (cur_prod.categories | length > 0) %}
+  {% set cat_slugs = cur_prod.categories | map(attribute="slug") | list %}
+  {% set resolved_cat = "nu" if ("nu" in cat_slugs) else ("nam" if ("nam" in cat_slugs) else ("tre-em" if ("tre-em" in cat_slugs) else cat_slugs[0])) %}
+{% endif %}
+{% if resolved_cat %}
+  {% if mode == "bundle" and cur_prod %}
+    {% set extra_lim = (lim_val - 1) if lim_val > 1 else 4 %}
+    {% set raw_items = od_products(category=resolved_cat, sort=sort_val, limit=extra_lim, exclude_current=true) %}
+  {% else %}
+    {% set raw_items = od_products(category=resolved_cat, sort=sort_val, limit=fetch_lim, exclude_current=(true if cur_prod else false)) %}
+  {% endif %}
+{% elif filter_category is defined and filter_category %}
+  {% set raw_items = od_products(category=filter_category, sort=sort_val, limit=fetch_lim) %}
+{% else %}
+  {% set raw_items = od_products(query_mode="dynamic", sort=sort_val, limit=fetch_lim) if off_val > 0 else od_products(q) %}
+{% endif %}
+{% if mode == "bundle" or off_val <= 0 %}
+  {% set items = raw_items %}
+{% else %}
+  {% set items = raw_items[off_val:fetch_lim] %}
+  {% if (items | length) == 0 %}
+    {% set fallback_pool = od_products(sort=sort_val, limit=(fetch_lim + lim_val), exclude_current=(true if cur_prod else false)) %}
+    {% set items = fallback_pool[off_val:(off_val + lim_val)] %}
+  {% endif %}
+{% endif %}
+{% set layout_cls = "mila-shelf--" ~ mode %}
+{% set dcols = cols_desktop | default(5) | int %}
+{% set mcols = cols_mobile | default(2) | int %}
+{% set swatch_map = {
+  "đen": "#1e1e20",
+  "trắng": "#ffffff",
+  "trắng kem": "#f6f3ec",
+  "xám": "#8e949e",
+  "xám nhạt": "#cfd4dc",
+  "xanh navy": "#1f3251",
+  "xanh dương": "#5b86b8",
+  "xanh nhạt": "#a6c8e8",
+  "xanh ngọc": "#9ebbb3",
+  "xanh mint": "#b7dac2",
+  "xanh cốm": "#a3d977",
+  "xanh rêu": "#6f775d",
+  "đào nhạt": "#f4cfc6",
+  "hồng phấn": "#f6cdd4",
+  "đỏ đô": "#c93b3b",
+  "tím": "#6d28d9",
+  "be": "#ded6c8",
+  "nâu": "#7c4a26",
+  "nâu cát": "#c89b7b",
+  "nâu cafe": "#8b684c",
+  "vàng nắng": "#f5be5b"
+} %}
+{% if mode == "bundle" %}
+<div class="mila-bundle-box" data-mila-bundle data-msg-empty="Vui lòng chọn ít nhất một sản phẩm." data-msg-added="Đã thêm {n} sản phẩm vào giỏ hàng." data-msg-err="Không thể thêm vào giỏ lúc này.">
+  <h2 class="mila-bundle-title">{{ "Gợi ý sản phẩm mua kèm" }}</h2>
+  <div class="mila-bundle-track">
+    {% set bundle_groups = [[cur_prod], items] if cur_prod else [items] %}
+    {% for grp in bundle_groups %}
+      {% set outer_last = loop.last %}
+      {% for item in grp %}
+        {% set is_hero_bundle = cur_prod and item.entry_id == cur_prod.entry_id %}
+        {% set full = item if (item.variants is defined and item.variants) else od_product(id=item.entry_id) %}
+        {% set href = item.url | default("/shop", true) %}
+        {% set price_clean = item.price_formatted | replace(" ₫", "₫") | trim %}
+        {% set def_vid = item.default_variant_id | default("", true) %}
+        {% set p_minor = item.price_min_minor | default(0) %}
+        {% if full is defined and full and full.variants and (full.variants | length > 0) %}
+          {% set first_v = full.variants[0] %}
+          {% set def_vid = first_v.id %}
+          {% if first_v.price_minor is defined and first_v.price_minor %}
+            {% set p_minor = first_v.price_minor %}
+          {% endif %}
+          {% set def_opt = ((first_v.option2 | default("", true)) ~ " / " ~ (first_v.option1 | default("", true))) | trim(" /") %}
+        {% else %}
+          {% set def_opt = "S / Tiêu chuẩn" %}
+        {% endif %}
+        <article class="mila-bundle-card" data-mila-bundle-item data-price-minor="{{ p_minor }}" data-variant-id="{{ def_vid }}">
+          <div class="mila-bundle-media">
+            <a href="{{ href }}" class="block w-full h-full">
+              {% if item.thumbnail_url %}
+                <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager">
+              {% else %}
+                <img src="/themes/mila-atelier/assets/images/product-frame-1.png" alt="{{ item.title }}" loading="eager">
+              {% endif %}
+            </a>
+            <input type="checkbox" class="mila-bundle-chk" checked aria-label="Chọn {{ item.title }}" data-mila-bundle-chk>
+          </div>
+          <h3 class="mila-bundle-card-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+          <div class="mila-bundle-card-price tabular-nums">{{ price_clean }}</div>
+          {% if is_hero_bundle %}
+            <span class="mila-bundle-variant">{{ def_opt }}</span>
+          {% else %}
+            <a href="{{ href }}" class="mila-bundle-opt-btn">{{ "Chọn thuộc tính" }}</a>
+          {% endif %}
+        </article>
+        {% if not (outer_last and loop.last) %}
+          <span class="mila-bundle-plus" aria-hidden="true">+</span>
+        {% endif %}
+      {% endfor %}
+    {% endfor %}
+  </div>
+  <div class="mila-bundle-footer">
+    <div class="mila-bundle-total-row">
+      <span>{{ "Tổng giá:" }}</span>
+      <strong class="mila-bundle-total-val tabular-nums" data-mila-bundle-total>2.190.000₫</strong>
+    </div>
+    <button type="button" class="mila-bundle-cta" data-mila-bundle-add>{{ "Thêm tất cả vào giỏ hàng" }}</button>
+    <p class="mila-bundle-status" data-mila-bundle-msg role="status"></p>
+  </div>
+</div>
+{% else %}
+<div class="mila-shelf {{ layout_cls }}" style="--mila-cols-d: {{ dcols }}; --mila-cols-m: {{ mcols }};">
+  <div class="mila-shelf-grid">
+    {% for item in items %}
+      {% set full = od_product(id=item.entry_id) %}
+      {% set href = item.url | default("/shop", true) %}
+      {% set price_clean = item.price_formatted | replace(" ₫", "₫") | trim %}
+      <article class="od-product-card mila-card">
+        <div class="relative aspect-[3/4] overflow-hidden bg-od-surface-alt mila-card-media">
+          <a href="{{ href }}" class="block w-full h-full">
+            {% if item.thumbnail_url %}
+              <img class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager">
+            {% else %}
+              <img class="w-full h-full object-cover" src="/themes/mila-atelier/assets/images/product-frame-1.png" alt="{{ item.title }}" loading="eager">
+            {% endif %}
+          </a>
+          {% if item.in_stock and item.discount_percent %}
+            <div class="od-card-badges">
+              <span class="od-status-badge od-badge-sale">{{ item.discount_percent }}%</span>
+            </div>
+          {% endif %}
+          <div class="od-card-actions">
+            <button type="button" class="od-wishlist-btn" data-od-wishlist-toggle data-entry-id="{{ item.entry_id }}"{% if item.product_kind == "simple" and item.default_variant_id %} data-variant-id="{{ item.default_variant_id }}"{% endif %} aria-pressed="false" aria-label="Thêm vào yêu thích">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+            </button>
+            <button type="button" class="od-compare-btn" data-od-compare-toggle data-entry-id="{{ item.entry_id }}" aria-pressed="false" aria-label="So sánh sản phẩm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+            </button>
+            <button type="button" class="od-quick-view-btn" data-od-quick-view="{{ item.entry_id }}" aria-haspopup="dialog">Xem nhanh</button>
+          </div>
+        </div>
+        <div class="mila-card-body">
+          <div class="mila-card-swatches" aria-label="Tùy chọn màu sắc">
+            {% if full is defined and full and ("options" in full) %}
+              {% for opt in full["options"] %}
+                {% set opt_l = opt.name | lower %}
+                {% if "màu" in opt_l or "color" in opt_l %}
+                  {% for cname in opt["values"] %}
+                    {% if loop.index0 < 4 %}
+                      {% set ck = cname | lower %}
+                      {% set hex = swatch_map[ck] if ck in swatch_map else "#334155" %}
+                      <button type="button" class="mila-swatch-dot{% if loop.first %} is-active{% endif %}" style="--swatch-bg: {{ hex }};" title="{{ cname }}" aria-label="Màu {{ cname }}"></button>
+                    {% endif %}
+                  {% endfor %}
+                  {% if opt["values"] | length > 4 %}
+                    <span class="mila-swatch-more">+{{ (opt["values"] | length) - 4 }}</span>
+                  {% endif %}
+                {% endif %}
+              {% endfor %}
+            {% endif %}
+          </div>
+          <h3 class="mila-card-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+          <div class="tabular-nums mila-card-price">
+            <span class="mila-price-now">{{ price_clean }}</span>
+            {% if item.compare_at_formatted %}
+              <del class="mila-price-old">{{ item.compare_at_formatted | replace(" ₫", "₫") | trim }}</del>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+  {% if show_track_bar %}
+    <div class="mila-shelf-track" aria-hidden="true"><span class="mila-shelf-thumb"></span></div>
+  {% endif %}
+  {% if show_dots is defined and show_dots %}
+    <div class="mila-shelf-dots" aria-hidden="true"><span class="is-active"></span><span></span></div>
+  {% endif %}
+</div>
+{% endif %}

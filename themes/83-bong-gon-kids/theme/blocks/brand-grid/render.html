@@ -1,0 +1,18 @@
+{% set brand_items = items | default([], true) %}
+<div class="bgk-brand-wrap">
+  {% if heading %}
+    <h2 class="bgk-section-heading">{{ heading }}</h2>
+  {% endif %}
+  <div class="bgk-brand-grid">
+    {% for item in brand_items %}
+      {% set img_url = ("/themes/bong-gon-kids/" ~ item.logo_file) if item.logo_file else "" %}
+      <a href="{{ item.url | default('/shop', true) }}" class="bgk-brand-tile" aria-label="{{ item.name }}">
+        {% if img_url %}
+          <img src="{{ img_url }}" alt="{{ item.name }}" loading="eager">
+        {% else %}
+          <span>{{ item.name }}</span>
+        {% endif %}
+      </a>
+    {% endfor %}
+  </div>
+</div>

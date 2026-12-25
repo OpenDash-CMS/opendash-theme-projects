@@ -1,0 +1,21 @@
+<div class="ow-reels-wrap">
+  {% if heading %}
+  <h2 class="ow-section-title-center">{{ heading }}</h2>
+  {% endif %}
+  <div class="ow-reels-grid">
+    {% for item in items %}
+    <article class="ow-reel-card">
+      <div class="ow-reel-media">
+        {% if item.poster %}
+          {{ od_image(item.poster, alt=item.title, class="ow-reel-img", loading="eager") }}
+        {% else %}
+          <div class="ow-reel-img ow-media-empty" aria-hidden="true"></div>
+        {% endif %}
+        <button type="button" class="ow-play-btn" data-ow-reel-title="{{ item.title }}" data-ow-reel-url="{{ item.target_url | default('/shop', true) }}" aria-label="Xem giới thiệu {{ item.title }}">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+        </button>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>

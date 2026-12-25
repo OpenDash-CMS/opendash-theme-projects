@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text dl-body">
+  <header id="site-header" class="dl-site-header">{{ od_part("header") }}</header>
+  <main id="main-content" class="dl-main dl-product-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"dl-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":10}},"meta":{"class_name":"dl-crumbs-sec"}} -->
+    <!-- od:core/row {"id":"dl-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"dl-prod-crumbs-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"dl-prod-crumbs","props":{"separator":"chevron","show_home_icon":true,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+
+    <!-- od:core/section {"id":"dl-prod-main-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":24}}} -->
+    <!-- od:core/row {"id":"dl-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":22,"tablet":18,"mobile":16}}} -->
+    <!-- od:core/column {"id":"dl-prod-gal-col","props":{"span":{"desktop":4,"tablet":6,"mobile":12}}} -->
+    <!-- od:core/product-gallery {"id":"dl-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"md"}} /-->
+    <!-- /od:core/column -->
+
+    <!-- od:core/column {"id":"dl-prod-buy-col","props":{"span":{"desktop":5,"tablet":6,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"dl-prod-buy-stack","props":{"direction":"column","gap":12}} -->
+    <!-- od:core/entry-title {"id":"dl-prod-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/entry-excerpt {"id":"dl-prod-excerpt","props":{"max_chars":220,"font_size":"sm"}} /-->
+    <!-- od:core/product-buy-box {"id":"dl-prod-buy-box","props":{"button_label":"Thêm vào giỏ hàng","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"Mua ngay","sticky_mobile":true,"show_wishlist":true}} /-->
+    <!-- od:core/text {"id":"dl-prod-hotline","props":{"content":"<p class=\"dl-prod-call-note\">Gọi đặt mua <strong>1900 6887</strong> (08:00 – 22:00)</p>","font_size":"sm"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+
+    <!-- od:core/column {"id":"dl-prod-trust-col","props":{"span":{"desktop":3,"tablet":12,"mobile":12}},"meta":{"class_name":"dl-prod-trust-col"}} -->
+    <!-- od:core/stack {"id":"dl-prod-trust-stack","props":{"direction":"column","gap":12}} -->
+    <!-- od:core/text {"id":"dl-prod-trust-box","props":{"content":"<ul class=\"dl-prod-trust-list\"><li>Tư vấn tận tâm theo thể trạng</li><li>Giao hàng siêu tốc nội thành Hà Nội &amp; TP.HCM</li><li>Miễn phí thanh toán qua thẻ Visa, Master, JCB</li><li>Đổi trả miễn phí trong 30 ngày</li></ul>","font_size":"sm"}} /-->
+    <!-- od:core/heading {"id":"dl-prod-pay-h","props":{"level":"h3","text":"Phương thức thanh toán","size":"sm","weight":"bold"}} /-->
+    <!-- od:duong-luc/trust-badges {"id":"dl-prod-pay-badges","props":{"caption":"Phương thức thanh toán hỗ trợ"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+
+    <!-- od:core/section {"id":"dl-prod-desc-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":28}}} -->
+    <!-- od:core/row {"id":"dl-prod-desc-row","props":{"columns":1,"layout_mode":"equal","gap":24}} -->
+    <!-- od:core/column {"id":"dl-prod-desc-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"dl-prod-desc-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/tabs {"id":"dl-prod-tabs","props":{"style":"underline","tab_align":"left","aria_label":"Thông tin sản phẩm"},"meta":{"class_name":"dl-prod-tabs"}} -->
+    <!-- od:core/tab-panel {"id":"dl-prod-tab-info","props":{"title":"Thông tin chi tiết"}} -->
+    <!-- od:core/entry-content {"id":"dl-prod-content","props":{"prose_style":"default"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"dl-prod-tab-guide","props":{"title":"Hướng dẫn mua hàng"}} -->
+    <!-- od:core/text {"id":"dl-prod-guide-text","props":{"content":"<p><strong>Bước 1:</strong> Chọn hương vị hoặc trọng lượng phù hợp và kiểm tra tình trạng tồn kho.</p><p><strong>Bước 2:</strong> Nhấn <em>Thêm vào giỏ hàng</em> hoặc <em>Mua ngay</em> để chuyển tới trang xác nhận đơn hàng.</p><p><strong>Bước 3:</strong> Kiểm tra danh sách sản phẩm trong giỏ, áp dụng mã ưu đãi (DL10, DL15, DL99K, DLFREE) nếu đủ điều kiện.</p><p><strong>Bước 4:</strong> Nhập thông tin nhận hàng chính xác và lựa chọn phương thức thanh toán (COD hoặc chuyển khoản VietQR).</p><p><strong>Bước 5:</strong> Sau khi đặt hàng, bộ phận chăm sóc khách hàng Dưỡng Lực sẽ xác nhận và giao hàng trong 2 giờ nội thành hoặc 1–3 ngày toàn quốc.</p>","font_size":"base"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"dl-prod-tab-reviews","props":{"title":"Đánh giá sản phẩm"}} -->
+    <!-- od:core/product-reviews {"id":"dl-prod-reviews","props":{"heading":"Đánh giá sản phẩm","limit":10,"show_form":true}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- /od:core/tabs -->
+
+    <!-- od:duong-luc/product-showcase {"id":"dl-prod-related","props":{"heading":"Tham khảo thêm sản phẩm khác","layout_variant":"vertical","columns_desktop":5,"query":{"query_mode":"dynamic","sort":"best_selling","limit":5,"in_stock_only":true}},"meta":{"class_name":"dl-prod-rel-showcase"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  <footer id="site-footer" class="dl-site-footer">{{ od_part("footer") }}</footer>
+  {{ od_part("mobile-nav") }}
+  {{ od_footer() }}
+</body>
+</html>

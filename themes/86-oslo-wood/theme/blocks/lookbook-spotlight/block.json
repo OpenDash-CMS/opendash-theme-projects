@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "id": "oslo-wood/lookbook-spotlight",
+  "title": "Lookbook điểm nhấn nền đào",
+  "category": "marketing",
+  "icon": "sparkles",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "image",
+      "label": "Ảnh không gian Lookbook",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "title",
+      "label": "Tiêu đề hộp Lookbook",
+      "type": "text",
+      "required": true,
+      "default": "PHÒNG NGỦ HẠNH PHÚC",
+      "max_chars": 80
+    },
+    {
+      "key": "description",
+      "label": "Mô tả không gian",
+      "type": "textarea",
+      "default": "Đắm mình trong chiếc giường gỗ sồi ấm áp kết hợp vải dệt thoáng khí và đèn ngủ tối giản, mang lại cảm giác thư thái trọn vẹn cho phòng ngủ Bắc Âu.",
+      "max_chars": 360
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút hành động",
+      "type": "text",
+      "default": "Xem chi tiết",
+      "max_chars": 40
+    },
+    {
+      "key": "cta_url",
+      "label": "Liên kết đích",
+      "type": "url",
+      "default": "/product-category/phong-ngu"
+    },
+    {
+      "key": "hotspots",
+      "label": "Điểm chạm sản phẩm trên ảnh",
+      "type": "repeater",
+      "button_label": "Thêm điểm sản phẩm",
+      "item_label_field": "product_name",
+      "default": [
+        {
+          "x": 28,
+          "y": 46,
+          "product_name": "Đèn tường Studio Bắc Âu",
+          "price": "5.800.000₫",
+          "url": "/product/den-tuong-studio-2"
+        },
+        {
+          "x": 54,
+          "y": 60,
+          "product_name": "Giường gỗ sồi Nordic",
+          "price": "22.280.000₫",
+          "url": "/product-category/phong-ngu"
+        },
+        {
+          "x": 74,
+          "y": 42,
+          "product_name": "Đèn bàn thủy tinh khói",
+          "price": "5.280.000₫",
+          "url": "/product/den-ban-thuy-tinh"
+        }
+      ],
+      "fields": [
+        {
+          "key": "x",
+          "label": "Vị trí ngang (%)",
+          "type": "number",
+          "default": 50,
+          "min": 5,
+          "max": 95
+        },
+        {
+          "key": "y",
+          "label": "Vị trí dọc (%)",
+          "type": "number",
+          "default": 50,
+          "min": 5,
+          "max": 95
+        },
+        {
+          "key": "product_name",
+          "label": "Tên sản phẩm",
+          "type": "text",
+          "required": true,
+          "default": "Đèn bàn thủy tinh",
+          "max_chars": 80
+        },
+        {
+          "key": "price",
+          "label": "Giá hiển thị",
+          "type": "text",
+          "default": "5.280.000₫",
+          "max_chars": 32
+        },
+        {
+          "key": "url",
+          "label": "Liên kết sản phẩm",
+          "type": "url",
+          "default": "/shop"
+        }
+      ]
+    }
+  ]
+}

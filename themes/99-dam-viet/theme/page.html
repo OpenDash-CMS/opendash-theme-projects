@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="dv-body dv-body-page">
+  <a class="dv-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="dv-main" data-ods-root>
+    {% if entry %}
+    <div class="dv-breadcrumb-banner">
+      <div class="dv-inner">
+        <nav class="od-breadcrumbs dv-breadcrumbs" aria-label="Đường dẫn">
+          <a href="/">Trang chủ</a>
+          <span class="dv-bc-sep" aria-hidden="true">›</span>
+          <span aria-current="page">{{ entry.title }}</span>
+        </nav>
+      </div>
+    </div>
+    {% endif %}
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"dv-page-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":32,"right":0,"bottom":48,"left":0}},"meta":{"class_name":"dv-page-section","name":"Nội dung trang"}} -->
+    <!-- od:core/row {"id":"dv-page-row","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"dv-page-col","props":{"span":12}} -->
+    <!-- od:core/entry-title {"id":"dv-page-h1","props":{"tag":"h1","size":"3xl","weight":"bold"}} /-->
+    <!-- od:core/entry-content {"id":"dv-page-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

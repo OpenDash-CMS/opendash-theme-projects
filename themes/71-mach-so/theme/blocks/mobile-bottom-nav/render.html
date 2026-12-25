@@ -1,0 +1,28 @@
+<nav class="ms-mobile-bottom-nav" aria-label="Điều hướng nhanh di động">
+  <a class="ms-mbnav-item" href="/">
+    <span class="ms-mbnav-ico is-home" aria-hidden="true"></span>
+    <span class="ms-mbnav-lbl">{{ home_label | default("Trang chủ", true) }}</span>
+  </a>
+  <a class="ms-mbnav-item" href="/shop">
+    <span class="ms-mbnav-ico is-grid" aria-hidden="true"></span>
+    <span class="ms-mbnav-lbl">{{ catalog_label | default("Danh mục", true) }}</span>
+  </a>
+  <button type="button" class="ms-mbnav-item" data-od-cart-trigger="drawer" aria-label="Mở giỏ hàng">
+    <span class="ms-mbnav-ico is-cart" aria-hidden="true">
+      <span class="ms-mbnav-badge" data-od-cart-badge-count>0</span>
+    </span>
+    <span class="ms-mbnav-lbl">{{ cart_label | default("Giỏ hàng", true) }}</span>
+  </button>
+  <button type="button" class="ms-mbnav-item" data-od-wishlist-trigger="drawer" data-href="/account" aria-label="Mở danh sách yêu thích">
+    <span class="ms-mbnav-ico is-heart" aria-hidden="true">
+      <span class="ms-mbnav-badge" data-od-wishlist-badge-count>0</span>
+    </span>
+    <span class="ms-mbnav-lbl">{{ wishlist_label | default("Yêu thích", true) }}</span>
+  </button>
+  <a class="ms-mbnav-item" href="/shop" data-ms-compare-nav="1" aria-label="So sánh sản phẩm">
+    <span class="ms-mbnav-ico is-compare" aria-hidden="true">
+      <span class="ms-mbnav-badge" data-ms-compare-count>0</span>
+    </span>
+    <span class="ms-mbnav-lbl">{{ compare_label | default("So sánh", true) }}</span>
+  </a>
+</nav>

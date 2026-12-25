@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "dam-viet/experience-grid",
+  "title": "Lưới trải nghiệm & hoạt động du lịch",
+  "category": "content",
+  "icon": "sparkles",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "eyebrow",
+      "label": "Nhãn phụ trên tiêu đề",
+      "type": "text",
+      "default": "Khám phá thế giới"
+    },
+    {
+      "key": "heading",
+      "label": "Tiêu đề chính",
+      "type": "text",
+      "default": "Các trải nghiệm & hoạt động"
+    },
+    {
+      "key": "description",
+      "label": "Mô tả ngắn",
+      "type": "textarea",
+      "default": "Dặm Việt cung cấp cho bạn nhiều loại hình du lịch với đa dạng các trải nghiệm khác nhau. Đừng ngại ngần, hãy chuẩn bị và sẵn sàng ngay!"
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn liên kết xem thêm",
+      "type": "text",
+      "default": "Xem thêm"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn xem thêm",
+      "type": "url",
+      "default": "/tour"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách hoạt động (8 mục)",
+      "type": "repeater",
+      "fields": [
+        { "key": "label", "label": "Tên hoạt động", "type": "text", "default": "Nghỉ dưỡng" },
+        { "key": "image", "label": "Biểu tượng", "type": "media" },
+        { "key": "url", "label": "Đường dẫn", "type": "url", "default": "/tour" }
+      ],
+      "default": [
+        { "label": "Nghỉ dưỡng", "url": "/tour_experience/nghi-duong" },
+        { "label": "Cáp treo", "url": "/tour_experience/cap-treo" },
+        { "label": "Du thuyền", "url": "/tour_experience/du-thuyen" },
+        { "label": "Mạo hiểm", "url": "/tour_experience/mao-hiem" },
+        { "label": "Khám phá", "url": "/tour_experience/kham-pha" },
+        { "label": "Dưới nước", "url": "/tour_experience/duoi-nuoc" },
+        { "label": "Ẩm thực", "url": "/tour_experience/am-thuc" },
+        { "label": "Cắm trại", "url": "/tour_experience/cam-trai" }
+      ]
+    }
+  ]
+}

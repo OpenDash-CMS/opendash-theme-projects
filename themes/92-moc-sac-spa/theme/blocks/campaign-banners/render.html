@@ -1,0 +1,32 @@
+<div class="mss-campaign-wrap" data-mss-carousel="campaign" data-autoplay="0">
+  <div class="mss-campaign-track" data-mss-track>
+    {% for item in banners or [] %}
+    <article class="mss-campaign-slide mss-campaign-{{ item.layout_style or 'left' }}{% if loop.first %} is-active{% endif %}" data-mss-slide="{{ loop.index0 }}">
+      {% if item.image %}
+      {{ od_image(item.image, class="mss-campaign-bg", alt=item.title or "Ưu đãi Mộc Sắc Spa") }}
+      {% endif %}
+      <div class="mss-campaign-overlay">
+        <h3 class="mss-campaign-title">{{ item.title }}</h3>
+        {% if item.subtitle %}
+        <p class="mss-campaign-sub">{{ item.subtitle }}</p>
+        {% endif %}
+        {% if item.cta_label %}
+        <a class="mss-campaign-cta" href="{{ item.cta_url or '/goi-dich-vu' }}">
+          <span>{{ item.cta_label }}</span>
+          <span class="mss-campaign-cta-dot" aria-hidden="true">
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12"/><path d="m11 5 5 5-5 5"/></svg>
+          </span>
+        </a>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% if (banners or []) | length > 1 %}
+  <div class="mss-carousel-dots" role="tablist" aria-label="Chọn banner chiến dịch">
+    {% for item in banners or [] %}
+    <button type="button" class="mss-carousel-dot{% if loop.first %} is-active{% endif %}" data-mss-goto="{{ loop.index0 }}" aria-label="Banner {{ loop.index }}"></button>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

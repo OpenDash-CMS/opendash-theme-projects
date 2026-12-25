@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "oslo-wood/room-collections",
+  "title": "Bộ sưu tập theo phòng lệch cao",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối",
+      "type": "text",
+      "default": "BST NỘI THẤT DÀNH CHO BẠN",
+      "max_chars": 80
+    },
+    {
+      "key": "items",
+      "label": "Danh sách bộ sưu tập phòng",
+      "type": "repeater",
+      "button_label": "Thêm bộ sưu tập",
+      "item_label_field": "title",
+      "default": [
+        {
+          "title": "BST Phòng Bếp",
+          "link_label": "Xem chi tiết",
+          "url": "/product-category/nha-bep",
+          "height_variant": "tall",
+          "hotspot_x": 38,
+          "hotspot_y": 56,
+          "hotspot_title": "Ghế ăn gỗ sồi Forma",
+          "hotspot_price": "3.250.000₫",
+          "hotspot_url": "/product/ghe-dau-forma"
+        },
+        {
+          "title": "BST Phòng Ngủ",
+          "link_label": "Xem chi tiết",
+          "url": "/product-category/phong-ngu",
+          "height_variant": "short",
+          "hotspot_x": 28,
+          "hotspot_y": 38,
+          "hotspot_title": "Đèn bàn thủy tinh khói",
+          "hotspot_price": "5.280.000₫",
+          "hotspot_url": "/product/den-ban-thuy-tinh"
+        },
+        {
+          "title": "BST Phòng Khách",
+          "link_label": "Xem chi tiết",
+          "url": "/bst-phong-khach",
+          "height_variant": "medium",
+          "hotspot_x": 52,
+          "hotspot_y": 48,
+          "hotspot_title": "Sofa băng Oslo Classic",
+          "hotspot_price": "31.200.000₫",
+          "hotspot_url": "/product/sofa-bang-oslo-classic"
+        }
+      ],
+      "fields": [
+        {
+          "key": "image",
+          "label": "Ảnh không gian phòng",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "title",
+          "label": "Tên bộ sưu tập",
+          "type": "text",
+          "required": true,
+          "default": "BST Phòng Khách",
+          "max_chars": 60
+        },
+        {
+          "key": "link_label",
+          "label": "Nhãn liên kết",
+          "type": "text",
+          "default": "Xem chi tiết",
+          "max_chars": 32
+        },
+        {
+          "key": "url",
+          "label": "Liên kết bộ sưu tập",
+          "type": "url",
+          "default": "/shop"
+        },
+        {
+          "key": "height_variant",
+          "label": "Tỷ lệ chiều cao cột",
+          "type": "select",
+          "default": "tall",
+          "options": [
+            {"value": "tall", "label": "Cao (Cột 1)"},
+            {"value": "short", "label": "Thấp (Cột 2 lệch cao)"},
+            {"value": "medium", "label": "Trung bình (Cột 3)"}
+          ]
+        },
+        {
+          "key": "hotspot_x",
+          "label": "Vị trí điểm chạm ngang (%)",
+          "type": "number",
+          "default": 45,
+          "min": 10,
+          "max": 90
+        },
+        {
+          "key": "hotspot_y",
+          "label": "Vị trí điểm chạm dọc (%)",
+          "type": "number",
+          "default": 50,
+          "min": 10,
+          "max": 90
+        },
+        {
+          "key": "hotspot_title",
+          "label": "Tên sản phẩm nổi bật",
+          "type": "text",
+          "default": "Sofa Oslo Wood",
+          "max_chars": 80
+        },
+        {
+          "key": "hotspot_price",
+          "label": "Giá sản phẩm nổi bật",
+          "type": "text",
+          "default": "31.200.000₫",
+          "max_chars": 32
+        },
+        {
+          "key": "hotspot_url",
+          "label": "Đường dẫn sản phẩm",
+          "type": "url",
+          "default": "/shop"
+        }
+      ]
+    }
+  ]
+}

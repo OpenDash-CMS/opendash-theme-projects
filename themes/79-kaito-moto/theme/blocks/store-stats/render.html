@@ -1,0 +1,15 @@
+<div class="km-store-stats-grid">
+  {% for item in items %}
+  <div class="km-store-stat-card">
+    <div class="km-store-stat-icon">
+      {% if item.icon_asset %}
+      <img src="/themes/kaito-moto/{{ item.icon_asset }}" alt="" width="64" height="64" loading="eager">
+      {% endif %}
+    </div>
+    <div class="km-store-stat-meta">
+      <span class="km-store-stat-label">{{ item.label }}</span>
+      <strong class="km-store-stat-value">{{ item.value }}</strong>
+    </div>
+  </div>
+  {% endfor %}
+</div>

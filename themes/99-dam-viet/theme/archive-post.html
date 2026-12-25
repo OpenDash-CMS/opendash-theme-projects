@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="dv-body dv-body-archive-post">
+  <a class="dv-skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="dv-main" data-ods-root>
+    <div class="dv-breadcrumb-banner">
+      <div class="dv-inner">
+        <nav class="od-breadcrumbs dv-breadcrumbs" aria-label="Đường dẫn">
+          <a href="/">Trang chủ</a>
+          <span class="dv-bc-sep" aria-hidden="true">›</span>
+          <span aria-current="page">Tin tức</span>
+        </nav>
+      </div>
+    </div>
+
+    <section class="od-section od-section-boxed dv-archive-section">
+      <div class="od-section-inner dv-archive-layout">
+        {% include "partials/sidebar-blog.html" %}
+        <div class="dv-archive-main">
+          <h1 class="dv-archive-h1 dv-archive-h1-blog">Tin tức</h1>
+          {% if entries and (entries | length > 0) %}
+            <div class="dv-blog-grid">
+              {% for item in entries %}
+                {% set cover = item.cover_media or item.featured_image or item.cover_url %}
+                <article class="dv-blog-card">
+                  <a href="{{ item.url }}" class="dv-blog-card-media" aria-label="{{ item.title }}">
+                    {% if cover %}
+                      {{ od_image(cover, alt=item.title, class="dv-blog-card-img", loading="lazy") }}
+                    {% else %}
+                      <div class="dv-journal-thumb-fallback" aria-hidden="true"></div>
+                    {% endif %}
+                  </a>
+                  <div class="dv-blog-card-body">
+                    <div class="dv-blog-meta">{{ item.published_at | date_format("%d/%m/%Y") }} · Ban biên tập Dặm Việt</div>
+                    <h2 class="dv-blog-card-title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+                    {% if item.excerpt %}<p class="dv-blog-card-excerpt">{{ item.excerpt }}</p>{% endif %}
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+            {% if pagination and pagination.total_pages > 1 %}
+              <nav class="dv-pagination" aria-label="Phân trang">
+                {% if pagination.prev_url %}<a href="{{ pagination.prev_url }}" class="dv-page-link">‹</a>{% endif %}
+                {% for pg in pagination.pages %}
+                  <a href="{{ pg.url }}" class="dv-page-link{% if pg.is_current %} is-active{% endif %}">{{ pg.number }}</a>
+                {% endfor %}
+                {% if pagination.next_url %}<a href="{{ pagination.next_url }}" class="dv-page-link">›</a>{% endif %}
+              </nav>
+            {% endif %}
+          {% else %}
+            <div class="dv-empty-box">
+              <p>Chưa có bài viết nào được đăng tải.</p>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

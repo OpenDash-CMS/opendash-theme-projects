@@ -1,0 +1,119 @@
+<section class="od-section od-section-boxed od-commerce-taxonomy-archive nca-subpage-main nca-shop-shell nca-taxonomy-shell" data-od-shop-page>
+  <div class="od-section-inner">
+    <nav class="od-breadcrumbs nca-cat-crumbs" aria-label="Điều hướng đường dẫn">
+      <a href="/">Trang chủ</a>
+      <span aria-hidden="true"> / </span>
+      <a href="{{ commerce.shop_url }}">Sản phẩm</a>
+      <span aria-hidden="true"> / </span>
+      <span aria-current="page">{{ commerce.page_title }}</span>
+    </nav>
+
+    <div class="nca-cat-layout">
+      <aside class="nca-shop-sidebar nca-cat-sidebar" aria-label="Bộ lọc danh mục">
+        {% if commerce.categories | length > 0 %}
+        <div class="od-product-categories">
+          <h2 class="nca-sidebar-title">Danh mục sản phẩm</h2>
+          <ul class="nca-cat-links-list">
+            <li class="nca-cat-all-li">
+              <a href="{{ commerce.shop_url }}" class="{% if not commerce.filters.category and not commerce.locked_taxonomy %}is-active{% endif %}">Tất cả sản phẩm</a>
+            </li>
+            {% for cat in commerce.categories %}
+            <li>
+              <a href="/product-category/{{ cat.slug }}" class="{% if commerce.filters.category == cat.slug or commerce.page_title == cat.name %}is-active{% endif %}">{{ cat.name }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endif %}
+
+        <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="od-product-filters nca-cat-filter-form">
+          <details open class="nca-cat-filter-details"{% if commerce.filters.min_price or commerce.filters.max_price or commerce.filters.in_stock == "1" %} data-has-active="1"{% endif %}>
+            <summary class="nca-sidebar-title nca-filter-summary">{{ commerce.labels.filters | default("Bộ lọc sản phẩm", true) }}</summary>
+            <div class="nca-cat-filter-fields">
+              <label class="nca-filter-label">
+                <span>{{ commerce.labels.min_price | default("Giá từ", true) }}</span>
+                <input type="number" min="0" step="10000" name="min_price" value="{{ commerce.filters.min_price }}" placeholder="0">
+              </label>
+              <label class="nca-filter-label">
+                <span>{{ commerce.labels.max_price | default("Đến mức", true) }}</span>
+                <input type="number" min="0" step="10000" name="max_price" value="{{ commerce.filters.max_price }}" placeholder="5000000">
+              </label>
+              <label class="nca-filter-check">
+                <input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>
+                <span>{{ commerce.labels.in_stock_only | default("Chỉ hiện hàng còn", true) }}</span>
+              </label>
+              {% if commerce.filters.sort %}<input type="hidden" name="sort" value="{{ commerce.filters.sort }}">{% endif %}
+              <button type="submit" class="nca-cat-filter-btn">{{ commerce.labels.filter | default("Áp dụng", true) }}</button>
+            </div>
+          </details>
+        </form>
+      </aside>
+
+      <div class="nca-shop-main nca-cat-main">
+        <div class="nca-shop-head-bar">
+          <div>
+            <h1 class="nca-section-title">{{ commerce.page_title }}</h1>
+            <p class="nca-cat-count">Tổng cộng: <strong>{{ commerce.total }}</strong> sản phẩm</p>
+          </div>
+          <form method="get" action="{{ commerce.catalog_base_url }}" class="nca-cat-sort-form">
+            {% if commerce.filters.min_price %}<input type="hidden" name="min_price" value="{{ commerce.filters.min_price }}">{% endif %}
+            {% if commerce.filters.max_price %}<input type="hidden" name="max_price" value="{{ commerce.filters.max_price }}">{% endif %}
+            {% if commerce.filters.in_stock == "1" %}<input type="hidden" name="in_stock" value="1">{% endif %}
+            <label class="nca-cat-sort-label">
+              <span>Sắp xếp theo</span>
+              <select name="sort" onchange="this.form.submit()">
+                <option value=""{% if not commerce.filters.sort or commerce.filters.sort == "newest" %} selected{% endif %}>{{ commerce.labels.sort_newest | default("Mới nhất", true) }}</option>
+                <option value="price_asc"{% if commerce.filters.sort == "price_asc" %} selected{% endif %}>{{ commerce.labels.sort_price_asc | default("Giá tăng dần", true) }}</option>
+                <option value="price_desc"{% if commerce.filters.sort == "price_desc" %} selected{% endif %}>{{ commerce.labels.sort_price_desc | default("Giá giảm dần", true) }}</option>
+                <option value="best_selling"{% if commerce.filters.sort == "best_selling" %} selected{% endif %}>{{ commerce.labels.sort_best | default("Bán chạy", true) }}</option>
+              </select>
+            </label>
+          </form>
+        </div>
+
+        {% if commerce.products | length == 0 %}
+        <div class="nca-cat-empty">
+          <p>{{ commerce.labels.empty_shop | default("Chưa có sản phẩm phù hợp trong danh mục này.", true) }}</p>
+          <a href="{{ commerce.catalog_base_url }}" class="nca-cat-filter-btn">{{ commerce.labels.clear_filters | default("Xóa bộ lọc", true) }}</a>
+        </div>
+        {% else %}
+        <div class="nca-cat-grid">
+          {% for item in commerce.products %}
+          <article class="od-product-card">
+            <div class="od-product-media">
+              {% if item.url %}<a href="{{ item.url }}">{% endif %}
+                {% if item.thumbnail_url %}
+                <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="lazy" decoding="async">
+                {% endif %}
+              {% if item.url %}</a>{% endif %}
+              <div class="od-card-badges">
+                {% if not item.in_stock %}
+                <span class="od-status-badge od-badge-soldout">{{ commerce.labels.sold_out }}</span>
+                {% elif item.discount_percent %}
+                <span class="od-status-badge od-badge-sale">-{{ item.discount_percent }}%</span>
+                {% endif %}
+              </div>
+            </div>
+            <h2 class="od-product-title">
+              {% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+            </h2>
+            <div class="od-product-price">
+              <span class="od-price-current">{{ item.price_formatted }}</span>
+              {% if item.compare_at_formatted %}<del class="od-price-compare">{{ item.compare_at_formatted }}</del>{% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if commerce.total_pages > 1 %}
+        <nav class="od-pagination nca-cat-pagination" aria-label="Phân trang sản phẩm">
+          {% if commerce.prev_url %}<a href="{{ commerce.prev_url }}">‹ {{ commerce.labels.prev | default("Trước", true) }}</a>{% endif %}
+          <span aria-current="page">{{ commerce.page }} / {{ commerce.total_pages }}</span>
+          {% if commerce.next_url %}<a href="{{ commerce.next_url }}">{{ commerce.labels.next | default("Sau", true) }} ›</a>{% endif %}
+        </nav>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

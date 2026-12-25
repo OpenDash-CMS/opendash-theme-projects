@@ -1,0 +1,137 @@
+<section class="od-commerce-taxonomy-archive sub-results" data-od-shop-page>
+  <div class="od-column">
+    <h2>Bộ lọc sản phẩm</h2>
+    <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets>
+      <label class="catalog-search">Tìm kiếm
+        <input type="search" name="q" value="{{ commerce.filters.q }}" placeholder="Tên sản phẩm…">
+      </label>
+        {% if commerce.locked_taxonomy != "product_cat" and commerce.categories | length > 0 %}
+        <label class="flex flex-col gap-1 text-xs font-medium">
+          <span>{{ commerce.labels.category }}</span>
+          <select name="category" class="h-10 rounded border border-od-border bg-od-surface px-3 text-sm">
+            <option value="">{{ commerce.labels.all }}</option>
+            {% for cat in commerce.categories %}
+            <option value="{{ cat.slug }}"{% if commerce.filters.category == cat.slug %} selected{% endif %}>{{ cat.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {% endif %}
+        {% if commerce.locked_taxonomy != "product_tag" and commerce.tags | length > 0 %}
+        <label class="flex flex-col gap-1 text-xs font-medium">
+          <span>{{ commerce.labels.tag }}</span>
+          <select name="tag" class="h-10 rounded border border-od-border bg-od-surface px-3 text-sm">
+            <option value="">{{ commerce.labels.all }}</option>
+            {% for t in commerce.tags %}
+            <option value="{{ t.slug }}"{% if commerce.filters.tag == t.slug %} selected{% endif %}>{{ t.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        {% endif %}
+      {% for facet in commerce.facets %}
+      <fieldset class="flex flex-wrap items-center gap-2 text-xs">
+        <legend class="font-medium text-od-muted">{{ facet.label }}</legend>
+        {% if facet.single %}
+        <select name="{{ facet.key }}" class="h-10 rounded border border-od-border bg-od-surface px-3 text-sm"><option value="">—</option>
+          {% for option in facet.options %}<option value="{{ option.code }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+        </select>
+        {% else %}
+          {% for option in facet.options %}
+          <label class="inline-flex h-10 items-center gap-1.5 rounded border border-od-border px-2.5 text-xs"><input type="checkbox" name="{{ facet.key }}" value="{{ option.code }}"{% if option.selected %} checked{% endif %}> {{ option.label }} ({{ option.count }})</label>
+          {% endfor %}
+        {% endif %}
+      </fieldset>
+      {% endfor %}
+
+      <fieldset class="catalog-range">
+        <legend>Khoảng giá (₫)</legend>
+        <input type="number" min="0" name="min_price" inputmode="numeric" value="{{ commerce.filters.min_price }}" aria-label="Giá từ (đồng)" placeholder="Từ">
+        <input type="number" min="0" name="max_price" inputmode="numeric" value="{{ commerce.filters.max_price }}" aria-label="Giá đến (đồng)" placeholder="Đến">
+      </fieldset>
+      <div class="catalog-flags">
+        <label><input type="checkbox" name="on_sale" value="1"{% if commerce.filters.on_sale == "1" %} checked{% endif %}>Đang giảm giá</label>
+        <label><input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>Còn hàng</label>
+        <label>Đánh giá tối thiểu<input name="stars" type="number" min="1" max="5" value="{{ commerce.stars | default('') }}"></label>
+      </div>
+      <button type="submit">Áp dụng bộ lọc</button>
+    </form>
+  </div>
+  <div class="od-column">
+    <h1>{{ commerce.page_title }}</h1>
+    <span class="catalog-total">{{ commerce.total }} sản phẩm</span>
+    <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets>
+      <select name="sort" aria-label="Sắp xếp">
+        <option value="newest">Mới nhất</option>
+        <option value="best_selling">Bán chạy</option>
+        <option value="price_asc">Giá tăng</option>
+        <option value="price_desc">Giá giảm</option>
+        <option value="rating_desc">Đánh giá cao</option>
+        <option value="title_asc">Tên A–Z</option>
+      </select>
+      <button type="submit">Sắp xếp</button>
+    </form>
+  {% if commerce.products | length == 0 %}
+  <div class="rounded-lg border border-od-border p-10 text-center space-y-3">
+    <p class="text-od-muted">{{ commerce.labels.empty_shop }}</p>
+    <a href="{{ commerce.catalog_base_url }}" class="inline-block rounded border border-od-border px-4 py-2 text-xs font-medium no-underline">{{ commerce.labels.clear_filters }}</a>
+  </div>
+  {% else %}
+  <div class="grid od-product-list-grid">
+    {% for item in commerce.products %}
+    <article class="od-product-card group flex flex-col overflow-hidden rounded-lg border border-od-border bg-od-surface">
+      <div class="relative aspect-square overflow-hidden bg-od-surface-alt">
+        {% if item.url %}<a href="{{ item.url }}" class="block w-full h-full">{% endif %}
+          {% if item.thumbnail_url %}
+          <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+          {% else %}
+          <div class="w-full h-full flex items-center justify-center text-od-muted/40" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-12 w-12"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" /></svg>
+          </div>
+          {% endif %}
+        {% if item.url %}</a>{% endif %}
+        <div class="od-card-badges">
+          {% if not item.in_stock %}
+          <span class="od-status-badge od-badge-soldout">{{ commerce.labels.sold_out }}</span>
+          {% elif item.discount_percent %}
+          <span class="od-status-badge od-badge-sale">-{{ item.discount_percent }}%</span>
+          {% endif %}
+        </div>
+        <div class="od-card-actions"><button type="button" class="od-wishlist-btn" data-od-wishlist-toggle data-entry-id="{{ item.entry_id }}" {% if item.default_variant_id %}data-variant-id="{{ item.default_variant_id }}"{% endif %} aria-pressed="false" aria-label="Thêm vào yêu thích"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></button><button type="button" class="od-compare-btn" data-od-compare-toggle data-entry-id="{{ item.entry_id }}" aria-pressed="false" aria-label="So sánh sản phẩm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg></button><button type="button" class="od-quick-view-btn" data-od-quick-view="{{ item.entry_id }}" aria-haspopup="dialog">Xem nhanh</button></div>
+      </div>
+      <div class="flex flex-1 flex-col justify-between space-y-2 p-4">
+        <div class="space-y-1">
+          
+          <h2 class="font-semibold text-base leading-snug">
+            {% if item.url %}<a href="{{ item.url }}" class="hover:underline">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+          </h2>
+          {% if item.review_count > 0 and item.rating_avg %}
+          <div class="text-xs text-od-muted flex items-center gap-1"><span class="text-amber-500" aria-hidden="true">&#9733;</span><span class="font-medium text-od-text">{{ item.rating_avg }}</span><span>({{ item.review_count }})</span></div>
+          {% endif %}
+        </div>
+        <div class="space-y-2.5 pt-1">
+          <div class="text-sm font-semibold tabular-nums">{{ item.price_formatted }}{% if item.compare_at_formatted %} <del class="text-xs opacity-60">{{ item.compare_at_formatted }}</del>{% endif %}</div>
+          {% if not item.in_stock %}
+          <button type="button" disabled class="w-full rounded border border-od-border px-3 py-2 text-xs font-medium opacity-50 cursor-not-allowed">{{ commerce.labels.sold_out }}</button>
+          {% elif item.product_kind == "simple" and item.default_variant_id %}
+          <button type="button" data-od-quick-add="{{ item.default_variant_id }}" class="w-full rounded bg-od-primary px-3 py-2 text-xs font-medium text-od-primary-text hover:opacity-90">{{ commerce.labels.quick_add }}</button>
+          {% elif item.url %}
+          <a href="{{ item.url }}" class="block w-full text-center rounded border border-od-border px-3 py-2 text-xs font-medium hover:bg-od-surface-alt no-underline">{{ commerce.labels.select_options }}</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if commerce.total_pages > 1 %}
+  <nav class="flex items-center justify-between border-t border-od-border pt-4 text-sm">
+    <span>{{ commerce.labels.page_label }} {{ commerce.page }} / {{ commerce.total_pages }}</span>
+    <div class="flex gap-2">
+      {% if commerce.prev_url %}<a href="{{ commerce.prev_url }}" class="rounded border border-od-border px-3 py-1.5">{{ commerce.labels.prev }}</a>{% endif %}
+      {% if commerce.next_url %}<a href="{{ commerce.next_url }}" class="rounded border border-od-border px-3 py-1.5">{{ commerce.labels.next }}</a>{% endif %}
+    </div>
+  </nav>
+  {% endif %}
+
+  </div>
+</section>

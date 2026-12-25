@@ -1,0 +1,273 @@
+<section class="od-commerce-taxonomy-archive dl-cat-page space-y-5" data-od-shop-page>
+  <div class="dl-coupons-wrap dl-cat-coupons">
+    <div class="dl-coupons-grid">
+      <article class="dl-coupon-card">
+        <div class="dl-coupon-body">
+          <div class="dl-coupon-head">
+            <h3 class="dl-coupon-title">{{ "Nhập mã: DL10" }}</h3>
+            <p class="dl-coupon-desc">{{ "Mã giảm 10% cho đơn hàng từ 500k trở lên." }}</p>
+          </div>
+          <div class="dl-coupon-actions">
+            <button type="button" class="dl-coupon-copy" data-dl-copy-code="DL10" data-dl-copy-default="Sao chép mã"><span>{{ "Sao chép mã" }}</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="dl-coupon-card">
+        <div class="dl-coupon-body">
+          <div class="dl-coupon-head">
+            <h3 class="dl-coupon-title">{{ "Nhập mã: DL15" }}</h3>
+            <p class="dl-coupon-desc">{{ "Mã giảm 15% cho đơn hàng từ 1 triệu trở lên." }}</p>
+          </div>
+          <div class="dl-coupon-actions">
+            <button type="button" class="dl-coupon-copy" data-dl-copy-code="DL15" data-dl-copy-default="Sao chép mã"><span>{{ "Sao chép mã" }}</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="dl-coupon-card">
+        <div class="dl-coupon-body">
+          <div class="dl-coupon-head">
+            <h3 class="dl-coupon-title">{{ "Nhập mã: DL99K" }}</h3>
+            <p class="dl-coupon-desc">{{ "Mã giảm 99k cho đơn hàng từ 700k trở lên." }}</p>
+          </div>
+          <div class="dl-coupon-actions">
+            <button type="button" class="dl-coupon-copy" data-dl-copy-code="DL99K" data-dl-copy-default="Sao chép mã"><span>{{ "Sao chép mã" }}</span></button>
+          </div>
+        </div>
+      </article>
+      <article class="dl-coupon-card">
+        <div class="dl-coupon-body">
+          <div class="dl-coupon-head">
+            <h3 class="dl-coupon-title">{{ "Nhập mã: DLFREE" }}</h3>
+            <p class="dl-coupon-desc">{{ "Mã miễn phí vận chuyển cho đơn hàng từ 500k trở lên." }}</p>
+          </div>
+          <div class="dl-coupon-actions">
+            <button type="button" class="dl-coupon-copy" data-dl-copy-code="DLFREE" data-dl-copy-default="Sao chép mã"><span>{{ "Sao chép mã" }}</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <button type="button" class="dl-mobile-filter-fab" data-dl-filter-open aria-label="Mở bộ lọc sản phẩm" aria-controls="dl-cat-filter-aside">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+  </button>
+
+  <header class="dl-cat-header">
+    <div class="dl-cat-title-wrap">
+      <h1 class="dl-cat-h1">{{ commerce.page_title }}</h1>
+    </div>
+    <div class="dl-cat-tools">
+      <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets data-dl-auto-sort class="dl-sort-inline">
+        {% if commerce.filters.q %}<input type="hidden" name="q" value="{{ commerce.filters.q }}">{% endif %}
+        {% if commerce.filters.min_price %}<input type="hidden" name="min_price" value="{{ commerce.filters.min_price }}">{% endif %}
+        {% if commerce.filters.max_price %}<input type="hidden" name="max_price" value="{{ commerce.filters.max_price }}">{% endif %}
+        {% if commerce.filters.in_stock == "1" %}<input type="hidden" name="in_stock" value="1">{% endif %}
+        {% for facet in commerce.facets %}{% if facet.key == "brand" %}{% for opt in facet.options %}{% if opt.selected %}<input type="hidden" name="brand" value="{{ opt.code }}">{% endif %}{% endfor %}{% endif %}{% endfor %}
+        <label class="dl-sort-label">
+          <span>{{ "Sắp xếp theo" }}</span>
+          <select name="sort" aria-label="Sắp xếp theo" class="dl-sort-select">
+            <option value=""{% if not commerce.filters.sort or commerce.filters.sort == "newest" %} selected{% endif %}>{{ "Mặc định" }}</option>
+            <option value="best_selling"{% if commerce.filters.sort == "best_selling" %} selected{% endif %}>{{ commerce.labels.sort_best }}</option>
+            <option value="price_asc"{% if commerce.filters.sort == "price_asc" %} selected{% endif %}>{{ commerce.labels.sort_price_asc }}</option>
+            <option value="price_desc"{% if commerce.filters.sort == "price_desc" %} selected{% endif %}>{{ commerce.labels.sort_price_desc }}</option>
+          </select>
+        </label>
+      </form>
+    </div>
+  </header>
+
+  {% if commerce.has_active_filters %}
+  <nav data-od-active-filters class="od-active-filters flex flex-wrap items-center gap-2 text-xs">
+    {% if commerce.filters.q %}<span class="od-active-filter-chip">{{ commerce.labels.search }}: {{ commerce.filters.q }}</span>{% endif %}
+    {% if commerce.filters.min_price or commerce.filters.max_price %}<span class="od-active-filter-chip">{{ "Giá" }}: {{ commerce.filters.min_price | default("0", true) }}–{{ commerce.filters.max_price | default("∞", true) }}</span>{% endif %}
+    {% for facet in commerce.facets %}{% for opt in facet.options %}{% if opt.selected %}<span class="od-active-filter-chip">{{ facet.label }}: {{ opt.label }}</span>{% endif %}{% endfor %}{% endfor %}
+    {% if commerce.filters.in_stock == "1" %}<span class="od-active-filter-chip">{{ commerce.labels.in_stock_only }}</span>{% endif %}
+    <a href="{{ commerce.catalog_base_url }}" class="underline text-od-muted">{{ commerce.labels.clear_filters | d("Xóa bộ lọc") }}</a>
+  </nav>
+  {% endif %}
+
+  <div class="dl-filter-backdrop" data-dl-filter-close hidden></div>
+
+  <div class="dl-cat-layout">
+    <aside id="dl-cat-filter-aside" class="dl-sidebar dl-cat-sidebar" data-dl-filter-aside aria-label="Bộ lọc sản phẩm">
+      <div class="dl-drawer-head">
+        <strong>{{ "Bộ lọc sản phẩm" }}</strong>
+        <button type="button" class="dl-drawer-close" data-dl-filter-close aria-label="Đóng bộ lọc">&times;</button>
+      </div>
+
+      {% set f_min = commerce.filters.min_price | default("", true) %}
+      {% set f_max = commerce.filters.max_price | default("", true) %}
+      <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="od-commerce-facets dl-side-filters" data-dl-side-filter-form>
+        {% if commerce.filters.sort %}<input type="hidden" name="sort" value="{{ commerce.filters.sort }}">{% endif %}
+        {% if commerce.filters.q %}<input type="hidden" name="q" value="{{ commerce.filters.q }}">{% endif %}
+        <input type="hidden" name="min_price" value="{{ f_min }}" data-dl-hidden-min>
+        <input type="hidden" name="max_price" value="{{ f_max }}" data-dl-hidden-max>
+
+        <fieldset class="dl-filter-fieldset dl-filter-group">
+          <legend class="dl-side-title">{{ "Chọn mức giá" }}</legend>
+          <div class="dl-filter-checks">
+            <label class="dl-filter-check">
+              <input type="radio" name="_price_tier" value="0-500000" data-dl-price-min="" data-dl-price-max="500000"{% if f_min == "" and f_max == "500000" %} checked{% endif %}>
+              <span>{{ "Giá dưới 500.000đ" }}</span>
+            </label>
+            <label class="dl-filter-check">
+              <input type="radio" name="_price_tier" value="500000-1000000" data-dl-price-min="500000" data-dl-price-max="1000000"{% if f_min == "500000" and f_max == "1000000" %} checked{% endif %}>
+              <span>{{ "500.000đ - 1.000.000đ" }}</span>
+            </label>
+            <label class="dl-filter-check">
+              <input type="radio" name="_price_tier" value="1000000-3000000" data-dl-price-min="1000000" data-dl-price-max="3000000"{% if f_min == "1000000" and f_max == "3000000" %} checked{% endif %}>
+              <span>{{ "1.000.000đ - 3.000.000đ" }}</span>
+            </label>
+            <label class="dl-filter-check">
+              <input type="radio" name="_price_tier" value="3000000-5000000" data-dl-price-min="3000000" data-dl-price-max="5000000"{% if f_min == "3000000" and f_max == "5000000" %} checked{% endif %}>
+              <span>{{ "3.000.000đ - 5.000.000đ" }}</span>
+            </label>
+            <label class="dl-filter-check">
+              <input type="radio" name="_price_tier" value="5000000-7000000" data-dl-price-min="5000000" data-dl-price-max="7000000"{% if f_min == "5000000" and f_max == "7000000" %} checked{% endif %}>
+              <span>{{ "5.000.000đ - 7.000.000đ" }}</span>
+            </label>
+            <label class="dl-filter-check">
+              <input type="radio" name="_price_tier" value="7000000-" data-dl-price-min="7000000" data-dl-price-max=""{% if f_min == "7000000" and f_max == "" %} checked{% endif %}>
+              <span>{{ "Giá trên 7.000.000đ" }}</span>
+            </label>
+          </div>
+        </fieldset>
+
+        {% set featured_cats = ["whey-protein-isolate", "whey-protein-blend", "sua-tang-can", "vegan-protein", "pre-workout", "fat-burners", "phu-kien-the-thao", "protein"] %}
+        {% if commerce.categories | length > 0 %}
+        <fieldset class="dl-filter-fieldset dl-filter-group">
+          <legend class="dl-side-title">{{ "Loại sản phẩm" }}</legend>
+          <ul class="dl-side-cats-list dl-side-cats-checks">
+            {% for cat in commerce.categories %}
+              {% if cat.slug in featured_cats or commerce.filters.category == cat.slug %}
+              <li>
+                <a href="/product-category/{{ cat.slug }}" class="dl-cat-check-link{% if commerce.filters.category == cat.slug %} is-active{% endif %}">
+                  <span class="dl-fake-box" aria-hidden="true"></span>
+                  <span>{{ cat.name }}</span>
+                </a>
+              </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        </fieldset>
+        {% endif %}
+
+        {% for facet in commerce.facets %}
+        <fieldset class="dl-filter-fieldset dl-filter-group">
+          <legend class="dl-side-title">{{ facet.label }}</legend>
+          <div class="dl-filter-checks">
+            {% for option in facet.options %}
+            <label class="dl-filter-check">
+              {% if facet.single %}
+              <input type="radio" name="{{ facet.key }}" value="{{ option.code }}"{% if option.selected %} checked{% endif %} data-dl-auto-filter>
+              {% else %}
+              <input type="checkbox" name="{{ facet.key }}" value="{{ option.code }}"{% if option.selected %} checked{% endif %} data-dl-auto-filter>
+              {% endif %}
+              <span>{{ option.label }}{% if option.count is defined %} ({{ option.count }}){% endif %}</span>
+            </label>
+            {% endfor %}
+          </div>
+        </fieldset>
+        {% endfor %}
+
+        <noscript><button type="submit" class="dl-filter-submit">{{ commerce.labels.filter | default("Áp dụng", true) }}</button></noscript>
+        {% if commerce.has_active_filters %}
+        <a href="{{ commerce.catalog_base_url }}" class="dl-filter-reset-link">{{ "Xóa bộ lọc" }}</a>
+        {% endif %}
+      </form>
+    </aside>
+
+    <div class="dl-cat-grid-col">
+      {% if commerce.products | length == 0 %}
+      <div class="dl-empty-note">
+        <p>{{ commerce.labels.empty_shop }}</p>
+        <a href="{{ commerce.catalog_base_url }}" class="dl-see-all-btn">{{ commerce.labels.clear_filters | d("Xóa bộ lọc") }}</a>
+      </div>
+      {% else %}
+      <div class="dl-prod-grid dl-prod-cols-4">
+        {% for p in commerce.products %}
+        {% set p_url = p.url | default("#", true) %}
+        {% set p_title = p.title | default("Sản phẩm", true) %}
+        {% set p_img = p.thumbnail_url | default("", true) %}
+        <article class="dl-prod-card od-product-card">
+          <div class="dl-prod-thumb-wrap">
+            <a href="{{ p_url }}" class="dl-prod-thumb-link" aria-label="{{ p_title }}">
+              {% if p_img %}
+              <img src="{{ p_img }}" alt="{{ p_title }}" class="dl-prod-thumb" loading="eager" decoding="async">
+              {% else %}
+              <span class="dl-prod-thumb-empty" aria-hidden="true">{{ "DL" }}</span>
+              {% endif %}
+            </a>
+            {% if p.discount_percent and not p.compare_at_formatted %}
+            <span class="dl-prod-discount dl-prod-discount-corner">-{{ p.discount_percent }}%</span>
+            {% endif %}
+            <button type="button" class="dl-prod-wish od-wishlist-btn" data-od-wishlist-toggle data-entry-id="{{ p.entry_id }}"{% if p.product_kind == "simple" and p.default_variant_id %} data-variant-id="{{ p.default_variant_id }}"{% endif %} aria-pressed="false" aria-label="Thêm {{ p_title }} vào yêu thích">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="dl-wish-svg" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+            </button>
+          </div>
+          <div class="dl-prod-info">
+            <h3 class="dl-prod-title"><a href="{{ p_url }}">{{ p_title }}</a></h3>
+            <div class="dl-prod-price-row">
+              <div class="dl-prod-prices">
+                {% set price_raw = p.price_formatted | default("", true) %}
+                <span class="dl-prod-price-now">{% for tok in (price_raw | split(" - ")) %}{% if not loop.first %}<span class="dl-price-sep">{{ "–" }}</span>{% endif %}<span class="dl-price-tok">{{ tok | trim | replace(" ₫", "đ") | replace("₫", "đ") }}</span>{% endfor %}</span>
+                {% if p.compare_at_formatted %}
+                <div class="dl-prod-price-meta">
+                  <del class="dl-prod-price-old">{{ p.compare_at_formatted | replace(" ₫", "đ") | replace("₫", "đ") }}</del>
+                  {% if p.discount_percent %}<span class="dl-prod-discount">-{{ p.discount_percent }}%</span>{% endif %}
+                </div>
+                {% endif %}
+              </div>
+              {% if p.in_stock and p.product_kind == "simple" and p.default_variant_id %}
+              <button type="button" class="dl-prod-cart-btn" data-od-quick-add="{{ p.default_variant_id }}" aria-label="Thêm nhanh {{ p_title }} vào giỏ">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </button>
+              {% else %}
+              <a href="{{ p_url }}" class="dl-prod-cart-btn" aria-label="Xem tùy chọn {{ p_title }}">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </a>
+              {% endif %}
+            </div>
+            <div class="dl-prod-perks">
+              <div class="dl-prod-perk">
+                <svg viewBox="0 0 20 20" fill="none" stroke="#c94242" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="dl-perk-svg" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M7.2 10.2 9.2 12.2 13.2 8.2"/></svg>
+                <span>{{ "Giá tốt nhất thị trường" }}</span>
+              </div>
+              {% if p.discount_percent and p.discount_percent >= 20 %}
+              <div class="dl-prod-perk">
+                <svg viewBox="0 0 20 20" fill="none" stroke="#e67e22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="dl-perk-svg" aria-hidden="true"><rect x="3" y="8" width="14" height="3.5" rx="1"/><path d="M4.5 11.5v5.5h11v-5.5M10 8v9"/><path d="M10 8c-1.5 0-3-1-3-2.3A1.7 1.7 0 0 1 8.7 4c1 0 1.3 1.5 1.3 4zm0 0c1.5 0 3-1 3-2.3A1.7 1.7 0 0 0 11.3 4C10.3 4 10 5.5 10 8z"/></svg>
+                <span>{{ "Quà tặng trị giá 200.000đ" }}</span>
+              </div>
+              {% elif p.discount_percent and p.discount_percent >= 10 %}
+              <div class="dl-prod-perk">
+                <svg viewBox="0 0 20 20" fill="none" stroke="#e67e22" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="dl-perk-svg" aria-hidden="true"><rect x="3" y="8" width="14" height="3.5" rx="1"/><path d="M4.5 11.5v5.5h11v-5.5M10 8v9"/><path d="M10 8c-1.5 0-3-1-3-2.3A1.7 1.7 0 0 1 8.7 4c1 0 1.3 1.5 1.3 4zm0 0c1.5 0 3-1 3-2.3A1.7 1.7 0 0 0 11.3 4C10.3 4 10 5.5 10 8z"/></svg>
+                <span>{{ "Quà tặng trị giá 100.000đ" }}</span>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if commerce.total_pages > 1 %}
+      <nav class="od-commerce-pagination od-pagination dl-cat-pagination" aria-label="Phân trang danh mục">
+        {% if commerce.prev_url %}<a href="{{ commerce.prev_url }}" rel="prev">{{ "«" }}</a>{% endif %}
+        <ol>
+          {% for n in range(1, commerce.total_pages + 1) %}
+          <li>
+            {% if n == commerce.page %}
+            <span aria-current="page">{{ n }}</span>
+            {% else %}
+            <a href="{{ commerce.catalog_base_url }}?page={{ n }}{% if commerce.filters.sort %}&amp;sort={{ commerce.filters.sort }}{% endif %}{% if commerce.filters.min_price %}&amp;min_price={{ commerce.filters.min_price }}{% endif %}{% if commerce.filters.max_price %}&amp;max_price={{ commerce.filters.max_price }}{% endif %}">{{ n }}</a>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ol>
+        {% if commerce.next_url %}<a href="{{ commerce.next_url }}" rel="next">{{ "»" }}</a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</section>

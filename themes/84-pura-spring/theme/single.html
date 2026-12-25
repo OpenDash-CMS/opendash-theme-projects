@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ps-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ps-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ps-single-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":36,"bottom":36}},"meta":{"class_name":"ps-subpage-hero"}} -->
+<!-- od:core/row {"id":"ps-single-head-row","props":{"columns":1,"layout_mode":"equal","gap":10}} -->
+<!-- od:core/column {"id":"ps-single-head-col","props":{"span":12,"text_align":"center"}} -->
+<!-- od:core/stack {"id":"ps-single-head-stack","props":{"direction":"column","gap":10,"align":"center"}} -->
+<!-- od:core/entry-title {"id":"ps-single-title","props":{"tag":"h1","size":"3xl","align":"center"}} /-->
+<!-- od:core/breadcrumbs {"id":"ps-single-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ps-single-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":24,"bottom":36}},"meta":{"class_name":"ps-article-layout"}} -->
+<!-- od:core/row {"id":"ps-single-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":20},"v_align":"start"}} -->
+<!-- od:core/column {"id":"ps-single-main-col","props":{"span":{"desktop":8,"tablet":12,"mobile":12}},"meta":{"class_name":"ps-article-main"}} -->
+<!-- od:core/stack {"id":"ps-single-main-stack","props":{"direction":"column","gap":18,"align":"stretch"}} -->
+<!-- od:core/entry-meta {"id":"ps-single-meta","props":{"items":["published_date","author"],"show_icons":true,"separator":"dot"}} /-->
+<!-- od:core/entry-featured-image {"id":"ps-single-img","props":{"aspect_ratio":"16_9","object_fit":"cover","radius":"lg","hide_if_empty":true}} /-->
+<!-- od:core/entry-content {"id":"ps-single-content","props":{"prose_style":"default","fallback_to_fields":true}} /-->
+<!-- od:core/entry-terms {"id":"ps-single-terms","props":{"taxonomy_key":"category","style":"pill","prefix_label":"Chuyên mục:","hide_if_empty":true}} /-->
+<!-- od:core/entry-nav {"id":"ps-single-nav","props":{"same_taxonomy":false,"show_thumbnail":false,"prev_label":"Bài trước","next_label":"Bài tiếp theo","style":"cards"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ps-single-aside-col","props":{"span":{"desktop":4,"tablet":12,"mobile":12}},"meta":{"class_name":"ps-sidebar-col"}} -->
+<!-- od:core/stack {"id":"ps-single-aside-stack","props":{"direction":"column","gap":20,"align":"stretch"}} -->
+<!-- od:core/search-form {"id":"ps-single-search","props":{"label":"Tìm kiếm tin tức","label_source":"custom","placeholder":"Tìm tin tức...","submit_label":"Tìm"}} /-->
+<!-- od:core/heading {"id":"ps-single-cat-h","props":{"level":"h3","text":"Danh mục sản phẩm","size":"lg","uppercase":true}} /-->
+<!-- od:core/product-categories {"id":"ps-single-pcats","props":{"layout":"pills","hide_empty":true,"show_count":true}} /-->
+<!-- od:core/heading {"id":"ps-single-rel-h","props":{"level":"h3","text":"Tin tức nổi bật","size":"lg","uppercase":true}} /-->
+<!-- od:core/list {"id":"ps-single-rel-list","props":{"type_key":"post","query_mode":"dynamic","limit":5,"exclude_current":true,"pagination_mode":"none","layout":"list","show_image":true,"aspect_ratio":"4_3","show_date":true,"show_excerpt":false,"show_taxonomy":false,"readmore_label":""}} -->
+<!-- od:core/loop-item {"id":"ps-single-rel-item","props":{"layout":"horizontal","surface":"flat","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"ps-single-rel-img","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ps-single-rel-t","props":{"tag":"h4","size":"sm","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ps-single-related-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":12,"bottom":48}},"meta":{"class_name":"ps-article-related-sec"}} -->
+<!-- od:core/row {"id":"ps-single-related-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ps-single-related-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ps-single-related-stack","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+<!-- od:pura-spring/section-heading {"id":"ps-single-related-head","props":{"heading_prefix":"TIN TỨC","heading_accent":"LIÊN QUAN","subtitle":"Tin tức sức khỏe & cẩm nang uống nước mới nhất","align":"center"}} /-->
+<!-- od:core/list {"id":"ps-single-related-grid","props":{"type_key":"post","query_mode":"dynamic","limit":3,"exclude_current":true,"pagination_mode":"none","layout":"grid","columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":22,"tablet":16,"mobile":14},"show_image":true,"aspect_ratio":"3_2","show_date":true,"show_excerpt":true,"show_taxonomy":false,"readmore_label":""},"meta":{"class_name":"ps-news-grid"}} -->
+<!-- od:core/loop-item {"id":"ps-single-related-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","card_link_to_entry":true},"meta":{"class_name":"ps-news-card"}} -->
+<!-- od:core/entry-featured-image {"id":"ps-single-related-img","props":{"aspect_ratio":"3_2","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ps-single-related-t","props":{"tag":"h3","size":"lg","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-meta {"id":"ps-single-related-m","props":{"items":["published_date","author"],"show_icons":true,"separator":"dot"}} /-->
+<!-- od:core/entry-excerpt {"id":"ps-single-related-ex","props":{"max_chars":120,"max_lines":"3","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,7 @@
+<div class="ow-trust-badges">
+  {% if image %}
+    {{ od_image(image, alt=alt_text, class="ow-trust-img", loading="lazy") }}
+  {% else %}
+    <div class="ow-trust-strip" role="img" aria-label="{{ alt_text }}"></div>
+  {% endif %}
+</div>

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "kaito-moto/category-showcase",
+  "title": "Lưới danh mục 4 ô có mũi tên tròn",
+  "category": "marketing",
+  "icon": "layout-grid",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Danh sách danh mục",
+      "default": [
+        { "title": "Xe tay ga", "url": "/product-category/xe-tay-ga", "image": "" },
+        { "title": "Xe số", "url": "/product-category/xe-so", "image": "" },
+        { "title": "Xe côn tay", "url": "/product-category/xe-con-tay", "image": "" },
+        { "title": "Xe phân khối lớn", "url": "/product-category/xe-phan-khoi-lon", "image": "" }
+      ],
+      "fields": [
+        { "key": "title", "type": "text", "label": "Tên danh mục", "default": "Xe tay ga" },
+        { "key": "url", "type": "url", "label": "Đường dẫn", "default": "/shop" },
+        { "key": "image", "type": "media", "label": "Ảnh danh mục" }
+      ]
+    }
+  ]
+}

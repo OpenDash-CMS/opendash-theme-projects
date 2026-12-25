@@ -1,0 +1,21 @@
+<div class="ptm-fs-header">
+  {% if bg_image and bg_image.url %}
+    <div class="ptm-fs-bg" aria-hidden="true">
+      <picture>
+        {% if bg_image_mobile and bg_image_mobile.url %}
+          <source media="(max-width: 767px)" srcset="{{ bg_image_mobile.url }}">
+        {% endif %}
+        <img src="{{ bg_image.url }}" class="ptm-fs-bg-img" alt="" loading="eager" decoding="async">
+      </picture>
+    </div>
+  {% endif %}
+  <div class="ptm-fs-head-inner">
+    <div class="ptm-fs-badge-wrap">
+      {% if badge_image %}
+        {{ od_image(badge_image, "(max-width: 768px) 220px, 340px", "ptm-fs-badge-img", title, "eager", "async") }}
+      {% else %}
+        <span class="ptm-fs-fallback-title">{{ title }}</span>
+      {% endif %}
+    </div>
+  </div>
+</div>

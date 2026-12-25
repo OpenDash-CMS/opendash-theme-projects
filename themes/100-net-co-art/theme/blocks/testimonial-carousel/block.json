@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "net-co-art/testimonial-carousel",
+  "title": "Đánh giá khách hàng màu nước",
+  "category": "marketing",
+  "icon": "message-square",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khu vực",
+      "type": "text",
+      "default": "Khách hàng của chúng tôi đang nói gì",
+      "max_chars": 100
+    },
+    {
+      "key": "items",
+      "label": "Danh sách phản hồi",
+      "type": "repeater",
+      "default": [
+        {
+          "quote": "Khi sắm đồ trang trí cho căn hộ mới, tôi tham khảo ở rất nhiều nơi và quyết định chọn tranh tráng gương tại Nét Cọ Art. Bề mặt pha lê sắc nét và màu sắc rất sang trọng.",
+          "author_name": "Chu Quỳnh Anh",
+          "author_role": "Nhà thiết kế nội thất",
+          "avatar": ""
+        },
+        {
+          "quote": "Sau khi được bạn bè giới thiệu, tôi đã ghé showroom và hoàn toàn ấn tượng với bộ sưu tập tranh bộ tại Nét Cọ Art. Đội ngũ tư vấn chọn kích thước theo tường rất tận tâm.",
+          "author_name": "Nguyễn Huyền Lương",
+          "author_role": "Kiến trúc sư",
+          "avatar": ""
+        }
+      ],
+      "fields": [
+        {
+          "key": "quote",
+          "label": "Nội dung nhận xét",
+          "type": "textarea",
+          "default": "Tranh tráng gương sắc nét, khung viền tinh tế và giao lắp rất nhanh.",
+          "max_chars": 500
+        },
+        {
+          "key": "author_name",
+          "label": "Tên khách hàng",
+          "type": "text",
+          "default": "Chu Quỳnh Anh",
+          "max_chars": 80
+        },
+        {
+          "key": "author_role",
+          "label": "Nghề nghiệp / Vai trò",
+          "type": "text",
+          "default": "Nhà thiết kế nội thất",
+          "max_chars": 80
+        },
+        {
+          "key": "avatar",
+          "label": "Ảnh đại diện",
+          "type": "media",
+          "media_kind": "image"
+        }
+      ]
+    }
+  ]
+}

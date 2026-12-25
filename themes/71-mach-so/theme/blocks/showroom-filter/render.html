@@ -1,0 +1,15 @@
+<div class="ms-showroom-filters" data-ms-showroom-filters>
+  <label class="ms-sr-filter">
+    <span class="ms-sr-label">{{ province_label | default('Tỉnh / Thành', true) }}</span>
+    <select data-ms-sr-province aria-label="{{ province_label | default('Chọn tỉnh thành', true) }}">
+      <option value="">Tất cả tỉnh thành</option>
+      <option value="hà nội">Hà Nội</option>
+      <option value="tp.hcm">TP. Hồ Chí Minh</option>
+      <option value="đà nẵng">Đà Nẵng</option>
+    </select>
+  </label>
+  <label class="ms-sr-filter">
+    <span class="ms-sr-label">{{ search_label | default('Nhập tên cửa hàng', true) }}</span>
+    <input type="search" data-ms-sr-search placeholder="{{ search_placeholder | default('Nhập tên hoặc quận...', true) }}" aria-label="{{ search_label | default('Nhập tên cửa hàng', true) }}">
+  </label>
+</div>

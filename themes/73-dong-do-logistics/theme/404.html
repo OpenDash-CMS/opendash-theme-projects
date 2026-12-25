@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ddl-body">
+  <a class="ddl-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "dong-do-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ddl-main ddl-main-404">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ddl-404-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"class_name":"ddl-404-section","name":"Not Found"}} -->
+    <!-- od:core/row {"id":"ddl-404-row","props":{"layout_mode":"equal","columns":1,"gap":16}} -->
+    <!-- od:core/column {"id":"ddl-404-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"ddl-404-stack","props":{"direction":"column","gap":16,"align":"center"}} -->
+    <!-- od:core/badge {"id":"ddl-404-badge","props":{"text":"404","variant":"eyebrow","tone":"primary","size":"md"},"meta":{"class_name":"ddl-404-code"}} /-->
+    <!-- od:core/heading {"id":"ddl-404-title","props":{"level":"h1","text":"Không tìm thấy trang","size":"4xl","weight":"bold","align":"center"}} /-->
+    <!-- od:core/text {"id":"ddl-404-desc","props":{"content":"<p>Đường dẫn bạn truy cập không tồn tại hoặc đã được chuyển sang địa chỉ mới.</p>","font_size":"base","align":"center"}} /-->
+    <!-- od:core/stack {"id":"ddl-404-actions","props":{"direction":"row","gap":12,"justify":"center","wrap":true}} -->
+    <!-- od:core/button {"id":"ddl-404-home","props":{"link_source":"custom","cta":{"url":"/","label":"Quay về Trang chủ","new_tab":false,"nofollow":false},"variant":"primary","size":"md","radius":"lg"}} /-->
+    <!-- od:core/button {"id":"ddl-404-contact","props":{"link_source":"custom","cta":{"url":"/lien-he","label":"Liên hệ hỗ trợ","new_tab":false,"nofollow":false},"variant":"outline","size":"md","radius":"lg"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

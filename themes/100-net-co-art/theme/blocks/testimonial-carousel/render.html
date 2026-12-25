@@ -1,0 +1,34 @@
+<section class="od-section od-section-full nca-testimonials" data-nca-testimonials>
+  <div class="nca-testimonials-bg" aria-hidden="true"></div>
+  <div class="od-section-inner nca-testimonials-inner">
+    <h2 class="nca-testimonials-title">{{ heading | default("Khách hàng của chúng tôi đang nói gì", true) }}</h2>
+    <div class="nca-testimonials-stage">
+      <button type="button" class="nca-testi-nav nca-testi-prev" data-testi-prev aria-label="Đánh giá trước">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="nca-testi-slides">
+        {% for item in (items | default([])) %}
+        <article class="nca-testi-slide{% if loop.first %} is-active{% endif %}" data-testi-slide {% if not loop.first %}hidden{% endif %}>
+          <blockquote class="nca-testi-quote">{{ item.quote }}</blockquote>
+          <div class="nca-testi-author">
+            <div class="nca-testi-pic">
+              {% if item.avatar and item.avatar.url %}
+              <img src="{{ item.avatar.url }}" alt="{{ item.author_name }}" class="nca-testi-avatar" width="70" height="70" decoding="async">
+              {% else %}
+              <span class="nca-testi-avatar-fallback" aria-hidden="true">{{ item.author_name | first }}</span>
+              {% endif %}
+            </div>
+            <div class="nca-testi-meta">
+              <strong class="nca-testi-name">{{ item.author_name }}</strong>
+              <span class="nca-testi-role">{{ item.author_role }}</span>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <button type="button" class="nca-testi-nav nca-testi-next" data-testi-next aria-label="Đánh giá tiếp theo">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>

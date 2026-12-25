@@ -1,0 +1,59 @@
+<div class="pb-prod-merch">
+  <div class="pb-prod-gifts">
+    <div class="pb-prod-gifts__head">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
+      <span>{{ gift_title | default('Quà tặng khuyến mãi', true) }}</span>
+    </div>
+    <ol class="pb-prod-gifts__list">
+      <li>Nhập mã <strong>PIPO50</strong> giảm 15% cho đơn hàng từ 500.000₫</li>
+      <li>Nhập mã <strong>FREESHIP</strong> giảm 99.000₫ phí giao cho đơn từ 1.000.000₫</li>
+      <li>Đổi trả miễn phí trong 30 ngày nếu lỗi kỹ thuật từ nhà sản xuất</li>
+    </ol>
+  </div>
+
+  <div class="pb-prod-vouchers">
+    <span class="pb-prod-vouchers__label">Mã giảm giá</span>
+    <div class="pb-prod-vouchers__list">
+      {% for item in coupons | default([], true) %}
+      <button type="button" class="pb-prod-voucher-chip" data-pb-copy="{{ item.code }}">
+        <span class="pb-copy-idle">{{ item.code }}</span>
+        <span class="pb-copy-done" hidden>Đã chép</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="pb-prod-support-btns">
+    <a class="pb-prod-support-btn pb-prod-support-btn--zalo" href="/lien-he">
+      <span class="pb-prod-support-btn__title">Zalo</span>
+      <span class="pb-prod-support-btn__sub">Tư vấn &amp; hỗ trợ ngay tức thì</span>
+    </a>
+    <a class="pb-prod-support-btn pb-prod-support-btn--fb" href="/tin-tuc">
+      <span class="pb-prod-support-btn__title">Facebook</span>
+      <span class="pb-prod-support-btn__sub">Giải đáp và hỗ trợ ngay tức thì</span>
+    </a>
+  </div>
+
+  <a class="pb-prod-hotline-box" href="tel:{{ hotline | default('19008866', true) | replace(' ', '') }}">
+    <span class="pb-prod-hotline-box__label">Gọi hỗ trợ</span>
+    <strong class="pb-prod-hotline-box__num">{{ hotline | default('1900 8866', true) }}</strong>
+  </a>
+
+  <div class="pb-prod-social-row">
+    <div class="pb-prod-channel">
+      <img src="/themes/pipo-baby/assets/images/channel-avatar.png" alt="{{ channel_name | default('Pipo Baby Channel', true) }}" width="34" height="34" class="pb-prod-channel__img">
+      <div>
+        <div class="pb-prod-channel__name">{{ channel_name | default('Pipo Baby Channel', true) }}</div>
+        <a class="pb-prod-channel__cta" href="/#workshop">Kết nối với chúng tôi</a>
+      </div>
+    </div>
+    <div class="pb-prod-share">
+      <span class="pb-prod-share__label">Chia sẻ</span>
+      <div class="pb-prod-share__icons">
+        <a href="/gioi-thieu" aria-label="Chia sẻ Facebook"><img src="/themes/pipo-baby/assets/images/social-facebook.png" alt="Facebook" width="22" height="22"></a>
+        <a href="/tin-tuc" aria-label="Chia sẻ Instagram"><img src="/themes/pipo-baby/assets/images/social-instagram.png" alt="Instagram" width="22" height="22"></a>
+        <a href="/lien-he" aria-label="Chia sẻ Zalo"><img src="/themes/pipo-baby/assets/images/social-zalo.png" alt="Zalo" width="22" height="22"></a>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+<section class="rd-prod-brand-box" aria-label="Thông tin thương hiệu">
+  <h2 class="rd-prod-brand-heading">{{ heading | default("Thông tin thương hiệu: Rau Đồng", true) }}</h2>
+  <div class="rd-prod-brand-inner">
+    <div class="rd-prod-brand-logo-wrap">
+      <span class="rd-prod-brand-logo" aria-hidden="true"></span>
+    </div>
+    <p class="rd-prod-brand-desc">{{ description | default("Bạn đang chọn mua nông sản tươi sạch từ hệ thống Rau Đồng — chuỗi cung ứng rau củ quả, trái cây theo mùa, thịt mát và hải sản chọn lọc liên kết trực tiếp cùng các nông trại chuẩn VietGAP. Toàn bộ sản phẩm được thu hoạch trong ngày, bảo quản xuyên suốt ở chuỗi lạnh 4°C và ghi nhận rõ nguồn gốc lô hàng giúp bữa cơm gia đình luôn tươi ngon và an tâm.", true) }}</p>
+    <a href="{{ cta_url | default('/shop', true) }}" class="rd-btn-outline-pill rd-prod-brand-cta">{{ cta_label | default("Xem tất cả sản phẩm", true) }}</a>
+  </div>
+</section>

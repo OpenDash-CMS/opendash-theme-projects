@@ -1,0 +1,30 @@
+<div class="tq-social-strip">
+  <div class="tq-social-tile tq-social-photo">
+    {% if ig_image and ig_image.url %}{{ od_image(ig_image, alt="Instagram Thảo Quý", class="tq-social-bg", loading="lazy") }}{% endif %}
+    <div class="tq-social-overlay">
+      <span class="tq-social-glyph" aria-hidden="true">{{ od_icon("camera", class="w-9 h-9") }}</span>
+      <strong class="tq-social-plat">Instagram</strong>
+      <span class="tq-social-handle">{{ ig_handle | default('@thaoquy.vn', true) }}</span>
+      <a href="{{ ig_url | default('/gioi-thieu', true) }}" class="tq-social-cta tq-social-cta-ig">KHÁM PHÁ ↗</a>
+    </div>
+  </div>
+  <div class="tq-social-tile tq-social-quote tq-social-quote-ig">
+    <span class="tq-quote-mark" aria-hidden="true">“</span>
+    <h3>{{ ig_quote_title | default('Kết Nối Instagram', true) }}</h3>
+    <p>{{ ig_quote_desc | default('Cập nhật phong cách & cảm hứng sống khỏe ngay trên Instagram', true) }}</p>
+  </div>
+  <div class="tq-social-tile tq-social-photo">
+    {% if yt_image and yt_image.url %}{{ od_image(yt_image, alt="YouTube Thảo Quý", class="tq-social-bg", loading="lazy") }}{% endif %}
+    <div class="tq-social-overlay">
+      <span class="tq-social-glyph" aria-hidden="true">{{ od_icon("youtube", class="w-9 h-9") }}</span>
+      <strong class="tq-social-plat">Youtube</strong>
+      <span class="tq-social-handle">{{ yt_handle | default('@thaoquy.vn', true) }}</span>
+      <a href="{{ yt_url | default('/quy-trinh-san-xuat', true) }}" class="tq-social-cta tq-social-cta-yt">KHÁM PHÁ ↗</a>
+    </div>
+  </div>
+  <div class="tq-social-tile tq-social-quote tq-social-quote-yt">
+    <span class="tq-quote-mark" aria-hidden="true">“</span>
+    <h3>{{ yt_quote_title | default('Kết Nối Youtube', true) }}</h3>
+    <p>{{ yt_quote_desc | default('Khám phá hành trình cùng Thảo Quý', true) }}</p>
+  </div>
+</div>

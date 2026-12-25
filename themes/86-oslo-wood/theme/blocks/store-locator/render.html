@@ -1,0 +1,32 @@
+<div class="ow-stores-finder-card">
+  <h2 class="ow-stores-finder-title">{{ heading | default('Tìm cửa hàng', true) }}</h2>
+  <label class="ow-stores-field">
+    <span>Chọn tỉnh thành</span>
+    <select data-ow-store-city aria-label="Chọn tỉnh thành">
+      {% for city in cities %}
+      <option value="{{ city.code }}">{{ city.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  {% set first_city = cities[0].code if cities else 'hcm' %}
+  <label class="ow-stores-field">
+    <span>Chọn cửa hàng</span>
+    <select data-ow-store-branch aria-label="Chọn cửa hàng">
+      {% for branch in branches %}
+      <option value="{{ branch.code }}" data-city="{{ branch.city }}"{% if branch.city != first_city %} hidden disabled{% endif %}>{{ branch.label }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <div class="ow-stores-addr-box">
+    <p class="ow-stores-addr-label">Địa chỉ showroom</p>
+    {% for branch in branches %}
+    <div data-ow-store-card="{{ branch.code }}"{% if not loop.first %} hidden{% endif %}>
+      <p><strong>{{ branch.name }}</strong></p>
+      <p>{{ branch.address }}</p>
+      {% if branch.hours %}
+      <p>{{ branch.hours }}</p>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>

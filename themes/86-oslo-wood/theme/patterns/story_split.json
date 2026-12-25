@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "blocks": [
+    {
+      "id": "pat-story-sec",
+      "block_id": "core/section",
+      "props": {
+        "tag": "section",
+        "content_width": "boxed",
+        "padding": {
+          "top": 48,
+          "bottom": 48
+        }
+      },
+      "meta": {
+        "class_name": "ow-story-split"
+      },
+      "children": [
+        {
+          "id": "pat-story-row",
+          "block_id": "core/row",
+          "props": {
+            "layout_mode": "grid_12",
+            "gap": {
+              "desktop": 40,
+              "tablet": 24,
+              "mobile": 20
+            },
+            "v_align": "center"
+          },
+          "children": [
+            {
+              "id": "pat-story-col-l",
+              "block_id": "core/column",
+              "props": {
+                "span": {
+                  "desktop": 6,
+                  "mobile": 12
+                }
+              },
+              "children": [
+                {
+                  "id": "pat-story-img",
+                  "block_id": "core/image",
+                  "props": {
+                    "alt": "Không gian phòng ngủ tối giản Oslo Wood",
+                    "aspect_ratio": "3_4",
+                    "object_fit": "cover",
+                    "radius": "sm"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "pat-story-col-r",
+              "block_id": "core/column",
+              "props": {
+                "span": {
+                  "desktop": 6,
+                  "mobile": 12
+                }
+              },
+              "children": [
+                {
+                  "id": "pat-story-stack",
+                  "block_id": "core/stack",
+                  "props": {
+                    "direction": "column",
+                    "gap": 16,
+                    "align": "start"
+                  },
+                  "meta": {
+                    "class_name": "ow-story-copy"
+                  },
+                  "children": [
+                    {
+                      "id": "pat-story-h",
+                      "block_id": "core/heading",
+                      "props": {
+                        "level": "h2",
+                        "text": "Một chút câu chuyện",
+                        "size": "3xl",
+                        "weight": "bold"
+                      }
+                    },
+                    {
+                      "id": "pat-story-txt",
+                      "block_id": "core/text",
+                      "props": {
+                        "content": "<p>Oslo Wood bắt đầu hành trình chế tác từ niềm tin rằng mỗi món đồ gỗ tự nhiên đều lưu giữ nhịp sống ấm áp của gia đình. Từ khâu chọn gỗ đạt chứng nhận rừng bền vững đến từng đường may vải lanh, chúng tôi đặt sự thoải mái và bền bỉ làm trọng tâm.</p>",
+                        "font_size": "base"
+                      }
+                    },
+                    {
+                      "id": "pat-story-btn",
+                      "block_id": "core/button",
+                      "props": {
+                        "link_source": "custom",
+                        "variant": "link",
+                        "size": "sm",
+                        "cta": {
+                          "url": "/gioi-thieu",
+                          "label": "Xem chi tiết >",
+                          "new_tab": false,
+                          "nofollow": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

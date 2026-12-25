@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tq-body">
+{{ od_part("header") }}
+<main id="main-content" class="tq-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tq-layout-def-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":8}},"meta":{"class_name":"tq-crumbs-sec"}} -->
+<!-- od:core/row {"id":"tq-layout-def-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"tq-layout-def-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"tq-layout-def-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tq-layout-def-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":6,"bottom":36}},"meta":{"class_name":"tq-editorial-sec"}} -->
+<!-- od:core/row {"id":"tq-layout-def-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":16},"v_align":"start"}} -->
+<!-- od:core/column {"id":"tq-layout-def-body-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"tq-editorial-paper"}} -->
+<!-- od:core/stack {"id":"tq-layout-def-paper-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/entry-title {"id":"tq-layout-def-title","props":{"tag":"h1","size":"3xl"}} /-->
+<!-- od:core/entry-content {"id":"tq-layout-def-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tq-layout-def-side-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"tq-sidebar-col tq-editorial-sidebar"}} -->
+<!-- od:core/stack {"id":"tq-layout-def-cat-box","props":{"direction":"column","gap":10},"meta":{"class_name":"tq-side-box tq-side-catbox"}} -->
+<!-- od:core/heading {"id":"tq-layout-def-cat-h","props":{"level":"h2","text":"Danh mục sản phẩm","size":"lg"}} /-->
+<!-- od:core/menu {"id":"tq-layout-def-cat-menu","props":{"source_mode":"slot","slot_key":"categories","layout":"vertical","mobile_drawer":false}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"tq-layout-def-best-box","props":{"direction":"column","gap":10},"meta":{"class_name":"tq-side-box tq-side-products"}} -->
+<!-- od:core/heading {"id":"tq-layout-def-best-h","props":{"level":"h2","text":"Sản phẩm bán chạy","size":"lg"}} /-->
+<!-- od:core/product-list {"id":"tq-layout-def-best-list","props":{"query_mode":"dynamic","sort":"best_selling","limit":4,"show_pagination":false,"layout":"grid","columns":{"desktop":1,"tablet":1,"mobile":1},"gap":{"desktop":0,"tablet":0,"mobile":0},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":false,"show_badges":false,"show_rating":false,"show_category":false}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

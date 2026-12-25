@@ -1,0 +1,14 @@
+<div class="mila-marquee" role="region" aria-label="Thông báo khuyến mãi">
+  <div class="mila-marquee-track">
+    {% for pass in [1, 2, 3, 4] %}
+      <div class="mila-marquee-group"{% if not loop.first %} aria-hidden="true"{% endif %}>
+        {% for item in items | default([{"text": "PRICE DOWN", "url": "/shop"}, {"text": "HURRY UP!", "url": "/shop"}]) %}
+          <a href="{{ item.url | default('/shop', true) }}" class="mila-marquee-item"{% if not loop.parent.loop.first %} tabindex="-1"{% endif %}>
+            <span>{{ item.text }}</span>
+            <span class="mila-marquee-sep" aria-hidden="true">-</span>
+          </a>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</div>

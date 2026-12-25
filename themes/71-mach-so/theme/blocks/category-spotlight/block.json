@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "mach-so/category-spotlight",
+  "title": "Dải phụ kiện nổi bật (4 thẻ pastel)",
+  "category": "marketing",
+  "icon": "sparkles",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh sách phụ kiện nổi bật",
+      "type": "repeater",
+      "max_items": 8,
+      "default": [
+        { "title": "Bàn phím gaming", "url": "/product-category/ban-phim-gaming", "tone": "mint" },
+        { "title": "Chuột gaming", "url": "/product-category/chuot-gaming", "tone": "coral" },
+        { "title": "Tai nghe gaming", "url": "/product-category/tai-nghe-gaming", "tone": "cyan" },
+        { "title": "Điều khiển gaming", "url": "/product-category/dieu-khien-gaming", "tone": "cream" }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tên danh mục", "type": "text", "default": "Phụ kiện gaming", "required": true },
+        { "key": "image", "label": "Ảnh sản phẩm tách nền", "type": "media" },
+        { "key": "url", "label": "Đường dẫn danh mục", "type": "url", "default": "/shop" },
+        {
+          "key": "tone",
+          "label": "Tông nền gradient",
+          "type": "select",
+          "default": "mint",
+          "options": [
+            { "label": "Xanh bạc hà (Mint)", "value": "mint" },
+            { "label": "Đỏ san hô (Coral)", "value": "coral" },
+            { "label": "Xanh ngọc (Cyan)", "value": "cyan" },
+            { "label": "Vàng kem (Cream)", "value": "cream" }
+          ]
+        }
+      ]
+    }
+  ]
+}

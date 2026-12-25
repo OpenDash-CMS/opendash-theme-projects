@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="rd-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="rd-main rd-product-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"rd-prod-crumb-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":8}},"meta":{"class_name":"rd-crumb-sec"}} -->
+    <!-- od:core/row {"id":"rd-prod-crumb-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"rd-prod-crumb-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"rd-prod-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"rd-prod-top-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":10,"bottom":20}},"meta":{"class_name":"rd-prod-top-sec"}} -->
+    <!-- od:core/row {"id":"rd-prod-top-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":14}}} -->
+    <!-- od:core/column {"id":"rd-prod-gal-col","props":{"span":{"desktop":5,"mobile":12}},"meta":{"class_name":"rd-prod-gal-col"}} -->
+    <!-- od:core/product-gallery {"id":"rd-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"lg"}} /-->
+    <!-- od:rau-dong/product-share {"id":"rd-prod-share","props":{"label":"Chia sẻ"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"rd-prod-buy-col","props":{"span":{"desktop":7,"mobile":12}},"meta":{"class_name":"rd-prod-buy-col"}} -->
+    <!-- od:core/entry-title {"id":"rd-prod-title","props":{"tag":"h1","size":"3xl"}} /-->
+    <!-- od:core/product-buy-box {"id":"rd-prod-buy-box","props":{"show_sku":true,"show_stock":true,"show_buy_now":true,"show_wishlist":true,"show_compare":true,"button_label":"THÊM VÀO GIỎ","buy_now_label":"MUA NGAY","sticky_mobile":false}} /-->
+    <!-- od:rau-dong/product-policies {"id":"rd-prod-policies","props":{}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"rd-prod-coupons-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":18}},"meta":{"class_name":"rd-prod-coupons-sec"}} -->
+    <!-- od:core/row {"id":"rd-prod-coupons-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"rd-prod-coupons-col","props":{"span":12}} -->
+    <!-- od:rau-dong/product-coupons {"id":"rd-prod-coupons","props":{"heading":"MÃ GIẢM GIÁ"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"rd-prod-desc-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":24}},"meta":{"class_name":"rd-prod-desc-sec"}} -->
+    <!-- od:core/row {"id":"rd-prod-desc-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"mobile":16}}} -->
+    <!-- od:core/column {"id":"rd-prod-desc-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"rd-prod-desc-card"}} -->
+    <!-- od:rau-dong/product-tabs-bar {"id":"rd-prod-tabs-bar","props":{}} /-->
+    <!-- od:core/entry-content {"id":"rd-prod-content","props":{"prose_style":"none"}} /-->
+    <!-- od:core/product-reviews {"id":"rd-prod-reviews","props":{"heading":"Đánh giá sản phẩm","limit":10,"show_form":true}} /-->
+    <!-- od:rau-dong/product-brand-box {"id":"rd-prod-brand-box","props":{}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"rd-prod-aside-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"rd-prod-aside-col"}} -->
+    <!-- od:core/heading {"id":"rd-prod-aside-h","props":{"level":"h2","text":"CÓ THỂ BẠN THÍCH","size":"sm","weight":"bold"},"meta":{"class_name":"rd-sidebar-box-title"}} /-->
+    <!-- od:core/product-list {"id":"rd-prod-aside-list","props":{"query_mode":"dynamic","sort":"best_selling","limit":4,"layout":"grid","columns":{"desktop":1,"tablet":2,"mobile":2},"gap":12,"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":false,"show_badges":false,"show_rating":false,"show_category":false}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"rd-prod-rel-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":36}},"meta":{"class_name":"rd-prod-rel-sec"}} -->
+    <!-- od:core/row {"id":"rd-prod-rel-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"rd-prod-rel-col","props":{"span":12}} -->
+    <!-- od:core/related-products {"id":"rd-prod-related","props":{"source_mode":"current","limit":4,"columns":4,"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":false}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "mach-so/popular-categories",
+  "title": "Dải danh mục tìm kiếm nhiều nhất (10 ô)",
+  "category": "marketing",
+  "icon": "layout",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh mục hiển thị",
+      "type": "repeater",
+      "max_items": 16,
+      "default": [
+        { "title": "Laptop", "url": "/product-category/laptop" },
+        { "title": "PC", "url": "/product-category/bo-pc" },
+        { "title": "Màn hình", "url": "/product-category/man-hinh" },
+        { "title": "Mainboard", "url": "/product-category/mainboard" },
+        { "title": "CPU", "url": "/product-category/cpu" },
+        { "title": "VGA", "url": "/product-category/vga" },
+        { "title": "RAM", "url": "/product-category/ram" },
+        { "title": "Ổ cứng", "url": "/product-category/o-cung" },
+        { "title": "Case", "url": "/product-category/case" },
+        { "title": "Tản nhiệt", "url": "/product-category/tan-nhiet" }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tên danh mục", "type": "text", "default": "Linh kiện", "required": true },
+        { "key": "image", "label": "Ảnh biểu tượng", "type": "media" },
+        { "key": "url", "label": "Đường dẫn", "type": "url", "default": "/shop" }
+      ]
+    }
+  ]
+}

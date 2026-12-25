@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "id": "dong-do-logistics/process-steps",
+  "title": "Quy trình làm việc 4 bước",
+  "category": "marketing",
+  "icon": "list-ordered",
+  "render": "render.html",
+  "allowed_contexts": ["*"],
+  "fields": [
+    {
+      "key": "steps",
+      "type": "repeater",
+      "label": "Danh sách các bước",
+      "default": [
+        {
+          "title": "Yêu cầu báo giá",
+          "description": "Khách hàng gửi yêu cầu báo giá dịch vụ theo nhu cầu. Chúng tôi nhanh chóng phản hồi với chi phí tối ưu và giải pháp phù hợp nhất cho từng lô hàng."
+        },
+        {
+          "title": "Tiếp nhận đơn hàng",
+          "description": "Sau khi thống nhất báo giá, chúng tôi tiếp nhận thông tin đơn hàng, xác nhận chi tiết và bắt đầu tiến hành các thủ tục xử lý một cách chính xác và nhanh chóng."
+        },
+        {
+          "title": "Đặt Kho bãi và lưu trữ",
+          "description": "Hàng hóa được sắp xếp vào kho bãi phù hợp, đảm bảo điều kiện bảo quản an toàn, kiểm soát số lượng, tình trạng và hỗ trợ truy xuất dễ dàng khi cần."
+        },
+        {
+          "title": "Vận chuyển sản phẩm",
+          "description": "Chúng tôi tiến hành vận chuyển hàng hóa đến đúng địa điểm, đúng thời gian với các phương tiện chuyên dụng, đảm bảo an toàn và tối ưu hóa chi phí."
+        }
+      ],
+      "fields": [
+        {
+          "key": "image",
+          "type": "media",
+          "media_kind": "image",
+          "label": "Ảnh biểu tượng bước"
+        },
+        {
+          "key": "title",
+          "type": "text",
+          "label": "Tên bước",
+          "default": "Yêu cầu báo giá"
+        },
+        {
+          "key": "description",
+          "type": "textarea",
+          "label": "Mô tả bước",
+          "default": "Khách hàng gửi yêu cầu báo giá dịch vụ theo nhu cầu."
+        }
+      ]
+    }
+  ]
+}

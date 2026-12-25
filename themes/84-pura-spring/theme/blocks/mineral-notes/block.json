@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "pura-spring/mineral-notes",
+  "title": "Thành phần khoáng & Giọt nước trung tâm",
+  "category": "content",
+  "icon": "droplets",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading_prefix",
+      "label": "Tiêu đề phần đầu",
+      "type": "text",
+      "default": "Thành phần",
+      "max_chars": 60
+    },
+    {
+      "key": "heading_accent",
+      "label": "Tiêu đề chữ xanh nhấn",
+      "type": "text",
+      "default": "Nước",
+      "max_chars": 60
+    },
+    {
+      "key": "subtitle",
+      "label": "Phụ đề",
+      "type": "text",
+      "default": "CÓ GÌ BÊN TRONG?",
+      "max_chars": 120
+    },
+    {
+      "key": "center_image",
+      "label": "Ảnh giọt nước trung tâm",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "left_notes",
+      "label": "3 chỉ số khoáng bên trái",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 4,
+      "item_label_field": "name",
+      "default": [
+        {
+          "name": "Canxi Ca2+",
+          "amount": "240 mg/L",
+          "description": "Khoảng 99% lượng canxi trong cơ thể chúng ta nằm ở xương và răng."
+        },
+        {
+          "name": "Natri Na+",
+          "amount": "5,2 mg/L",
+          "description": "Thành phần điện giải quan trọng giúp cân bằng cơ và thần kinh."
+        },
+        {
+          "name": "Nitrat NO3-",
+          "amount": "4,4 mg/L",
+          "description": "Hàm lượng khoáng chuẩn mực dưới ngưỡng 10 mg/L an toàn cho sức khỏe."
+        }
+      ],
+      "fields": [
+        { "key": "name", "label": "Tên khoáng chất", "type": "text", "default": "Canxi Ca2+", "max_chars": 60 },
+        { "key": "amount", "label": "Hàm lượng", "type": "text", "default": "240 mg/L", "max_chars": 40 },
+        { "key": "description", "label": "Mô tả", "type": "textarea", "default": "Khoáng chất thiết yếu hỗ trợ hệ xương khỏe mạnh.", "max_chars": 200 }
+      ]
+    },
+    {
+      "key": "right_notes",
+      "label": "3 chỉ số khoáng bên phải",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 4,
+      "item_label_field": "name",
+      "default": [
+        {
+          "name": "Magie Mg2+",
+          "amount": "42 mg/L",
+          "description": "Magie là dưỡng chất giúp duy trì năng lượng và nhịp tim ổn định."
+        },
+        {
+          "name": "Sunfat SO4(2-)",
+          "amount": "400 mg/L",
+          "description": "Hỗ trợ quá trình chuyển hóa dưỡng chất tự nhiên trong tế bào."
+        },
+        {
+          "name": "Bicacbonat",
+          "amount": "384 mg/L",
+          "description": "Giúp trung hòa axit dư thừa, dịu nhẹ cho hệ tiêu hóa mỗi ngày."
+        }
+      ],
+      "fields": [
+        { "key": "name", "label": "Tên khoáng chất", "type": "text", "default": "Magie Mg2+", "max_chars": 60 },
+        { "key": "amount", "label": "Hàm lượng", "type": "text", "default": "42 mg/L", "max_chars": 40 },
+        { "key": "description", "label": "Mô tả", "type": "textarea", "default": "Giúp cơ thể duy trì trạng thái tỉnh táo và dẻo dai.", "max_chars": 200 }
+      ]
+    }
+  ]
+}

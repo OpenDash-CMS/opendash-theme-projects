@@ -1,0 +1,96 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Pipo Baby",
+    "tagline": "Siêu thị Mẹ & Bé chính hãng",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "commerce": {
+    "enabled": true,
+    "settings": {
+      "currency": {
+        "code": "VND",
+        "symbol": "₫",
+        "symbol_position": "after",
+        "decimal_digits": 0,
+        "thousand_sep": ".",
+        "decimal_sep": ","
+      },
+      "payments": {
+        "cod_enabled": true,
+        "cod_label": "Thanh toán khi nhận hàng (COD)",
+        "bank_transfer_enabled": true,
+        "bank_transfer_label": "Chuyển khoản ngân hàng (VietQR)",
+        "bank_bin": "",
+        "bank_name": "Vietcombank Chi nhánh TP.HCM",
+        "account_number": "100023456789",
+        "account_name": "PIPO BABY STORE"
+      },
+      "reviews": {
+        "enabled": true,
+        "require_verified_purchase": false,
+        "auto_approve_verified": true
+      }
+    },
+    "shipping_zones": [
+      {
+        "name": "Toàn quốc Việt Nam",
+        "countries": [
+          "VN"
+        ],
+        "active": true,
+        "rates": [
+          {
+            "label": "Giao tiêu chuẩn (Miễn phí đơn từ 500.000₫)",
+            "kind": "free_over_subtotal",
+            "amount_minor": 30000,
+            "min_subtotal_minor": 500000,
+            "active": true
+          },
+          {
+            "label": "Giao hỏa tốc nội thành 4h",
+            "kind": "flat",
+            "amount_minor": 45000,
+            "min_subtotal_minor": 0,
+            "active": true
+          }
+        ]
+      }
+    ],
+    "discounts": [
+      {
+        "code": "PIPO50",
+        "kind": "percentage",
+        "value_minor": 1500,
+        "min_subtotal_minor": 500000,
+        "active": true
+      },
+      {
+        "code": "PIPOT10",
+        "kind": "fixed_amount",
+        "value_minor": 100000,
+        "min_subtotal_minor": 500000,
+        "active": true
+      },
+      {
+        "code": "FREESHIP",
+        "kind": "free_shipping",
+        "value_minor": 0,
+        "min_subtotal_minor": 500000,
+        "active": true
+      },
+      {
+        "code": "PIPO500K",
+        "kind": "fixed_amount",
+        "value_minor": 50000,
+        "min_subtotal_minor": 350000,
+        "active": true
+      }
+    ]
+  },
+  "theme": {
+    "activate": "folder:pipo-baby"
+  }
+}

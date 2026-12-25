@@ -1,0 +1,59 @@
+<section class="ps-hero-showcase" data-ps-hero aria-label="Giới thiệu nổi bật">
+  {% set items = slides if slides and slides|length > 0 else [{"title_prefix": "Vị ngon của sự", "title_accent": "Tinh khiết", "subtitle": "Nước uống Pura Spring đạt chuẩn tinh khiết cho gia đình và văn phòng.", "primary_label": "Đặt hàng ngay", "primary_url": "/shop", "secondary_label": "Xem thêm", "secondary_url": "/gioi-thieu"}] %}
+  <div class="ps-hero-track">
+    {% for slide in items %}
+      <div class="ps-hero-slide{% if loop.first %} is-active{% endif %}" data-ps-hero-slide{% if not loop.first %} aria-hidden="true"{% endif %}>
+        <div class="ps-hero-bg">
+          {% if slide.image and slide.image.url %}
+            <img src="{{ slide.image.url }}" alt="{{ slide.title_prefix }} {{ slide.title_accent }}" class="ps-hero-img" loading="eager">
+          {% else %}
+            <div class="ps-hero-fallback-bg" aria-hidden="true"></div>
+          {% endif %}
+        </div>
+        <div class="ps-hero-inner">
+          <div class="ps-hero-content">
+            {% if loop.first %}
+              <h1 class="ps-hero-title">
+                <span class="ps-hero-title-navy">{{ slide.title_prefix }}</span>
+                {% set accent = slide.title_accent or slide.heading_accent %}
+                {% if accent %}<span class="ps-hero-title-blue">{{ accent }}</span>{% endif %}
+              </h1>
+            {% else %}
+              <h2 class="ps-hero-title">
+                <span class="ps-hero-title-navy">{{ slide.title_prefix }}</span>
+                {% set accent = slide.title_accent or slide.heading_accent %}
+                {% if accent %}<span class="ps-hero-title-blue">{{ accent }}</span>{% endif %}
+              </h2>
+            {% endif %}
+            {% if slide.subtitle %}
+              <p class="ps-hero-subtitle">{{ slide.subtitle }}</p>
+            {% endif %}
+            <div class="ps-hero-actions">
+              {% if slide.primary_label %}
+                <a class="ps-btn-hero-primary" href="{{ slide.primary_url or '/shop' }}">{{ slide.primary_label }}</a>
+              {% endif %}
+              {% if slide.secondary_label %}
+                <a class="ps-btn-hero-secondary" href="{{ slide.secondary_url or '/gioi-thieu' }}">{{ slide.secondary_label }}</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  {% if show_arrows and items|length > 1 %}
+    <button type="button" class="ps-hero-arrow ps-hero-prev" data-ps-hero-prev aria-label="Slide trước">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <button type="button" class="ps-hero-arrow ps-hero-next" data-ps-hero-next aria-label="Slide sau">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  {% endif %}
+  {% if show_dots and items|length > 1 %}
+    <div class="ps-hero-dots" role="tablist" aria-label="Chọn slide">
+      {% for slide in items %}
+        <button type="button" class="ps-hero-dot{% if loop.first %} is-active{% endif %}" data-ps-hero-dot aria-label="Slide {{ loop.index }}" aria-selected="{% if loop.first %}true{% else %}false{% endif %}"></button>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>

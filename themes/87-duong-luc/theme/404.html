@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text dl-body">
+  <header id="site-header" class="dl-site-header">{{ od_part("header") }}</header>
+  <main id="main-content" class="dl-main dl-404-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"dl-404-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"bottom":48}},"meta":{"name":"Không tìm thấy trang"}} -->
+    <!-- od:core/row {"id":"dl-404-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"dl-404-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"dl-404-stack","props":{"direction":"column","align":"center","gap":14,"max_width":"md","center_box":true}} -->
+    <!-- od:core/heading {"id":"dl-404-h1","props":{"level":"h1","text":"404 — Không tìm thấy trang","size":"3xl","weight":"bold","align":"center"}} /-->
+    <!-- od:core/text {"id":"dl-404-text","props":{"content":"<p>Đường dẫn bạn truy cập không tồn tại hoặc sản phẩm đã được chuyển sang mục khác.</p>","align":"center","tone":"muted"}} /-->
+    <!-- od:core/stack {"id":"dl-404-btns","props":{"direction":"row","wrap":true,"justify":"center","gap":12}} -->
+    <!-- od:core/button {"id":"dl-404-home","props":{"link_source":"custom","cta":{"url":"/","label":"Về trang chủ","new_tab":false,"nofollow":false},"variant":"primary","size":"md"}} /-->
+    <!-- od:core/button {"id":"dl-404-shop","props":{"link_source":"custom","cta":{"url":"/shop","label":"Xem cửa hàng","new_tab":false,"nofollow":false},"variant":"outline","size":"md"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  <footer id="site-footer" class="dl-site-footer">{{ od_part("footer") }}</footer>
+  {{ od_part("mobile-nav") }}
+  {{ od_footer() }}
+</body>
+</html>

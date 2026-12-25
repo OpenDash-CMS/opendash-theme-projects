@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "bong-gon-kids/coupon-strip",
+  "title": "Dải mã giảm giá khía vé",
+  "category": "marketing",
+  "icon": "tag",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Kiểu hiển thị",
+      "type": "select",
+      "default": "cards",
+      "options": [
+        { "label": "Thẻ vé đầy đủ", "value": "cards" },
+        { "label": "Nhãn mã gọn (Trang sản phẩm)", "value": "chips" }
+      ]
+    },
+    {
+      "key": "items",
+      "label": "Danh sách mã ưu đãi",
+      "type": "repeater",
+      "default": [
+        {
+          "title": "GIẢM 10.000Đ",
+          "code": "BGK10K",
+          "expiry": "HSD: 31/12/2026",
+          "condition": "Áp dụng cho đơn hàng từ 250.000₫ trên toàn bộ cửa hàng Bông Gòn Kids.",
+          "icon_file": "assets/images/coupon-1.png"
+        },
+        {
+          "title": "MIỄN SHIP",
+          "code": "FREESHIP",
+          "expiry": "HSD: 31/12/2026",
+          "condition": "Miễn phí giao hàng tiêu chuẩn cho đơn hàng từ 500.000₫ toàn quốc.",
+          "icon_file": "assets/images/coupon-2.png"
+        },
+        {
+          "title": "GIẢM 20K",
+          "code": "BGK20K",
+          "expiry": "HSD: 31/12/2026",
+          "condition": "Áp dụng cho đơn hàng đồ chơi lắp ghép & robot từ 450.000₫.",
+          "icon_file": "assets/images/coupon-3.png"
+        },
+        {
+          "title": "GIẢM 50K",
+          "code": "BGK50K",
+          "expiry": "HSD: 31/12/2026",
+          "condition": "Áp dụng cho đơn hàng quà tặng bé từ 950.000₫ (không cộng dồn flash sale).",
+          "icon_file": "assets/images/coupon-4.png"
+        }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tiêu đề ưu đãi", "type": "text" },
+        { "key": "code", "label": "Mã giảm giá", "type": "text" },
+        { "key": "expiry", "label": "Hạn sử dụng", "type": "text" },
+        { "key": "condition", "label": "Điều kiện áp dụng", "type": "textarea" },
+        { "key": "icon_file", "label": "Ảnh icon vé", "type": "text" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{% set alt_txt = alt | default("Bộ sưu tập thời trang Mila Atelier", true) %}
+{% set fb_key = fallback_asset | default("assets/images/banner-shop-hero.jpg", true) %}
+{% set fb_src = theme_assets[fb_key] if (theme_assets is defined and fb_key in theme_assets) else ("/themes/mila-atelier/" ~ fb_key) %}
+<div class="mila-catalog-banner">
+  {% if url %}<a href="{{ url }}" class="mila-catalog-banner-link">{% endif %}
+  {% if image %}
+    {{ od_image(image, alt=alt_txt, class="mila-catalog-banner-img", loading="eager", decoding="sync") }}
+  {% else %}
+    <img src="{{ fb_src }}" alt="{{ alt_txt }}" class="mila-catalog-banner-img" loading="eager" decoding="sync">
+  {% endif %}
+  {% if url %}</a>{% endif %}
+</div>

@@ -1,0 +1,57 @@
+{% set q_str = search.query | default("", true) %}
+{% set has_q = search.active | default(false) %}
+{% set max_items = limit | default(12, true) %}
+{% if has_q and q_str %}
+  {% set items = od_products(q=q_str, limit=max_items) %}
+{% else %}
+  {% set items = od_products(sort="best_selling", limit=8) %}
+{% endif %}
+{% if items and (items | length) > 0 %}
+<div class="rd-search-prod-wrap">
+  <div class="rd-search-prod-head">
+    <h2 class="rd-search-prod-title">
+      {% if has_q and q_str %}{{ heading | default("Sản phẩm phù hợp", true) }} ({{ items | length }}){% else %}{{ suggested_heading | default("Sản phẩm nổi bật gợi ý", true) }}{% endif %}
+    </h2>
+    <a href="/shop" class="rd-search-prod-all">Xem tất cả cửa hàng &raquo;</a>
+  </div>
+  <div class="rd-prod-grid rd-cols-4 rd-search-prod-grid">
+    {% for item in items %}
+    {% set href = item.url | default('/shop', true) %}
+    <article class="od-product-card">
+      <div class="relative">
+        <div class="od-card-badges">
+          {% if not item.in_stock %}
+          <span class="od-status-badge od-badge-soldout">Hết hàng</span>
+          {% elif item.discount_percent %}
+          <span class="od-status-badge od-badge-sale">-{{ item.discount_percent }}%</span>
+          {% endif %}
+        </div>
+        <a href="{{ href }}" class="block w-full h-full">
+          {% if item.thumbnail_url %}
+          <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">
+          {% else %}
+          <span class="rd-prod-placeholder" aria-hidden="true"></span>
+          {% endif %}
+        </a>
+      </div>
+      <div class="p-4">
+        <h3><a href="{{ href }}">{{ item.title }}</a></h3>
+        <div>
+          <div class="rd-prod-price-row">
+            {% if item.compare_at_formatted %}<del class="rd-prod-old">{{ item.compare_at_formatted }}</del>{% endif %}
+            <span class="rd-prod-price">{{ item.price_formatted }}</span>
+          </div>
+          {% if not item.in_stock %}
+          <button type="button" class="rd-card-btn rd-card-btn-disabled" disabled>Hết hàng</button>
+          {% elif item.product_kind == 'simple' and item.default_variant_id %}
+          <button type="button" class="rd-card-btn" data-od-quick-add="{{ item.default_variant_id }}">Thêm vào giỏ</button>
+          {% else %}
+          <a href="{{ href }}" class="rd-card-btn rd-card-btn-link">Chọn phân loại</a>
+          {% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bgk-body">
+{{ od_part("header") }}
+<main id="main-content" class="bgk-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bgk-tax-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":10,"bottom":10}},"meta":{"class_name":"bgk-crumb-bar"}} -->
+<!-- od:core/row {"id":"bgk-tax-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bgk-tax-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"bgk-tax-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bgk-tax-title-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":8}}} -->
+<!-- od:core/row {"id":"bgk-tax-title-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"bgk-tax-title-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"bgk-tax-head-stack","props":{"direction":"column","gap":8}} -->
+<!-- od:core/archive-title {"id":"bgk-tax-title","props":{"tag":"h1","size":"3xl"}} /-->
+<!-- od:core/archive-description {"id":"bgk-tax-desc","props":{"hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bgk-tax-loop-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":36}}} -->
+<!-- od:core/row {"id":"bgk-tax-loop-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bgk-tax-loop-col","props":{"span":12}} -->
+<!-- od:core/archive-loop {"id":"bgk-tax-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":14},"empty_message":"Chưa có nội dung trong mục này."}} -->
+<!-- od:core/loop-item {"id":"bgk-tax-item","props":{"surface":"bordered","radius":"lg","padding":{"top":14,"right":14,"bottom":14,"left":14}}} -->
+<!-- od:core/entry-featured-image {"id":"bgk-tax-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"bgk-tax-item-title","props":{"tag":"h2","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"bgk-tax-item-excerpt","props":{"max_chars":140,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"bgk-tax-pag","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau","appearance":"outlined"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

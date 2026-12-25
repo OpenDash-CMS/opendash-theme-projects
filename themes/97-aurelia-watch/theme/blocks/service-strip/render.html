@@ -1,0 +1,14 @@
+<div class="aw-service-strip-grid">
+  {% for item in items or [] %}
+    <div class="aw-service-strip-item">
+      <span class="aw-service-icon-wrap">
+        {% if item.image %}
+          {{ od_image(item.image, alt=item.title, class="aw-service-icon", sizes="44px", loading="eager") }}
+        {% elif item.asset_path %}
+          <img src="{{ theme_assets[item.asset_path] | default('/themes/aurelia-watch/' ~ item.asset_path, true) }}" alt="{{ item.title }}" class="aw-service-icon" loading="eager">
+        {% endif %}
+      </span>
+      <span class="aw-service-label">{{ item.title }}</span>
+    </div>
+  {% endfor %}
+</div>

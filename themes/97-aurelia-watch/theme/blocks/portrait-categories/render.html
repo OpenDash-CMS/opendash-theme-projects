@@ -1,0 +1,26 @@
+<div class="aw-cat-portrait-wrap">
+  {% if heading %}
+    <h2 class="aw-sec-heading aw-sec-heading--center">{{ heading }}</h2>
+  {% endif %}
+  <div class="aw-carousel-wrap" data-aw-carousel>
+    <button type="button" class="aw-carousel-btn aw-carousel-prev" data-aw-carousel-prev aria-label="Danh mục trước">&lsaquo;</button>
+    <div class="aw-cat-portrait-grid" data-aw-carousel-track>
+      {% for item in items or [] %}
+        <a class="aw-cat-portrait-card" href="{{ item.url | default('/shop', true) }}">
+          <div class="aw-cat-portrait-media">
+            {% if item.image %}
+              {{ od_image(item.image, alt=item.title, class="aw-cat-portrait-img", sizes="(max-width:767px) 46vw, 220px", loading="eager") }}
+            {% else %}
+              <div class="aw-cat-portrait-placeholder" aria-hidden="true"></div>
+            {% endif %}
+          </div>
+          <h3 class="aw-cat-portrait-title">{{ item.title }}</h3>
+        </a>
+      {% endfor %}
+    </div>
+    <button type="button" class="aw-carousel-btn aw-carousel-next" data-aw-carousel-next aria-label="Danh mục tiếp theo">&rsaquo;</button>
+  </div>
+  <div class="aw-mobile-dots" aria-hidden="true">
+    <span class="is-active"></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>

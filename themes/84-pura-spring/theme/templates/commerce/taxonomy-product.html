@@ -1,0 +1,169 @@
+<section class="od-commerce-taxonomy-archive ps-shop-tax-wrap space-y-6" data-od-shop-page>
+  <div class="ps-subpage-hero ps-fullbleed">
+    <div class="ps-subpage-hero-inner">
+      <h1 class="text-3xl font-bold uppercase text-center">{{ commerce.page_title }}</h1>
+      <nav aria-label="Breadcrumb" class="od-breadcrumbs flex justify-center mt-2">
+        <ol class="flex items-center gap-2 text-sm">
+          <li><a href="/">{{ "Trang chủ" }}</a></li>
+          <li aria-hidden="true">{{ "›" }}</li>
+          <li><a href="{{ commerce.shop_url }}">{{ "Sản phẩm" }}</a></li>
+          <li aria-hidden="true">{{ "›" }}</li>
+          <li><span aria-current="page">{{ commerce.page_title }}</span></li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <div class="ps-shop-tax-grid">
+    <div class="ps-shop-catalog grid grid-cols-1 md:grid-cols-12 gap-7 items-start">
+      <aside class="ps-sidebar-col ps-shop-sidebar md:col-span-3 space-y-4">
+        {% if commerce.categories | length > 0 %}
+        <div class="ps-sidebar-widget space-y-2.5">
+          <h2 class="od-heading text-base font-bold uppercase tracking-tight">{{ "DANH MỤC SẢN PHẨM" }}</h2>
+          <div class="od-product-categories">
+            <div class="od-cat-pills flex flex-wrap gap-2">
+              <a href="{{ commerce.shop_url }}" class="od-cat-pill {% if not commerce.filters.category and not commerce.locked_taxonomy %}is-active{% endif %}">{{ commerce.labels.all }}</a>
+              {% for cat in commerce.categories %}
+              <a href="/product-category/{{ cat.slug }}" class="od-cat-pill {% if commerce.filters.category == cat.slug or commerce.page_title == cat.name %}is-active{% endif %}">{{ cat.name }}</a>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="ps-sidebar-widget space-y-2.5">
+          <h2 class="od-heading text-base font-bold uppercase tracking-tight">{{ "BỘ LỌC SẢN PHẨM" }}</h2>
+          <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="od-commerce-facets space-y-3">
+            <div class="flex gap-1.5">
+              <input type="search" name="q" value="{{ commerce.filters.q }}" placeholder="{{ commerce.labels.search_placeholder }}" aria-label="{{ commerce.labels.search }}" class="min-w-0 flex-1 rounded-lg border border-od-border bg-od-surface px-3 py-2 text-sm">
+              <button type="submit" class="shrink-0 rounded-lg bg-od-primary px-3.5 py-2 text-sm font-semibold text-od-primary-text">{{ "Tìm" }}</button>
+            </div>
+
+            <details open class="space-y-2.5 pt-1">
+              <summary class="cursor-pointer font-semibold text-sm">{{ commerce.labels.filters }}</summary>
+              {% for facet in commerce.facets %}
+              <fieldset class="mt-2 space-y-1">
+                <legend class="text-xs font-semibold uppercase tracking-wide text-od-muted mb-1">{{ facet.label }}</legend>
+                {% if facet.single %}
+                <select name="{{ facet.key }}" class="w-full rounded-lg border border-od-border bg-od-surface px-2.5 py-1.5 text-sm">
+                  <option value="">{{ "—" }}</option>
+                  {% for opt in facet["options"] %}
+                  <option value="{{ opt.code }}"{% if opt.selected %} selected{% endif %}>{{ opt.label }}</option>
+                  {% endfor %}
+                </select>
+                {% else %}
+                  {% for opt in facet["options"] %}
+                  <label class="flex items-center gap-2 text-sm py-0.5"><input type="checkbox" name="{{ facet.key }}" value="{{ opt.code }}"{% if opt.selected %} checked{% endif %}><span>{{ opt.label }}</span></label>
+                  {% endfor %}
+                {% endif %}
+              </fieldset>
+              {% endfor %}
+              <div class="space-y-1.5 pt-1">
+                <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}><span>{{ commerce.labels.in_stock_only }}</span></label>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <input type="number" min="0" step="any" name="min_price" value="{{ commerce.filters.min_price }}" placeholder="{{ commerce.labels.min_price }}" aria-label="{{ commerce.labels.min_price }}" class="w-full rounded border border-od-border bg-od-surface px-2.5 py-1.5 text-xs">
+                  <input type="number" min="0" step="any" name="max_price" value="{{ commerce.filters.max_price }}" placeholder="{{ commerce.labels.max_price }}" aria-label="{{ commerce.labels.max_price }}" class="w-full rounded border border-od-border bg-od-surface px-2.5 py-1.5 text-xs">
+                </div>
+              </div>
+              <button type="submit" class="mt-2 px-3.5 py-2 rounded-lg bg-od-primary text-od-primary-text text-sm font-medium">{{ "Áp dụng" }}</button>
+            </details>
+          </form>
+        </div>
+      </aside>
+
+      <div class="ps-shop-main md:col-span-9 space-y-4">
+        <div class="ps-shop-toolbar flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <nav data-od-active-filters class="od-active-filters flex flex-wrap items-center gap-2 text-xs">
+              <a href="{{ commerce.shop_url }}" class="underline">{{ "Xóa bộ lọc" }}</a>
+              {% if commerce.filters.q %}<span class="rounded-full bg-od-surface-alt border border-od-border px-2.5 py-1">{{ commerce.labels.search }}: {{ commerce.filters.q }}</span>{% endif %}
+              {% if commerce.filters.in_stock == "1" %}<span class="rounded-full bg-od-surface-alt border border-od-border px-2.5 py-1">{{ commerce.labels.in_stock_only }}</span>{% endif %}
+            </nav>
+            <p class="text-xs text-od-muted m-0">{{ commerce.labels.total_prefix }} <strong class="text-od-text tabular-nums">{{ commerce.total }}</strong></p>
+          </div>
+          <div class="flex items-center gap-3 ms-auto">
+            <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="od-commerce-facets ps-sort-auto-form">
+              <select name="sort" aria-label="{{ commerce.labels.sort }}" class="border border-od-border rounded-lg px-3 py-2 text-sm bg-od-surface">
+                <option value=""{% if not commerce.filters.sort or commerce.filters.sort == "newest" %} selected{% endif %}>{{ commerce.labels.sort_newest }}</option>
+                <option value="price_asc"{% if commerce.filters.sort == "price_asc" %} selected{% endif %}>{{ commerce.labels.sort_price_asc }}</option>
+                <option value="price_desc"{% if commerce.filters.sort == "price_desc" %} selected{% endif %}>{{ commerce.labels.sort_price_desc }}</option>
+                <option value="best_selling"{% if commerce.filters.sort == "best_selling" %} selected{% endif %}>{{ commerce.labels.sort_best }}</option>
+              </select>
+            </form>
+            <nav class="hidden sm:flex items-center gap-3 text-xs text-od-muted" data-od-commerce-subnav>
+              <a href="{{ commerce.lookup_url }}" class="hover:underline" data-od-nav-item="lookup">{{ commerce.labels.track_order }}</a>
+              <a href="{{ commerce.account_url }}" class="hover:underline" data-od-nav-item="account">{{ commerce.labels.account }}</a>
+              <a href="{{ commerce.cart_url }}" class="hover:underline" data-od-nav-item="cart">{{ commerce.labels.cart }}</a>
+            </nav>
+          </div>
+        </div>
+
+        {% if commerce.products | length == 0 %}
+        <div class="rounded-lg border border-od-border p-10 text-center space-y-3">
+          <p class="text-od-muted">{{ commerce.labels.empty_shop }}</p>
+          <a href="{{ commerce.catalog_base_url }}" class="inline-block rounded-full border border-od-border px-4 py-2 text-xs font-medium no-underline">{{ commerce.labels.clear_filters }}</a>
+        </div>
+        {% else %}
+        <div class="od-cols-grid grid grid-cols-2 lg:grid-cols-3 od-product-list-grid" style="--od-cols-d:3;--od-cols-t:2;--od-cols-m:2;--od-grid-gap:20px;--od-grid-gap-d:20px;--od-grid-gap-t:16px;--od-grid-gap-m:12px;">
+          {% for item in commerce.products %}
+          <article class="od-product-card group bg-od-surface rounded-lg overflow-hidden flex flex-col">
+            <div class="relative aspect-square overflow-hidden bg-od-surface-alt">
+              {% if item.url %}<a href="{{ item.url }}" class="block w-full h-full">{% endif %}
+                {% if item.thumbnail_url %}
+                <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105">
+                {% else %}
+                <div class="w-full h-full flex items-center justify-center text-od-muted/40" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-12 w-12"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" /></svg>
+                </div>
+                {% endif %}
+              {% if item.url %}</a>{% endif %}
+              <div class="od-card-badges">
+                {% if not item.in_stock %}
+                <span class="od-status-badge od-badge-soldout">{{ commerce.labels.sold_out }}</span>
+                {% elif item.discount_percent %}
+                <span class="od-status-badge od-badge-sale">{{ "-" ~ item.discount_percent ~ "%" }}</span>
+                {% endif %}
+              </div>
+              <div class="od-card-actions">
+                <button type="button" class="od-wishlist-btn" data-od-wishlist-toggle data-entry-id="{{ item.entry_id }}"{% if item.default_variant_id %} data-variant-id="{{ item.default_variant_id }}"{% endif %} aria-pressed="false" aria-label="Thêm vào yêu thích"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="w-4 h-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></button>
+              </div>
+            </div>
+            <div class="p-4 flex flex-col flex-1 justify-between">
+              <h2 class="od-product-title font-semibold text-base leading-snug">
+                {% if item.url %}<a href="{{ item.url }}" class="hover:underline">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+              </h2>
+              <div class="tabular-nums text-sm font-semibold">
+                <span class="od-price-current">{{ item.price_formatted }}</span>
+                {% if item.compare_at_formatted %}<del class="text-xs opacity-60">{{ item.compare_at_formatted }}</del>{% endif %}
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if commerce.total_pages > 1 %}
+        <nav class="od-commerce-pagination od-pagination mt-6 flex items-center justify-center gap-3 pt-4" aria-label="{{ commerce.labels.page_label }}">
+          {% if commerce.prev_url %}<a href="{{ commerce.prev_url }}" rel="prev">{{ commerce.labels.prev }}</a>{% endif %}
+          <ol>
+            <li><span aria-current="page">{{ commerce.page }}</span></li>
+          </ol>
+          {% if commerce.next_url %}<a href="{{ commerce.next_url }}" rel="next">{{ commerce.labels.next }}</a>{% endif %}
+        </nav>
+        {% endif %}
+
+        <div class="ps-shop-seo-note">
+          <h3>{{ commerce.page_title }}</h3>
+          <p>{{ "Pura Spring phân phối chính hãng các dòng nước uống đóng bình 19L–20L có vòi, bình úp máy nóng lạnh và nước uống đóng chai đa dung tích. Sản phẩm luôn được kiểm tra niêm phong màng co nắp bình và tem truy xuất trước khi xuất kho." }}</p>
+          <h3>{{ "Cam kết chất lượng & giao hàng tận nơi" }}</h3>
+          <p>{{ "Đội ngũ giao vận chuyên tuyến phục vụ liên tục từ 08:00 đến 22:00 mỗi ngày tại TP.HCM, Bình Dương và Cần Thơ:" }}</p>
+          <ul>
+            <li>{{ "Miễn phí vận chuyển tận nơi cho đơn hàng từ 03 bình hoặc 03 thùng trở lên." }}</li>
+            <li>{{ "Chiết khấu trực tiếp 2.000₫/bình cho đơn từ 05 bình và hỗ trợ hợp đồng doanh nghiệp xuất hóa đơn VAT." }}</li>
+            <li>{{ "Đổi trả miễn phí trong vòng 24 giờ nếu phát hiện lỗi niêm phong hoặc vòi bình." }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

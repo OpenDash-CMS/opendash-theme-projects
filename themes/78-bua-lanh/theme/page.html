@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bl-body min-h-screen flex flex-col">
+<a class="od-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "bua-lanh") }}</a>
+{{ od_part("header") }}
+<main id="main-content" class="bl-main flex-1" tabindex="-1">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bl-page-section","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"od-route-section bl-page-sec","name":"Nội dung trang"}} -->
+<!-- od:core/stack {"id":"bl-page-stack","props":{"direction":"column","gap":20},"meta":{"class_name":"bl-page-wrap"}} -->
+<!-- od:core/breadcrumbs {"id":"bl-page-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true}} /-->
+<!-- od:core/entry-title {"id":"bl-page-title","props":{"tag":"h1","size":"3xl","weight":"bold"},"meta":{"class_name":"od-route-title"}} /-->
+<!-- od:core/entry-content {"id":"bl-page-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"od-route-content bl-prose"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

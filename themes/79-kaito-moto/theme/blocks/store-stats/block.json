@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "kaito-moto/store-stats",
+  "title": "Thống kê hệ thống showroom Kaito Moto",
+  "category": "content",
+  "icon": "bar-chart",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "items",
+      "type": "repeater",
+      "label": "Danh sách thẻ thống kê",
+      "default": [
+        { "icon_asset": "assets/images/icon-hethong-1.png", "label": "Showroom TP.HCM", "value": "03" },
+        { "icon_asset": "assets/images/icon-hethong-2.png", "label": "Khu vực phục vụ", "value": "24+" },
+        { "icon_asset": "assets/images/icon-hethong-3.png", "label": "Xưởng dịch vụ chuẩn", "value": "03" },
+        { "icon_asset": "assets/images/icon-hethong-4.png", "label": "Kỹ thuật viên", "value": "36+" }
+      ],
+      "fields": [
+        {
+          "key": "icon_asset",
+          "type": "text",
+          "label": "Đường dẫn icon",
+          "default": "assets/images/icon-hethong-1.png"
+        },
+        {
+          "key": "label",
+          "type": "text",
+          "label": "Nhãn chỉ số",
+          "default": "Showroom TP.HCM"
+        },
+        {
+          "key": "value",
+          "type": "text",
+          "label": "Giá trị",
+          "default": "03"
+        }
+      ]
+    }
+  ]
+}

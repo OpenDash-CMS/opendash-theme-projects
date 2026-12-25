@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "gian-song/related-products",
+  "title": "Kệ sản phẩm liên quan (Swatch)",
+  "category": "marketing",
+  "icon": "shopping-bag",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề kệ",
+      "type": "text",
+      "default": "Sản phẩm liên quan"
+    },
+    {
+      "key": "category_slug",
+      "label": "Slug danh mục (để trống lấy theo sản phẩm hiện tại)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "limit",
+      "label": "Số sản phẩm tối đa",
+      "type": "number",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "key": "show_arrows",
+      "label": "Hiện nút mũi tên chuyển slide",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "bino-minimart/coupon-strip",
+  "title": "Dải mã giảm giá khía vé",
+  "category": "marketing",
+  "icon": "tag",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh sách mã giảm giá",
+      "type": "repeater",
+      "fields": [
+        {
+          "key": "code",
+          "label": "Mã ưu đãi",
+          "type": "text",
+          "default": "BINO10"
+        },
+        {
+          "key": "expiry",
+          "label": "Hạn sử dụng",
+          "type": "text",
+          "default": "HSD: 31/12/2026"
+        },
+        {
+          "key": "summary",
+          "label": "Mô tả ngắn",
+          "type": "text",
+          "default": "Giảm 15% cho đơn hàng giá trị tối thiểu 500k. Mã giảm tối đa 250K"
+        },
+        {
+          "key": "rules",
+          "label": "Chi tiết điều kiện",
+          "type": "textarea",
+          "default": "Áp dụng cho toàn bộ đơn hàng tại Bino Minimart từ 500.000₫ trở lên. Không cộng dồn với mã miễn phí vận chuyển."
+        },
+        {
+          "key": "expired",
+          "label": "Đã hết hạn",
+          "type": "boolean",
+          "default": false
+        }
+      ],
+      "default": [
+        {
+          "code": "BINO50K",
+          "expiry": "HSD: 31/12/2026",
+          "summary": "Giảm 15% cho đơn hàng giá trị tối thiểu 500k. Mã giảm tối đa 250K",
+          "rules": "Áp dụng cho toàn bộ đơn hàng từ 500.000₫ trên toàn hệ thống Bino Minimart.",
+          "expired": false
+        },
+        {
+          "code": "BINO30K",
+          "expiry": "HSD: 31/12/2026",
+          "summary": "Giảm 30K cho đơn hàng gia dụng & nhà bếp từ 300.000₫",
+          "rules": "Áp dụng cho danh mục Đồ dùng nhà bếp và Chăm sóc gia đình.",
+          "expired": false
+        },
+        {
+          "code": "FREESHIP",
+          "expiry": "HSD: 31/12/2026",
+          "summary": "Mã giảm 15% cho đơn hàng có tối thiểu 10 sản phẩm thiết yếu",
+          "rules": "Áp dụng giao hàng nội thành TP. HCM với hóa đơn từ 300.000₫.",
+          "expired": false
+        },
+        {
+          "code": "BINOVIP",
+          "expiry": "HSD: 31/12/2026",
+          "summary": "Miễn phí vận chuyển cho đơn hàng từ 500K. Áp dụng khu vực TP.HCM",
+          "rules": "Hỗ trợ giao hỏa tốc trong 4 giờ cho các quận nội thành TP. Hồ Chí Minh.",
+          "expired": false
+        }
+      ]
+    }
+  ]
+}

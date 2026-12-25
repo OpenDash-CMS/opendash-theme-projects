@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "id": "oslo-wood/store-locator",
+  "title": "Tra cứu showroom Oslo Wood",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề hộp tra cứu",
+      "type": "text",
+      "default": "Tìm cửa hàng",
+      "max_chars": 80
+    },
+    {
+      "key": "cities",
+      "label": "Danh sách tỉnh thành",
+      "type": "repeater",
+      "button_label": "Thêm tỉnh thành",
+      "item_label_field": "label",
+      "default": [
+        { "code": "hcm", "label": "TP. Hồ Chí Minh" },
+        { "code": "hn", "label": "Hà Nội" },
+        { "code": "dn", "label": "Đà Nẵng" }
+      ],
+      "fields": [
+        {
+          "key": "code",
+          "label": "Mã tỉnh thành",
+          "type": "text",
+          "default": "hcm",
+          "required": true,
+          "max_chars": 24
+        },
+        {
+          "key": "label",
+          "label": "Tên tỉnh thành",
+          "type": "text",
+          "default": "TP. Hồ Chí Minh",
+          "required": true,
+          "max_chars": 60
+        }
+      ]
+    },
+    {
+      "key": "branches",
+      "label": "Danh sách showroom",
+      "type": "repeater",
+      "button_label": "Thêm showroom",
+      "item_label_field": "label",
+      "default": [
+        {
+          "code": "q3",
+          "city": "hcm",
+          "label": "Showroom Quận 3, TP.HCM",
+          "name": "Oslo Wood Nordic House — Quận 3",
+          "address": "Tầng 2, Tòa nhà Nordic House, Quận 3, TP.HCM",
+          "hours": "Giờ mở cửa: 9h00 – 21h00 · Hotline: 1900 6886"
+        },
+        {
+          "code": "thuduc",
+          "city": "hcm",
+          "label": "Showroom Thảo Điền, TP. Thủ Đức",
+          "name": "Oslo Wood Concept — Thảo Điền",
+          "address": "Số 28 Đường Xuân Thủy, Phường Thảo Điền, TP. Thủ Đức, TP.HCM",
+          "hours": "Giờ mở cửa: 9h30 – 21h00 · Hotline: 1900 6886"
+        },
+        {
+          "code": "dongda",
+          "city": "hn",
+          "label": "Showroom Đống Đa, Hà Nội",
+          "name": "Oslo Wood Studio — Hà Nội",
+          "address": "Số 18 Phố Thái Hà, Quận Đống Đa, Hà Nội",
+          "hours": "Giờ mở cửa: 9h00 – 21h00 · Hotline: 1900 6886"
+        },
+        {
+          "code": "haichau",
+          "city": "dn",
+          "label": "Showroom Hải Châu, Đà Nẵng",
+          "name": "Oslo Wood Gallery — Đà Nẵng",
+          "address": "Số 42 Đường Nguyễn Văn Linh, Quận Hải Châu, Đà Nẵng",
+          "hours": "Giờ mở cửa: 9h00 – 20h30 · Hotline: 1900 6886"
+        }
+      ],
+      "fields": [
+        {
+          "key": "code",
+          "label": "Mã showroom",
+          "type": "text",
+          "default": "q3",
+          "required": true,
+          "max_chars": 24
+        },
+        {
+          "key": "city",
+          "label": "Mã tỉnh thành",
+          "type": "text",
+          "default": "hcm",
+          "required": true,
+          "max_chars": 24
+        },
+        {
+          "key": "label",
+          "label": "Nhãn chọn showroom",
+          "type": "text",
+          "default": "Showroom Quận 3, TP.HCM",
+          "required": true,
+          "max_chars": 80
+        },
+        {
+          "key": "name",
+          "label": "Tên showroom",
+          "type": "text",
+          "default": "Oslo Wood Nordic House — Quận 3",
+          "required": true,
+          "max_chars": 120
+        },
+        {
+          "key": "address",
+          "label": "Địa chỉ chi tiết",
+          "type": "text",
+          "default": "Tầng 2, Tòa nhà Nordic House, Quận 3, TP.HCM",
+          "required": true,
+          "max_chars": 180
+        },
+        {
+          "key": "hours",
+          "label": "Giờ mở cửa & Hotline",
+          "type": "text",
+          "default": "Giờ mở cửa: 9h00 – 21h00 · Hotline: 1900 6886",
+          "max_chars": 120
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<div class="tq-marquee-box">
+  <div class="tq-marquee-viewport">
+    <div class="tq-marquee-track">
+      {% for i in range(8) %}
+        <a href="{{ url | default('/khuyen-mai-hot', true) }}" class="tq-marquee-item">
+          <span class="tq-marquee-txt">{{ text | default('Khuyến mãi tưng bừng', true) }}</span>
+          <span class="tq-marquee-pill">{{ badge | default('Flash Sale', true) }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>

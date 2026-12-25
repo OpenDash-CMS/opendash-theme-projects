@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "id": "bino-minimart/round-categories",
+  "title": "Dải danh mục tròn nền sóng cam",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh mục hiển thị (6 ô)",
+      "type": "repeater",
+      "fields": [
+        {
+          "key": "image",
+          "label": "Ảnh icon danh mục",
+          "type": "media"
+        },
+        {
+          "key": "title",
+          "label": "Tên danh mục",
+          "type": "text",
+          "default": "Chăm sóc gia đình"
+        },
+        {
+          "key": "url",
+          "label": "Đường dẫn danh mục",
+          "type": "url",
+          "default": "/product-category/cham-soc-gia-dinh"
+        }
+      ],
+      "default": [
+        {
+          "title": "Chăm sóc gia đình",
+          "url": "/product-category/cham-soc-gia-dinh"
+        },
+        {
+          "title": "Đồ dùng mẹ & bé",
+          "url": "/product-category/me-va-be"
+        },
+        {
+          "title": "Đồ dùng nhà bếp",
+          "url": "/product-category/do-dung-nha-bep"
+        },
+        {
+          "title": "Thực phẩm tươi sống",
+          "url": "/product-category/thuc-pham-tuoi-song"
+        },
+        {
+          "title": "Văn phòng phẩm",
+          "url": "/product-category/van-phong-pham"
+        },
+        {
+          "title": "Sữa các loại",
+          "url": "/product-category/sua-cac-loai"
+        }
+      ]
+    }
+  ]
+}

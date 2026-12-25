@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mila-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="mila-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mila-search-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"},"meta":{"class_name":"mila-route-header"}} -->
+<!-- od:core/row {"id":"mila-search-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-search-head-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mila-search-head-stack","props":{"direction":"column","gap":12}} -->
+<!-- od:core/heading {"id":"mila-search-title","props":{"level":"h1","text":"Tìm kiếm sản phẩm & bài viết","size":"3xl","weight":"semibold"}} /-->
+<!-- od:core/search-form {"id":"mila-search-form","props":{"placeholder":"Nhập từ khóa áo thun, sơ mi, polo, đầm...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label":"Tìm kiếm nội dung","label_source":"custom"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mila-search-res-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"mila-search-results"}} -->
+<!-- od:core/row {"id":"mila-search-res-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mila-search-res-col","props":{"span":12}} -->
+<!-- od:core/search-results {"id":"mila-search-results","props":{"show_facets":true,"show_excerpt":true,"pagination_style":"numbers","empty_message_source":"custom","empty_message":"Không tìm thấy kết quả phù hợp."}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

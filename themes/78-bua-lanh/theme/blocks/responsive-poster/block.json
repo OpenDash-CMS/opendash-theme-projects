@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "id": "bua-lanh/responsive-poster",
+  "title": "Poster đáp ứng (Desktop / Mobile)",
+  "category": "marketing",
+  "icon": "image",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "type": "media",
+      "media_kind": "image",
+      "key": "desktop_image",
+      "label": "Ảnh Desktop"
+    },
+    {
+      "type": "media",
+      "media_kind": "image",
+      "key": "mobile_image",
+      "label": "Ảnh Mobile (tùy chọn)"
+    },
+    {
+      "type": "text",
+      "key": "alt",
+      "label": "Văn bản thay thế (alt)",
+      "max_chars": 160,
+      "default": "Ưu đãi nổi bật Bữa Lành"
+    },
+    {
+      "type": "text",
+      "key": "href",
+      "label": "Đường dẫn khi bấm",
+      "max_chars": 240,
+      "default": "/product-category/burger"
+    },
+    {
+      "type": "text",
+      "key": "aria_label",
+      "label": "Nhãn truy cập liên kết",
+      "max_chars": 120,
+      "default": "Xem ưu đãi"
+    }
+  ]
+}

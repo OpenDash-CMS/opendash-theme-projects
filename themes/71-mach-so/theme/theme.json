@@ -1,0 +1,221 @@
+{
+  "manifest_version": 1,
+  "theme_id": "mach-so",
+  "name": "Mạch Số",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "mach-so",
+  "description": "Giao diện thương mại điện tử thiết bị điện tử, PC Gaming, Laptop và linh kiện cho Mạch Số.",
+  "author": {
+    "name": "Mạch Số Studio",
+    "url": "https://opendash.example.com"
+  },
+  "license": "Open Source",
+  "tags": [
+    "commerce",
+    "electronics",
+    "gaming",
+    "pc-hardware"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "design_tokens": {
+    "colors": {
+      "primary": "#ff7e00",
+      "primary-text": "#ffffff",
+      "accent": "#1435c3",
+      "surface": "#ffffff",
+      "surface-alt": "#f8f8fc",
+      "text": "#212529",
+      "muted": "#6c757d",
+      "border": "#e5e7eb",
+      "contrast": "#07163b",
+      "contrast-text": "#ffffff"
+    },
+    "fonts": {
+      "heading": "'Chakra Petch', sans-serif",
+      "body": "'Chakra Petch', sans-serif"
+    },
+    "radii": {
+      "card": "8px",
+      "button": "8px",
+      "input": "8px"
+    },
+    "spacing": {
+      "container-narrow": "860px",
+      "container-boxed": "1300px",
+      "container-wide": "1360px",
+      "container-gutter": "16px"
+    },
+    "shadows": {
+      "card": "0 1px 4px rgba(15, 23, 42, 0.06)"
+    }
+  },
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/chakra-petch-400-latin-ext.woff2",
+    "assets/fonts/chakra-petch-400-latin.woff2",
+    "assets/fonts/chakra-petch-400-vietnamese.woff2",
+    "assets/fonts/chakra-petch-500-latin-ext.woff2",
+    "assets/fonts/chakra-petch-500-latin.woff2",
+    "assets/fonts/chakra-petch-500-vietnamese.woff2",
+    "assets/fonts/chakra-petch-600-latin-ext.woff2",
+    "assets/fonts/chakra-petch-600-latin.woff2",
+    "assets/fonts/chakra-petch-600-vietnamese.woff2",
+    "assets/fonts/chakra-petch-700-latin-ext.woff2",
+    "assets/fonts/chakra-petch-700-latin.woff2",
+    "assets/fonts/chakra-petch-700-vietnamese.woff2",
+    "assets/images/banner-top.jpg",
+    "assets/images/chinhsach-1.png",
+    "assets/images/chinhsach-2.png",
+    "assets/images/chinhsach-3.png",
+    "assets/images/chinhsach-4.png",
+    "assets/images/footer-qr.svg",
+    "assets/images/hot-icon.png",
+    "assets/images/ico-select-1.png",
+    "assets/images/ico-select-2.png",
+    "assets/images/icon-filter-bg.png",
+    "assets/images/icon-sale-off.png",
+    "assets/images/mail-icon.png",
+    "assets/images/market-lazada.png",
+    "assets/images/market-sendo.png",
+    "assets/images/market-shopee.png",
+    "assets/images/market-tiki.png",
+    "assets/images/market-tiktok.png",
+    "assets/images/nav-icon-01.png",
+    "assets/images/nav-icon-02.png",
+    "assets/images/nav-icon-03.png",
+    "assets/images/nav-icon-04.png",
+    "assets/images/nav-icon-05.png",
+    "assets/images/nav-icon-06.png",
+    "assets/images/nav-icon-07.png",
+    "assets/images/nav-icon-08.png",
+    "assets/images/nav-icon-09.png",
+    "assets/images/nav-icon-10.png",
+    "assets/images/nav-icon-11.png",
+    "assets/images/nav-icon-12.png",
+    "assets/images/nav-icon-13.png",
+    "assets/images/nav-icon-14.png",
+    "assets/images/navy-tech-bg.jpg",
+    "assets/images/shop-banner-1.jpg",
+    "assets/images/shop-banner-2.jpg",
+    "assets/images/social-facebook.png",
+    "assets/images/social-instagram.png",
+    "assets/images/social-pinterest.png",
+    "assets/images/social-twitter.png",
+    "assets/images/social-youtube.png",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ],
+  "styles": [
+    {
+      "handle": "mach-so-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "mach-so-script",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "topbar",
+    "footer_policy",
+    "footer_guide",
+    "footer_support"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang Mạch Số",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang Mạch Số",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Trang chủ / Tràn khung",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Landing Page",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

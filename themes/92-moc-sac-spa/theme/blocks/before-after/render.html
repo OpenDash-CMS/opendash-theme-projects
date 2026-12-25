@@ -1,0 +1,27 @@
+<div class="mss-before-after">
+  <div class="mss-ba-header">
+    <h2 class="mss-ba-title">
+      <span>{{ heading_prefix or "Hiệu quả sau" }}</span>
+      <span class="mss-accent-text">{{ heading_accent or "2 tuần" }}</span>
+      <span>{{ heading_suffix or "chăm sóc" }}</span>
+    </h2>
+    <div class="mss-ba-labels">
+      <span>{{ before_label or "Trước" }}</span>
+      <span>{{ after_label or "Sau" }}</span>
+    </div>
+  </div>
+  <div class="mss-ba-stage" data-mss-ba style="--ba-pos: 50%">
+    <div class="mss-ba-layer mss-ba-after">
+      {% if after_image %}{{ od_image(after_image, class="mss-ba-img", alt=after_label or "Sau liệu trình") }}{% endif %}
+    </div>
+    <div class="mss-ba-layer mss-ba-before">
+      {% if before_image %}{{ od_image(before_image, class="mss-ba-img", alt=before_label or "Trước liệu trình") }}{% endif %}
+    </div>
+    <div class="mss-ba-divider" aria-hidden="true">
+      <span class="mss-ba-handle">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><circle cx="7" cy="6" r="1.3"/><circle cx="13" cy="6" r="1.3"/><circle cx="7" cy="10" r="1.3"/><circle cx="13" cy="10" r="1.3"/><circle cx="7" cy="14" r="1.3"/><circle cx="13" cy="14" r="1.3"/></svg>
+      </span>
+    </div>
+    <input class="mss-ba-range" type="range" min="5" max="95" value="50" aria-label="Kéo để so sánh Trước và Sau">
+  </div>
+</div>

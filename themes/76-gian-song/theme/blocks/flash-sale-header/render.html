@@ -1,0 +1,23 @@
+<div class="gs-flash-bar">
+  <div class="gs-flash-left">
+    <div class="gs-flash-pill">
+      <svg class="gs-flash-bolt" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+      </svg>
+      <div class="gs-flash-pill-text">
+        <strong>{{ badge_prefix | default('CHỈ CÒN:', true) }}</strong>
+        <span>{{ badge_sub | default('Nhanh tay kẻo lỡ', true) }}</span>
+      </div>
+    </div>
+    <div class="gs-flash-timer" data-gs-countdown="{{ target_datetime | default('2027-01-15T23:59:59', true) }}">
+      <span class="gs-timer-box" data-unit="days">{{ days_init | default('11', true) }}</span>
+      <span class="gs-timer-sep" aria-hidden="true">:</span>
+      <span class="gs-timer-box" data-unit="hours">{{ hours_init | default('19', true) }}</span>
+      <span class="gs-timer-sep" aria-hidden="true">:</span>
+      <span class="gs-timer-box" data-unit="minutes">{{ minutes_init | default('59', true) }}</span>
+      <span class="gs-timer-sep" aria-hidden="true">:</span>
+      <span class="gs-timer-box" data-unit="seconds">{{ seconds_init | default('11', true) }}</span>
+    </div>
+  </div>
+  <h2 class="gs-flash-heading">{{ heading | default('Ưu đãi đặc biệt', true) }}</h2>
+</div>

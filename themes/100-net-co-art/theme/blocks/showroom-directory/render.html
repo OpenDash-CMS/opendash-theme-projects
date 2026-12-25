@@ -1,0 +1,79 @@
+<div class="nca-showroom-wrap" data-nca-showroom>
+  <div class="nca-showroom-stats">
+    {% for h in (highlights | default([])) %}
+    <div class="nca-showroom-stat">
+      <span class="nca-showroom-stat-icon" aria-hidden="true">
+        {% if loop.index == 1 %}
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        {% elif loop.index == 2 %}
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        {% else %}
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        {% endif %}
+      </span>
+      <div>
+        <strong>{{ h.title }}</strong>
+        <span>{{ h.subtitle }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="nca-showroom-city-tabs" role="tablist" aria-label="Lọc showroom theo thành phố">
+    <button type="button" class="nca-city-tab is-active" data-showroom-tab="" role="tab" aria-selected="true">Tất cả khu vực</button>
+    {% for city in (branches | default([]) | map(attribute="city") | unique) %}
+      {% if city %}
+      <button type="button" class="nca-city-tab" data-showroom-tab="{{ city }}" role="tab" aria-selected="false">{{ city }}</button>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="nca-showroom-grid">
+    <div class="nca-showroom-panel">
+      <div class="nca-showroom-filters">
+        <label class="sr-only" for="nca-city-select">Chọn tỉnh thành</label>
+        <select id="nca-city-select" class="nca-select nca-select-gold" data-showroom-city>
+          <option value="">Tất cả tỉnh thành</option>
+          {% for city in (branches | default([]) | map(attribute="city") | unique) %}
+            {% if city %}
+            <option value="{{ city }}">{{ city }}</option>
+            {% endif %}
+          {% endfor %}
+        </select>
+        <label class="sr-only" for="nca-district-select">Chọn quận/huyện</label>
+        <select id="nca-district-select" class="nca-select" data-showroom-district>
+          <option value="">Tất cả quận/huyện</option>
+          {% for dist in (branches | default([]) | map(attribute="district") | unique) %}
+            {% if dist %}
+            <option value="{{ dist }}">{{ dist }}</option>
+            {% endif %}
+          {% endfor %}
+        </select>
+      </div>
+      <div class="nca-showroom-list" data-showroom-list>
+        {% for b in (branches | default([])) %}
+        <article class="nca-branch-card{% if loop.first %} is-active{% endif %}" data-city="{{ b.city }}" data-district="{{ b.district }}" tabindex="0">
+          <h3>{{ b.name }}</h3>
+          <p><strong>Địa chỉ:</strong> {{ b.address }}</p>
+          <p><strong>Hotline:</strong> <a href="tel:{{ b.phone | replace(' ', '') }}">{{ b.phone }}</a> · <span>{{ b.hours }}</span></p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="nca-showroom-showcase">
+      {% if showcase_image %}
+      {{ od_image(showcase_image, alt="Không gian trưng bày tranh Nét Cọ Art", class="nca-showroom-photo", loading="lazy") }}
+      {% else %}
+      <div class="nca-showroom-card-info">
+        <h3>Trải nghiệm tranh tráng gương trực tiếp tại showroom</h3>
+        <p>Hệ thống phòng trưng bày Nét Cọ Art chuẩn ánh sáng gallery giúp khách hàng kiểm chứng độ sâu pha lê, chất liệu khung hợp kim và phối cảnh không gian phòng khách, phòng ngủ, phòng làm việc trước khi đặt treo lắp.</p>
+        <ul>
+          <li>Đo đạc kích thước tường &amp; tư vấn phong thủy miễn phí</li>
+          <li>Lắp đặt tận nơi trong ngày tại Hà Nội, Thanh Hóa và TP. HCM</li>
+          <li>Bảo hành bề mặt tráng gương và khung viền lên đến 5 năm</li>
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>

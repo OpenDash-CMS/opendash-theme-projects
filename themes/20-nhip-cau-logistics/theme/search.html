@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ncl-body ncl-search-page">
+  <a class="ncl-skip" href="#main-content">{{ __("Bỏ qua đến nội dung chính", "nhip-cau-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ncl-main" data-ncl-root>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ncl-search-bc-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":48,"left":16}},"meta":{"class_name":"ncl-breadcrumb-sec","name":"Tiêu đề tìm kiếm"}} -->
+    <!-- od:core/row {"id":"ncl-search-bc-row","props":{"columns":1,"gap":{"desktop":0},"h_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-search-bc-col","props":{"span":{"desktop":12},"text_align":"start"}} -->
+    <!-- od:core/stack {"id":"ncl-search-bc-stack","props":{"direction":"column","align":"start","gap":8}} -->
+    <!-- od:core/heading {"id":"ncl-search-h1","props":{"level":"h1","text":"Tìm kiếm thông tin","size":"3xl","weight":"extrabold","align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"ncl-search-bc","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-trail"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-search-form-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":40,"right":16,"bottom":20,"left":16}},"meta":{"class_name":"ncl-search-form-sec"}} -->
+    <!-- od:core/row {"id":"ncl-search-form-row","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"ncl-search-form-col","props":{"span":12}} -->
+    <!-- od:core/search-form {"id":"ncl-search-form","props":{"placeholder":"Nhập từ khóa dịch vụ, giải pháp, vật tư hoặc tin tức...","submit_label":"Tìm kiếm","show_type_filter":true,"preserve_type_filter":true,"label":"Tìm kiếm nội dung","label_source":"theme"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-search-results-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"right":16,"bottom":60,"left":16}},"meta":{"class_name":"ncl-search-results-sec"}} -->
+    <!-- od:core/row {"id":"ncl-search-results-row","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"ncl-search-results-col","props":{"span":12}} -->
+    <!-- od:core/search-results {"id":"ncl-search-results","props":{"show_facets":true,"show_excerpt":true,"pagination_style":"numbers","empty_message_source":"theme","empty_message":"Không tìm thấy kết quả phù hợp với từ khóa của bạn."}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

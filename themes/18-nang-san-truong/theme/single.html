@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nst-body nst-body--single">
+  <a class="nst-skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+  {{ od_part("header") }}
+  {{ od_part("page-breadcrumb") }}
+  <main id="main-content" class="nst-main nst-single-page">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"section-single-main","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"nst-single-section","name":"Chi tiết nội dung"}} -->
+    <!-- od:core/row {"id":"row-single-main","props":{"layout_mode":"grid_12","gap":{"desktop":32,"mobile":24},"v_align":"start"},"meta":{"class_name":"nst-single-row"}} -->
+    <!-- od:core/column {"id":"col-single-sidebar","props":{"span":{"desktop":5,"tablet":12,"mobile":12}},"meta":{"class_name":"nst-blog-sidebar-col"}} -->
+    <!-- od:core/template-part {"id":"el-single-sidebar","props":{"part_key":"sidebar-blog"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"col-single-body","props":{"span":{"desktop":7,"tablet":12,"mobile":12}},"meta":{"class_name":"nst-blog-main-col"}} -->
+    <!-- od:core/stack {"id":"stack-single-body","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+    <!-- od:core/entry-title {"id":"el-single-title","props":{"tag":"h1","size":"3xl"},"meta":{"class_name":"nst-article-h1"}} /-->
+    <!-- od:core/entry-meta {"id":"el-single-meta","props":{"items":["published_date","author","primary_category"],"date_format":"dmy_slash","separator":"dot","show_icons":true}} /-->
+    <!-- od:core/entry-featured-image {"id":"el-single-cover","props":{"aspect_ratio":"16_9","radius":"xl","link_to_entry":false,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-content {"id":"el-single-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"nst-article-prose"}} /-->
+    <!-- od:core/entry-terms {"id":"el-single-terms","props":{"taxonomy_key":"category","style":"pill","prefix_label":"Chuyên mục:","link_to_term":true,"hide_if_empty":true}} /-->
+    <!-- od:core/divider {"id":"el-single-divider","props":{"thickness":1,"margin":{"top":16,"bottom":16}}} /-->
+    <!-- od:core/entry-nav {"id":"el-single-nav","props":{"same_taxonomy":false,"show_thumbnail":false,"prev_label":"Bài trước","next_label":"Bài tiếp theo","style":"minimal"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("partner-strip") }}
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

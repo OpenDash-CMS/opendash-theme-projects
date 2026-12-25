@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="lbn-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="lbn-main lbn-main--subpage">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"lbn-arch-banner-sec","props":{"tag":"section","content_width":"boxed","text_scheme":"light"},"meta":{"class_name":"lbn-page-banner","name":"Banner tin tức"}} -->
+<!-- od:core/row {"id":"lbn-arch-banner-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"lbn-arch-banner-col","props":{"span":12,"text_align":"center"}} -->
+<!-- od:core/stack {"id":"lbn-arch-banner-stack","props":{"direction":"column","align":"center","gap":8}} -->
+<!-- od:core/archive-title {"id":"lbn-arch-title","props":{"tag":"h1","size":"4xl","align":"center"}} /-->
+<!-- od:core/breadcrumbs {"id":"lbn-arch-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"lbn-arch-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"}} -->
+<!-- od:core/row {"id":"lbn-arch-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":20},"v_align":"start","stack_below":"md"}} -->
+<!-- od:core/column {"id":"lbn-arch-main-col","props":{"span":{"desktop":8,"mobile":12}}} -->
+<!-- od:core/stack {"id":"lbn-arch-main-stack","props":{"direction":"column","gap":24,"align":"stretch"}} -->
+<!-- od:core/archive-loop {"id":"lbn-arch-loop","props":{"columns":{"desktop":2,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"empty_message":"Chưa có bài viết nào trong chuyên mục này."},"meta":{"class_name":"lbn-blog-archive-loop"}} -->
+<!-- od:core/loop-item {"id":"lbn-arch-item","props":{"surface":"flat"}} -->
+<!-- od:core/entry-featured-image {"id":"lbn-arch-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-meta {"id":"lbn-arch-meta","props":{"items":["published_date"],"show_icons":false,"align":"left"}} /-->
+<!-- od:core/entry-title {"id":"lbn-arch-item-title","props":{"tag":"h2","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"lbn-arch-item-excerpt","props":{"max_chars":140,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"lbn-arch-pag","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau","appearance":"outlined"},"meta":{"class_name":"lbn-pagination"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"lbn-arch-side-col","props":{"span":{"desktop":4,"mobile":12}},"meta":{"class_name":"lbn-blog-sidebar"}} -->
+<!-- od:core/stack {"id":"lbn-arch-side-stack","props":{"direction":"column","gap":20,"align":"stretch"}} -->
+<!-- od:core/stack {"id":"lbn-arch-side-cat-card","props":{"direction":"column","gap":0,"align":"stretch"},"meta":{"class_name":"lbn-side-card"}} -->
+<!-- od:core/heading {"id":"lbn-arch-side-cat-h","props":{"level":"h3","text":"Danh mục tin tức","size":"md","weight":"bold"},"meta":{"class_name":"lbn-side-card__head"}} /-->
+<!-- od:core/term-list {"id":"lbn-arch-side-cats","props":{"taxonomy_key":"category","hide_empty":false,"limit":10,"show_count":true},"meta":{"class_name":"lbn-side-card__body"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"lbn-arch-side-recent-card","props":{"direction":"column","gap":0,"align":"stretch"},"meta":{"class_name":"lbn-side-card"}} -->
+<!-- od:core/heading {"id":"lbn-arch-side-recent-h","props":{"level":"h3","text":"Tin nổi bật","size":"md","weight":"bold"},"meta":{"class_name":"lbn-side-card__head"}} /-->
+<!-- od:core/list {"id":"lbn-arch-side-recent","props":{"type_key":"post","query_mode":"dynamic","sort":"published_at_desc","limit":5,"pagination_mode":"none","layout":"list","columns":1,"gap":10,"show_image":true,"aspect_ratio":"4_3","show_taxonomy":false,"show_date":true,"show_excerpt":false,"readmore_label":""},"meta":{"class_name":"lbn-side-card__body lbn-side-recent-list"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

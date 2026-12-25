@@ -1,0 +1,85 @@
+{% set fallback_img = (theme_assets and theme_assets['assets/images/breadcrumb-bg.jpg']) or '/themes/lo-banh-nho/assets/images/breadcrumb-bg.jpg' %}
+<div class="lbn-store-locator" data-lbn-store-locator>
+  {% if highlights %}
+  <div class="lbn-store-usp-strip">
+    <div class="lbn-store-usp-grid">
+      {% for h in highlights %}
+        {% set icon_src = (theme_assets and theme_assets[h.icon_asset]) or ('/themes/lo-banh-nho/' ~ h.icon_asset) %}
+        <div class="lbn-store-usp-item">
+          {% if h.icon_asset %}
+          <img src="{{ icon_src }}" alt="{{ h.title }}" loading="lazy">
+          {% endif %}
+          <div class="lbn-store-usp-item__copy">
+            <strong>{{ h.title }}</strong>
+            <span>{{ h.subtitle }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="lbn-store-locator__grid">
+    <div class="lbn-store-locator__panel">
+      {% if section_heading %}
+        <h2 class="lbn-store-locator__heading">{{ section_heading }}</h2>
+      {% endif %}
+      <div class="lbn-store-locator__filters">
+        <label class="lbn-store-locator__select-wrap">
+          <span class="sr-only">Chọn tỉnh thành</span>
+          <select class="lbn-store-locator__select lbn-store-locator__select--primary" data-lbn-province aria-label="Chọn tỉnh thành">
+            <option value="">Chọn tỉnh thành</option>
+            {% for p in stores | map(attribute='province') | unique %}
+              {% if p %}
+                <option value="{{ p }}">{{ p }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </label>
+        <label class="lbn-store-locator__select-wrap">
+          <span class="sr-only">Chọn quận huyện</span>
+          <select class="lbn-store-locator__select" data-lbn-district aria-label="Chọn quận huyện">
+            <option value="">Chọn quận/huyện</option>
+            {% for d in stores | map(attribute='district') | unique %}
+              {% if d %}
+                <option value="{{ d }}">{{ d }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+      <div class="lbn-store-locator__list">
+        {% for store in stores %}
+          <article class="lbn-store-card" data-lbn-store-card data-province="{{ store.province }}" data-district="{{ store.district }}">
+            <h3 class="lbn-store-card__name">{{ store.name }}</h3>
+            <p class="lbn-store-card__meta"><strong>Địa chỉ:</strong> {{ store.address }}</p>
+            <p class="lbn-store-card__meta"><strong>Hotline:</strong> <a href="tel:{{ store.hotline | replace(' ', '') }}">{{ store.hotline }}</a>{% if store.hours %} · <strong>Giờ mở cửa:</strong> {{ store.hours }}{% endif %}</p>
+          </article>
+        {% endfor %}
+      </div>
+      <p class="lbn-store-locator__empty" data-lbn-store-empty hidden>Chưa có cửa hàng tại khu vực đã chọn. Quý khách vui lòng chọn tỉnh/thành khác.</p>
+    </div>
+
+    <aside class="lbn-store-showcase">
+      <div class="lbn-store-showcase__media">
+        {% if showcase_image %}
+          {{ od_image(showcase_image, alt=showcase_title or "Không gian Lò Bánh Nhỏ", class="lbn-store-showcase__img", loading="lazy") }}
+        {% else %}
+          <img class="lbn-store-showcase__img" src="{{ fallback_img }}" alt="{{ showcase_title or 'Không gian Lò Bánh Nhỏ' }}" loading="lazy">
+        {% endif %}
+      </div>
+      <div class="lbn-store-showcase__body">
+        <h3 class="lbn-store-showcase__title">{{ showcase_title or "Bánh tươi ra lò mỗi sáng" }}</h3>
+        <p class="lbn-store-showcase__desc">{{ showcase_note }}</p>
+        <div class="lbn-store-showcase__info">
+          <p><strong>Trụ sở chính:</strong> 128 Đường Hoa Sữa, P.7, Q. Phú Nhuận, TP.HCM</p>
+          <p><strong>Đặt bánh sự kiện &amp; giao nhanh:</strong> Hotline <a href="tel:19006789">1900 6789</a> (07:30 – 21:30)</p>
+        </div>
+        <div class="lbn-store-showcase__actions">
+          <a class="lbn-store-showcase__cta" href="/lien-he">Liên hệ đặt bánh theo yêu cầu</a>
+          <a class="lbn-store-showcase__cta lbn-store-showcase__cta--outline" href="/shop">Xem thực đơn bánh</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

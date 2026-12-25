@@ -1,0 +1,29 @@
+{% set item = entry | default({}, true) %}
+{% set f = item.fields | default({}, true) %}
+{% set price = f.price_label | default('', true) %}
+{% set compare_price = f.compare_price_label | default('', true) %}
+{% set badge = f.discount_badge | default('', true) %}
+{% if price or compare_price or badge or (item.all_terms | default([], true) | length > 0) %}
+<div class="hms-single-meta-box">
+  {% if price %}
+  <div class="hms-single-price-row">
+    <span class="hms-single-price">{{ price }}</span>
+    {% if compare_price %}
+    <s class="hms-single-compare">{{ compare_price }}</s>
+    {% endif %}
+    {% if badge %}
+    <span class="hms-single-badge">{{ badge }}</span>
+    {% endif %}
+  </div>
+  {% endif %}
+  {% if item.all_terms is defined and item.all_terms %}
+  <div class="hms-single-terms">
+    {% for t in item.all_terms %}
+      {% if t.url %}
+      <a class="hms-tag-pill" href="{{ t.url }}">{{ t.name }}</a>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endif %}

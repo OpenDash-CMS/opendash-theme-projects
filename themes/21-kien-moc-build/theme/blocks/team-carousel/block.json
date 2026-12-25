@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "kien-moc-build/team-carousel",
+  "title": "Băng chuyền & Lưới đội ngũ chuyên gia",
+  "category": "content",
+  "icon": "users",
+  "render": "render.html",
+  "allowed_contexts": ["*"],
+  "fields": [
+    {
+      "type": "select",
+      "key": "layout",
+      "label": "Kiểu hiển thị",
+      "default": "carousel",
+      "options": [
+        { "label": "Băng chuyền ngang", "value": "carousel" },
+        { "label": "Lưới 3 cột cố định", "value": "grid" }
+      ]
+    },
+    {
+      "type": "repeater",
+      "key": "items",
+      "label": "Danh sách thành viên đội ngũ",
+      "default": [
+        {
+          "name": "Lan Phương",
+          "role": "Chỉ huy phó dự án",
+          "phone": "1900 8868",
+          "link": "/doi-ngu"
+        },
+        {
+          "name": "Văn Mạnh",
+          "role": "Kỹ sư công trình",
+          "phone": "1900 8868",
+          "link": "/doi-ngu"
+        },
+        {
+          "name": "Quang Hiệp",
+          "role": "Kỹ sư xây dựng",
+          "phone": "1900 8868",
+          "link": "/doi-ngu"
+        },
+        {
+          "name": "Hoàng Quân",
+          "role": "Kiến trúc sư trưởng",
+          "phone": "1900 8868",
+          "link": "/doi-ngu"
+        }
+      ],
+      "fields": [
+        {
+          "type": "text",
+          "key": "name",
+          "label": "Họ và tên",
+          "default": "Hoàng Quân"
+        },
+        {
+          "type": "text",
+          "key": "role",
+          "label": "Chức danh",
+          "default": "Kiến trúc sư"
+        },
+        {
+          "type": "text",
+          "key": "phone",
+          "label": "Số liên hệ",
+          "default": "1900 8868"
+        },
+        {
+          "type": "media",
+          "key": "photo",
+          "label": "Ảnh chân dung",
+          "media_kind": "image"
+        },
+        {
+          "type": "text",
+          "key": "link",
+          "label": "Đường dẫn hồ sơ",
+          "default": "/doi-ngu"
+        }
+      ]
+    }
+  ]
+}

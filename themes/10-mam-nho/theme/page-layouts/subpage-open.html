@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="mn-body mn-subpage-open">
+  {{ od_part("header") }}
+  <main id="main-content" class="mn-main" data-vi-home="Trang chủ">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"mn-subpage-crumb-sec","meta":{"class_name":"mn-crumb-band"},"props":{"tag":"section","content_width":"full","spacing_y":"none"}} -->
+    <!-- od:core/breadcrumbs {"id":"mn-subpage-crumb","meta":{"class_name":"mn-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/entry-content {"id":"mn-subpage-content","props":{"prose_style":"none"}} /-->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

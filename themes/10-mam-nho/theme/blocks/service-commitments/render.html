@@ -1,0 +1,34 @@
+{% set sc_title = title | default("Cam kết dịch vụ vượt trội", true) %}
+{% set sc_sub = subtitle | default("Mua sắm an tâm cho mẹ, nâng niu trọn vẹn cho bé", true) %}
+{% set commits = [
+  {"icon": "policy-commit-1.png", "bg": "is-pink", "t": s1_title | default("Miễn phí vận chuyển", true), "d": s1_desc | default("Đơn hàng từ 500.000₫ toàn quốc", true)},
+  {"icon": "policy-commit-2.png", "bg": "is-sky", "t": s2_title | default("Đổi trả trong 15 ngày", true), "d": s2_desc | default("Đổi size tận nhà nhanh chóng", true)},
+  {"icon": "policy-commit-3.png", "bg": "is-mint", "t": s3_title | default("Chất liệu an toàn cho bé", true), "d": s3_desc | default("100% cotton mềm mịn, lành tính", true)},
+  {"icon": "policy-commit-4.png", "bg": "is-butter", "t": s4_title | default("Tư vấn 24/7", true), "d": s4_desc | default("Hỗ trợ chọn size theo cân nặng", true)}
+] %}
+
+<section class="mn-section mn-commit-band" aria-label="{{ sc_title }}">
+  <div class="mn-container">
+    <header class="mn-sec-head-left">
+      <h2 class="mn-sec-title">
+        {% if sc_title == "Cam kết dịch vụ vượt trội" %}
+        Cam kết dịch vụ <span class="mn-accent-pink-line">vượt trội</span>
+        {% else %}
+        {{ sc_title }}
+        {% endif %}
+      </h2>
+    </header>
+
+    <div class="mn-commit-grid">
+      {% for c in commits %}
+      <article class="mn-commit-item {{ c.bg }}">
+        <div class="mn-commit-circle">
+          <img src="/themes/mam-nho/assets/images/{{ c.icon }}" alt="" width="36" height="36">
+        </div>
+        <h3 class="mn-commit-title">{{ c.t }}</h3>
+        <p class="mn-commit-desc">{{ c.d }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

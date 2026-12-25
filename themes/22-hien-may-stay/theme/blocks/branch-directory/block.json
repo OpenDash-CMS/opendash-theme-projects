@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "id": "hien-may-stay/branch-directory",
+  "title": "Danh bạ hệ thống chi nhánh",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề trang",
+      "type": "text",
+      "default": "HỆ THỐNG CHI NHÁNH HIÊN MÂY STAY"
+    },
+    {
+      "key": "spotlight_image",
+      "label": "Ảnh không gian chi nhánh mặc định",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "branches",
+      "label": "Danh sách chi nhánh",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 12,
+      "fields": [
+        {
+          "key": "name",
+          "label": "Tên cơ sở",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "city",
+          "label": "Tỉnh / Thành phố",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "district",
+          "label": "Khu vực",
+          "type": "text"
+        },
+        {
+          "key": "address",
+          "label": "Địa chỉ chi tiết",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "hotline",
+          "label": "Số hotline",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "hours",
+          "label": "Giờ đón tiếp",
+          "type": "text",
+          "default": "Lễ tân 24/24 · Nhận phòng 14:00 · Trả phòng 12:00"
+        },
+        {
+          "key": "summary",
+          "label": "Mô tả khu vực",
+          "type": "textarea"
+        }
+      ],
+      "default": [
+        {
+          "name": "Hiên Mây Stay Sài Gòn",
+          "city": "TP. Hồ Chí Minh",
+          "district": "Quận 3",
+          "address": "128 Nguyễn Đình Chiểu, Quận 3, TP. Hồ Chí Minh",
+          "hotline": "0982.847.974",
+          "hours": "Lễ tân 24/24 · Nhận phòng 14:00 · Trả phòng 12:00",
+          "summary": "Tọa lạc ngay khu vực rợp bóng cây xanh tại trung tâm Quận 3, thuận tiện di chuyển tới các khu ẩm thực, bảo tàng và trung tâm hội nghị."
+        },
+        {
+          "name": "Hiên Mây Stay Đà Lạt",
+          "city": "Lâm Đồng",
+          "district": "Đà Lạt",
+          "address": "94 Hoàng Hoa Thám, Phường 10, TP. Đà Lạt",
+          "hotline": "0263.306.997",
+          "hours": "Lễ tân 24/24 · Nhận phòng 14:00 · Trả phòng 12:00",
+          "summary": "Không gian đồi thông yên tĩnh đón nắng sớm dịu nhẹ, thích hợp cho kỳ nghỉ dưỡng gia đình và cặp đôi."
+        },
+        {
+          "name": "Hiên Mây Stay Nha Trang",
+          "city": "Khánh Hòa",
+          "district": "Nha Trang",
+          "address": "02 Phạm Văn Đồng, Vĩnh Phước, TP. Nha Trang",
+          "hotline": "0903.307.497",
+          "hours": "Lễ tân 24/24 · Nhận phòng 14:00 · Trả phòng 12:00",
+          "summary": "Cách bãi biển vài bước chân với hệ thống phòng view biển thoáng mát và khu nhà hàng hải sản địa phương."
+        },
+        {
+          "name": "Hiên Mây Stay Phú Quốc",
+          "city": "Kiên Giang",
+          "district": "Phú Quốc",
+          "address": "147 Trần Hưng Đạo, Dương Đông, Phú Quốc",
+          "hotline": "0903.307.447",
+          "hours": "Lễ tân 24/24 · Nhận phòng 14:00 · Trả phòng 12:00",
+          "summary": "Điểm dừng chân gần chợ đêm và bờ biển phía Tây, tích hợp hồ bơi ngoài trời và dịch vụ spa thảo mộc."
+        },
+        {
+          "name": "Hiên Mây Stay Đắk Lắk",
+          "city": "Đắk Lắk",
+          "district": "Buôn Ma Thuột",
+          "address": "38 Huỳnh Thúc Kháng, TP. Buôn Ma Thuột",
+          "hotline": "0903.307.448",
+          "hours": "Lễ tân 24/24 · Nhận phòng 14:00 · Trả phòng 12:00",
+          "summary": "Mang dấu ấn kiến trúc gỗ Tây Nguyên ấm áp, phục vụ cà phê đặc sản buổi sáng và phòng họp tiêu chuẩn."
+        },
+        {
+          "name": "Hiên Mây Stay Hà Nội",
+          "city": "Hà Nội",
+          "district": "Ba Đình",
+          "address": "266 Đội Cấn, Liễu Giai, Ba Đình, Hà Nội",
+          "hotline": "0903.307.449",
+          "hours": "Lễ tân 24/24 · Nhận phòng 14:00 · Trả phòng 12:00",
+          "summary": "Vị trí yên tĩnh trung tâm quận Ba Đình, dễ dàng kết nối hồ Tây, khu ngoại giao đoàn và phố cổ."
+        }
+      ]
+    }
+  ]
+}

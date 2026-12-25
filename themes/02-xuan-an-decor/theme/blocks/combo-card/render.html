@@ -1,0 +1,40 @@
+<article class="xad-combo-card{% if featured %} is-featured{% endif %}">
+  <header class="xad-combo-card__cap">
+    {% if featured and tier_badge %}<span class="xad-combo-card__ribbon">{{ tier_badge }}</span>{% endif %}
+    <h3 class="xad-combo-card__title">{{ ribbon_text | default("Gói Combo Tết", true) }}</h3>
+    {% if subtitle %}<p class="xad-combo-card__cap-sub">{{ subtitle }}</p>{% endif %}
+    {% if price_text %}
+    <div class="xad-combo-card__price">
+      <strong class="xad-combo-card__price-now">{{ price_text }}</strong>
+    </div>
+    {% endif %}
+  </header>
+  <div class="xad-combo-card__media">
+    {% if image and image.url %}
+      {{ od_image(image, class="xad-combo-card__img", picture_class="xad-pic", alt=image_alt or ribbon_text or "", loading="eager", sizes="(max-width: 767px) 80vw, 310px") }}
+    {% else %}
+      <span class="xad-media-fallback" aria-hidden="true">{{ od_icon("gift", class="xad-icon-lg") }}</span>
+    {% endif %}
+  </div>
+  <div class="xad-combo-card__body">
+    <p class="xad-combo-card__count">
+      <span class="xad-combo-card__count-ic" aria-hidden="true">{{ od_icon("gift", class="xad-icon-sm") }}</span>
+      <span>{{ items_count_label | default("Gồm 12 món", true) }}</span>
+    </p>
+    {% if highlights %}
+    <ul class="xad-combo-card__list">
+      {% for item in highlights %}
+        {% if item.text %}
+        <li><span class="xad-combo-card__check" aria-hidden="true">{{ od_icon("check", class="xad-icon-sm") }}</span><span>{{ item.text }}</span></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+    {% endif %}
+    {% if cta and cta.url %}
+    <a class="xad-combo-card__cta" href="{{ cta.url }}"{% if cta.target %} target="{{ cta.target }}"{% endif %}{% if cta.rel %} rel="{{ cta.rel }}"{% endif %}>
+      <span>{{ cta.label | default("Xem chi tiết gói", true) }}</span>
+      <span aria-hidden="true">{{ od_icon("chevron-right", class="xad-icon-sm") }}</span>
+    </a>
+    {% endif %}
+  </div>
+</article>

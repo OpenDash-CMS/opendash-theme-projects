@@ -1,0 +1,278 @@
+{
+  "manifest_version": 1,
+  "theme_id": "phong-kham-an-hoa",
+  "name": "Phòng Khám An Hòa",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "phong-kham-an-hoa",
+  "description": "Giao diện phòng khám đa khoa, xét nghiệm chẩn đoán và tư vấn thiết bị y tế Phòng Khám An Hòa.",
+  "license": "Open Source",
+  "tags": ["medical", "clinic", "healthcare", "vietnamese"],
+  "core_tailwind": true,
+  "recent_posts_limit": 6,
+  "screenshot": "assets/screenshot.webp",
+  "design_tokens": {
+    "colors": {
+      "primary": "#00bcd4",
+      "primary-text": "#ffffff",
+      "accent": "#14dbf4",
+      "surface": "#ffffff",
+      "surface-alt": "#f6f7f9",
+      "text": "#444444",
+      "muted": "#6e7781",
+      "border": "#e5e7eb",
+      "contrast": "#0b2239",
+      "contrast-text": "#ffffff"
+    },
+    "fonts": {
+      "body": "Montserrat, system-ui, -apple-system, sans-serif",
+      "heading": "Montserrat, system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "4px",
+      "button": "9999px"
+    },
+    "spacing": {
+      "container_narrow": "840px",
+      "container_boxed": "1170px",
+      "container_wide": "1320px",
+      "container_gutter": "15px"
+    },
+    "shadows": {
+      "card": "0 8px 22px rgba(0, 0, 0, 0.04)"
+    }
+  },
+  "declarations": {
+    "content_types": [
+      {
+        "key": "service",
+        "label": "Dịch vụ & Thiết bị y tế",
+        "singular_label": "Dịch vụ & Thiết bị",
+        "description": "Danh mục dịch vụ xét nghiệm, gói khám và thiết bị hỗ trợ chăm sóc sức khỏe tại Phòng Khám An Hòa.",
+        "taxonomies": ["service_cat", "service_brand", "service_type", "service_price"],
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt"],
+          "archive_per_page": 12
+        }
+      }
+    ],
+    "taxonomy_definitions": [
+      {
+        "key": "service_cat",
+        "label": "Hạng mục điều trị",
+        "hierarchical": true,
+        "public": true
+      },
+      {
+        "key": "service_brand",
+        "label": "Thương hiệu",
+        "hierarchical": false,
+        "public": true
+      },
+      {
+        "key": "service_type",
+        "label": "Loại sản phẩm",
+        "hierarchical": false,
+        "public": true
+      },
+      {
+        "key": "service_price",
+        "label": "Giá sản phẩm",
+        "hierarchical": false,
+        "public": true
+      }
+    ],
+    "field_groups": [
+      {
+        "local_key": "service_specs",
+        "title": "Thông số Dịch vụ & Thiết bị",
+        "target_types": ["service"],
+        "fields": [
+          {
+            "type": "text",
+            "key": "price_display",
+            "label": "Giá tham khảo",
+            "default": "1.130.000₫",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          },
+          {
+            "type": "text",
+            "key": "compare_price_display",
+            "label": "Giá niêm yết cũ",
+            "default": "",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          },
+          {
+            "type": "text",
+            "key": "brand_name",
+            "label": "Thương hiệu / Đơn vị",
+            "default": "Phòng Khám An Hòa",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          },
+          {
+            "type": "text",
+            "key": "availability_label",
+            "label": "Trạng thái tiếp nhận",
+            "default": "Sẵn sàng tư vấn",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          },
+          {
+            "type": "textarea",
+            "key": "warranty_info",
+            "label": "Quy định bảo hành & hỗ trợ",
+            "default": "Bảo hành chính hãng và hướng dẫn sử dụng trực tiếp bởi kỹ thuật viên y tế tại Phòng Khám An Hòa.",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          },
+          {
+            "type": "media",
+            "key": "detail_image",
+            "label": "Ảnh minh họa chi tiết",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          },
+          {
+            "type": "gallery",
+            "key": "gallery_images",
+            "label": "Thư viện ảnh sản phẩm",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          }
+        ]
+      },
+      {
+        "local_key": "post_author_info",
+        "title": "Thông tin tác giả",
+        "target_types": ["post"],
+        "fields": [
+          {
+            "type": "text",
+            "key": "author_name",
+            "label": "Tác giả hiển thị",
+            "default": "Phòng Khám An Hòa",
+            "acl": {
+              "min_view_role": "editor",
+              "min_edit_role": "editor",
+              "public_exposure": "public"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "templates": [
+    { "kind": "index", "file": "index.html" },
+    { "kind": "page", "file": "page.html" },
+    { "kind": "single", "file": "single.html" },
+    { "kind": "single", "file": "single-post.html", "content_type": "post" },
+    { "kind": "single", "file": "single-service.html", "content_type": "service" },
+    { "kind": "archive", "file": "archive.html" },
+    { "kind": "archive", "file": "archive-post.html", "content_type": "post" },
+    { "kind": "archive", "file": "archive-service.html", "content_type": "service" },
+    { "kind": "taxonomy", "file": "taxonomy.html" },
+    { "kind": "taxonomy", "file": "taxonomy-service_cat.html", "taxonomy": "service_cat" },
+    { "kind": "taxonomy", "file": "taxonomy-service_brand.html", "taxonomy": "service_brand" },
+    { "kind": "taxonomy", "file": "taxonomy-service_type.html", "taxonomy": "service_type" },
+    { "kind": "taxonomy", "file": "taxonomy-service_price.html", "taxonomy": "service_price" },
+    { "kind": "search", "file": "search.html" },
+    { "kind": "not_found", "file": "404.html" }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "catalog-toolbar": "template-part/catalog-toolbar.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "catalog-toolbar": "html"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    { "key": "default", "label": "Mặc định (Có banner đầu trang)", "file": "page-layouts/default.html" },
+    { "key": "landing", "label": "Trang chủ / Landing", "file": "page-layouts/landing.html" },
+    { "key": "full_width", "label": "Toàn chiều rộng", "file": "page-layouts/full-width.html" }
+  ],
+  "menus": [
+    "primary",
+    "footer_1",
+    "footer_2",
+    "footer_3",
+    "footer_4"
+  ],
+  "styles": [
+    {
+      "handle": "an-hoa-main",
+      "src": "assets/style.css",
+      "conditions": ["all"]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "an-hoa-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": ["all"]
+    }
+  ],
+  "assets": [
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/screenshot.webp",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/montserrat-latin.woff2",
+    "assets/fonts/montserrat-latin-ext.woff2",
+    "assets/fonts/montserrat-vietnamese.woff2",
+    "assets/images/logo-an-hoa.svg",
+    "assets/images/logo-mark.svg",
+    "assets/images/bg-department.png",
+    "assets/images/bg-breadcrumb.jpg",
+    "assets/images/bg-bottom-left.png",
+    "assets/images/bg-bottom-right.png",
+    "assets/images/ico-select.png",
+    "assets/images/icon-search.svg"
+  ]
+}

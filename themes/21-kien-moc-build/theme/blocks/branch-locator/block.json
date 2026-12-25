@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "id": "kien-moc-build/branch-locator",
+  "title": "Hệ thống chi nhánh & Bản đồ tương tác",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "allowed_contexts": ["*"],
+  "fields": [
+    {
+      "type": "repeater",
+      "key": "summary_items",
+      "label": "3 chỉ số tóm tắt đầu trang",
+      "default": [
+        { "icon": "store", "title": "Hệ thống 8 chi nhánh", "subtitle": "Trên toàn quốc" },
+        { "icon": "users", "title": "Hơn 100 kỹ sư & chuyên viên", "subtitle": "Để phục vụ quý khách" },
+        { "icon": "clock", "title": "Mở cửa 08:00 – 20:00", "subtitle": "Cả Thứ 7 & Chủ nhật" }
+      ],
+      "fields": [
+        {
+          "type": "select",
+          "key": "icon",
+          "label": "Biểu tượng",
+          "default": "store",
+          "options": [
+            { "label": "Chi nhánh", "value": "store" },
+            { "label": "Nhân sự", "value": "users" },
+            { "label": "Giờ mở cửa", "value": "clock" }
+          ]
+        },
+        { "type": "text", "key": "title", "label": "Dòng chính", "default": "Hệ thống 8 chi nhánh" },
+        { "type": "text", "key": "subtitle", "label": "Dòng phụ", "default": "Trên toàn quốc" }
+      ]
+    },
+    {
+      "type": "repeater",
+      "key": "branches",
+      "label": "Danh sách chi nhánh",
+      "default": [
+        {
+          "name": "Kiến Mộc Hồ Chí Minh",
+          "city": "TP. Hồ Chí Minh",
+          "address": "128 Nguyễn Thị Minh Khai, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh",
+          "phone": "1900 8868",
+          "hours": "08:00 – 20:00 (Thứ 2 – Chủ nhật)",
+          "lat": "10.7782",
+          "lng": "106.6934"
+        },
+        {
+          "name": "Kiến Mộc Bình Dương",
+          "city": "Bình Dương",
+          "address": "88 Đại lộ Bình Dương, Phường Phú Hòa, TP. Thủ Dầu Một, Bình Dương",
+          "phone": "1900 8868",
+          "hours": "08:00 – 20:00 (Thứ 2 – Chủ nhật)",
+          "lat": "10.9776",
+          "lng": "106.6652"
+        },
+        {
+          "name": "Kiến Mộc Cần Thơ",
+          "city": "Cần Thơ",
+          "address": "42 Đường 30/4, Phường An Lạc, Quận Ninh Kiều, TP. Cần Thơ",
+          "phone": "1900 8868",
+          "hours": "08:00 – 19:30 (Thứ 2 – Chủ nhật)",
+          "lat": "10.0322",
+          "lng": "105.7834"
+        },
+        {
+          "name": "Kiến Mộc Hà Nội",
+          "city": "Hà Nội",
+          "address": "45 Trần Duy Hưng, Phường Trung Hòa, Quận Cầu Giấy, Hà Nội",
+          "phone": "1900 8868",
+          "hours": "08:00 – 20:00 (Thứ 2 – Chủ nhật)",
+          "lat": "21.0124",
+          "lng": "105.8021"
+        },
+        {
+          "name": "Kiến Mộc Đà Nẵng",
+          "city": "Đà Nẵng",
+          "address": "210 Nguyễn Văn Linh, Phường Thạc Gián, Quận Thanh Khê, TP. Đà Nẵng",
+          "phone": "1900 8868",
+          "hours": "08:00 – 20:00 (Thứ 2 – Chủ nhật)",
+          "lat": "16.0604",
+          "lng": "108.2108"
+        },
+        {
+          "name": "Kiến Mộc Hải Phòng",
+          "city": "Hải Phòng",
+          "address": "116 Lê Hồng Phong, Phường Đằng Hải, Quận Hải An, TP. Hải Phòng",
+          "phone": "1900 8868",
+          "hours": "08:00 – 19:30 (Thứ 2 – Chủ nhật)",
+          "lat": "20.8449",
+          "lng": "106.7011"
+        },
+        {
+          "name": "Kiến Mộc Đồng Nai",
+          "city": "Đồng Nai",
+          "address": "256 Phạm Văn Thuận, Phường Thống Nhất, TP. Biên Hòa, Đồng Nai",
+          "phone": "1900 8868",
+          "hours": "08:00 – 19:30 (Thứ 2 – Chủ nhật)",
+          "lat": "10.9574",
+          "lng": "106.8427"
+        },
+        {
+          "name": "Kiến Mộc Nha Trang",
+          "city": "Khánh Hòa",
+          "address": "74 Lê Thành Phương, Phường Phương Sài, TP. Nha Trang, Khánh Hòa",
+          "phone": "1900 8868",
+          "hours": "08:00 – 19:30 (Thứ 2 – Chủ nhật)",
+          "lat": "12.2485",
+          "lng": "109.1889"
+        }
+      ],
+      "fields": [
+        { "type": "text", "key": "name", "label": "Tên chi nhánh", "default": "Kiến Mộc Hồ Chí Minh" },
+        { "type": "text", "key": "city", "label": "Tỉnh / Thành", "default": "TP. Hồ Chí Minh" },
+        { "type": "text", "key": "address", "label": "Địa chỉ", "default": "128 Nguyễn Thị Minh Khai, Quận 3, TP. Hồ Chí Minh" },
+        { "type": "text", "key": "phone", "label": "Hotline", "default": "1900 8868" },
+        { "type": "text", "key": "hours", "label": "Giờ làm việc", "default": "08:00 – 20:00 (Thứ 2 – Chủ nhật)" },
+        { "type": "text", "key": "lat", "label": "Vĩ độ", "default": "10.7782" },
+        { "type": "text", "key": "lng", "label": "Kinh độ", "default": "106.6934" }
+      ]
+    }
+  ]
+}

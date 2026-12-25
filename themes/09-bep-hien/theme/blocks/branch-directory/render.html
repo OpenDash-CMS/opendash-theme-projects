@@ -1,0 +1,95 @@
+{% set s1t = stat_1_title | default("Hệ thống 4 chi nhánh", true) %}
+{% set s1s = stat_1_sub | default("TP.HCM & Hà Nội", true) %}
+{% set s2t = stat_2_title | default("Hơn 80 nhân viên", true) %}
+{% set s2s = stat_2_sub | default("Để phục vụ quý khách", true) %}
+{% set s3t = stat_3_title | default("Mở cửa từ 10h–22h30", true) %}
+{% set s3s = stat_3_sub | default("Cả CN & Lễ tết", true) %}
+{% set sp = space_preview | default(none) %}
+{% set branches = [
+  { "city": "hcm", "city_label": "TP. Hồ Chí Minh", "name": "Bếp Hiên Quận 1 (Flagship)", "addr": "198 Trần Hưng Đạo, P. Nguyễn Cư Trinh, Q.1, TP.HCM", "perk": "3 phòng VIP riêng (8–24 khách), bãi đậu ô tô miễn phí", "phone": "1900 6822 (Nhánh 1)" },
+  { "city": "hcm", "city_label": "TP. Hồ Chí Minh", "name": "Bếp Hiên Thảo Điền", "addr": "46 Xuân Thủy, P. Thảo Điền, TP. Thủ Đức, TP.HCM", "perk": "Sân vườn ngoài trời thoáng mát và quầy bar thảo mộc", "phone": "1900 6822 (Nhánh 2)" },
+  { "city": "hcm", "city_label": "TP. Hồ Chí Minh", "name": "Bếp Hiên Phú Nhuận", "addr": "112 Phan Xích Long, P.2, Q. Phú Nhuận, TP.HCM", "perk": "Sảnh tiệc gia đình 40 chỗ và khu bếp mở trực tiếp", "phone": "1900 6822 (Nhánh 3)" },
+  { "city": "hn", "city_label": "Hà Nội", "name": "Bếp Hiên Hoàn Kiếm", "addr": "38 Lý Thường Kiệt, Q. Hoàn Kiếm, Hà Nội", "perk": "Kiến trúc Đông Dương ấm cúng giữa phố cổ trung tâm", "phone": "1900 6823 (Nhánh 1)" }
+] %}
+
+<div class="bh-branch-dir" data-bh-branches>
+  <div class="bh-branch-summary-bar">
+    <div class="bh-branch-summary-item">
+      <img src="/themes/bep-hien/assets/images/icon-branch-1.png" alt="" width="44" height="44">
+      <div>
+        <p class="bh-bs-title">{{ s1t }}</p>
+        <p class="bh-bs-sub">{{ s1s }}</p>
+      </div>
+    </div>
+    <div class="bh-branch-summary-item">
+      <img src="/themes/bep-hien/assets/images/icon-branch-2.png" alt="" width="44" height="44">
+      <div>
+        <p class="bh-bs-title">{{ s2t }}</p>
+        <p class="bh-bs-sub">{{ s2s }}</p>
+      </div>
+    </div>
+    <div class="bh-branch-summary-item">
+      <img src="/themes/bep-hien/assets/images/icon-branch-3.png" alt="" width="44" height="44">
+      <div>
+        <p class="bh-bs-title">{{ s3t }}</p>
+        <p class="bh-bs-sub">{{ s3s }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bh-branch-layout">
+    <div class="bh-branch-left">
+      <div class="bh-branch-filter-box">
+        <div class="bh-bf-field">
+          <label for="bh-branch-city">Tỉnh / Thành</label>
+          <select id="bh-branch-city" data-bh-branch-city>
+            <option value="all">Tất cả khu vực</option>
+            <option value="hcm">TP. Hồ Chí Minh</option>
+            <option value="hn">Hà Nội</option>
+          </select>
+        </div>
+        <div class="bh-bf-field">
+          <label for="bh-branch-search">Nhập tên chi nhánh</label>
+          <input id="bh-branch-search" type="search" placeholder="Nhập tên quận, đường..." data-bh-branch-q>
+        </div>
+      </div>
+
+      <div class="bh-branch-list-stack">
+        {% for b in branches %}
+        <article class="bh-branch-item-card" data-bh-branch-card data-city="{{ b.city }}" data-search="{{ (b.name ~ ' ' ~ b.addr ~ ' ' ~ b.city_label) | lower }}">
+          <div class="bh-branch-item-head">
+            <h3>{{ b.name }}</h3>
+            <span class="bh-branch-city-tag">{{ b.city_label }}</span>
+          </div>
+          <p><strong>Địa chỉ:</strong> {{ b.addr }}</p>
+          <p><strong>Tiện ích:</strong> {{ b.perk }}</p>
+          <p><strong>Đặt bàn:</strong> {{ b.phone }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside class="bh-branch-right-panel">
+      <div class="bh-branch-map-card">
+        <div class="bh-branch-map-photo">
+          {% if sp and sp.url %}
+          {{ od_image(sp, alt="Không gian hệ thống nhà hàng Bếp Hiên", class="bh-branch-space-img") }}
+          {% else %}
+          <img src="/themes/bep-hien/assets/images/footer-bg.jpg" alt="Không gian hệ thống nhà hàng Bếp Hiên" class="bh-branch-space-img">
+          {% endif %}
+          <div class="bh-branch-map-scrim" aria-hidden="true"></div>
+        </div>
+        <div class="bh-branch-map-info">
+          <h3>Đặt Bàn & Phòng VIP Trực Tuyến</h3>
+          <p>Tất cả 4 chi nhánh Bếp Hiên đều sẵn sàng khu vực bàn gia đình ấm cúng, phòng tiệc riêng tư sức chứa 8–24 khách và chỗ đậu ô tô thuận tiện.</p>
+          <ul class="bh-branch-highlights">
+            <li>Giờ phục vụ xuyên suốt: 10:00 – 22:30 (Thứ 2 – Chủ nhật)</li>
+            <li>Tổng đài giữ chỗ nhanh: <strong>1900 6822</strong></li>
+            <li>Hỗ trợ thiết kế thực đơn tiệc công ty & xuất hóa đơn VAT</li>
+          </ul>
+          <a class="bh-btn bh-btn--gold" href="/dat-ban">Đặt bàn chi nhánh gần bạn →</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>

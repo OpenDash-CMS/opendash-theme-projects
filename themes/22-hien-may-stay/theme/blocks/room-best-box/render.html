@@ -1,0 +1,28 @@
+{% set title_txt = heading | default('Phòng tốt nhất', true) %}
+{% set slug = term_slug | default('phong-vip', true) %}
+{% set max_items = limit | default(4, true) %}
+{% set vip_list = od_query(type='room', taxonomy='room_category', term=slug, sort='id_asc', limit=max_items) %}
+<div class="hms-pill-box-wrap">
+  <div class="hms-pill-tab-head"><span>{{ title_txt }}</span></div>
+  <div class="hms-pill-box-frame">
+    <ul class="hms-best-room-list">
+      {% for r in vip_list %}
+      {% set href = r.url | default('/phong/' ~ r.slug, true) %}
+      {% set price_txt = (r.fields.price_label if r.fields is defined and r.fields.price_label is defined else '') | default('2.500.000₫', true) %}
+      <li class="hms-best-room-item">
+        <a class="hms-best-room-thumb" href="{{ href }}">
+          {% if r.cover_media is defined and r.cover_media %}
+            {{ od_image(r.cover_media, class="hms-best-room-img", alt=r.title, loading="eager") }}
+          {% elif r.cover_url %}
+            <img class="hms-best-room-img" src="{{ r.cover_url }}" alt="{{ r.title }}" loading="eager">
+          {% endif %}
+        </a>
+        <div class="hms-best-room-meta">
+          <a class="hms-best-room-title" href="{{ href }}">{{ r.title }}</a>
+          <span class="hms-best-room-price">{{ price_txt | replace('/Đêm', '') }}</span>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>

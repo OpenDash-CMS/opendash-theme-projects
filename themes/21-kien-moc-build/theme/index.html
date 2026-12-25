@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="{{ theme_assets['assets/images/favicon.svg'] }}" type="image/svg+xml">
+  {{ od_head() }}
+</head>
+<body class="kmb-body kmb-is-index">
+  <a class="kmb-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "kien-moc-build") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="kmb-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-index-hero","props":{"tag":"section","content_width":"boxed","surface":"contrast","padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"kmb-empty-hero"}} -->
+    <!-- od:core/row {"id":"row-index-hero","props":{"columns":1,"gap":16}} -->
+    <!-- od:core/column {"id":"col-index-hero","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-index-hero","props":{"direction":"column","align":"center","gap":16},"meta":{"class_name":"kmb-empty-hero-inner"}} -->
+    <!-- od:core/heading {"id":"hd-index-hero","props":{"level":"h1","text":"Kiến Tạo Tương Lai Cùng Kiến Mộc Build","size":"4xl","weight":"extrabold","align":"center"},"meta":{"class_name":"kmb-hero-h1"}} /-->
+    <!-- od:core/text {"id":"txt-index-hero","props":{"align":"center"}} -->
+    <p class="kmb-hero-sub">Tổng thầu thiết kế, thi công công trình dân dụng và cung cấp thiết bị bảo hộ đạt chuẩn an toàn.</p>
+    <!-- /od:core/text -->
+    <!-- od:core/stack {"id":"stack-index-actions","props":{"direction":"row","wrap":true,"justify":"center","align":"center","gap":14},"meta":{"class_name":"kmb-hero-actions"}} -->
+    <!-- od:core/button {"id":"btn-index-products","props":{"link_source":"custom","cta":{"label":"KHÁM PHÁ THIẾT BỊ","url":"/san-pham","new_tab":false,"nofollow":false},"variant":"secondary","size":"md","radius":"full"},"meta":{"class_name":"kmb-hero-cta-primary"}} /-->
+    <!-- od:core/button {"id":"btn-index-contact","props":{"link_source":"custom","cta":{"label":"LIÊN HỆ TƯ VẤN","url":"/lien-he","new_tab":false,"nofollow":false},"variant":"primary","size":"md","radius":"full"},"meta":{"class_name":"kmb-cta-orange"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-index-posts","props":{"tag":"section","content_width":"boxed","padding":{"top":56,"right":0,"bottom":64,"left":0}},"meta":{"class_name":"kmb-index-posts"}} -->
+    <!-- od:core/row {"id":"row-index-posts","props":{"columns":1,"gap":24}} -->
+    <!-- od:core/column {"id":"col-index-posts","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-index-posts","props":{"direction":"column","gap":20}} -->
+    <!-- od:core/heading {"id":"hd-index-latest","props":{"level":"h2","text":"Tin tức & Dự án mới nhất","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/archive-loop {"id":"loop-index-posts","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":24,"mobile":20},"hide_if_empty":false,"empty_message":"Chưa có bài viết nào được xuất bản. Bạn có thể tạo trang chủ trong Page Builder hoặc nhập dữ liệu mẫu."}} -->
+    <!-- od:core/loop-item {"id":"item-index-post","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":16,"right":16,"bottom":16,"left":16},"card_link_to_entry":true},"meta":{"class_name":"kmb-post-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"el-index-img","props":{"aspect_ratio":"16_9","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-meta {"id":"el-index-meta","props":{"items":["published_date","reading_time"],"date_format":"site_default","separator":"dot","show_icons":false}} /-->
+    <!-- od:core/entry-title {"id":"el-index-title","props":{"tag":"h3","size":"lg","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"el-index-excerpt","props":{"max_chars":140,"font_size":"sm","max_lines":"3","hide_if_empty":true}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

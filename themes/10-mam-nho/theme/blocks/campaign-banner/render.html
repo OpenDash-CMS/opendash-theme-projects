@@ -1,0 +1,18 @@
+{% set d_img = desktop_img | default(none) %}
+{% set m_img = mobile_img | default(none) %}
+{% set alt = alt_text | default("Chiến dịch ưu đãi Mầm Nhỏ", true) %}
+{% set href = target_url | default("/khuyen-mai", true) %}
+{% set bleed = full_bleed | default(false) %}
+
+<section class="mn-section mn-campaign-banner {% if bleed %}is-bleed{% endif %}" aria-label="{{ alt }}">
+  {% if not bleed %}<div class="mn-container">{% endif %}
+    <a href="{{ href }}" class="mn-campaign-link">
+      {% if d_img and d_img.url %}
+      <img src="{{ d_img.url }}" alt="{{ d_img.alt | default(alt, true) }}" class="mn-campaign-img is-desktop {% if not (m_img and m_img.url) %}is-both{% endif %}" decoding="sync">
+      {% endif %}
+      {% if m_img and m_img.url %}
+      <img src="{{ m_img.url }}" alt="{{ m_img.alt | default(alt, true) }}" class="mn-campaign-img is-mobile" decoding="sync">
+      {% endif %}
+    </a>
+  {% if not bleed %}</div>{% endif %}
+</section>

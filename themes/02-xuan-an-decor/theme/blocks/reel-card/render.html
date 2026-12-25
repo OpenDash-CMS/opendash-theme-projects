@@ -1,0 +1,25 @@
+{% set has_link = link and link.url %}
+<article class="xad-reel-card">
+  {% if has_link %}<a class="xad-reel-card__wrap" href="{{ link.url }}"{% if link.target %} target="{{ link.target }}"{% endif %}{% if link.rel %} rel="{{ link.rel }}"{% endif %}>{% else %}<div class="xad-reel-card__wrap">{% endif %}
+    <div class="xad-reel-card__media">
+      {% if image and image.url %}
+        {{ od_image(image, class="xad-reel-card__img", picture_class="xad-pic", alt=image_alt or title or "", loading="eager", sizes="(max-width: 767px) 72vw, 240px") }}
+      {% else %}
+        <span class="xad-media-fallback xad-media-fallback--warm" aria-hidden="true">{{ od_icon("film", class="xad-icon-lg") }}</span>
+      {% endif %}
+      <span class="xad-reel-card__scrim" aria-hidden="true"></span>
+      <div class="xad-reel-card__top">
+        {% if kicker %}<span class="xad-reel-card__kicker">{{ kicker }}</span>{% endif %}
+        <h3 class="xad-reel-card__title">{{ title | default("Lookbook Tết 2027", true) }}</h3>
+      </div>
+      <span class="xad-reel-card__play" aria-hidden="true">{{ od_icon("play", class="xad-icon-md") }}</span>
+    </div>
+    <div class="xad-reel-card__product">
+      <span class="xad-reel-card__prod-badge" aria-hidden="true">{{ od_icon("shopping-bag", class="xad-icon-sm") }}</span>
+      <div class="xad-reel-card__prod-info">
+        {% if product_name %}<strong class="xad-reel-card__prod-name">{{ product_name }}</strong>{% endif %}
+        {% if product_price %}<span class="xad-reel-card__prod-price">{{ product_price }}</span>{% endif %}
+      </div>
+    </div>
+  {% if has_link %}</a>{% else %}</div>{% endif %}
+</article>

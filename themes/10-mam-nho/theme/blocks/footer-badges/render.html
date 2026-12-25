@@ -1,0 +1,32 @@
+{% set v = variant | default("payments", true) %}
+
+{% if v == "payments" %}
+<div class="mn-foot-pay-block">
+  <p class="mn-foot-sublabel">Phương thức thanh toán</p>
+  <img src="/themes/mam-nho/assets/images/footer-trustbadge.png" alt="VISA, MasterCard, ZaloPay, Thanh toán khi nhận hàng COD" class="mn-trustbadge-img" width="210" height="36">
+  <a href="/orders/lookup" class="mn-foot-lookup-link">Tra cứu đơn hàng &rsaquo;</a>
+</div>
+{% elif v == "qr_hotline" %}
+<div class="mn-foot-qr-block">
+  <div class="mn-foot-hotline-text">
+    <p><strong>Tổng đài hỗ trợ</strong></p>
+    <p>Mua hàng: <strong>1900 8622</strong> (08:30 – 21:30)</p>
+    <p>Đổi size &amp; bảo hành: <strong>1900 8623</strong></p>
+  </div>
+  <div class="mn-foot-qr-row">
+    <img src="/themes/mam-nho/assets/images/qr-mam-nho.svg" alt="QR Zalo Mini App Mầm Nhỏ" class="mn-qr-img" width="76" height="76">
+    <div class="mn-foot-qr-cap">
+      <strong>Zalo Mini App</strong>
+      <span>Quét mã nhận ưu đãi riêng cho mẹ &amp; bé</span>
+    </div>
+  </div>
+</div>
+{% elif v == "social_row" %}
+<div class="mn-foot-social-icons" aria-label="Kênh kết nối Mầm Nhỏ">
+  <a href="/tin-tuc" aria-label="Facebook Mầm Nhỏ"><img src="/themes/mam-nho/assets/images/social-facebook.png" alt="Facebook" width="32" height="32"></a>
+  <a href="/khuyen-mai" aria-label="YouTube Mầm Nhỏ"><img src="/themes/mam-nho/assets/images/social-youtube.png" alt="YouTube" width="32" height="32"></a>
+  <a href="/shop" aria-label="TikTok Mầm Nhỏ"><img src="/themes/mam-nho/assets/images/social-tiktok.png" alt="TikTok" width="32" height="32"></a>
+  <a href="/shop" aria-label="Instagram Mầm Nhỏ"><img src="/themes/mam-nho/assets/images/social-instagram.png" alt="Instagram" width="32" height="32"></a>
+  <a href="/lien-he" aria-label="Zalo Mầm Nhỏ"><img src="/themes/mam-nho/assets/images/social-zalo.png" alt="Zalo" width="32" height="32"></a>
+</div>
+{% endif %}

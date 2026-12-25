@@ -1,0 +1,19 @@
+{% set max_items = limit | default(3, true) %}
+{% set featured = od_query(type='post', sort='id_asc', limit=max_items) %}
+{% if featured | length > 0 %}
+<div class="hms-blog-bento">
+  {% for post in featured %}
+  {% set href = post.url | default('/' ~ post.slug, true) %}
+  <a class="hms-blog-bento-card{% if loop.first %} is-lead{% endif %}" href="{{ href }}">
+    {% if post.cover_media is defined and post.cover_media %}
+      {{ od_image(post.cover_media, class="hms-blog-bento-img", alt=post.title, loading="eager") }}
+    {% elif post.cover_url %}
+      <img class="hms-blog-bento-img" src="{{ post.cover_url }}" alt="{{ post.title }}" loading="eager">
+    {% endif %}
+    <span class="hms-blog-bento-overlay">
+      <span class="hms-blog-bento-title">{{ post.title }}</span>
+    </span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body>
+  <a class="hms-skip" href="#main-content">{{ "Chuyển đến nội dung chính" }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="hms-main hms-search-shell">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-search-head","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"right":0,"bottom":16,"left":0}},"meta":{"class_name":"hms-breadcrumb-bar"}} -->
+    <!-- od:core/row {"id":"row-search-head","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-search-head","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-search-head","props":{"direction":"column","gap":12}} -->
+    <!-- od:core/heading {"id":"hd-search-title","props":{"level":"h1","text":"Tìm kiếm","size":"2xl"}} /-->
+    <!-- od:core/search-form {"id":"el-search-page-form","props":{"placeholder":"Nhập từ khóa tìm phòng, ẩm thực, bài viết...","submit_label":"Tìm kiếm","show_type_filter":true,"preserve_type_filter":true,"label":"Tìm kiếm nội dung","label_source":"theme"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-search-results","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":20,"right":0,"bottom":48,"left":0}},"meta":{"class_name":"hms-search-results-sec"}} -->
+    <!-- od:core/row {"id":"row-search-results","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-search-results","props":{"span":12}} -->
+    <!-- od:core/search-results {"id":"el-search-results","props":{"show_facets":true,"show_excerpt":true,"pagination_style":"numbers","empty_message_source":"theme","empty_message":"Không tìm thấy nội dung phù hợp với từ khóa của bạn."}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

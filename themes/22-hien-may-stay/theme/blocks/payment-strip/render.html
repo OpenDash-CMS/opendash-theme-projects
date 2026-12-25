@@ -1,0 +1,20 @@
+{% set label = alt_text | default('Các hình thức thanh toán được chấp nhận tại Hiên Mây Stay', true) %}
+{% set badges = [
+  {'key': 'mastercard', 'name': 'Mastercard'},
+  {'key': 'visa', 'name': 'Visa'},
+  {'key': 'jcb', 'name': 'JCB'},
+  {'key': 'onepay', 'name': 'OnePAY'},
+  {'key': 'payoo', 'name': 'Payoo'},
+  {'key': 'vietcombank', 'name': 'Vietcombank'},
+  {'key': 'sc', 'name': 'Standard Chartered'},
+  {'key': 'citimart', 'name': 'AEON Citimart'}
+] %}
+<div class="hms-payment-strip" aria-label="{{ label }}">
+  <ul class="hms-payment-grid">
+    {% for item in badges %}
+    <li class="hms-pay-tile">
+      <img class="hms-pay-img" src="/themes/hien-may-stay/assets/images/pay-{{ item.key }}.svg" alt="{{ item.name }}" width="80" height="42" loading="eager">
+    </li>
+    {% endfor %}
+  </ul>
+</div>

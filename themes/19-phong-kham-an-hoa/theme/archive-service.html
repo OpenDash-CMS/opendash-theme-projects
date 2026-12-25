@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ah-body ah-template-archive-service">
+  <a class="ah-skip-link" href="#main-content">{{ __("Bỏ qua tới nội dung chính", "phong-kham-an-hoa") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ah-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-svcs-banner","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"ah-page-banner","name":"Banner danh sách dịch vụ"}} -->
+    <!-- od:core/row {"id":"row-svcs-banner","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-svcs-banner","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-svcs-banner","props":{"direction":"column","gap":8},"meta":{"class_name":"ah-banner-inner"}} -->
+    <!-- od:core/archive-title {"id":"svcs-banner-title","props":{"tag":"h1","show_prefix":false,"size":"3xl","weight":"bold"},"meta":{"class_name":"ah-banner-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"svcs-banner-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"ah-banner-crumbs"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-svcs-body","props":{"tag":"section","content_width":"boxed","padding":{"top":40,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"ah-catalog-sec","name":"Danh mục và lưới dịch vụ y tế"}} -->
+    <!-- od:core/row {"id":"row-svcs-layout","props":{"layout_mode":"grid_12","gap":{"desktop":30,"tablet":24,"mobile":24},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"col-svcs-sidebar","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"ah-catalog-sidebar"}} -->
+    <!-- od:core/stack {"id":"stack-svcs-sidebar","props":{"direction":"column","wrap":false,"gap":20},"meta":{"class_name":"ah-sidebar-stack"}} -->
+    <!-- od:core/stack {"id":"box-svcs-cats","props":{"direction":"column","wrap":false,"gap":8},"meta":{"class_name":"ah-sidebar-box"}} -->
+    <!-- od:core/heading {"id":"hdg-svcs-cats","props":{"level":"h2","text":"HẠNG MỤC ĐIỀU TRỊ","size":"sm","weight":"bold","uppercase":true},"meta":{"class_name":"ah-sidebar-title"}} /-->
+    <!-- od:core/term-list {"id":"terms-svcs-cats","props":{"query_mode":"dynamic","taxonomy_key":"service_cat","parent_only":false,"hide_empty":false,"limit":12,"show_count":false},"meta":{"class_name":"ah-sidebar-terms"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"box-svcs-brands","props":{"direction":"column","wrap":false,"gap":8},"meta":{"class_name":"ah-sidebar-box ah-sidebar-checks"}} -->
+    <!-- od:core/heading {"id":"hdg-svcs-brands","props":{"level":"h2","text":"THƯƠNG HIỆU","size":"sm","weight":"bold","uppercase":true},"meta":{"class_name":"ah-sidebar-title"}} /-->
+    <!-- od:core/term-list {"id":"terms-svcs-brands","props":{"query_mode":"dynamic","taxonomy_key":"service_brand","parent_only":false,"hide_empty":false,"limit":12,"show_count":false},"meta":{"class_name":"ah-sidebar-terms"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"box-svcs-types","props":{"direction":"column","wrap":false,"gap":8},"meta":{"class_name":"ah-sidebar-box ah-sidebar-checks"}} -->
+    <!-- od:core/heading {"id":"hdg-svcs-types","props":{"level":"h2","text":"LOẠI SẢN PHẨM","size":"sm","weight":"bold","uppercase":true},"meta":{"class_name":"ah-sidebar-title"}} /-->
+    <!-- od:core/term-list {"id":"terms-svcs-types","props":{"query_mode":"dynamic","taxonomy_key":"service_type","parent_only":false,"hide_empty":false,"limit":12,"show_count":false},"meta":{"class_name":"ah-sidebar-terms"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"box-svcs-prices","props":{"direction":"column","wrap":false,"gap":8},"meta":{"class_name":"ah-sidebar-box ah-sidebar-checks"}} -->
+    <!-- od:core/heading {"id":"hdg-svcs-prices","props":{"level":"h2","text":"GIÁ SẢN PHẨM","size":"sm","weight":"bold","uppercase":true},"meta":{"class_name":"ah-sidebar-title"}} /-->
+    <!-- od:core/term-list {"id":"terms-svcs-prices","props":{"query_mode":"dynamic","taxonomy_key":"service_price","parent_only":false,"hide_empty":false,"limit":12,"show_count":false},"meta":{"class_name":"ah-sidebar-terms"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"col-svcs-main","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"ah-catalog-main"}} -->
+    <!-- od:core/stack {"id":"stack-svcs-main","props":{"direction":"column","wrap":false,"gap":18}} -->
+    <!-- od:core/template-part {"id":"part-svcs-toolbar","props":{"part_key":"catalog-toolbar"}} /-->
+    <!-- od:core/archive-loop {"id":"loop-svcs-grid","props":{"columns":{"desktop":3,"tablet":2,"mobile":2},"gap":{"desktop":24,"tablet":20,"mobile":14},"show_taxonomy_filter":false,"hide_if_empty":false,"empty_message":"Chưa có dịch vụ hoặc thiết bị y tế nào được cập nhật."},"meta":{"class_name":"ah-service-grid ah-catalog-grid"}} -->
+    <!-- od:core/loop-item {"id":"item-svcs-card","props":{"layout":"vertical","surface":"bordered","radius":"sm","padding":{"top":14,"right":14,"bottom":16,"left":14},"card_link_to_entry":true},"meta":{"class_name":"ah-service-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"img-svcs-card","props":{"aspect_ratio":"1_1","object_fit":"contain","radius":"none","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"title-svcs-card","props":{"tag":"h3","size":"sm","weight":"medium","align":"center","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/stack {"id":"price-svcs-card","props":{"direction":"row","wrap":true,"justify":"center","align":"center","gap":8},"meta":{"class_name":"ah-service-prices"}} -->
+    <!-- od:core/entry-field {"id":"p1-svcs-card","props":{"field_key":"price_display","label_mode":"hide","hide_if_empty":true},"meta":{"class_name":"ah-price-current"}} /-->
+    <!-- od:core/entry-field {"id":"p2-svcs-card","props":{"field_key":"compare_price_display","label_mode":"hide","hide_if_empty":true},"meta":{"class_name":"ah-price-compare"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"pag-svcs-grid","props":{"pagination_mode":"numbers","prev_label":"‹","next_label":"›","align":"right","appearance":"outlined"},"meta":{"class_name":"ah-pagination"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

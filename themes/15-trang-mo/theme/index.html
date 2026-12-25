@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tm-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="tm-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tm-index-hero-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":40,"bottom":36}},"meta":{"class_name":"tm-empty-hero","name":"Trang chủ mặc định"}} -->
+<!-- od:core/row {"id":"tm-index-hero-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"tm-index-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tm-index-hero-stack","props":{"direction":"column","gap":14,"align":"start","max_width":"lg"}} -->
+<!-- od:core/heading {"id":"tm-index-h1","props":{"level":"h1","text":"Cùng Nhà Sách Trang Mở — Khám Phá Thế Giới Sách","size":"4xl","font_family":"heading"}} /-->
+<!-- od:core/text {"id":"tm-index-lead","props":{"content":"<p>Không gian đọc sách ấm cúng với kho đầu sách văn học, thiếu nhi, ngoại văn và văn phòng phẩm chọn lọc.</p>","font_size":"lg","tone":"muted"}} /-->
+<!-- od:core/stack {"id":"tm-index-actions","props":{"direction":"row","gap":12,"wrap":true}} -->
+<!-- od:core/button {"id":"tm-index-shop-btn","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Khám phá tủ sách","new_tab":false,"nofollow":false}}} /-->
+<!-- od:core/button {"id":"tm-index-contact-btn","props":{"link_source":"custom","variant":"outline","size":"md","cta":{"url":"/lien-he","label":"Liên hệ nhà sách","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tm-index-posts-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":16,"bottom":48}},"meta":{"name":"Danh sách bài viết"}} -->
+<!-- od:core/row {"id":"tm-index-posts-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"tm-index-posts-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tm-index-posts-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/heading {"id":"tm-index-posts-h","props":{"level":"h2","text":"Bài viết mới nhất","size":"2xl","font_family":"heading"}} /-->
+<!-- od:core/archive-loop {"id":"tm-index-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"hide_if_empty":false,"empty_message":"Tủ sách và góc biên tập đang được cập nhật."}} -->
+<!-- od:core/loop-item {"id":"tm-index-loop-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":16,"right":16,"bottom":16,"left":16},"card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"tm-index-loop-img","props":{"aspect_ratio":"4_3","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"tm-index-loop-title","props":{"tag":"h3","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"tm-index-loop-exc","props":{"max_chars":140,"font_size":"sm","hide_if_empty":true}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"tm-index-pag","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

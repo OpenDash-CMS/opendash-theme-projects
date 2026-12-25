@@ -1,0 +1,36 @@
+{% set b_name = branch_name | default("Mầm Nhỏ Kids Flagship — Phú Nhuận", true) %}
+{% set b_addr = address | default("142 Phan Xích Long, P. 7, Q. Phú Nhuận, TP.HCM", true) %}
+{% set b_hours = hours | default("08:30 – 21:30 hằng ngày · Đỗ xe miễn phí", true) %}
+
+<div class="mn-contact-map-box">
+  <svg viewBox="0 0 560 560" class="mn-contact-map-svg" role="img" aria-label="Bản đồ vị trí {{ b_name }} tại {{ b_addr }}">
+    <rect width="560" height="560" rx="16" fill="#EEF4F7"/>
+    <!-- Parks & water canals -->
+    <path d="M0 110 C120 95, 220 140, 340 120 C440 104, 510 125, 560 115 V142 C500 150, 430 132, 330 148 C210 168, 120 122, 0 138 Z" fill="#BCE3F2"/>
+    <rect x="370" y="340" width="135" height="125" rx="18" fill="#DDF0D8"/>
+    <rect x="44" y="295" width="110" height="96" rx="14" fill="#E3F2DD"/>
+    <!-- City blocks -->
+    <rect x="44" y="165" width="130" height="105" rx="8" fill="#FFFFFF"/>
+    <rect x="200" y="165" width="145" height="105" rx="8" fill="#FFFFFF"/>
+    <rect x="370" y="165" width="145" height="145" rx="8" fill="#FFFFFF"/>
+    <rect x="200" y="295" width="145" height="170" rx="8" fill="#FFFFFF"/>
+    <!-- Major avenues -->
+    <path d="M0 282 H560 M186 0 V560 M358 0 V560 M0 154 H560" stroke="#FFFFFF" stroke-width="14"/>
+    <path d="M0 282 H560" stroke="#F8D26A" stroke-width="6"/>
+    <path d="M186 0 V560" stroke="#F8D26A" stroke-width="5"/>
+    <!-- Street labels -->
+    <text x="275" y="276" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#475569">Đ. Phan Xích Long</text>
+    <text x="196" y="420" font-family="Nunito, sans-serif" font-weight="700" font-size="12" fill="#64748B" transform="rotate(-90 196 420)">Đ. Hoa Sứ</text>
+    <text x="438" y="405" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="700" font-size="12" fill="#4B7F52">Công viên Gia Định</text>
+    <!-- Flagship Pin -->
+    <circle cx="272" cy="242" r="28" fill="rgba(242,72,122,0.18)"/>
+    <path d="M272 194 C252 194, 238 209, 238 228 C238 252, 272 282, 272 282 C272 282, 306 252, 306 228 C306 209, 292 194, 272 194 Z" fill="#F2487A" stroke="#FFFFFF" stroke-width="3"/>
+    <circle cx="272" cy="227" r="10" fill="#FFFFFF"/>
+  </svg>
+
+  <div class="mn-contact-map-card">
+    <strong>{{ b_name }}</strong>
+    <span>{{ b_addr }}</span>
+    <small>{{ b_hours }}</small>
+  </div>
+</div>

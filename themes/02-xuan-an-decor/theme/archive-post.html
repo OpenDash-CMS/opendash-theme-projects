@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text xad-body xad-archive-post">
+<a href="#main-content" class="xad-skip-link">Bỏ qua đến nội dung chính</a>
+{{ od_part("header") }}
+<main id="main-content" class="xad-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"xad-blog-head-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":28,"bottom":20}},"meta":{"class_name":"xad-band-cream xad-archive-header xad-sub-hero xad-sub-hero--left xad-sub-hero--flower","name":"Đầu trang Tin tức"}} -->
+<!-- od:core/row {"id":"xad-blog-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"xad-blog-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"xad-blog-crumbs","props":{"separator":"chevron","show_home_icon":true,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/heading {"id":"xad-blog-title","props":{"level":"h1","text":"Tin tức","size":"4xl","weight":"bold","font_family":"heading","align":"left"},"meta":{"class_name":"xad-flower-title"}} /-->
+<!-- od:core/text {"id":"xad-blog-desc","props":{"content":"<p>Cẩm nang trang trí nhà đón Tết, bí quyết chọn hoa đào mai và ý nghĩa phong thủy Đinh Mùi 2027.</p>","font_size":"base"},"meta":{"class_name":"xad-sub-hero__sub"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"xad-blog-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":64}},"meta":{"class_name":"xad-archive-body xad-sub-surface-cream","name":"Danh sách bài viết"}} -->
+<!-- od:core/row {"id":"xad-blog-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":22,"mobile":20},"v_align":"start"}} -->
+<!-- od:core/column {"id":"xad-blog-main-col","props":{"span":{"desktop":8,"mobile":12}},"meta":{"class_name":"xad-blog-main"}} -->
+<!-- od:core/list {"id":"xad-blog-featured","props":{"term_source":"explicit","query_mode":"dynamic","type_key":"post","sort":"published_at_desc","limit":1,"offset":0,"pagination_mode":"none","layout":"list","columns":1,"gap":0},"meta":{"class_name":"xad-blog-featured"}} -->
+<!-- od:core/loop-item {"id":"xad-blog-feat-item","props":{"layout":"horizontal","surface":"bordered","radius":"xl","hover_effect":"lift","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"xad-blog-featured-card"}} -->
+<!-- od:core/entry-featured-image {"id":"xad-blog-feat-img","props":{"aspect_ratio":"4_3","radius":"none","link_to_entry":true,"hide_if_empty":true},"meta":{"class_name":"xad-blog-featured-img"}} /-->
+<!-- od:core/stack {"id":"xad-blog-feat-body","props":{"direction":"column","gap":10,"padding":{"top":20,"right":22,"bottom":20,"left":22}},"meta":{"class_name":"xad-blog-featured-body"}} -->
+<!-- od:core/entry-meta {"id":"xad-blog-feat-cat","props":{"items":["primary_category"],"separator":"dot","show_icons":false},"meta":{"class_name":"xad-post-cat-pill"}} /-->
+<!-- od:core/entry-title {"id":"xad-blog-feat-title","props":{"tag":"h2","size":"2xl","weight":"bold","font_family":"heading","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-meta {"id":"xad-blog-feat-meta","props":{"items":["published_date","reading_time"],"date_format":"dmy_slash","separator":"dot","show_icons":true}} /-->
+<!-- od:core/entry-excerpt {"id":"xad-blog-feat-excerpt","props":{"font_size":"sm","max_chars":155,"max_lines":"3","hide_if_empty":true}} /-->
+<!-- od:core/text {"id":"xad-blog-feat-cta","props":{"content":"<p>Xem chi tiết →</p>","font_size":"sm"},"meta":{"class_name":"xad-read-more-cta"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- od:core/list {"id":"xad-blog-grid","props":{"term_source":"explicit","query_mode":"dynamic","type_key":"post","sort":"published_at_desc","limit":6,"offset":1,"pagination_mode":"numbers","prev_label":"‹","next_label":"›","layout":"grid","columns":3,"gap":16},"meta":{"class_name":"xad-blog-grid-3"}} -->
+<!-- od:core/loop-item {"id":"xad-blog-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","hover_effect":"lift","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"xad-post-card xad-post-card--compact"}} -->
+<!-- od:core/entry-featured-image {"id":"xad-blog-img","props":{"aspect_ratio":"16_9","radius":"none","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/stack {"id":"xad-blog-item-body","props":{"direction":"column","gap":6,"padding":{"top":12,"right":14,"bottom":14,"left":14}},"meta":{"class_name":"xad-post-card__body"}} -->
+<!-- od:core/entry-meta {"id":"xad-blog-item-cat","props":{"items":["primary_category"],"separator":"dot","show_icons":false},"meta":{"class_name":"xad-post-cat-overlay"}} /-->
+<!-- od:core/entry-title {"id":"xad-blog-item-title","props":{"tag":"h3","size":"md","weight":"bold","font_family":"heading","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-meta {"id":"xad-blog-meta","props":{"items":["published_date","reading_time"],"date_format":"dmy_slash","separator":"dot","show_icons":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"xad-blog-side-col","props":{"span":{"desktop":4,"mobile":12}},"meta":{"class_name":"xad-blog-sidebar-col"}} -->
+<!-- od:core/card {"id":"xad-blog-side-cat-card","props":{"media_position":"none","surface":"subtle","radius":"xl","padding":{"top":20,"right":20,"bottom":20,"left":20}},"meta":{"class_name":"xad-side-card"}} -->
+<!-- od:core/heading {"id":"xad-blog-cats-h","props":{"level":"h2","text":"Danh mục bài viết","size":"lg","weight":"bold","font_family":"heading"}} /-->
+<!-- od:core/term-list {"id":"xad-blog-cats","props":{"query_mode":"dynamic","taxonomy_key":"category","parent_only":false,"hide_empty":false,"limit":10,"show_count":true,"empty_state":{"hide_if_empty":false,"empty_message":"Chưa có chuyên mục bài viết."}}} /-->
+<!-- /od:core/card -->
+<!-- od:core/card {"id":"xad-blog-side-pop-card","props":{"media_position":"none","surface":"subtle","radius":"xl","padding":{"top":20,"right":20,"bottom":20,"left":20}},"meta":{"class_name":"xad-side-card"}} -->
+<!-- od:core/heading {"id":"xad-blog-pop-h","props":{"level":"h2","text":"Bài viết nổi bật","size":"lg","weight":"bold","font_family":"heading"}} /-->
+<!-- od:core/list {"id":"xad-blog-pop-list","props":{"term_source":"explicit","query_mode":"dynamic","type_key":"post","sort":"published_at_desc","limit":3,"offset":0,"pagination_mode":"none","layout":"list","columns":1,"gap":10},"meta":{"class_name":"xad-side-posts"}} -->
+<!-- od:core/loop-item {"id":"xad-blog-pop-item","props":{"layout":"horizontal","surface":"none","radius":"md","padding":{"top":6,"right":0,"bottom":6,"left":0},"card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"xad-blog-pop-img","props":{"aspect_ratio":"4_3","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/stack {"id":"xad-blog-pop-info","props":{"direction":"column","gap":3}} -->
+<!-- od:core/entry-title {"id":"xad-blog-pop-title","props":{"tag":"h3","size":"sm","weight":"semibold","font_family":"body","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-meta {"id":"xad-blog-pop-meta","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/card -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

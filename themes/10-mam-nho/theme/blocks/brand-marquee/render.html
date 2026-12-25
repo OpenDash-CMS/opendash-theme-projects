@@ -1,0 +1,33 @@
+{% set bm_title = title | default("Thương hiệu đồng hành", true) %}
+{% set brands = [
+  {"img": "brand-1.png", "name": "Mimo Kids", "url": "/shop?q=cotton"},
+  {"img": "brand-2.png", "name": "Bobi", "url": "/product-category/be-gai"},
+  {"img": "brand-3.png", "name": "Cloudy Baby", "url": "/product-category/so-sinh"},
+  {"img": "brand-4.png", "name": "Tiny Fox", "url": "/product-category/be-trai"},
+  {"img": "brand-5.png", "name": "Pipi & Co", "url": "/product-category/phu-kien"},
+  {"img": "brand-6.svg", "name": "Mầm Nhỏ Studio", "url": "/gioi-thieu"}
+] %}
+
+<section class="mn-section mn-brands-band" aria-label="{{ bm_title }}">
+  <div class="mn-container">
+    <header class="mn-sec-head-left">
+      <h2 class="mn-sec-title">
+        {% if bm_title == "Thương hiệu đồng hành" %}
+        Thương hiệu <span class="mn-accent-pink-line">đồng hành</span>
+        {% else %}
+        {{ bm_title }}
+        {% endif %}
+      </h2>
+    </header>
+
+    <div class="mn-brands-strip">
+      <div class="mn-brands-grid">
+        {% for b in brands %}
+        <a href="{{ b.url }}" class="mn-brand-tile" aria-label="{{ b.name }}">
+          <img src="/themes/mam-nho/assets/images/{{ b.img }}" alt="{{ b.name }}" loading="eager">
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

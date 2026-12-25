@@ -1,0 +1,43 @@
+{% set items = od_query(type="dich_vu", limit=limit | default(5, true), sort="id_asc") %}
+{% if show_heading is not defined or show_heading %}
+<div class="ncl-section-head">
+  <h2 class="ncl-heading-h2">{{ heading_prefix | default("Dịch Vụ Của Nhịp", true) }} <span>{{ heading_accent | default("Cầu", true) }}</span></h2>
+  {% if description %}<p class="ncl-section-desc">{{ description }}</p>{% endif %}
+</div>
+{% endif %}
+{% if items and items | length > 0 %}
+<div class="ncl-carousel" data-ncl-carousel data-ncl-cols="3">
+  <div class="ncl-carousel-viewport">
+    <div class="ncl-carousel-track ncl-service-track" data-ncl-track>
+      {% for item in items %}
+      {% set icon_idx = (item.fields.icon_key | default("" ~ loop.index, true)) %}
+      {% set icon_src = "/themes/nhip-cau-logistics/assets/images/icon-ser-" ~ icon_idx ~ ".png" %}
+      <article class="ncl-service-card" data-ncl-slide>
+        <a href="{{ item.url }}" class="ncl-service-link" aria-label="{{ item.title }}">
+          {% if item.cover_media %}
+            {{ od_image(item.cover_media, alt=item.title, class="ncl-service-bg", sizes="(min-width: 1024px) 370px, 100vw") }}
+          {% elif item.cover_url %}
+            <img src="{{ item.cover_url }}" alt="{{ item.title }}" class="ncl-service-bg" loading="eager">
+          {% else %}
+            <img src="/themes/nhip-cau-logistics/assets/images/bg-stats.jpg" alt="{{ item.title }}" class="ncl-service-bg" loading="eager">
+          {% endif %}
+          <div class="ncl-service-overlay">
+            <div class="ncl-service-icon-box">
+              <img src="{{ icon_src }}" alt="" width="28" height="28" loading="eager">
+            </div>
+            <h3 class="ncl-service-title">{{ item.title }}</h3>
+            {% if item.excerpt %}<p class="ncl-service-excerpt">{{ item.excerpt }}</p>{% endif %}
+            <span class="ncl-service-btn">{{ cta_label | default("Xem chi tiết", true) }} <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="ncl-carousel-dots" data-ncl-dots aria-label="Điều hướng slide dịch vụ"></div>
+</div>
+{% else %}
+<div class="ncl-empty-card">
+  <p>Danh sách dịch vụ vận tải đang được cập nhật. Vui lòng <a href="/lien-he">liên hệ tư vấn</a> hoặc mở <a href="/dich-vu">trang Dịch vụ</a>.</p>
+</div>
+{% endif %}

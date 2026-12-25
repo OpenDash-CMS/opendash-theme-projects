@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nst-body nst-body--404">
+  <a class="nst-skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="nst-main nst-404-page">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"section-404-main","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"class_name":"nst-404-section","name":"Không tìm thấy trang"}} -->
+    <!-- od:core/row {"id":"row-404-main","props":{"columns":1,"gap":0},"meta":{"class_name":"nst-template-row"}} -->
+    <!-- od:core/column {"id":"col-404-main","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-404-main","props":{"direction":"column","gap":18,"align":"center"}} -->
+    <!-- od:core/badge {"id":"el-404-badge","props":{"text":"Lỗi 404","variant":"subtle","tone":"primary","size":"md"}} /-->
+    <!-- od:core/heading {"id":"el-404-h1","props":{"level":"h1","text":"Trang bạn tìm hiện không có hoặc đã được chuyển","size":"3xl","align":"center"},"meta":{"class_name":"nst-wave-title nst-wave-title--center"}} /-->
+    <!-- od:core/text {"id":"el-404-text","props":{"font_size":"base","align":"center"}} -->
+    <p>Phụ huynh có thể tìm kiếm lại thông tin lớp học hoặc quay về Trang chủ Nắng Sân Trường.</p>
+    <!-- /od:core/text -->
+    <!-- od:core/search-form {"id":"el-404-search","props":{"placeholder":"Tìm chương trình học, thực đơn, học phí...","submit_label":"Tìm kiếm","show_type_filter":false,"label":"Tìm kiếm","label_source":"custom"},"meta":{"class_name":"nst-404-search"}} /-->
+    <!-- od:core/stack {"id":"stack-404-actions","props":{"direction":"row","wrap":true,"gap":12,"justify":"center","align":"center"}} -->
+    <!-- od:core/button {"id":"el-404-home","props":{"link_source":"custom","cta":{"label":"Về Trang chủ","url":"/"},"variant":"primary","size":"md","radius":"full"}} /-->
+    <!-- od:core/button {"id":"el-404-programs","props":{"link_source":"custom","cta":{"label":"Xem chương trình học","url":"/chuong-trinh"},"variant":"outline","size":"md","radius":"full"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("partner-strip") }}
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

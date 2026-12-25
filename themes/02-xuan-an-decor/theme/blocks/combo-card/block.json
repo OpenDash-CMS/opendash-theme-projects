@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "xuan-an-decor/combo-card",
+  "title": "Thẻ Combo theo ngân sách",
+  "category": "marketing",
+  "icon": "gift",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "tier_badge",
+      "label": "Nhãn mức giá / độ phổ biến",
+      "type": "text",
+      "default": "Ưa chuộng nhất"
+    },
+    {
+      "key": "items_count_label",
+      "label": "Nhãn số món trong bộ",
+      "type": "text",
+      "default": "Gồm 12 món"
+    },
+    {
+      "key": "ribbon_text",
+      "label": "Tên gói Combo (mũ đỏ)",
+      "type": "text",
+      "default": "Gói Nhà Vui"
+    },
+    {
+      "key": "price_text",
+      "label": "Giá trọn gói",
+      "type": "text",
+      "default": "699.000₫"
+    },
+    {
+      "key": "compare_price_text",
+      "label": "Giá gốc trước giảm (tùy chọn)",
+      "type": "text",
+      "default": "820.000₫"
+    },
+    {
+      "key": "image",
+      "label": "Ảnh minh họa gói Combo",
+      "type": "media"
+    },
+    {
+      "key": "image_alt",
+      "label": "Mô tả ảnh (Alt)",
+      "type": "text",
+      "default": "Bộ Combo trang trí Tết Xuân An Decor"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả phù hợp không gian",
+      "type": "text",
+      "default": "Phù hợp phòng khách căn hộ và cửa ra vào"
+    },
+    {
+      "key": "highlights",
+      "label": "Danh sách thành phần gói",
+      "type": "repeater",
+      "max_items": 6,
+      "fields": [
+        {
+          "key": "text",
+          "label": "Mục nổi bật",
+          "type": "text",
+          "default": "Liễn nhung đỏ kèm chữ thư pháp vàng kim"
+        }
+      ],
+      "default": [
+        {
+          "text": "01 cặp câu đối nhung đỏ ép kim"
+        },
+        {
+          "text": "02 đèn lồng Hội An chống thấm nước"
+        },
+        {
+          "text": "Tặng bộ dây treo đào mai may mắn"
+        }
+      ]
+    },
+    {
+      "key": "cta",
+      "label": "Nút xem / mua gói",
+      "type": "link",
+      "default": {
+        "url": "/shop",
+        "label": "Chọn gói này",
+        "new_tab": false,
+        "nofollow": false
+      }
+    },
+    {
+      "key": "featured",
+      "label": "Đánh dấu gói nổi bật",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}

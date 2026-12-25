@@ -1,0 +1,199 @@
+{% set etype = entry.type_key if (entry is defined and entry and entry.type_key is defined) else "post" %}
+
+{% if etype == "san_pham" %}
+<div class="kmb-product-top-3col" data-kmb-gallery>
+  <div class="kmb-product-gallery">
+    <div class="kmb-product-main-stage">
+      {% if entry.fields is defined and entry.fields.phan_tram_giam is defined and entry.fields.phan_tram_giam %}
+      <span class="kmb-prod-discount">{{ entry.fields.phan_tram_giam }}</span>
+      {% endif %}
+      {% if entry.cover_media is defined and entry.cover_media %}
+      <div class="kmb-gallery-panel is-active" data-kmb-gallery-panel="0">
+        {{ od_image(entry.cover_media, sizes="(max-width: 768px) 100vw, 40vw", class="kmb-product-stage-img", alt=entry.title, loading="eager") }}
+      </div>
+      {% elif entry.cover_url is defined and entry.cover_url %}
+      <div class="kmb-gallery-panel is-active" data-kmb-gallery-panel="0">
+        <img src="{{ entry.cover_url }}" alt="{{ entry.title }}" class="kmb-product-stage-img" loading="eager">
+      </div>
+      {% else %}
+      <div class="kmb-prod-thumb-fallback" aria-hidden="true"></div>
+      {% endif %}
+      {% if entry.fields is defined and entry.fields.anh_phu is defined and entry.fields.anh_phu %}
+      <div class="kmb-gallery-panel" data-kmb-gallery-panel="1" hidden>
+        {{ od_image(entry.fields.anh_phu, sizes="(max-width: 768px) 100vw, 40vw", class="kmb-product-stage-img", alt=entry.title ~ " - ảnh phụ") }}
+      </div>
+      {% endif %}
+    </div>
+    {% if entry.fields is defined and entry.fields.anh_phu is defined and entry.fields.anh_phu and entry.cover_media is defined and entry.cover_media %}
+    <div class="kmb-product-thumbs">
+      <button type="button" class="kmb-thumb-btn is-active" data-kmb-gallery-btn="0" aria-label="{{ __('Xem ảnh chính', 'kien-moc-build') }}">
+        {{ od_image(entry.cover_media, sizes="96px", class="kmb-thumb-mini", alt=entry.title) }}
+      </button>
+      <button type="button" class="kmb-thumb-btn" data-kmb-gallery-btn="1" aria-label="{{ __('Xem ảnh phụ', 'kien-moc-build') }}">
+        {{ od_image(entry.fields.anh_phu, sizes="96px", class="kmb-thumb-mini", alt=entry.title ~ " - ảnh phụ") }}
+      </button>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="kmb-product-summary-card">
+    <h2 class="kmb-detail-heading">{{ entry.title }}</h2>
+    <div class="kmb-product-meta-row">
+      {% if entry.fields is defined and entry.fields.thuong_hieu is defined and entry.fields.thuong_hieu %}
+      <span>{{ __("Thương hiệu:", "kien-moc-build") }} <strong>{{ entry.fields.thuong_hieu }}</strong></span>
+      {% endif %}
+      {% if entry.fields is defined and entry.fields.ma_sp is defined and entry.fields.ma_sp %}
+      <span>{{ __("Mã:", "kien-moc-build") }} <strong>{{ entry.fields.ma_sp }}</strong></span>
+      {% endif %}
+      {% if entry.fields is defined and entry.fields.tinh_trang is defined and entry.fields.tinh_trang %}
+      <span>{{ __("Tình trạng:", "kien-moc-build") }} <strong class="kmb-brand-accent">{{ entry.fields.tinh_trang }}</strong></span>
+      {% endif %}
+    </div>
+
+    <div class="kmb-product-promo-box">
+      <div class="kmb-product-promo-title">{{ __("Chính Sách & Ưu Đãi Công Trình", "kien-moc-build") }}</div>
+      <ul class="kmb-product-promo-list">
+        <li>{{ __("Chiết khấu riêng khi đặt số lượng lớn cho đội thi công và dự án", "kien-moc-build") }}</li>
+        <li>{{ __("Cung cấp đầy đủ chứng nhận đạt chuẩn an toàn và hóa đơn VAT", "kien-moc-build") }}</li>
+        <li>{{ __("Bảo hành chính hãng và hỗ trợ đổi quy cách trong 15 ngày", "kien-moc-build") }}</li>
+      </ul>
+    </div>
+
+    <div class="kmb-detail-price-box">
+      <span class="kmb-detail-price-value">{{ entry.fields.gia_tham_khao if (entry.fields is defined and entry.fields.gia_tham_khao is defined and entry.fields.gia_tham_khao) else __("Liên hệ báo giá", "kien-moc-build") }}</span>
+      {% if entry.fields is defined and entry.fields.gia_goc is defined and entry.fields.gia_goc %}
+      <span class="kmb-detail-price-compare">{{ entry.fields.gia_goc }}</span>
+      {% endif %}
+      {% if entry.fields is defined and entry.fields.phan_tram_giam is defined and entry.fields.phan_tram_giam %}
+      <span class="kmb-detail-price-badge">{{ entry.fields.phan_tram_giam }}</span>
+      {% endif %}
+    </div>
+
+    {% if entry.excerpt is defined and entry.excerpt %}
+    <p class="kmb-detail-excerpt">{{ entry.excerpt }}</p>
+    {% endif %}
+
+    <div class="kmb-btn-group kmb-product-cta-stack">
+      <a class="kmb-btn-pill-orange kmb-btn-full" href="/lien-he">{{ __("ĐẶT TƯ VẤN & BÁO GIÁ", "kien-moc-build") }}</a>
+      <a class="kmb-btn-pill-outline kmb-btn-full" href="tel:19008868">{{ __("GỌI HOTLINE: 1900 8868", "kien-moc-build") }}</a>
+    </div>
+  </div>
+
+  <aside class="kmb-product-aside-col">
+    <div class="kmb-product-policy-box">
+      <div class="kmb-policy-row">
+        {% if theme_assets is defined and theme_assets['assets/images/icon-policy-1.png'] is defined %}
+        <img src="{{ theme_assets['assets/images/icon-policy-1.png'] }}" alt="" width="36" height="36" class="kmb-policy-icon" loading="eager">
+        {% endif %}
+        <div>
+          <strong>{{ __("Giao hàng công trình", "kien-moc-build") }}</strong>
+          <span>{{ __("Đơn vật tư từ 1.500.000đ", "kien-moc-build") }}</span>
+        </div>
+      </div>
+      <div class="kmb-policy-row">
+        {% if theme_assets is defined and theme_assets['assets/images/icon-policy-2.png'] is defined %}
+        <img src="{{ theme_assets['assets/images/icon-policy-2.png'] }}" alt="" width="36" height="36" class="kmb-policy-icon" loading="eager">
+        {% endif %}
+        <div>
+          <strong>{{ __("Đổi trả tận nơi", "kien-moc-build") }}</strong>
+          <span>{{ __("Trong vòng 15 ngày", "kien-moc-build") }}</span>
+        </div>
+      </div>
+      <div class="kmb-policy-row">
+        {% if theme_assets is defined and theme_assets['assets/images/icon-policy-3.png'] is defined %}
+        <img src="{{ theme_assets['assets/images/icon-policy-3.png'] }}" alt="" width="36" height="36" class="kmb-policy-icon" loading="eager">
+        {% endif %}
+        <div>
+          <strong>{{ __("Kiểm tra chuẩn an toàn", "kien-moc-build") }}</strong>
+          <span>{{ __("Đảm bảo đúng quy cách", "kien-moc-build") }}</span>
+        </div>
+      </div>
+      <div class="kmb-policy-row">
+        {% if theme_assets is defined and theme_assets['assets/images/icon-policy-4.png'] is defined %}
+        <img src="{{ theme_assets['assets/images/icon-policy-4.png'] }}" alt="" width="36" height="36" class="kmb-policy-icon" loading="eager">
+        {% endif %}
+        <div>
+          <strong>{{ __("Hotline: 1900 8868", "kien-moc-build") }}</strong>
+          <span>{{ __("Hỗ trợ bạn từ 08:00 – 20:00", "kien-moc-build") }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="kmb-product-support-box">
+      <div class="kmb-product-support-title">{{ __("CHÚNG TÔI LUÔN SẴN SÀNG ĐỂ GIÚP ĐỠ BẠN", "kien-moc-build") }}</div>
+      {% if theme_assets is defined and theme_assets['assets/images/support-agent.png'] is defined %}
+      <img src="{{ theme_assets['assets/images/support-agent.png'] }}" alt="{{ __('Tư vấn viên kỹ thuật Kiến Mộc Build', 'kien-moc-build') }}" width="128" height="128" class="kmb-product-support-img" loading="eager">
+      {% endif %}
+      <p class="kmb-product-support-sub">{{ __("Để được hỗ trợ tốt nhất. Hãy gọi", "kien-moc-build") }}</p>
+      <a href="tel:19008868" class="kmb-product-support-tel">{{ "1900 8868" }}</a>
+      <a href="/lien-he" class="kmb-product-support-btn">{{ __("Gửi yêu cầu báo giá", "kien-moc-build") }}</a>
+    </div>
+  </aside>
+</div>
+
+<div class="kmb-product-perks-strip" aria-label="{{ __('Cam kết cung ứng thiết bị', 'kien-moc-build') }}">
+  <div class="kmb-perk-ticket">
+    <div class="kmb-perk-code">{{ __("CHIẾT KHẤU DỰ ÁN", "kien-moc-build") }}</div>
+    <p>{{ __("Ưu đãi giá sỉ cho đội thi công & công trình lớn", "kien-moc-build") }}</p>
+    <a href="/lien-he" class="kmb-perk-cta">{{ __("Nhận báo giá", "kien-moc-build") }}</a>
+  </div>
+  <div class="kmb-perk-ticket">
+    <div class="kmb-perk-code">{{ __("CHÍNH HÃNG 100%", "kien-moc-build") }}</div>
+    <p>{{ __("Đầy đủ chứng chỉ xuất xưởng và tiêu chuẩn EN388", "kien-moc-build") }}</p>
+    <a href="/chinh-sach-bao-hanh" class="kmb-perk-cta">{{ __("Xem bảo hành", "kien-moc-build") }}</a>
+  </div>
+  <div class="kmb-perk-ticket">
+    <div class="kmb-perk-code">{{ __("GIAO NHANH 24H", "kien-moc-build") }}</div>
+    <p>{{ __("Giao tận chân công trình tại TP.HCM, Hà Nội & Đà Nẵng", "kien-moc-build") }}</p>
+    <a href="/he-thong-chi-nhanh" class="kmb-perk-cta">{{ __("Xem chi nhánh", "kien-moc-build") }}</a>
+  </div>
+  <div class="kmb-perk-ticket">
+    <div class="kmb-perk-code">{{ __("XUẤT HÓA ĐƠN VAT", "kien-moc-build") }}</div>
+    <p>{{ __("Hồ sơ thanh toán đầy đủ cho doanh nghiệp & nhà thầu", "kien-moc-build") }}</p>
+    <a href="/lien-he" class="kmb-perk-cta">{{ __("Liên hệ ngay", "kien-moc-build") }}</a>
+  </div>
+</div>
+
+{% elif etype == "du_an" %}
+<div class="kmb-project-cover-frame">
+  {% if entry.cover_media is defined and entry.cover_media %}
+  {{ od_image(entry.cover_media, sizes="(max-width: 768px) 100vw, 66vw", class="kmb-project-cover-img", alt=entry.title, loading="eager") }}
+  {% elif entry.cover_url is defined and entry.cover_url %}
+  <img src="{{ entry.cover_url }}" alt="{{ entry.title }}" class="kmb-project-cover-img" loading="eager">
+  {% else %}
+  <div class="kmb-post-thumb-fallback" aria-hidden="true"></div>
+  {% endif %}
+</div>
+
+{% elif etype == "dich_vu" %}
+<div class="kmb-service-cover-wrap">
+  {% if entry.cover_media is defined and entry.cover_media %}
+  {{ od_image(entry.cover_media, sizes="(max-width: 768px) 100vw, 66vw", class="kmb-article-cover-img", alt=entry.title, loading="eager") }}
+  {% elif entry.cover_url is defined and entry.cover_url %}
+  <img src="{{ entry.cover_url }}" alt="{{ entry.title }}" class="kmb-article-cover-img" loading="eager">
+  {% endif %}
+</div>
+
+{% else %}
+<div class="kmb-entry-summary-head">
+  <h2 class="kmb-article-h1">{{ entry.title }}</h2>
+  <div class="kmb-article-meta">
+    <span>{{ entry.published_at | date_format("%d/%m/%Y") if (entry.published_at is defined and entry.published_at) else "17/09/2025" }}</span>
+    <span>{{ "·" }}</span>
+    <span>{{ __("Đăng bởi:", "kien-moc-build") }} <strong class="kmb-brand-accent">{{ site.title }}</strong></span>
+    {% if entry.reading_time_minutes is defined and entry.reading_time_minutes %}
+    <span>{{ "·" }}</span>
+    <span>{{ entry.reading_time_minutes }} {{ __("phút đọc", "kien-moc-build") }}</span>
+    {% endif %}
+  </div>
+  {% if entry.cover_media is defined and entry.cover_media %}
+  <figure class="kmb-article-cover">
+    {{ od_image(entry.cover_media, sizes="(max-width: 768px) 100vw, 66vw", class="kmb-article-cover-img", alt=entry.title, loading="eager") }}
+  </figure>
+  {% elif entry.cover_url is defined and entry.cover_url %}
+  <figure class="kmb-article-cover">
+    <img src="{{ entry.cover_url }}" alt="{{ entry.title }}" class="kmb-article-cover-img" loading="eager">
+  </figure>
+  {% endif %}
+</div>
+{% endif %}

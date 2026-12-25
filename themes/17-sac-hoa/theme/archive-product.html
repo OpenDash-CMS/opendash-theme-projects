@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body id="top" class="bg-od-surface text-od-text sh-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="sh-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sh-shop-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"bottom":10}},"meta":{"class_name":"sh-archive-hero"}} -->
+    <!-- od:core/row {"id":"sh-shop-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+    <!-- od:core/column {"id":"sh-shop-head-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"sh-shop-head-stack","props":{"direction":"column","gap":6}} -->
+    <!-- od:core/archive-title {"id":"sh-shop-title","props":{"tag":"h1","size":"3xl","font_family":"heading","weight":"medium"}} /-->
+    <!-- od:core/breadcrumbs {"id":"sh-shop-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sh-shop-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"}} -->
+    <!-- od:core/row {"id":"sh-shop-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":30,"tablet":24,"mobile":20},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"sh-shop-sidebar-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"sh-sidebar-col"}} -->
+    <!-- od:core/stack {"id":"sh-shop-sidebar-stack","props":{"direction":"column","gap":20},"meta":{"class_name":"sh-sidebar"}} -->
+    <!-- od:core/stack {"id":"sh-shop-cat-box","props":{"direction":"column","gap":10},"meta":{"class_name":"sh-sidebar-box sh-sidebar-cats"}} -->
+    <!-- od:core/heading {"id":"sh-shop-cat-h","props":{"level":"h2","text":"Danh mục","size":"lg","font_family":"heading","weight":"medium"}} /-->
+    <!-- od:core/product-categories {"id":"sh-shop-cats","props":{"query_mode":"dynamic","parent_only":false,"hide_empty":false,"limit":12,"show_count":false,"layout":"pills","columns":1,"gap":6}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"sh-shop-filter-box","props":{"direction":"column","gap":10},"meta":{"class_name":"sh-sidebar-box sh-sidebar-filter-box"}} -->
+    <!-- od:core/heading {"id":"sh-shop-filter-h","props":{"level":"h2","text":"Bộ lọc sản phẩm","size":"lg","font_family":"heading","weight":"medium"}} /-->
+    <!-- od:core/product-search {"id":"sh-shop-search","props":{"placeholder":"Tìm mẫu hoa...","show_live_suggestions":true,"show_button":true,"button_label":"Tìm"}} /-->
+    <!-- od:core/product-filters {"id":"sh-shop-filters","props":{"label":"Lọc sản phẩm"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"sh-shop-feat-box","props":{"direction":"column","gap":10},"meta":{"class_name":"sh-sidebar-box sh-mini-cards"}} -->
+    <!-- od:core/heading {"id":"sh-shop-feat-h","props":{"level":"h2","text":"Sản phẩm nổi bật","size":"lg","font_family":"heading","weight":"medium"}} /-->
+    <!-- od:core/product-list {"id":"sh-shop-feat-list","props":{"query_mode":"dynamic","sort":"newest","limit":4,"show_pagination":false,"layout":"grid","columns":{"desktop":1,"tablet":1,"mobile":1},"gap":{"desktop":10,"tablet":10,"mobile":10},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":false,"show_badges":false,"show_rating":false,"show_category":false,"empty_message":"Chưa có sản phẩm nổi bật."}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"sh-shop-main-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"sh-shop-main"}} -->
+    <!-- od:core/stack {"id":"sh-shop-main-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/stack {"id":"sh-shop-toolbar","props":{"direction":"row","justify":"between","align":"center","wrap":true,"gap":12},"meta":{"class_name":"sh-shop-toolbar-row"}} -->
+    <!-- od:core/product-active-filters {"id":"sh-shop-active-filters","props":{"label":"Đang lọc:"}} /-->
+    <!-- od:core/product-sort {"id":"sh-shop-sort","props":{"label":"Áp dụng"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/product-list {"id":"sh-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":20,"show_pagination":true,"layout":"grid","columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":false,"show_badges":false,"show_rating":false,"show_category":false,"empty_message":"Không tìm thấy sản phẩm phù hợp với điều kiện lọc."},"meta":{"class_name":"sh-open-cards sh-shop-cards-grid"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("services") }}
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

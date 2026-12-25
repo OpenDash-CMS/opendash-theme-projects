@@ -1,0 +1,34 @@
+{% set slug = term_slug | default('mon-an', true) %}
+{% set max_items = limit | default(8, true) %}
+{% set dishes = od_query(type='dish', taxonomy='dish_category', term=slug, sort='id_asc', limit=max_items) %}
+<div class="hms-dish-grid" data-dish-term="{{ slug }}">
+  {% for item in dishes %}
+  {% set href = item.url | default('/am-thuc/' ~ item.slug, true) %}
+  {% set price = item.fields.price_label | default('80.000₫', true) %}
+  {% set compare_price = item.fields.compare_price_label | default('', true) %}
+  {% set badge = item.fields.discount_badge | default('', true) %}
+  <article class="hms-dish-card">
+    <a class="hms-dish-thumb" href="{{ href }}">
+      {% if item.cover_media is defined and item.cover_media %}
+        {{ od_image(item.cover_media, class="hms-dish-img", alt=item.title, loading="eager") }}
+      {% elif item.cover_url %}
+        <img class="hms-dish-img" src="{{ item.cover_url }}" alt="{{ item.title }}" loading="eager">
+      {% endif %}
+      {% if badge %}
+      <span class="hms-dish-badge">{{ badge }}</span>
+      {% endif %}
+    </a>
+    <div class="hms-dish-body">
+      <h3 class="hms-dish-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+      <div class="hms-dish-prices">
+        <span class="hms-dish-price">{{ price }}</span>
+        {% if compare_price %}
+        <s class="hms-dish-compare">{{ compare_price }}</s>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <div class="hms-empty-state">Chưa có món trong danh mục {{ slug }}.</div>
+  {% endfor %}
+</div>

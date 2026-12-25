@@ -1,0 +1,223 @@
+<section class="od-section od-section-boxed relative w-full text-white lbn-page-banner lbn-tax-hero">
+  <div class="od-section-inner relative z-10 w-full">
+    <div class="lbn-cat-banner-inner text-center">
+      <h1 class="lbn-banner-script-title">{{ commerce.page_title }}</h1>
+      <nav class="od-breadcrumbs" aria-label="{{ __('Đường dẫn') }}">
+        <ol class="flex flex-wrap items-center justify-center gap-1.5 text-sm">
+          <li><a href="/">{{ __("Trang chủ") }}</a></li>
+          <li aria-hidden="true">{{ "›" }}</li>
+          <li><a href="{{ commerce.shop_url }}">{{ __("Sản phẩm") }}</a></li>
+          <li aria-hidden="true">{{ "›" }}</li>
+          <li aria-current="page">{{ commerce.page_title }}</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<div class="od-commerce-taxonomy-archive lbn-tax-archive space-y-5" data-od-shop-page>
+  <div class="lbn-tax-spotlight-grid">
+    <article class="lbn-cat-spotlight">
+      <a class="lbn-cat-spotlight__card" href="/product-category/banh-ngot">
+        <div class="lbn-cat-spotlight__media">
+          <img class="lbn-cat-spotlight__img" src="/themes/lo-banh-nho/assets/images/cat-banh-kep.jpg" alt="{{ __('Bánh kếp') }}">
+        </div>
+        <div class="lbn-cat-spotlight__caption">
+          <h3 class="lbn-cat-spotlight__title">{{ __("Bánh kếp") }}</h3>
+          <span class="lbn-cat-spotlight__cta">{{ __("Xem ngay") }}</span>
+        </div>
+      </a>
+    </article>
+    <article class="lbn-cat-spotlight">
+      <a class="lbn-cat-spotlight__card" href="/product-category/banh-trang-mieng">
+        <div class="lbn-cat-spotlight__media">
+          <img class="lbn-cat-spotlight__img" src="/themes/lo-banh-nho/assets/images/cat-banh-su-kem.jpg" alt="{{ __('Bánh su kem') }}">
+        </div>
+        <div class="lbn-cat-spotlight__caption">
+          <h3 class="lbn-cat-spotlight__title">{{ __("Bánh su kem") }}</h3>
+          <span class="lbn-cat-spotlight__cta">{{ __("Xem ngay") }}</span>
+        </div>
+      </a>
+    </article>
+    <article class="lbn-cat-spotlight">
+      <a class="lbn-cat-spotlight__card" href="/product-category/banh-mi">
+        <div class="lbn-cat-spotlight__media">
+          <img class="lbn-cat-spotlight__img" src="/themes/lo-banh-nho/assets/images/cat-banh-mi-nuong.jpg" alt="{{ __('Bánh mì nướng') }}">
+        </div>
+        <div class="lbn-cat-spotlight__caption">
+          <h3 class="lbn-cat-spotlight__title">{{ __("Bánh mì nướng") }}</h3>
+          <span class="lbn-cat-spotlight__cta">{{ __("Xem ngay") }}</span>
+        </div>
+      </a>
+    </article>
+    <article class="lbn-cat-spotlight">
+      <a class="lbn-cat-spotlight__card" href="/shop">
+        <div class="lbn-cat-spotlight__media">
+          <img class="lbn-cat-spotlight__img" src="/themes/lo-banh-nho/assets/images/cat-banh-khac.jpg" alt="{{ __('Bánh khác') }}">
+        </div>
+        <div class="lbn-cat-spotlight__caption">
+          <h3 class="lbn-cat-spotlight__title">{{ __("Bánh khác") }}</h3>
+          <span class="lbn-cat-spotlight__cta">{{ __("Xem ngay") }}</span>
+        </div>
+      </a>
+    </article>
+  </div>
+
+  <header class="lbn-tax-header">
+    <h2 class="lbn-section-title lbn-section-title--flourish">{{ commerce.page_title }}</h2>
+    <nav class="lbn-commerce-subnav sr-only" data-od-commerce-subnav aria-label="{{ __('Điều hướng mua sắm') }}">
+      <a href="{{ commerce.shop_url }}" data-od-nav-item="shop">{{ commerce.labels.all }}</a>
+      <a href="{{ commerce.lookup_url }}" data-od-nav-item="lookup">{{ commerce.labels.track_order }}</a>
+      <a href="{{ commerce.account_url }}" data-od-nav-item="account">{{ commerce.labels.account }}</a>
+      <button type="button" data-od-cart-badge data-od-cart-trigger="drawer" data-href="{{ commerce.cart_url }}" data-od-nav-item="cart">
+        <span>{{ commerce.labels.cart }}</span>
+        <span data-od-cart-badge-count>{{ commerce.cart.item_count }}</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="lbn-tax-layout">
+    <aside id="lbn-tax-sidebar" class="lbn-sidebar lbn-shop-sidebar space-y-4">
+      {% if commerce.categories | length > 0 %}
+      <div class="lbn-side-card lbn-side-card--cats">
+        <h3 class="lbn-side-card__head">{{ __("Danh mục sản phẩm") }}</h3>
+        <div class="lbn-side-card__body">
+          <ul class="lbn-tax-cat-list">
+            <li>
+              <a href="{{ commerce.shop_url }}">{{ commerce.labels.all }}</a>
+            </li>
+            {% for cat in commerce.categories %}
+            <li>
+              <a href="/product-category/{{ cat.slug }}"{% if commerce.page_title == cat.name or commerce.filters.category == cat.slug %} class="is-active" aria-current="page"{% endif %}>{{ cat.name }}</a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endif %}
+
+      <div class="lbn-side-card lbn-side-card--filters">
+        <h3 class="lbn-side-card__head">{{ __("Bộ lọc sản phẩm") }}</h3>
+        <div class="lbn-side-card__body">
+          <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="lbn-tax-facets space-y-3">
+            <label class="lbn-facet-field">
+              <span>{{ commerce.labels.search }}</span>
+              <input type="search" name="q" value="{{ commerce.filters.q }}" placeholder="{{ commerce.labels.search_placeholder }}" class="h-10 w-full rounded border border-od-border bg-od-surface px-3 text-sm">
+            </label>
+            <label class="lbn-facet-checkbox">
+              <input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>
+              <span>{{ commerce.labels.in_stock_only }}</span>
+            </label>
+            <button type="submit" class="lbn-btn-gold w-full h-10 rounded font-semibold text-sm">{{ commerce.labels.filter }}</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="lbn-side-card lbn-side-card--links">
+        <h3 class="lbn-side-card__head">{{ __("Chọn mức giá") }}</h3>
+        <div class="lbn-side-card__body">
+          <ul class="lbn-side-check-links">
+            <li><a href="{{ commerce.catalog_base_url }}?max_price=50000">{{ __("Dưới 50.000đ") }}</a></li>
+            <li><a href="{{ commerce.catalog_base_url }}?min_price=50000&amp;max_price=100000">{{ __("Từ 50.000đ – 100.000đ") }}</a></li>
+            <li><a href="{{ commerce.catalog_base_url }}?min_price=100000&amp;max_price=200000">{{ __("Từ 100.000đ – 200.000đ") }}</a></li>
+            <li><a href="{{ commerce.catalog_base_url }}?min_price=200000&amp;max_price=500000">{{ __("Từ 200.000đ – 500.000đ") }}</a></li>
+            <li><a href="{{ commerce.catalog_base_url }}?min_price=500000">{{ __("Trên 500.000đ") }}</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lbn-side-card lbn-side-card--links">
+        <h3 class="lbn-side-card__head">{{ __("Trọng lượng & Cỡ bánh") }}</h3>
+        <div class="lbn-side-card__body">
+          <ul class="lbn-side-check-links lbn-side-check-links--2col">
+            <li><a href="{{ commerce.catalog_base_url }}?q=100g">{{ __("100g – 150g") }}</a></li>
+            <li><a href="{{ commerce.catalog_base_url }}?q=250g">{{ __("250g") }}</a></li>
+            <li><a href="{{ commerce.catalog_base_url }}?q=16cm">{{ __("Cỡ 16cm") }}</a></li>
+            <li><a href="{{ commerce.catalog_base_url }}?q=20cm">{{ __("Cỡ 20cm") }}</a></li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <div class="lbn-tax-main min-w-0 space-y-5">
+      <div class="lbn-tax-toolbar">
+        <div class="lbn-sort-pills" aria-label="{{ __('Sắp xếp sản phẩm') }}">
+          <span class="lbn-sort-pills__label">{{ __("Xếp theo:") }}</span>
+          <a href="{{ commerce.catalog_base_url }}?sort=title_asc" class="lbn-sort-pill{% if commerce.filters.sort == 'title_asc' %} is-active{% endif %}">{{ __("Tên A–Z") }}</a>
+          <a href="{{ commerce.catalog_base_url }}?sort=newest" class="lbn-sort-pill{% if not commerce.filters.sort or commerce.filters.sort == 'newest' %} is-active{% endif %}">{{ __("Hàng mới") }}</a>
+          <a href="{{ commerce.catalog_base_url }}?sort=best_selling" class="lbn-sort-pill{% if commerce.filters.sort == 'best_selling' %} is-active{% endif %}">{{ commerce.labels.sort_best }}</a>
+          <a href="{{ commerce.catalog_base_url }}?sort=price_asc" class="lbn-sort-pill{% if commerce.filters.sort == 'price_asc' %} is-active{% endif %}">{{ commerce.labels.sort_price_asc }}</a>
+          <a href="{{ commerce.catalog_base_url }}?sort=price_desc" class="lbn-sort-pill{% if commerce.filters.sort == 'price_desc' %} is-active{% endif %}">{{ commerce.labels.sort_price_desc }}</a>
+        </div>
+        <button type="button" class="lbn-mobile-filter-btn" data-lbn-filter-toggle aria-expanded="false" aria-controls="lbn-tax-sidebar">{{ __("Bộ lọc") }}</button>
+        <nav data-od-active-filters class="flex flex-wrap items-center gap-2 text-xs">
+          {% if commerce.has_active_filters %}
+            {% if commerce.filters.q %}<span class="lbn-filter-chip">{{ commerce.labels.search }}: {{ commerce.filters.q }}</span>{% endif %}
+            {% if commerce.filters.tag and commerce.locked_taxonomy != "product_tag" %}<span class="lbn-filter-chip">{{ commerce.labels.tag }}: {{ commerce.filters.tag }}</span>{% endif %}
+            {% if commerce.filters.in_stock == "1" %}<span class="lbn-filter-chip">{{ commerce.labels.in_stock_only }}</span>{% endif %}
+            <a href="{{ commerce.catalog_base_url }}" class="underline">{{ commerce.labels.clear_filters }}</a>
+          {% endif %}
+        </nav>
+      </div>
+
+      {% if commerce.products | length == 0 %}
+      <div class="rounded-lg border border-od-border p-10 text-center space-y-3">
+        <p class="text-od-muted">{{ commerce.labels.empty_shop }}</p>
+        <a href="{{ commerce.catalog_base_url }}" class="inline-block rounded border border-od-border px-4 py-2 text-xs font-medium no-underline">{{ commerce.labels.clear_filters }}</a>
+      </div>
+      {% else %}
+      <div class="lbn-catalog-products">
+        <div class="od-cols-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 od-product-list-grid" style="--od-cols-d: 4; --od-cols-t: 3; --od-cols-m: 2;">
+          {% for item in commerce.products %}
+          <article class="od-product-card group flex flex-col overflow-hidden bg-od-surface">
+            <div class="relative aspect-square overflow-hidden bg-od-surface-alt">
+              {% if item.url %}<a href="{{ item.url }}" class="block w-full h-full">{% endif %}
+                {% if item.thumbnail_url %}
+                <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105">
+                {% else %}
+                <div class="w-full h-full flex items-center justify-center text-od-muted/40" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-12 w-12"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" /></svg>
+                </div>
+                {% endif %}
+              {% if item.url %}</a>{% endif %}
+              <div class="od-card-badges">
+                {% if not item.in_stock %}
+                <span class="od-status-badge od-badge-soldout">{{ commerce.labels.sold_out }}</span>
+                {% elif item.discount_percent %}
+                <span class="od-status-badge od-badge-sale">{{ '-' ~ item.discount_percent ~ '%' }}</span>
+                {% endif %}
+              </div>
+            </div>
+            <div class="lbn-card-body flex flex-1 flex-col justify-between">
+              <div>
+                <h2 class="lbn-card-title">
+                  {% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+                </h2>
+              </div>
+              <div class="lbn-card-price-row">
+                <div class="text-sm font-semibold tabular-nums"><span>{{ item.price_formatted }}</span>{% if item.compare_at_formatted %} <del class="text-xs opacity-60">{{ item.compare_at_formatted }}</del>{% endif %}</div>
+                {% if not item.in_stock %}
+                <button type="button" disabled class="lbn-card-action is-disabled" aria-label="{{ commerce.labels.sold_out }}">{{ commerce.labels.sold_out }}</button>
+                {% elif item.product_kind == "simple" and item.default_variant_id %}
+                <button type="button" data-od-quick-add="{{ item.default_variant_id }}" class="lbn-card-action" aria-label="{{ commerce.labels.quick_add }}">{{ commerce.labels.quick_add }}</button>
+                {% elif item.url %}
+                <a href="{{ item.url }}" class="lbn-card-action lbn-card-action--link" aria-label="{{ commerce.labels.select_options }}">{{ commerce.labels.select_options }}</a>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+
+      {% if commerce.total_pages > 1 %}
+      <nav class="od-commerce-pagination lbn-pagination flex items-center justify-center gap-3 pt-4 text-sm" aria-label="{{ __('Phân trang danh mục') }}">
+        {% if commerce.prev_url %}<a href="{{ commerce.prev_url }}" class="lbn-page-link">{{ commerce.labels.prev }}</a>{% endif %}
+        <span class="lbn-page-status">{{ commerce.labels.page_label }} {{ commerce.page }} / {{ commerce.total_pages }}</span>
+        {% if commerce.next_url %}<a href="{{ commerce.next_url }}" class="lbn-page-link">{{ commerce.labels.next }}</a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</div>

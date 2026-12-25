@@ -1,0 +1,89 @@
+{% set f_title = featured_title | default("Các món ăn nổi bật", true) %}
+{% set d_limit = dish_limit | default(3, true) | int %}
+{% set steps = entry.fields.article_steps if (entry is defined and entry and entry.fields is defined and entry.fields.article_steps) else [] %}
+{% set dishes = od_query(type="dish", limit=d_limit) %}
+
+{% if steps and (steps | length) > 0 %}
+<div class="bh-article-steps-wrap">
+  <details class="bh-toc-box" open>
+    <summary class="bh-toc-summary">Nội dung bài viết</summary>
+    <ol class="bh-toc-list">
+      {% for st in steps %}
+        {% if st.heading %}
+        <li><a href="#bh-step-{{ loop.index }}">{{ st.heading }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </details>
+
+  {% for st in steps %}
+  <section class="bh-article-step" id="bh-step-{{ loop.index }}">
+    {% if st.heading %}
+    <h3>{{ st.heading }}</h3>
+    {% endif %}
+    {% if st.description %}
+    <p>{{ st.description }}</p>
+    {% endif %}
+    {% if st.photo and st.photo.url %}
+    <figure class="bh-article-step-figure">
+      {{ od_image(st.photo, alt=(st.heading | default(entry.title, true)), class="bh-article-step-img") }}
+    </figure>
+    {% endif %}
+  </section>
+  {% if loop.index == (steps | length) - 1 and dishes and (dishes | length) > 0 %}
+  <div class="bh-article-dishes-box">
+    <h3 class="bh-article-dishes-heading">{{ f_title }}</h3>
+    <div class="bh-article-dishes-grid">
+      {% for d in dishes %}
+        {% set df = d.fields if d.fields is defined else {} %}
+        {% set sale = df.sale_price | default("", true) %}
+        {% set orig = df.original_price | default("", true) %}
+        {% set badge = df.discount_badge | default("", true) %}
+        {% if not sale and d.excerpt %}
+          {% set sale = (d.excerpt | split("·") | first) | trim %}
+        {% endif %}
+      <article class="bh-dish-card bh-article-dish-card">
+        <a class="bh-dish-card-media" href="{{ d.url }}" aria-label="{{ d.title }}">
+          {% if badge %}
+            <span class="bh-dish-discount">{{ badge }}</span>
+          {% endif %}
+          {% if d.cover_media %}
+            {{ od_image(d.cover_media, alt=d.title, class="bh-dish-card-img") }}
+          {% elif d.cover_url %}
+            <img src="{{ d.cover_url }}" alt="{{ d.title }}" class="bh-dish-card-img" loading="eager">
+          {% endif %}
+        </a>
+        <div class="bh-dish-card-body">
+          <h4 class="bh-dish-card-title"><a href="{{ d.url }}">{{ d.title }}</a></h4>
+          <div class="bh-dish-card-foot">
+            <div class="bh-dish-card-prices">
+              {% if sale %}<span class="bh-dish-price-sale">{{ sale }}</span>{% endif %}
+              {% if orig %}<span class="bh-dish-price-orig">{{ orig }}</span>{% endif %}
+            </div>
+            <a class="bh-dish-card-btn" href="{{ d.url }}" aria-label="Xem chi tiết {{ d.title }}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                <path d="M3 6h18"></path>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
+{% else %}
+  {% if entry is defined and entry and entry.cover_media %}
+  <figure class="bh-single-cover">
+    {{ od_image(entry.cover_media, alt=entry.title, class="bh-single-cover-img") }}
+  </figure>
+  {% elif entry is defined and entry and entry.cover_url %}
+  <figure class="bh-single-cover">
+    <img src="{{ entry.cover_url }}" alt="{{ entry.title }}" class="bh-single-cover-img">
+  </figure>
+  {% endif %}
+{% endif %}

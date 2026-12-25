@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ncl-body ncl-archive-services">
+  <a class="ncl-skip" href="#main-content">{{ __("Bỏ qua đến nội dung chính", "nhip-cau-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ncl-main" data-ncl-root>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ncl-dv-hero-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":48,"left":16}},"meta":{"class_name":"ncl-breadcrumb-sec","name":"Tiêu đề dịch vụ"}} -->
+    <!-- od:core/row {"id":"ncl-dv-hero-row","props":{"columns":1,"gap":{"desktop":0},"h_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-dv-hero-col","props":{"span":{"desktop":12},"text_align":"start"}} -->
+    <!-- od:core/stack {"id":"ncl-dv-hero-stack","props":{"direction":"column","align":"start","gap":8}} -->
+    <!-- od:core/archive-title {"id":"ncl-dv-title","props":{"tag":"h1","show_prefix":false,"size":"3xl","weight":"extrabold","align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"ncl-dv-bc","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-trail"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-dv-list-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":36,"left":16}},"meta":{"class_name":"ncl-services-section","name":"Danh sách dịch vụ"}} -->
+    <!-- od:core/row {"id":"ncl-dv-list-row","props":{"columns":1,"gap":{"desktop":0}}} -->
+    <!-- od:core/column {"id":"ncl-dv-list-col","props":{"span":{"desktop":12}}} -->
+    <!-- od:nhip-cau-logistics/service-carousel {"id":"ncl-dv-carousel","props":{"cta_label":"Xem chi tiết","limit":5,"show_heading":false}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-dv-quote-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"right":16,"bottom":64,"left":16}},"meta":{"class_name":"ncl-quote-section","name":"Yêu cầu báo giá dịch vụ"}} -->
+    <!-- od:core/row {"id":"ncl-dv-quote-row","props":{"layout_mode":"grid_12","gap":{"desktop":0,"mobile":0},"v_align":"stretch"},"meta":{"class_name":"ncl-quote-row"}} -->
+    <!-- od:core/column {"id":"ncl-dv-quote-c1","props":{"span":{"desktop":6,"mobile":12}},"meta":{"class_name":"ncl-quote-form-col"}} -->
+    <!-- od:core/stack {"id":"ncl-dv-quote-stack","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/heading {"id":"ncl-dv-quote-h","props":{"level":"h2","text":"Yêu Cầu Báo Giá","size":"2xl","weight":"extrabold"}} /-->
+    <!-- od:core/text {"id":"ncl-dv-quote-p","props":{"content":"<p>Chúng tôi sẽ nhanh chóng phân tích và gửi báo giá cùng giải pháp logistics tối ưu theo tiêu chuẩn quốc tế.</p>","tone":"muted"}} /-->
+    <!-- od:core/contact-form {"id":"ncl-dv-quote-form","props":{"form_slug":"bao-gia-van-tai","submit_label":"Yêu cầu báo giá →","select_placeholder":"— Chọn —"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ncl-dv-quote-c2","props":{"span":{"desktop":6,"mobile":12}},"meta":{"class_name":"ncl-quote-photo-col ncl-quote-photo-asset"}} -->
+    <!-- od:core/spacer {"id":"ncl-dv-quote-sp","props":{"height":64}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

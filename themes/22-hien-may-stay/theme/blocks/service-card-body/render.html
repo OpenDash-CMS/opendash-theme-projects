@@ -1,0 +1,17 @@
+{% set item = entry | default({}, true) %}
+{% set href = item.url | default('/dich-vu/' ~ (item.slug | default('', true)), true) %}
+<article class="hms-service-card">
+  <a class="hms-service-thumb" href="{{ href }}">
+    {% if item.cover_media is defined and item.cover_media %}
+      {{ od_image(item.cover_media, class="hms-service-img", alt=item.title | default('Dịch vụ', true), loading="eager") }}
+    {% elif item.cover_url %}
+      <img class="hms-service-img" src="{{ item.cover_url }}" alt="{{ item.title | default('Dịch vụ', true) }}" loading="eager">
+    {% endif %}
+  </a>
+  <div class="hms-service-body">
+    <h3 class="hms-service-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+    {% if show_excerpt and item.excerpt %}
+    <p class="hms-service-excerpt">{{ item.excerpt }}</p>
+    {% endif %}
+  </div>
+</article>

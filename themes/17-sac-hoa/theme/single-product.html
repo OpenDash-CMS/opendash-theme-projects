@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body id="top" class="bg-od-surface text-od-text sh-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="sh-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sh-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"bottom":10}},"meta":{"class_name":"sh-archive-hero"}} -->
+    <!-- od:core/row {"id":"sh-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"sh-prod-crumbs-col","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"sh-prod-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sh-prod-main-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm","padding":{"top":20,"bottom":20}}} -->
+    <!-- od:core/row {"id":"sh-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":20},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"sh-prod-gallery-col","props":{"span":{"desktop":6,"mobile":12}},"meta":{"class_name":"sh-prod-gallery-col"}} -->
+    <!-- od:core/product-gallery {"id":"sh-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"none"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"sh-prod-buy-col","props":{"span":{"desktop":6,"mobile":12}},"meta":{"class_name":"sh-prod-buy-col"}} -->
+    <!-- od:core/stack {"id":"sh-prod-buy-stack","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/entry-title {"id":"sh-prod-title","props":{"tag":"h1","size":"2xl","font_family":"heading","weight":"medium"}} /-->
+    <!-- od:core/product-buy-box {"id":"sh-prod-buy-box","props":{"button_label":"Thêm vào giỏ hàng","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"Mua ngay","sticky_mobile":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sh-prod-desc-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm","padding":{"top":8,"bottom":20}},"meta":{"class_name":"sh-prod-acc-sec"}} -->
+    <!-- od:core/row {"id":"sh-prod-desc-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"sh-prod-desc-col","props":{"span":12}} -->
+    <!-- od:core/accordion {"id":"sh-prod-accordion","props":{"source":"manual","allow_multiple":true}} -->
+    <!-- od:core/accordion-item {"id":"sh-prod-acc-desc","props":{"title":"Thông tin sản phẩm","open_by_default":true}} -->
+    <!-- od:core/entry-content {"id":"sh-prod-content","props":{"prose_style":"none"}} /-->
+    <!-- /od:core/accordion-item -->
+    <!-- od:core/accordion-item {"id":"sh-prod-acc-reviews","props":{"title":"Đánh giá khách hàng","open_by_default":false}} -->
+    <!-- od:core/product-reviews {"id":"sh-prod-reviews","props":{"heading":"Đánh giá khách hàng","limit":10,"show_form":true}} /-->
+    <!-- /od:core/accordion-item -->
+    <!-- /od:core/accordion -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sh-prod-related-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm","padding":{"top":12,"bottom":20}}} -->
+    <!-- od:core/row {"id":"sh-prod-related-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"sh-prod-related-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"sh-prod-related-stack","props":{"direction":"column","gap":16,"align":"center"}} -->
+    <!-- od:core/heading {"id":"sh-prod-related-h","props":{"level":"h2","text":"Sản phẩm liên quan","size":"2xl","font_family":"heading","align":"center"},"meta":{"class_name":"sh-ornament-title"}} /-->
+    <!-- od:core/related-products {"id":"sh-prod-related","props":{"source_mode":"current","limit":4,"columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"1_1","show_quick_add":false,"show_badges":false,"show_rating":false,"card_surface":"flat"},"meta":{"class_name":"sh-open-cards sh-prod-related-cards"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("services") }}
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

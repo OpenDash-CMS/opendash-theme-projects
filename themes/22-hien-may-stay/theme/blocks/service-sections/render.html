@@ -1,0 +1,49 @@
+{% set g1_slug = group_one_slug | default('hoi-nghi-tiec-cuoi', true) %}
+{% set g1_title = group_one_title | default('HỘI NGHỊ - CƯỚI HỎI', true) %}
+{% set g2_slug = group_two_slug | default('lam-dep-spa', true) %}
+{% set g2_title = group_two_title | default('SỨC KHỎE - LÀM ĐẸP', true) %}
+{% set max_items = limit | default(4, true) %}
+{% set items_one = od_query(type='service', taxonomy='service_category', term=g1_slug, sort='id_asc', limit=max_items) %}
+{% set items_two = od_query(type='service', taxonomy='service_category', term=g2_slug, sort='id_asc', limit=max_items) %}
+<div class="hms-service-groups">
+  <div class="hms-service-group">
+    <h2 class="hms-lined-heading">{{ g1_title }}</h2>
+    <div class="hms-service-grid">
+      {% for item in items_one %}
+      {% set href = item.url | default('/dich-vu/' ~ item.slug, true) %}
+      <article class="hms-service-card">
+        <a class="hms-service-thumb" href="{{ href }}">
+          {% if item.cover_media is defined and item.cover_media %}
+            {{ od_image(item.cover_media, class="hms-service-img", alt=item.title, loading="eager") }}
+          {% elif item.cover_url %}
+            <img class="hms-service-img" src="{{ item.cover_url }}" alt="{{ item.title }}" loading="eager">
+          {% endif %}
+        </a>
+        <div class="hms-service-body">
+          <h3 class="hms-service-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="hms-service-group">
+    <h2 class="hms-lined-heading">{{ g2_title }}</h2>
+    <div class="hms-service-grid">
+      {% for item in items_two %}
+      {% set href = item.url | default('/dich-vu/' ~ item.slug, true) %}
+      <article class="hms-service-card">
+        <a class="hms-service-thumb" href="{{ href }}">
+          {% if item.cover_media is defined and item.cover_media %}
+            {{ od_image(item.cover_media, class="hms-service-img", alt=item.title, loading="eager") }}
+          {% elif item.cover_url %}
+            <img class="hms-service-img" src="{{ item.cover_url }}" alt="{{ item.title }}" loading="eager">
+          {% endif %}
+        </a>
+        <div class="hms-service-body">
+          <h3 class="hms-service-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</div>

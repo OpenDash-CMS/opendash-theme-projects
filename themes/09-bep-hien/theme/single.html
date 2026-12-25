@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bh-body bh-single">
+  {{ od_part("header") }}
+  <main id="main-content" class="bh-main bh-single-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"bh-single-hero","meta":{"class_name":"bh-subhero"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/entry-title {"id":"bh-single-h1","meta":{"class_name":"bh-subhero-title"},"props":{"tag":"h1"}} /-->
+    <!-- od:core/breadcrumbs {"id":"bh-single-crumb","meta":{"class_name":"bh-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"bh-single-sec","meta":{"class_name":"bh-single-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/row {"id":"bh-single-row","meta":{"class_name":"bh-archive-split bh-single-split"},"props":{"layout_mode":"equal","columns":2,"gap":28,"v_align":"start"}} -->
+    <!-- od:core/column {"id":"bh-single-side-col","meta":{"class_name":"bh-blog-sidebar"}} -->
+    <!-- od:core/stack {"id":"bh-single-cat-box","meta":{"class_name":"bh-side-box"},"props":{"direction":"column","gap":10}} -->
+    <!-- od:core/heading {"id":"bh-single-cat-h","meta":{"class_name":"bh-side-heading"},"props":{"level":"h3","text":"DANH MỤC BÀI VIẾT"}} /-->
+    <!-- od:core/term-list {"id":"bh-single-terms","meta":{"class_name":"bh-side-terms"},"props":{"taxonomy_key":"category","show_count":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"bh-single-rel-side","meta":{"class_name":"bh-side-box"},"props":{"direction":"column","gap":12}} -->
+    <!-- od:core/heading {"id":"bh-single-rel-side-h","meta":{"class_name":"bh-side-heading"},"props":{"level":"h3","text":"TIN TỨC NỔI BẬT"}} /-->
+    <!-- od:core/list {"id":"bh-single-rel-list","meta":{"class_name":"bh-side-post-list"},"props":{"type_key":"post","query_mode":"dynamic","limit":5,"columns":1,"gap":12,"pagination_mode":"none","exclude_current":true,"show_image":true,"aspect_ratio":"16_9","show_date":true,"show_taxonomy":false,"show_excerpt":false,"readmore_label":""}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"bh-single-main-col","meta":{"class_name":"bh-single-article-wrap"}} -->
+    <!-- od:core/stack {"id":"bh-single-body-stack","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/entry-title {"id":"bh-single-body-h2","meta":{"class_name":"bh-single-article-title"},"props":{"tag":"h2","link_to_entry":false}} /-->
+    <!-- od:core/entry-meta {"id":"bh-single-meta","meta":{"class_name":"bh-single-meta"},"props":{"items":["published_date","author","reading_time"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- od:bep-hien/article-steps {"id":"bh-single-steps","props":{"featured_title":"Các món ăn nổi bật","dish_limit":3}} /-->
+    <!-- od:core/entry-content {"id":"bh-single-body","props":{"prose_style":"none"}} /-->
+    <!-- od:core/stack {"id":"bh-single-tags-share","meta":{"class_name":"bh-single-tags-share"},"props":{"direction":"row","justify":"between","align":"center","wrap":true,"gap":14}} -->
+    <!-- od:core/entry-terms {"id":"bh-single-tags","meta":{"class_name":"bh-single-tags"},"props":{"taxonomy_key":"category","style":"pill","prefix_label":"Từ khóa:","link_to_term":true,"hide_if_empty":true}} /-->
+    <!-- od:bep-hien/social-icons {"id":"bh-single-share","props":{"heading":"Chia sẻ:"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"bh-single-comment-box","meta":{"class_name":"bh-comment-panel"},"props":{"direction":"column","gap":12}} -->
+    <!-- od:core/heading {"id":"bh-single-comment-h","meta":{"class_name":"bh-comment-heading"},"props":{"level":"h3","text":"Viết bình luận của bạn"}} /-->
+    <!-- od:core/contact-form {"id":"bh-single-comment-form","props":{"form_id":"4","submit_label":"Gửi thông tin","style":"default"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"bh-single-related-box","meta":{"class_name":"bh-related-posts-panel"},"props":{"direction":"column","gap":14}} -->
+    <!-- od:core/heading {"id":"bh-single-related-h","meta":{"class_name":"bh-related-posts-heading"},"props":{"level":"h3","text":"Tin Tức Liên Quan"}} /-->
+    <!-- od:core/list {"id":"bh-single-related-grid","meta":{"class_name":"bh-blog-grid bh-related-blog-grid"},"props":{"type_key":"post","query_mode":"dynamic","limit":3,"columns":3,"gap":16,"pagination_mode":"none","exclude_current":true,"show_image":true,"aspect_ratio":"16_9","show_date":true,"show_taxonomy":false,"show_excerpt":true,"excerpt_lines":"2","readmore_label":"Xem chi tiết ↗"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

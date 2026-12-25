@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ah-body ah-template-404">
+  <a class="ah-skip-link" href="#main-content">{{ __("Bỏ qua tới nội dung chính", "phong-kham-an-hoa") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ah-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-404-banner","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"ah-page-banner","name":"Banner không tìm thấy trang"}} -->
+    <!-- od:core/row {"id":"row-404-banner","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-404-banner","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-404-banner","props":{"direction":"column","gap":8},"meta":{"class_name":"ah-banner-inner"}} -->
+    <!-- od:core/heading {"id":"hdg-404-banner","props":{"level":"h1","text":"Không tìm thấy trang","size":"3xl","weight":"bold"},"meta":{"class_name":"ah-banner-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"crumbs-404-banner","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"ah-banner-crumbs"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-404-body","props":{"tag":"section","content_width":"boxed","padding":{"top":56,"right":0,"bottom":64,"left":0}},"meta":{"class_name":"ah-404-body","name":"Thông báo lỗi 404"}} -->
+    <!-- od:core/row {"id":"row-404-body","props":{"columns":1,"gap":20}} -->
+    <!-- od:core/column {"id":"col-404-body","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-404-body","props":{"direction":"column","align":"center","gap":16,"max_width":"md","center_box":true},"meta":{"class_name":"ah-404-card"}} -->
+    <!-- od:core/badge {"id":"badge-404","props":{"text":"404","variant":"solid","tone":"primary","size":"md"}} /-->
+    <!-- od:core/heading {"id":"hdg-404-title","props":{"level":"h2","text":"Đường dẫn bạn truy cập không tồn tại","size":"2xl","weight":"bold","align":"center"}} /-->
+    <!-- od:core/text {"id":"txt-404-desc","props":{"font_size":"base","align":"center","tone":"muted"}} -->
+    <p>Nội dung có thể đã được di chuyển hoặc đường dẫn chưa chính xác. Bạn có thể tìm kiếm hoặc quay về Trang chủ Phòng Khám An Hòa.</p>
+    <!-- /od:core/text -->
+    <!-- od:core/search-form {"id":"form-404-search","props":{"placeholder":"Tìm chuyên khoa, dịch vụ hoặc bài viết...","submit_label":"Tìm kiếm","show_type_filter":false,"label":"Tìm kiếm","label_source":"custom"},"meta":{"class_name":"ah-404-search"}} /-->
+    <!-- od:core/stack {"id":"stack-404-actions","props":{"direction":"row","wrap":true,"justify":"center","gap":12}} -->
+    <!-- od:core/button {"id":"btn-404-home","props":{"link_source":"custom","cta":{"url":"/","label":"Về trang chủ","new_tab":false,"nofollow":false},"variant":"primary","size":"md","radius":"full"}} /-->
+    <!-- od:core/button {"id":"btn-404-book","props":{"link_source":"custom","cta":{"url":"/dat-lich","label":"Đặt lịch khám","new_tab":false,"nofollow":false},"variant":"outline","size":"md","radius":"full"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

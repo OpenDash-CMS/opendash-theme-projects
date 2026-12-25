@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ncl-body ncl-body-landing">
+  <a class="ncl-skip" href="#main-content">{{ __("Bỏ qua đến nội dung chính", "nhip-cau-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ncl-main ncl-landing-main" data-ncl-root>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ncl-fallback-hero","props":{"tag":"section","content_width":"full","bleed":true,"surface":"contrast","min_height":560,"text_scheme":"light"},"meta":{"class_name":"ncl-hero-section","name":"Hero Dự phòng"}} -->
+    <!-- od:core/row {"id":"ncl-fallback-hero-row","props":{"columns":1,"gap":0,"v_align":"center","h_align":"center"}} -->
+    <!-- od:core/column {"id":"ncl-fallback-hero-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"ncl-fallback-hero-stack","props":{"direction":"column","align":"center","justify":"center","gap":14}} -->
+    <!-- od:core/heading {"id":"ncl-fallback-hero-h1","props":{"level":"h1","text":"Nhanh Chóng - An Toàn Cùng Nhịp Cầu Logistics","size":"4xl","weight":"extrabold","align":"center"}} /-->
+    <!-- od:core/text {"id":"ncl-fallback-hero-desc","props":{"content":"<p>Tối ưu mọi hành trình vận chuyển từ nội địa đến quốc tế. An toàn và tiết kiệm.</p>","font_size":"lg","align":"center"}} /-->
+    <!-- od:core/button {"id":"ncl-fallback-hero-btn","props":{"link_source":"custom","cta":{"url":"/dich-vu","label":"Xem thêm","new_tab":false,"nofollow":false},"variant":"primary","size":"md","icon":"arrow-right","icon_pos":"right","align":"center"},"meta":{"class_name":"ncl-hero-cta"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-fallback-services","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"class_name":"ncl-services-section","name":"Dịch vụ vận tải"}} -->
+    <!-- od:core/row {"id":"ncl-fallback-services-row","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"ncl-fallback-services-col","props":{"span":12}} -->
+    <!-- od:nhip-cau-logistics/service-carousel {"id":"ncl-fallback-svc-carousel","props":{}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-fallback-posts","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"class_name":"ncl-blog-section","name":"Tin tức Logistics"}} -->
+    <!-- od:core/row {"id":"ncl-fallback-posts-row","props":{"columns":1,"gap":16}} -->
+    <!-- od:core/column {"id":"ncl-fallback-posts-col","props":{"span":12}} -->
+    <!-- od:core/archive-loop {"id":"ncl-fallback-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"empty_message":"Chưa có bài viết nào được xuất bản."},"meta":{"class_name":"ncl-post-grid"}} -->
+    <!-- od:core/loop-item {"id":"ncl-fallback-loop-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":16,"right":16,"bottom":16,"left":16},"card_link_to_entry":true},"meta":{"class_name":"ncl-post-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"ncl-fb-img","props":{"aspect_ratio":"16_9","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-meta {"id":"ncl-fb-meta","props":{"items":["published_date"],"date_format":"site_default"}} /-->
+    <!-- od:core/entry-title {"id":"ncl-fb-title","props":{"tag":"h2","size":"lg","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"ncl-fb-exc","props":{"max_chars":140,"font_size":"sm","max_lines":"2","hide_if_empty":true}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,25 @@
+<div class="ncl-process-wrap">
+  <div class="ncl-process-left">
+    {% if eyebrow %}<span class="ncl-eyebrow-pill">{{ eyebrow }}</span>{% endif %}
+    <h2 class="ncl-heading-h2 ncl-process-h2">{{ heading_prefix | default("Xây Dựng Quy Trình Đảm Bảo Vận Hành", true) }} <span>{{ heading_accent | default("Logistics", true) }}</span> {{ heading_suffix | default("Xuyên Suốt Và Hiệu Quả", true) }}</h2>
+    {% if description %}<p class="ncl-process-desc">{{ description }}</p>{% endif %}
+    {% if cta_label %}
+    <div class="ncl-process-actions">
+      <a href="{{ cta_url | default('/lien-he', true) }}" class="ncl-btn-red">{{ cta_label }} <span aria-hidden="true">→</span></a>
+    </div>
+    {% endif %}
+  </div>
+  <div class="ncl-process-right">
+    <ol class="ncl-timeline-list">
+      {% for step in steps %}
+      <li class="ncl-timeline-item">
+        <span class="ncl-timeline-badge" aria-hidden="true">{{ step.number | default("0" ~ loop.index, true) }}</span>
+        <div class="ncl-timeline-card">
+          <h3>{{ step.title }}</h3>
+          {% if step.summary %}<p>{{ step.summary }}</p>{% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>

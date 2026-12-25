@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ah-body ah-template-archive">
+  <a class="ah-skip-link" href="#main-content">{{ __("Bỏ qua tới nội dung chính", "phong-kham-an-hoa") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ah-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-arch-banner","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"ah-page-banner","name":"Banner lưu trữ"}} -->
+    <!-- od:core/row {"id":"row-arch-banner","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-arch-banner","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-arch-banner","props":{"direction":"column","gap":8},"meta":{"class_name":"ah-banner-inner"}} -->
+    <!-- od:core/archive-title {"id":"arch-banner-title","props":{"tag":"h1","show_prefix":false,"size":"3xl","weight":"bold"},"meta":{"class_name":"ah-banner-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"arch-banner-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"ah-banner-crumbs"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-arch-body","props":{"tag":"section","content_width":"boxed","padding":{"top":40,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"ah-archive-body","name":"Danh sách bài viết"}} -->
+    <!-- od:core/row {"id":"row-arch-body","props":{"columns":1,"gap":24}} -->
+    <!-- od:core/column {"id":"col-arch-body","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-arch-body","props":{"direction":"column","wrap":false,"gap":24}} -->
+    <!-- od:core/heading {"id":"hdg-arch-section","props":{"level":"h2","text":"TIN TỨC","size":"2xl","weight":"bold","uppercase":true},"meta":{"class_name":"ah-archive-h2"}} /-->
+    <!-- od:core/archive-loop {"id":"loop-arch-posts","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":30,"tablet":24,"mobile":18},"show_taxonomy_filter":false,"hide_if_empty":false,"empty_message":"Chưa có bài viết nào được đăng tải."},"meta":{"class_name":"ah-post-grid"}} -->
+    <!-- od:core/loop-item {"id":"item-arch-post","props":{"layout":"vertical","surface":"flat","radius":"none","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"ah-post-card"}} -->
+    <!-- od:core/stack {"id":"media-arch-post","props":{"direction":"column","wrap":false,"gap":0},"meta":{"class_name":"ah-card-media-wrap"}} -->
+    <!-- od:core/entry-featured-image {"id":"img-arch-post","props":{"aspect_ratio":"4_3","object_fit":"cover","radius":"none","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-meta {"id":"meta-arch-post","props":{"items":["published_date"],"date_format":"site_default","separator":"dot","show_icons":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/entry-field {"id":"author-arch-post","props":{"field_key":"author_name","label_mode":"inline","custom_label":"Đăng bởi","hide_if_empty":false},"meta":{"class_name":"ah-card-author"}} /-->
+    <!-- od:core/entry-title {"id":"title-arch-post","props":{"tag":"h3","size":"lg","weight":"semibold","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"pag-arch-posts","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau","align":"center","appearance":"outlined"},"meta":{"class_name":"ah-pagination"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nst-body nst-body--index">
+  <a class="nst-skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="nst-main nst-index-fallback">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"section-index-hero","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"nst-empty-hero","name":"Giới thiệu mặc định"}} -->
+    <!-- od:core/row {"id":"row-index-hero","props":{"layout_mode":"grid_12","gap":24,"v_align":"center"},"meta":{"class_name":"nst-template-row"}} -->
+    <!-- od:core/column {"id":"col-index-hero-left","props":{"span":{"desktop":8,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"stack-index-hero-left","props":{"direction":"column","gap":14,"align":"start"}} -->
+    <!-- od:core/heading {"id":"el-index-h1","props":{"level":"h1","text":"Nắng Sân Trường — Trung tâm giáo dục & lớp kỹ năng","size":"3xl"},"meta":{"class_name":"nst-wave-title nst-wave-title--left"}} /-->
+    <!-- od:core/text {"id":"el-index-lead","props":{"font_size":"lg"}} -->
+    <p>Môi trường học mà chơi, chơi mà học an toàn, giàu yêu thương giúp trẻ 2–10 tuổi phát triển ngôn ngữ, kỹ năng sống và tư duy sáng tạo.</p>
+    <!-- /od:core/text -->
+    <!-- od:core/stack {"id":"stack-index-actions","props":{"direction":"row","wrap":true,"gap":12,"align":"center"}} -->
+    <!-- od:core/button {"id":"el-index-cta-programs","props":{"link_source":"custom","cta":{"label":"Xem chương trình học","url":"/chuong-trinh"},"variant":"primary","size":"md","radius":"full"}} /-->
+    <!-- od:core/button {"id":"el-index-cta-contact","props":{"link_source":"custom","cta":{"label":"Đăng ký tư vấn","url":"/lien-he"},"variant":"outline","size":"md","radius":"full"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"col-index-hero-right","props":{"span":{"desktop":4,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"stack-index-hours","props":{"direction":"column","gap":10,"surface":"bordered","radius":"xl","padding":{"top":20,"right":20,"bottom":20,"left":20}},"meta":{"class_name":"nst-empty-hours-card"}} -->
+    <!-- od:core/heading {"id":"el-index-hours-h","props":{"level":"h2","text":"Thời gian làm việc :","size":"xl"},"meta":{"class_name":"nst-wave-title nst-wave-title--left"}} /-->
+    <!-- od:core/text {"id":"el-index-hours-p","props":{"font_size":"sm"}} -->
+    <p><strong>Thứ 2 – Thứ 7:</strong> 07:00 – 17:30<br><strong>Hotline tuyển sinh:</strong> <a href="tel:19006868">1900 6868</a></p>
+    <!-- /od:core/text -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"section-index-feed","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"nst-index-feed","name":"Danh sách cập nhật"}} -->
+    <!-- od:core/row {"id":"row-index-feed","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-index-feed","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-index-feed","props":{"direction":"column","gap":18}} -->
+    <!-- od:core/heading {"id":"el-index-feed-h","props":{"level":"h2","text":"Tin tức nhà trường","size":"2xl"},"meta":{"class_name":"nst-wave-title nst-wave-title--left"}} /-->
+    <!-- od:core/archive-loop {"id":"el-index-loop","props":{"columns":{"desktop":2,"tablet":2,"mobile":1},"gap":24,"empty_message":"Chưa có bài viết nào được xuất bản. Hãy nhập gói dữ liệu mẫu hoặc tạo bài viết mới trong Studio."},"meta":{"class_name":"nst-news-grid"}} -->
+    <!-- od:core/loop-item {"id":"el-index-loop-item","props":{"layout":"horizontal","surface":"none","radius":"lg","card_link_to_entry":true},"meta":{"class_name":"nst-news-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"el-index-thumb","props":{"aspect_ratio":"1_1","radius":"lg","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/stack {"id":"el-index-card-body","props":{"direction":"column","gap":8}} -->
+    <!-- od:core/entry-title {"id":"el-index-card-title","props":{"tag":"h3","size":"lg","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-meta {"id":"el-index-card-meta","props":{"items":["published_date"],"date_format":"dmy_slash","separator":"dot","show_icons":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"el-index-card-excerpt","props":{"max_chars":140,"font_size":"sm","max_lines":"2","hide_if_empty":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"el-index-pagination","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau","appearance":"outlined"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("partner-strip") }}
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

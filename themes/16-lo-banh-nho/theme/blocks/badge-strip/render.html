@@ -1,0 +1,21 @@
+<div class="lbn-badge-strip">
+  {% if heading %}
+  <h4 class="lbn-badge-strip__title">{{ heading }}</h4>
+  {% endif %}
+  <ul class="lbn-badge-strip__list" role="list">
+    {% for item in items %}
+      {% set img_src = (theme_assets and theme_assets[item.asset_path]) or ('/themes/lo-banh-nho/' ~ item.asset_path) %}
+      {% if item.asset_path %}
+      <li class="lbn-badge-strip__item">
+        {% if item.url %}
+          <a href="{{ item.url }}" title="{{ item.label }}" aria-label="{{ item.label }}">
+            <img src="{{ img_src }}" alt="{{ item.label }}" loading="lazy">
+          </a>
+        {% else %}
+          <img src="{{ img_src }}" alt="{{ item.label }}" loading="lazy">
+        {% endif %}
+      </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</div>

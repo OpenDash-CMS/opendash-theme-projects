@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="mn-body mn-archive">
+  {{ od_part("header") }}
+  <main id="main-content" class="mn-main mn-archive-main" data-vi-home="Trang chủ">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"mn-archive-crumb-sec","meta":{"class_name":"mn-crumb-band"},"props":{"tag":"section","content_width":"full","spacing_y":"none"}} -->
+    <!-- od:core/breadcrumbs {"id":"mn-archive-crumb","meta":{"class_name":"mn-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"mn-archive-body","meta":{"class_name":"mn-archive-band"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/row {"id":"mn-archive-row","meta":{"class_name":"mn-archive-split"},"props":{"layout_mode":"equal","columns":2,"gap":28,"v_align":"start"}} -->
+    <!-- od:core/column {"id":"mn-archive-main-col"} -->
+    <!-- od:core/stack {"id":"mn-archive-main-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/heading {"id":"mn-archive-title","meta":{"class_name":"mn-page-title mn-blog-h1"},"props":{"level":"h1","text":"Tin tức"}} /-->
+    <!-- od:core/list {"id":"mn-archive-post-list","meta":{"class_name":"mn-blog-list-wrap"},"props":{"type_key":"post","query_mode":"dynamic","limit":9,"columns":{"desktop":3,"tablet":2,"mobile":2},"gap":20,"pagination_mode":"numbers","prev_label":"‹","next_label":"›","appearance":"plain"}} -->
+    <!-- od:core/loop-item {"id":"mn-archive-card","meta":{"class_name":"mn-blog-card"},"props":{"surface":"none","radius":"md","card_link_to_entry":true}} -->
+    <!-- od:core/entry-featured-image {"id":"mn-archive-img","meta":{"class_name":"mn-blog-thumb"},"props":{"aspect_ratio":"16_9","radius":"md","link_to_entry":false}} /-->
+    <!-- od:core/stack {"id":"mn-archive-card-body","meta":{"class_name":"mn-blog-body"},"props":{"gap":6}} -->
+    <!-- od:core/entry-meta {"id":"mn-archive-meta","meta":{"class_name":"mn-blog-date"},"props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- od:core/entry-title {"id":"mn-archive-item-title","meta":{"class_name":"mn-blog-item-title"},"props":{"tag":"h2","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"mn-archive-excerpt","meta":{"class_name":"mn-blog-excerpt"},"props":{"max_lines":"3","max_chars":135}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"mn-archive-side-col","meta":{"class_name":"mn-blog-sidebar"}} -->
+    <!-- od:core/stack {"id":"mn-archive-side-stack","props":{"direction":"column","gap":20}} -->
+    <!-- od:core/stack {"id":"mn-blog-cat-box","meta":{"class_name":"mn-side-box"},"props":{"direction":"column","gap":10}} -->
+    <!-- od:core/heading {"id":"mn-blog-cat-h","meta":{"class_name":"mn-side-heading"},"props":{"level":"h3","text":"DANH MỤC"}} /-->
+    <!-- od:core/term-list {"id":"mn-blog-terms","meta":{"class_name":"mn-side-terms"},"props":{"taxonomy_key":"category","show_count":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"mn-blog-feat-box","meta":{"class_name":"mn-side-box"},"props":{"direction":"column","gap":12}} -->
+    <!-- od:core/heading {"id":"mn-blog-feat-h","meta":{"class_name":"mn-side-heading"},"props":{"level":"h3","text":"TIN TỨC NỔI BẬT"}} /-->
+    <!-- od:core/list {"id":"mn-blog-feat-list","meta":{"class_name":"mn-side-post-list"},"props":{"type_key":"post","query_mode":"dynamic","limit":3,"columns":1,"gap":12,"pagination_mode":"none","show_image":true,"aspect_ratio":"16_9","show_date":false,"show_taxonomy":false,"show_excerpt":false,"readmore_label":""}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"mn-blog-tags-box","meta":{"class_name":"mn-side-box mn-side-tags-open"},"props":{"direction":"column","gap":10}} -->
+    <!-- od:core/heading {"id":"mn-blog-tags-h","meta":{"class_name":"mn-side-heading"},"props":{"level":"h3","text":"Tags"}} /-->
+    <!-- od:core/term-list {"id":"mn-blog-post-tags","meta":{"class_name":"mn-side-tag-pills"},"props":{"taxonomy_key":"tag","show_count":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

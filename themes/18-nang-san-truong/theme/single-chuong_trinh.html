@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nst-body nst-body--single-program">
+  <a class="nst-skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+  {{ od_part("header") }}
+  {{ od_part("page-breadcrumb") }}
+  <main id="main-content" class="nst-main nst-program-detail-page">
+    <section class="nst-section-boxed">
+      <div class="nst-container">
+        <div class="nst-program-detail-grid">
+          <div class="nst-program-detail-main">
+            <div class="nst-program-hero-split">
+              <div class="nst-program-gallery">
+                {% if entry.cover_media %}
+                <div class="nst-program-cover-wrap">
+                  {{ od_image(entry.cover_media, alt=entry.title, class="nst-program-cover-img", loading="eager") }}
+                </div>
+                <div class="nst-program-thumb-strip">
+                  <div class="nst-program-thumb-mini">
+                    {{ od_image(entry.cover_media, alt=entry.title, class="nst-program-thumb-mini-img", loading="eager") }}
+                  </div>
+                </div>
+                {% endif %}
+              </div>
+              <div class="nst-program-summary">
+                <h1 class="nst-program-detail-h1">{{ entry.title }}</h1>
+                {% if entry.excerpt %}
+                <p class="nst-program-excerpt">{{ entry.excerpt }}</p>
+                {% endif %}
+                <div class="nst-program-meta-tags">
+                  {% if entry.fields and entry.fields.trang_thai_tuyen_sinh %}<span class="nst-status-pill">{{ entry.fields.trang_thai_tuyen_sinh }}</span>{% endif %}
+                  {% if entry.fields and entry.fields.do_tuoi %}<span><strong>Độ tuổi:</strong> {{ entry.fields.do_tuoi }}</span>{% endif %}
+                  {% if entry.fields and entry.fields.thoi_luong %}<span><strong>Thời lượng:</strong> {{ entry.fields.thoi_luong }}</span>{% endif %}
+                  {% if entry.fields and entry.fields.lich_hoc %}<span><strong>Lịch học:</strong> {{ entry.fields.lich_hoc }}</span>{% endif %}
+                  {% if entry.fields and entry.fields.si_so %}<span><strong>Sĩ số:</strong> {{ entry.fields.si_so }}</span>{% endif %}
+                </div>
+                <div class="nst-program-detail-price">
+                  <span class="nst-program-price nst-program-price--lg">{{ entry.fields.hoc_phi_tham_khao | default("Liên hệ tư vấn", true) }}</span>
+                  {% if entry.fields and entry.fields.hoc_phi_goc %}
+                  <del class="nst-program-old-price">{{ entry.fields.hoc_phi_goc }}</del>
+                  {% endif %}
+                </div>
+                <div class="nst-program-cta-group">
+                  <a class="nst-btn-pill nst-btn-pill--lg" href="/lien-he">Đăng ký tư vấn ngay</a>
+                  <a class="nst-guide-inline-link" href="#huong-dan-dang-ky">Hướng dẫn<br>đăng ký</a>
+                </div>
+                <div class="nst-guide-hotline">
+                  <img src="{{ theme_assets['assets/images/icon-phone.png'] }}" alt="" width="40" height="40">
+                  <div>
+                    <span>Tư vấn tuyển sinh (07:30 – 17:30)</span>
+                    <a href="tel:19006868">1900 6868</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="nst-program-tabs" id="huong-dan-dang-ky" data-nst-tabs-root>
+              <div class="nst-tablist" role="tablist" aria-label="Chi tiết chương trình">
+                <button type="button" class="nst-tab-btn is-active" role="tab" aria-selected="true" aria-controls="nst-tab-info" id="tab-info" data-nst-tab-target="nst-tab-info">Thông tin chương trình</button>
+                <button type="button" class="nst-tab-btn" role="tab" aria-selected="false" aria-controls="nst-tab-method" id="tab-method" data-nst-tab-target="nst-tab-method">Phương pháp giảng dạy</button>
+                <button type="button" class="nst-tab-btn" role="tab" aria-selected="false" aria-controls="nst-tab-outcome" id="tab-outcome" data-nst-tab-target="nst-tab-outcome">Lộ trình &amp; Hướng dẫn đăng ký</button>
+              </div>
+              <div class="nst-tab-panel" id="nst-tab-info" role="tabpanel" aria-labelledby="tab-info" data-nst-tab-panel>
+                <div class="nst-prose">
+                  {{ od_content() }}
+                </div>
+              </div>
+              <div class="nst-tab-panel" id="nst-tab-method" role="tabpanel" aria-labelledby="tab-method" data-nst-tab-panel hidden>
+                <div class="nst-prose">
+                  <p>{{ entry.fields.phuong_phap | default("Học qua trải nghiệm thực tế, trò chơi tương tác và dự án nhóm nhỏ theo độ tuổi.", true) }}</p>
+                </div>
+              </div>
+              <div class="nst-tab-panel" id="nst-tab-outcome" role="tabpanel" aria-labelledby="tab-outcome" data-nst-tab-panel hidden>
+                <div class="nst-prose">
+                  <p>{{ entry.fields.lo_trinh_chi_tiet | default("Hình thành phản xạ tự tin, kỹ năng hợp tác và thói quen chủ động trong sinh hoạt hằng ngày.", true) }}</p>
+                  <ul class="nst-guide-steps">
+                    <li>1. Chọn lớp kỹ năng phù hợp độ tuổi của bé.</li>
+                    <li>2. Đặt lịch tham quan cơ sở &amp; trải nghiệm 1 buổi học thử miễn phí.</li>
+                    <li>3. Nhận đánh giá đầu vào và lộ trình học tập cá nhân hóa từ giáo viên.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="nst-program-detail-aside" aria-label="Chương trình liên quan">
+            {% set related_programs = od_query(type="chuong_trinh", exclude_ids=[entry.id], limit=5) %}
+            {% if related_programs %}
+            <div class="nst-related-sidebar">
+              <h2 class="nst-wave-title nst-wave-title--left nst-related-sidebar-title">Chương trình liên quan</h2>
+              <div class="nst-related-sidebar-list">
+                {% for rel in related_programs %}
+                <article class="nst-related-sidebar-item">
+                  <a class="nst-related-sidebar-thumb" href="{{ rel.url }}">
+                    {% if rel.cover_media %}
+                    {{ od_image(rel.cover_media, alt=rel.title, class="nst-related-sidebar-img", loading="lazy") }}
+                    {% endif %}
+                  </a>
+                  <div class="nst-related-sidebar-body">
+                    <h3 class="nst-related-sidebar-name"><a href="{{ rel.url }}">{{ rel.title }}</a></h3>
+                    <span class="nst-related-sidebar-price">{{ rel.fields.hoc_phi_tham_khao | default("Liên hệ tư vấn", true) }}</span>
+                  </div>
+                </article>
+                {% endfor %}
+              </div>
+            </div>
+            {% endif %}
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+  {{ od_part("partner-strip") }}
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

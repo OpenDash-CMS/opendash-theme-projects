@@ -1,0 +1,29 @@
+<div class="ah-achieve-wrap">
+  <h2 class="ah-achieve-title">
+    <span>{{ heading_prefix | default("Thành tựu của", true) }}</span>
+    {% if heading_accent %}
+      <span class="ah-accent-word">{{ heading_accent }}</span>
+    {% endif %}
+  </h2>
+
+  <div class="ah-achieve-stage">
+    <div class="ah-achieve-photo-box">
+      {% if banner_image %}
+        {{ od_image(banner_image, class="ah-achieve-img", alt=(heading_prefix ~ " " ~ heading_accent), loading="eager") }}
+      {% else %}
+        <div class="ah-achieve-img-placeholder" aria-hidden="true"></div>
+      {% endif %}
+    </div>
+
+    {% if stats and stats | length > 0 %}
+      <div class="ah-over-counter">
+        {% for st in stats %}
+          <div class="ah-counter-item">
+            <div class="ah-counter-val">{{ st.value }}</div>
+            <div class="ah-counter-lbl">{{ st.label }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>

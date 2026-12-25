@@ -1,0 +1,114 @@
+{% set fs_title = title | default("FLASH SALE", true) %}
+{% set fs_sub = subtitle | default("Những món đồ xinh yêu với giá cực hời!", true) %}
+{% set fs_timer_label = timer_label | default("Chương trình sẽ kết thúc sau", true) %}
+{% set fs_secs = countdown_seconds | default("34635", true) %}
+{% set fs_limit = limit | default(8, true) | int %}
+{% set fs_cta_label = cta_label | default("Săn deal ngay", true) %}
+{% set fs_cta_url = cta_url | default("/khuyen-mai", true) %}
+
+{% set items = od_products({"on_sale": true, "limit": fs_limit}) %}
+{% if not items or (items | length) == 0 %}
+  {% set items = od_products({"limit": fs_limit}) %}
+{% endif %}
+{% set meta_rows = od_query("product", limit=50) %}
+
+<section class="mn-flash-section" aria-label="{{ fs_title }}">
+  <div class="mn-container">
+    <div class="mn-flash-box">
+      <div class="mn-flash-layout">
+        <div class="mn-flash-side">
+          <div class="mn-flash-brand">
+            <img src="/themes/mam-nho/assets/images/flashsale-icon.png" alt="" class="mn-flash-bolt" width="32" height="32">
+            <h2 class="mn-flash-title">
+              {% if fs_title == "FLASH SALE" or fs_title == "FLASH SALE CUỐI TUẦN" %}
+              <span class="is-navy">FLASH</span>
+              <span class="is-pink">SALE</span>
+              {% else %}
+              <span class="is-pink">{{ fs_title }}</span>
+              {% endif %}
+            </h2>
+          </div>
+          {% if fs_sub %}
+          <p class="mn-flash-sub">{{ fs_sub }}</p>
+          {% endif %}
+          <div class="mn-flash-timer" data-mn-countdown data-seconds="{{ fs_secs }}">
+            <span class="mn-timer-lbl">{{ fs_timer_label }}</span>
+            <div class="mn-timer-boxes" aria-label="Thời gian còn lại">
+              <div class="mn-timer-cell"><span class="mn-timer-num" data-cd-hours>09</span><span class="mn-timer-unit">Giờ</span></div>
+              <div class="mn-timer-cell"><span class="mn-timer-num" data-cd-mins>37</span><span class="mn-timer-unit">Phút</span></div>
+              <div class="mn-timer-cell"><span class="mn-timer-num" data-cd-secs>15</span><span class="mn-timer-unit">Giây</span></div>
+            </div>
+          </div>
+          <a href="{{ fs_cta_url }}" class="mn-flash-gold-btn">{{ fs_cta_label }} &rsaquo;</a>
+        </div>
+
+        <div class="mn-flash-stage">
+          <div class="mn-carousel-wrap" data-mn-carousel>
+            <div class="mn-carousel-track mn-cards-grid-4" data-mn-track>
+              {% for p in items %}
+              {% set ns = namespace(age="", sw2="", sw3="") %}
+              {% for m in meta_rows %}
+                {% if m.slug == p.slug and m.fields %}
+                  {% set ns.age = m.fields.age_label | default("", true) %}
+                  {% if m.fields.swatch_2 and m.fields.swatch_2.url %}{% set ns.sw2 = m.fields.swatch_2.url %}{% endif %}
+                  {% if m.fields.swatch_3 and m.fields.swatch_3.url %}{% set ns.sw3 = m.fields.swatch_3.url %}{% endif %}
+                {% endif %}
+              {% endfor %}
+              <article class="mn-card od-product-card">
+                <a href="{{ p.url }}" class="mn-card-well">
+                  {% if ns.age %}
+                  <span class="mn-card-age">{{ ns.age }}</span>
+                  {% endif %}
+                  {% if p.thumbnail_url %}
+                  <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" class="mn-card-img od-product-card-img" data-mn-card-img decoding="sync">
+                  {% endif %}
+                </a>
+                <div class="mn-card-body">
+                  <div class="mn-card-top">
+                    <h3 class="mn-card-title"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+                    {% if p.in_stock and p.variant_count <= 1 and p.default_variant_id %}
+                    <button type="button" class="mn-card-circle-btn" data-od-quick-add="{{ p.default_variant_id }}" aria-label="Thêm {{ p.title }} vào giỏ">{{ od_icon('shopping-bag', 'w-4 h-4') }}</button>
+                    {% else %}
+                    <a href="{{ p.url }}" class="mn-card-circle-btn" aria-label="Chọn phân loại {{ p.title }}">{{ od_icon('shopping-bag', 'w-4 h-4') }}</a>
+                    {% endif %}
+                  </div>
+                  <div class="mn-price-row">
+                    <span class="mn-price-now tabular-nums">{{ p.price_formatted }}</span>
+                    {% if p.compare_at_formatted %}
+                    <s class="mn-price-old tabular-nums">{{ p.compare_at_formatted }}</s>
+                    {% endif %}
+                    {% if not p.in_stock %}
+                    <span class="mn-badge-oos">Hết hàng</span>
+                    {% elif p.discount_percent %}
+                    <span class="mn-badge-off">-{{ p.discount_percent }}%</span>
+                    {% endif %}
+                  </div>
+                  <div class="mn-swatch-row">
+                    {% if p.thumbnail_url %}
+                    <button type="button" class="mn-card-swatch is-active" data-mn-swatch-img="{{ p.thumbnail_url }}" aria-label="Ảnh 1 {{ p.title }}">
+                      <img src="{{ p.thumbnail_url }}" alt="">
+                    </button>
+                    {% endif %}
+                    {% if ns.sw2 %}
+                    <button type="button" class="mn-card-swatch" data-mn-swatch-img="{{ ns.sw2 }}" aria-label="Ảnh 2 {{ p.title }}">
+                      <img src="{{ ns.sw2 }}" alt="">
+                    </button>
+                    {% endif %}
+                    {% if ns.sw3 %}
+                    <button type="button" class="mn-card-swatch" data-mn-swatch-img="{{ ns.sw3 }}" aria-label="Ảnh 3 {{ p.title }}">
+                      <img src="{{ ns.sw3 }}" alt="">
+                    </button>
+                    {% endif %}
+                  </div>
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+            <button type="button" class="mn-track-arrow is-prev" data-mn-track-prev aria-label="Sản phẩm trước">‹</button>
+            <button type="button" class="mn-track-arrow is-next" data-mn-track-next aria-label="Sản phẩm sau">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

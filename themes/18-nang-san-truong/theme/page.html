@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nst-body nst-body--page">
+  <a class="nst-skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+  {{ od_part("header") }}
+  {{ od_part("page-breadcrumb") }}
+  <main id="main-content" class="nst-main nst-page-wrapper">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"section-page-main","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"},"meta":{"class_name":"nst-page-section","name":"Trang chuẩn"}} -->
+    <!-- od:core/row {"id":"row-page-main","props":{"columns":1,"gap":0},"meta":{"class_name":"nst-template-row"}} -->
+    <!-- od:core/column {"id":"col-page-main","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-page-main","props":{"direction":"column","gap":20,"align":"stretch"}} -->
+    <!-- od:core/entry-title {"id":"el-page-title","props":{"tag":"h1","size":"3xl"},"meta":{"class_name":"nst-wave-title nst-wave-title--left nst-page-h1"}} /-->
+    <!-- od:core/entry-content {"id":"el-page-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"nst-page-content"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("partner-strip") }}
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ah-body ah-layout-default">
+  <a class="ah-skip-link" href="#main-content">{{ __("Bỏ qua tới nội dung chính", "phong-kham-an-hoa") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ah-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-page-banner","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"ah-page-banner","name":"Banner đầu trang"}} -->
+    <!-- od:core/row {"id":"row-page-banner","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-page-banner","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-page-banner","props":{"direction":"column","gap":8},"meta":{"class_name":"ah-banner-inner"}} -->
+    <!-- od:core/entry-title {"id":"page-banner-title","props":{"tag":"h1","size":"3xl","weight":"bold"},"meta":{"class_name":"ah-banner-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"page-banner-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"ah-banner-crumbs"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-page-body","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"ah-page-body-sec","name":"Nội dung trang"}} -->
+    <!-- od:core/row {"id":"row-page-body","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-page-body","props":{"span":12}} -->
+    <!-- od:core/entry-content {"id":"page-entry-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"ah-page-content"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

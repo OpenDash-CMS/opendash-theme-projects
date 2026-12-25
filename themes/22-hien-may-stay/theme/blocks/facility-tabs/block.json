@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "id": "hien-may-stay/facility-tabs",
+  "title": "Tiện nghi sang trọng theo tab",
+  "category": "content",
+  "icon": "sparkles",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "eyebrow_top",
+      "label": "Tiêu đề nghiêng dòng trên",
+      "type": "text",
+      "default": "TIỆN NGHI"
+    },
+    {
+      "key": "eyebrow_bottom",
+      "label": "Tiêu đề nghiêng dòng dưới",
+      "type": "text",
+      "default": "SANG TRỌNG"
+    },
+    {
+      "key": "tabs",
+      "label": "Danh sách tab tiện nghi",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 6,
+      "fields": [
+        {
+          "key": "tab_label",
+          "label": "Nhãn tab",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "icon_key",
+          "label": "Biểu tượng tab",
+          "type": "select",
+          "default": "hotel",
+          "options": [
+            { "value": "hotel", "label": "Khách sạn" },
+            { "value": "meeting", "label": "Phòng họp" },
+            { "value": "spa", "label": "Làm đẹp / Spa" }
+          ]
+        },
+        {
+          "key": "heading",
+          "label": "Tiêu đề nội dung",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "subtitle",
+          "label": "Dòng dẫn ngắn",
+          "type": "text"
+        },
+        {
+          "key": "description",
+          "label": "Mô tả chi tiết",
+          "type": "textarea"
+        },
+        {
+          "key": "photo_left",
+          "label": "Ảnh dọc bên trái",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "photo_right",
+          "label": "Ảnh dọc bên phải",
+          "type": "media",
+          "media_kind": "image"
+        }
+      ],
+      "default": [
+        {
+          "tab_label": "KHÁCH SẠN",
+          "icon_key": "hotel",
+          "heading": "KHÁCH SẠN",
+          "subtitle": "Chúng tôi mang lại không gian thư giãn và tiện nghi đáp ứng mọi nhu cầu cho bạn.",
+          "description": "Hiên Mây Stay tọa lạc tại vị trí yên tĩnh giữa trung tâm thành phố, kết hợp hài hòa kiến trúc ấm cúng cùng nội thất tinh tế. Hệ thống phòng nghỉ đa dạng, sảnh đón tiếp 24 giờ và nhà hàng phục vụ ẩm thực địa phương mang đến kỳ nghỉ trọn vẹn dù là chuyến du lịch hay công tác.",
+          "photo_left": null,
+          "photo_right": null
+        },
+        {
+          "tab_label": "PHÒNG HỌP",
+          "icon_key": "meeting",
+          "heading": "PHÒNG HỌP",
+          "subtitle": "Phòng hội nghị hiện đại, không gian linh hoạt cho sự kiện chuyên nghiệp.",
+          "description": "Hệ thống sảnh họp và tiệc sự kiện tại Hiên Mây Stay trang bị âm thanh, ánh sáng và màn chiếu tiêu chuẩn. Đội ngũ điều phối luôn sẵn sàng phục vụ tiệc trà, hội thảo doanh nghiệp và những buổi gặp mặt ấm cúng.",
+          "photo_left": null,
+          "photo_right": null
+        },
+        {
+          "tab_label": "LÀM ĐẸP",
+          "icon_key": "spa",
+          "heading": "LÀM ĐẸP",
+          "subtitle": "Nơi tái tạo năng lượng và chăm sóc thân tâm giữa không gian tĩnh lặng.",
+          "description": "Khu spa trị liệu thảo mộc thiên nhiên mang lại liệu trình massage đá nóng, xông tinh dầu sả gừng và chăm sóc da dịu nhẹ giúp du khách phục hồi cân bằng sau hành trình khám phá.",
+          "photo_left": null,
+          "photo_right": null
+        }
+      ]
+    }
+  ]
+}

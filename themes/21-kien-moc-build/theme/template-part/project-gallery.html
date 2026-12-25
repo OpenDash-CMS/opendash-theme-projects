@@ -1,0 +1,25 @@
+{% set gallery_projects = od_query(type="du_an", sort="menu_order_asc", limit=6) %}
+{% if gallery_projects %}
+<div class="kmb-project-gallery-block">
+  <h2 class="kmb-project-gallery-heading">{{ __("Hình Ảnh Dự Án", "kien-moc-build") }}</h2>
+  <div class="kmb-carousel-shell kmb-proj-gallery-shell" data-kmb-carousel>
+    <button type="button" class="kmb-carousel-arrow kmb-carousel-arrow--prev" data-kmb-prev aria-label="{{ __('Ảnh trước', 'kien-moc-build') }}">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div class="kmb-carousel-track kmb-proj-gallery-track" data-kmb-track>
+      {% for gp in gallery_projects %}
+      <a href="{{ gp.url }}" class="kmb-proj-gallery-item" aria-label="{{ gp.title }}">
+        {% if gp.cover_media is defined and gp.cover_media %}
+        {{ od_image(gp.cover_media, sizes="(max-width: 768px) 50vw, 25vw", class="kmb-proj-gallery-img", alt=gp.title, loading="eager") }}
+        {% elif gp.cover_url is defined and gp.cover_url %}
+        <img src="{{ gp.cover_url }}" alt="{{ gp.title }}" class="kmb-proj-gallery-img" loading="eager">
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    <button type="button" class="kmb-carousel-arrow kmb-carousel-arrow--next" data-kmb-next aria-label="{{ __('Ảnh tiếp theo', 'kien-moc-build') }}">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</div>
+{% endif %}

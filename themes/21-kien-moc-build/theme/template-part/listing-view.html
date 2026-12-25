@@ -1,0 +1,393 @@
+{% set ckey = content_type.key if (content_type is defined and content_type and content_type.key is defined) else "" %}
+{% set tkey = (taxonomy.key if (taxonomy is defined and taxonomy and taxonomy.key is defined) else (term.taxonomy_key if (term is defined and term and term.taxonomy_key is defined) else (term.taxonomy if (term is defined and term and term.taxonomy is defined) else ""))) %}
+{% set cur_slug = (taxonomy.slug if (taxonomy is defined and taxonomy and taxonomy.slug is defined) else (term.slug if (term is defined and term and term.slug is defined) else "")) %}
+
+{% if ckey == "san_pham" or ckey == "nhom_san_pham" or tkey == "nhom_san_pham" %}
+{% set promo_services = od_query(type="dich_vu", sort="menu_order_asc", limit=3) %}
+{% if promo_services %}
+<div class="kmb-shop-promo-strip">
+  {% for psv in promo_services %}
+  <a href="{{ psv.url }}" class="kmb-shop-promo-card">
+    {% if psv.cover_media is defined and psv.cover_media %}
+    {{ od_image(psv.cover_media, sizes="(max-width: 768px) 100vw, 33vw", class="kmb-shop-promo-bg", alt=psv.title, loading="eager") }}
+    {% elif psv.cover_url is defined and psv.cover_url %}
+    <img src="{{ psv.cover_url }}" alt="{{ psv.title }}" class="kmb-shop-promo-bg" loading="eager">
+    {% endif %}
+    <div class="kmb-shop-promo-overlay">
+      <span class="kmb-shop-promo-kicker">{{ __("KIẾN MỘC BUILD · DỊCH VỤ", "kien-moc-build") }}</span>
+      <strong class="kmb-shop-promo-title">{{ psv.title }}</strong>
+      <span class="kmb-shop-promo-pill">{{ __("THAM QUAN NGAY", "kien-moc-build") }}</span>
+      <span class="kmb-shop-promo-meta">{{ __("Hotline: 1900 8868 · Đạt chuẩn an toàn công trình", "kien-moc-build") }}</span>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% set product_cats = od_terms("nhom_san_pham", limit=12) %}
+{% if product_cats %}
+<div class="kmb-shop-cat-strip" aria-label="{{ __('Nhóm thiết bị công trình', 'kien-moc-build') }}">
+  {% for cat in product_cats %}
+  {% set icon_key = 'assets/images/tab-icon-' ~ ((loop.index0 % 3) + 1) ~ '.jpg' %}
+  <a href="{{ cat.url }}" class="kmb-shop-cat-card {% if cur_slug and cur_slug == cat.slug %}is-active{% endif %}">
+    <span class="kmb-shop-cat-thumb">
+      {% if theme_assets is defined and theme_assets[icon_key] is defined %}
+      <img src="{{ theme_assets[icon_key] }}" alt="{{ cat.name }}" width="72" height="72" loading="eager">
+      {% endif %}
+    </span>
+    <span class="kmb-shop-cat-name">{{ cat.name }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="kmb-catalog-layout" data-kmb-catalog>
+  <div class="kmb-mobile-filter-bar">
+    <button type="button" class="kmb-mobile-filter-btn" data-kmb-filter-toggle aria-expanded="false" aria-controls="kmb-catalog-sidebar">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      <span>{{ __("Bộ lọc thiết bị", "kien-moc-build") }}</span>
+    </button>
+    <span class="kmb-catalog-count"><span data-kmb-catalog-count>{{ entries | length }}</span> {{ __("thiết bị", "kien-moc-build") }}</span>
+  </div>
+
+  <aside id="kmb-catalog-sidebar" class="kmb-catalog-sidebar" data-kmb-filter-panel>
+    <div class="kmb-sidebar-section">
+      <div class="kmb-sidebar-head-row">
+        <h2 class="kmb-sidebar-heading">{{ __("DANH MỤC SẢN PHẨM", "kien-moc-build") }}</h2>
+        <button type="button" class="kmb-filter-close-mobile" data-kmb-filter-close aria-label="{{ __('Đóng bộ lọc', 'kien-moc-build') }}">×</button>
+      </div>
+      <ul class="kmb-cat-plain-list">
+        <li><a href="/san-pham" class="{% if not cur_slug %}is-active{% endif %}">{{ __("Tất cả sản phẩm", "kien-moc-build") }}</a></li>
+        {% for cat in product_cats %}
+        <li><a href="{{ cat.url }}" class="{% if cur_slug and cur_slug == cat.slug %}is-active{% endif %}">{{ cat.name }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="kmb-sidebar-section">
+      <h2 class="kmb-sidebar-heading">{{ __("CHỌN MỨC GIÁ", "kien-moc-build") }}</h2>
+      <ul class="kmb-filter-check-list">
+        <li><label><input type="checkbox" value="0-150000" data-kmb-price-filter><span>{{ __("Dưới 150.000đ", "kien-moc-build") }}</span></label></li>
+        <li><label><input type="checkbox" value="150000-300000" data-kmb-price-filter><span>{{ __("Từ 150.000đ – 300.000đ", "kien-moc-build") }}</span></label></li>
+        <li><label><input type="checkbox" value="300000-1000000" data-kmb-price-filter><span>{{ __("Từ 300.000đ – 1 triệu", "kien-moc-build") }}</span></label></li>
+        <li><label><input type="checkbox" value="1000000-99999999" data-kmb-price-filter><span>{{ __("Trên 1 triệu", "kien-moc-build") }}</span></label></li>
+      </ul>
+    </div>
+
+    <div class="kmb-sidebar-section">
+      <h2 class="kmb-sidebar-heading">{{ __("THƯƠNG HIỆU", "kien-moc-build") }}</h2>
+      <ul class="kmb-filter-check-list">
+        <li><label><input type="checkbox" value="safety jogger" data-kmb-brand-filter><span>{{ "Safety Jogger" }}</span></label></li>
+        <li><label><input type="checkbox" value="bosch" data-kmb-brand-filter><span>{{ "Bosch" }}</span></label></li>
+        <li><label><input type="checkbox" value="kiến mộc safety" data-kmb-brand-filter><span>{{ "Kiến Mộc Safety" }}</span></label></li>
+        <li><label><input type="checkbox" value="hp safety" data-kmb-brand-filter><span>{{ "HP Safety" }}</span></label></li>
+        <li><label><input type="checkbox" value="kukje" data-kmb-brand-filter><span>{{ "Kukje" }}</span></label></li>
+      </ul>
+    </div>
+
+    <button type="button" class="kmb-filter-reset-btn" data-kmb-filter-reset hidden>{{ __("Xóa bộ lọc đang chọn", "kien-moc-build") }}</button>
+
+    <div class="kmb-sidebar-cta-card">
+      <h2 class="kmb-sidebar-title">{{ __("Báo giá số lượng lớn", "kien-moc-build") }}</h2>
+      <p>{{ __("Liên hệ Kiến Mộc Build để nhận bảng giá chiết khấu cho nhà thầu & công trình.", "kien-moc-build") }}</p>
+      <a class="kmb-btn-pill-orange" href="/lien-he">{{ __("YÊU CẦU BÁO GIÁ", "kien-moc-build") }}</a>
+    </div>
+  </aside>
+
+  <div class="kmb-catalog-main">
+    <div class="kmb-sort-bar" aria-label="{{ __('Sắp xếp thiết bị', 'kien-moc-build') }}">
+      <span class="kmb-sort-label">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="9" y2="18"/></svg>
+        {{ __("Sắp xếp:", "kien-moc-build") }}
+      </span>
+      <div class="kmb-sort-pills">
+        <button type="button" class="kmb-sort-pill is-active" data-kmb-sort="default">{{ __("Mặc định", "kien-moc-build") }}</button>
+        <button type="button" class="kmb-sort-pill" data-kmb-sort="az">{{ __("Tên A-Z", "kien-moc-build") }}</button>
+        <button type="button" class="kmb-sort-pill" data-kmb-sort="za">{{ __("Tên Z-A", "kien-moc-build") }}</button>
+        <button type="button" class="kmb-sort-pill" data-kmb-sort="price-asc">{{ __("Giá thấp đến cao", "kien-moc-build") }}</button>
+        <button type="button" class="kmb-sort-pill" data-kmb-sort="price-desc">{{ __("Giá cao xuống thấp", "kien-moc-build") }}</button>
+      </div>
+    </div>
+
+    {% if entries %}
+    <div class="kmb-prod-grid kmb-prod-grid--3" data-kmb-prod-grid>
+      {% for item in entries %}
+      {% set raw_price = item.fields.gia_tham_khao if (item.fields is defined and item.fields.gia_tham_khao is defined and item.fields.gia_tham_khao) else "0" %}
+      {% set num_price = raw_price | replace(".", "") | replace(",", "") | replace("₫", "") | replace("đ", "") | trim %}
+      {% set brand_val = item.fields.thuong_hieu if (item.fields is defined and item.fields.thuong_hieu is defined and item.fields.thuong_hieu) else "" %}
+      <article class="kmb-prod-card" data-kmb-prod-card data-order="{{ loop.index0 }}" data-title="{{ item.title | lower }}" data-price="{{ num_price }}" data-brand="{{ brand_val | lower }}">
+        <div class="kmb-prod-thumb-wrap">
+          {% if item.fields is defined and item.fields.phan_tram_giam is defined and item.fields.phan_tram_giam %}
+          <span class="kmb-prod-discount">{{ item.fields.phan_tram_giam }}</span>
+          {% endif %}
+          <a href="{{ item.url }}" class="kmb-prod-img-link" aria-label="{{ item.title }}">
+            {% if item.cover_media is defined and item.cover_media %}
+            {{ od_image(item.cover_media, sizes="(max-width: 768px) 50vw, 25vw", class="kmb-prod-img kmb-prod-img-main", alt=item.title, loading="eager") }}
+            {% elif item.cover_url is defined and item.cover_url %}
+            <img src="{{ item.cover_url }}" alt="{{ item.title }}" class="kmb-prod-img kmb-prod-img-main" loading="eager">
+            {% else %}
+            <div class="kmb-prod-thumb-fallback" aria-hidden="true"></div>
+            {% endif %}
+            {% if item.fields is defined and item.fields.anh_phu is defined and item.fields.anh_phu %}
+            {{ od_image(item.fields.anh_phu, sizes="(max-width: 768px) 50vw, 25vw", class="kmb-prod-img kmb-prod-img-hover", alt=item.title ~ " - góc nhìn khác") }}
+            {% endif %}
+          </a>
+          {% if item.fields is defined and item.fields.nhan_noi_bat is defined and item.fields.nhan_noi_bat %}
+          <div class="kmb-prod-badges">
+            {% for tag_lbl in (item.fields.nhan_noi_bat | split(',')) %}
+            <span class="kmb-prod-badge {% if 'mới' in (tag_lbl | lower) %}is-new{% else %}is-hot{% endif %}">{{ tag_lbl | trim }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        <div class="kmb-prod-info">
+          <h2 class="kmb-prod-title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+          <div class="kmb-prod-price-row">
+            <span class="kmb-prod-price">{{ item.fields.gia_tham_khao if (item.fields is defined and item.fields.gia_tham_khao is defined and item.fields.gia_tham_khao) else __("Liên hệ", "kien-moc-build") }}</span>
+            {% if item.fields is defined and item.fields.gia_goc is defined and item.fields.gia_goc %}
+            <span class="kmb-prod-compare">{{ item.fields.gia_goc }}</span>
+            {% endif %}
+          </div>
+          <a href="{{ item.url }}" class="kmb-prod-detail-link">{{ __("Xem chi tiết →", "kien-moc-build") }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="kmb-empty-box" data-kmb-filter-empty hidden>
+      <p>{{ __("Không tìm thấy thiết bị phù hợp với bộ lọc đã chọn.", "kien-moc-build") }}</p>
+      <button type="button" class="kmb-btn-pill-orange" data-kmb-filter-reset>{{ __("Xem tất cả thiết bị", "kien-moc-build") }}</button>
+    </div>
+    {% else %}
+    <div class="kmb-empty-box">
+      <p>{{ __("Chưa có thiết bị nào được cập nhật trong danh mục.", "kien-moc-build") }}</p>
+      <a class="kmb-btn-pill-orange" href="/">{{ __("Quay về trang chủ", "kien-moc-build") }}</a>
+    </div>
+    {% endif %}
+
+    {% if pagination is defined and pagination and pagination.total_pages > 1 %}
+    <nav class="kmb-pagination" aria-label="{{ __('Phân trang thiết bị', 'kien-moc-build') }}">
+      {% if pagination.prev_url %}<a class="kmb-page-link" href="{{ pagination.prev_url }}" aria-label="{{ __('Trang trước', 'kien-moc-build') }}">{{ "‹" }}</a>{% endif %}
+      {% for pg in pagination.pages %}
+      <a class="kmb-page-link {% if pg.is_current %}is-active{% endif %}" href="{{ pg.url }}">{{ pg.number }}</a>
+      {% endfor %}
+      {% if pagination.next_url %}<a class="kmb-page-link" href="{{ pagination.next_url }}" aria-label="{{ __('Trang sau', 'kien-moc-build') }}">{{ "›" }}</a>{% endif %}
+    </nav>
+    {% endif %}
+
+    <div class="kmb-shop-seo-box" data-kmb-seo-expand>
+      <div class="kmb-shop-seo-content">
+        <p>{{ __("Trang thiết bị bảo hộ lao động và dụng cụ công trình đóng vai trò quan trọng trong việc bảo vệ an toàn cho kỹ sư, công nhân trực tiếp thi công tại hiện trường. Mỗi sản phẩm được Kiến Mộc Build phân phối đều kiểm định chặt chẽ theo tiêu chuẩn kỹ thuật hiện hành.", "kien-moc-build") }}</p>
+        <h3>{{ __("Tầm Quan Trọng Của Đồ Bảo Hộ & Dụng Cụ Đạt Chuẩn", "kien-moc-build") }}</h3>
+        <p>{{ __("Sử dụng đúng thiết bị chuyên dụng giúp giảm thiểu rủi ro tai nạn lao động, tăng hiệu suất thi công trên cao hay môi trường nhiều dầu mỡ, điện cơ và đảm bảo tiến độ bàn giao công trình đúng cam kết với chủ đầu tư.", "kien-moc-build") }}</p>
+      </div>
+      <div class="kmb-shop-seo-more" data-kmb-seo-more hidden>
+        <p>{{ __("Khách hàng doanh nghiệp và đội thi công đặt hàng số lượng lớn sẽ được đội ngũ kỹ thuật của Kiến Mộc Build tư vấn quy cách phù hợp từng hạng mục cùng chính sách chiết khấu và xuất hóa đơn VAT minh bạch.", "kien-moc-build") }}</p>
+      </div>
+      <div class="kmb-shop-seo-toggle-wrap">
+        <button type="button" class="kmb-outline-pill-btn" data-kmb-seo-btn data-expand-label="{{ __('Thu gọn ⌃', 'kien-moc-build') }}" data-collapse-label="{{ __('Xem thêm ⌄', 'kien-moc-build') }}" aria-expanded="false">{{ __("Xem thêm ⌄", "kien-moc-build") }}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% elif ckey == "du_an" or ckey == "loai_du_an" or tkey == "loai_du_an" %}
+<div class="kmb-projects-archive-wrap">
+  {% set project_cats = od_terms("loai_du_an", limit=10) %}
+  {% if project_cats %}
+  <div class="kmb-filter-bar" aria-label="{{ __('Phân loại dự án', 'kien-moc-build') }}">
+    <a href="/du-an-thi-cong" class="kmb-filter-pill {% if not cur_slug %}is-active{% endif %}">{{ __("Tất cả dự án", "kien-moc-build") }}</a>
+    {% for cat in project_cats %}
+    <a href="{{ cat.url }}" class="kmb-filter-pill {% if cur_slug and cur_slug == cat.slug %}is-active{% endif %}">{{ cat.name }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% set render_projects = entries %}
+  {% if render_projects %}
+  <div class="kmb-project-grid-3">
+    {% for item in render_projects %}
+    <article class="kmb-project-card-archive">
+      <a href="{{ item.url }}" class="kmb-project-thumb-wrap">
+        {% if item.cover_media is defined and item.cover_media %}
+        {{ od_image(item.cover_media, sizes="(max-width: 768px) 100vw, 33vw", class="kmb-project-thumb", alt=item.title, loading="eager") }}
+        {% elif item.cover_url is defined and item.cover_url %}
+        <img src="{{ item.cover_url }}" alt="{{ item.title }}" class="kmb-project-thumb" loading="eager">
+        {% else %}
+        <div class="kmb-post-thumb-fallback" aria-hidden="true"></div>
+        {% endif %}
+      </a>
+      <div class="kmb-project-card-body">
+        <h2 class="kmb-project-card-title"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+        <ul class="kmb-project-meta-list">
+          {% if item.fields is defined and item.fields.chu_dau_tu is defined and item.fields.chu_dau_tu %}
+          <li>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>{{ __("Chủ đầu tư:", "kien-moc-build") }} <strong>{{ item.fields.chu_dau_tu }}</strong></span>
+          </li>
+          {% endif %}
+          {% if item.fields is defined and item.fields.loai_cong_trinh is defined and item.fields.loai_cong_trinh %}
+          <li>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18"/><rect x="14" y="8" width="7" height="13"/></svg>
+            <span>{{ __("Loại dự án:", "kien-moc-build") }} <strong>{{ item.fields.loai_cong_trinh }}</strong></span>
+          </li>
+          {% endif %}
+          {% if item.fields is defined and item.fields.quy_mo is defined and item.fields.quy_mo %}
+          <li>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10"/></svg>
+            <span>{{ __("Quy mô:", "kien-moc-build") }} <strong>{{ item.fields.quy_mo }}</strong></span>
+          </li>
+          {% endif %}
+          {% if item.fields is defined and item.fields.vi_tri is defined and item.fields.vi_tri %}
+          <li>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>{{ __("Vị trí:", "kien-moc-build") }} <strong>{{ item.fields.vi_tri }}</strong></span>
+          </li>
+          {% endif %}
+        </ul>
+        <a href="{{ item.url }}" class="kmb-outline-pill-btn">{{ __("Xem chi tiết", "kien-moc-build") }} <span aria-hidden="true">{{ "→" }}</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="kmb-empty-box">
+    <p>{{ __("Hồ sơ dự án đang được cập nhật.", "kien-moc-build") }}</p>
+    <a class="kmb-btn-pill-orange" href="/">{{ __("Quay về trang chủ", "kien-moc-build") }}</a>
+  </div>
+  {% endif %}
+  {% if pagination is defined and pagination and pagination.total_pages > 1 %}
+  <nav class="kmb-pagination" aria-label="{{ __('Phân trang dự án', 'kien-moc-build') }}">
+    {% if pagination.prev_url %}<a class="kmb-page-link" href="{{ pagination.prev_url }}">{{ "‹" }}</a>{% endif %}
+    {% for pg in pagination.pages %}
+    <a class="kmb-page-link {% if pg.is_current %}is-active{% endif %}" href="{{ pg.url }}">{{ pg.number }}</a>
+    {% endfor %}
+    {% if pagination.next_url %}<a class="kmb-page-link" href="{{ pagination.next_url }}">{{ "›" }}</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+
+{% elif ckey == "dich_vu" %}
+<div class="kmb-services-archive-wrap">
+  {% set sv_list = od_query(type="dich_vu", sort="menu_order_asc", limit=12) %}
+  {% set render_services = sv_list if sv_list else entries %}
+  {% if render_services %}
+  <div class="kmb-service-bento-grid">
+    {% for sv in render_services %}
+    {% set row_odd = (loop.index0 // 2) % 2 == 1 %}
+    <article class="kmb-service-bento-item {% if row_odd %}is-reversed{% endif %}">
+      <div class="kmb-service-bento-media">
+        {% if sv.cover_media is defined and sv.cover_media %}
+        {{ od_image(sv.cover_media, sizes="(max-width: 768px) 100vw, 25vw", class="kmb-service-bento-img", alt=sv.title, loading="eager") }}
+        {% elif sv.cover_url is defined and sv.cover_url %}
+        <img src="{{ sv.cover_url }}" alt="{{ sv.title }}" class="kmb-service-bento-img" loading="eager">
+        {% else %}
+        <div class="kmb-post-thumb-fallback" aria-hidden="true"></div>
+        {% endif %}
+      </div>
+      <div class="kmb-service-bento-body">
+        {% set raw_idx = sv.fields.thu_tu_icon if (sv.fields is defined and sv.fields.thu_tu_icon is defined and sv.fields.thu_tu_icon) else ((loop.index0 % 4) + 1) %}
+        {% set idx = raw_idx | string %}
+        <div class="kmb-service-bento-icon kmb-service-icon-{{ idx if idx in ['1','2','3','4'] else '1' }}" aria-hidden="true"></div>
+        <h2 class="kmb-service-bento-title"><a href="{{ sv.url }}">{{ sv.title }}</a></h2>
+        {% if sv.excerpt is defined and sv.excerpt %}
+        <p class="kmb-service-bento-desc">{{ sv.excerpt }}</p>
+        {% endif %}
+        <a href="{{ sv.url }}" class="kmb-service-bento-btn">{{ __("Xem chi tiết", "kien-moc-build") }} <span aria-hidden="true">{{ "→" }}</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="kmb-empty-box">
+    <p>{{ __("Thông tin các gói dịch vụ đang được cập nhật.", "kien-moc-build") }}</p>
+    <a class="kmb-btn-pill-orange" href="/">{{ __("Quay về trang chủ", "kien-moc-build") }}</a>
+  </div>
+  {% endif %}
+</div>
+
+{% else %}
+<div class="kmb-blog-archive-layout">
+  <aside class="kmb-article-sidebar kmb-blog-sidebar">
+    <div class="kmb-sidebar-section">
+      <h2 class="kmb-sidebar-heading">{{ __("DANH MỤC", "kien-moc-build") }}</h2>
+      {% set cats = od_terms("category", limit=12) %}
+      <ul class="kmb-cat-plain-list">
+        <li><a href="/tin-tuc" class="{% if not cur_slug %}is-active{% endif %}">{{ __("Tất cả bài viết", "kien-moc-build") }}</a></li>
+        {% for cat in cats %}
+        <li><a href="{{ cat.url }}" class="{% if cur_slug and cur_slug == cat.slug %}is-active{% endif %}">{{ cat.name }}</a></li>
+        {% endfor %}
+        <li><a href="/san-pham">{{ __("Thiết bị & Bảo hộ", "kien-moc-build") }}</a></li>
+        <li><a href="/dich-vu">{{ __("Dịch vụ xây dựng", "kien-moc-build") }}</a></li>
+        <li><a href="/du-an-thi-cong">{{ __("Dự án thi công", "kien-moc-build") }}</a></li>
+        <li><a href="/doi-ngu">{{ __("Đội ngũ chuyên gia", "kien-moc-build") }}</a></li>
+        <li><a href="/cau-hoi-thuong-gap">{{ __("Câu hỏi thường gặp", "kien-moc-build") }}</a></li>
+        <li><a href="/lien-he">{{ __("Liên hệ tư vấn", "kien-moc-build") }}</a></li>
+      </ul>
+    </div>
+    <div class="kmb-sidebar-section">
+      <h2 class="kmb-sidebar-heading">{{ __("TIN NỔI BẬT", "kien-moc-build") }}</h2>
+      {% set feat = od_query(type="post", sort="published_at_desc", limit=5) %}
+      <ul class="kmb-sidebar-post-list">
+        {% for sp in feat %}
+        <li>
+          <a href="{{ sp.url }}" class="kmb-sidebar-post-link">
+            {% if sp.cover_media is defined and sp.cover_media %}
+            {{ od_image(sp.cover_media, sizes="96px", class="kmb-sidebar-post-thumb", alt=sp.title, loading="eager") }}
+            {% elif sp.cover_url is defined and sp.cover_url %}
+            <img src="{{ sp.cover_url }}" alt="{{ sp.title }}" class="kmb-sidebar-post-thumb" loading="eager">
+            {% endif %}
+            <div>
+              <span class="kmb-sidebar-post-title">{{ sp.title }}</span>
+              <span class="kmb-sidebar-post-date">{{ sp.published_at | date_format("%d/%m/%Y") if (sp.published_at is defined and sp.published_at) else "17/09/2025" }}</span>
+            </div>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </aside>
+
+  <div class="kmb-blog-archive-main">
+    {% if entries %}
+    <div class="kmb-post-grid-2">
+      {% for post in entries %}
+      <article class="kmb-post-card">
+        <a href="{{ post.url }}" class="kmb-post-thumb-wrap">
+          {% if post.cover_media is defined and post.cover_media %}
+          {{ od_image(post.cover_media, sizes="(max-width: 768px) 100vw, 40vw", class="kmb-post-thumb", alt=post.title, loading="eager") }}
+          {% elif post.cover_url is defined and post.cover_url %}
+          <img src="{{ post.cover_url }}" alt="{{ post.title }}" class="kmb-post-thumb" loading="eager">
+          {% else %}
+          <div class="kmb-post-thumb-fallback" aria-hidden="true"></div>
+          {% endif %}
+          <span class="kmb-post-date-pill">{{ post.published_at | date_format("%d/%m/%Y") if (post.published_at is defined and post.published_at) else "17/09/2025" }}</span>
+        </a>
+        <div class="kmb-post-body">
+          <h2 class="kmb-post-title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+          <p class="kmb-post-author">{{ __("Đăng bởi:", "kien-moc-build") }} <span>{{ site.title }}</span></p>
+          {% if post.excerpt is defined and post.excerpt %}
+          <p class="kmb-post-excerpt">{{ post.excerpt }}</p>
+          {% endif %}
+          <a href="{{ post.url }}" class="kmb-post-readmore">{{ __("Đọc tiếp", "kien-moc-build") }} &raquo;</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="kmb-empty-box">
+      <p>{{ __("Chưa có bài viết nào trong chuyên mục này.", "kien-moc-build") }}</p>
+      <a class="kmb-btn-pill-orange" href="/">{{ __("Quay về trang chủ", "kien-moc-build") }}</a>
+    </div>
+    {% endif %}
+
+    {% if pagination is defined and pagination and pagination.total_pages > 1 %}
+    <nav class="kmb-pagination" aria-label="{{ __('Phân trang bài viết', 'kien-moc-build') }}">
+      {% if pagination.prev_url %}<a class="kmb-page-link" href="{{ pagination.prev_url }}">{{ "‹" }}</a>{% endif %}
+      {% for pg in pagination.pages %}
+      <a class="kmb-page-link {% if pg.is_current %}is-active{% endif %}" href="{{ pg.url }}">{{ pg.number }}</a>
+      {% endfor %}
+      {% if pagination.next_url %}<a class="kmb-page-link" href="{{ pagination.next_url }}">{{ "›" }}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </div>
+</div>
+{% endif %}

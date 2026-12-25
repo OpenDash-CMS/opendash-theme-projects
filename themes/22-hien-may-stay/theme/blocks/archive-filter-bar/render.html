@@ -1,0 +1,19 @@
+{% set tax = taxonomy_key | default('room_category', true) %}
+{% set all_txt = all_label | default('Tất cả', true) %}
+{% set all_href = all_url | default('/phong', true) %}
+{% set btn_txt = toggle_label | default('Phân loại', true) %}
+{% set terms = od_terms(tax, limit=12) %}
+<div class="hms-filter-bar" data-hms-filter>
+  <button type="button" class="hms-filter-toggle" aria-expanded="false" aria-controls="hms-filter-list-{{ tax }}">
+    <span class="hms-filter-toggle-icon" aria-hidden="true">⇅</span>
+    <span>{{ btn_txt }}</span>
+  </button>
+  <nav id="hms-filter-list-{{ tax }}" class="hms-filter-pills" aria-label="{{ btn_txt }}">
+    <a class="hms-filter-pill" href="{{ all_href }}" data-filter-path="{{ all_href }}">{{ all_txt }}</a>
+    {% for t in terms %}
+      {% if t.url %}
+      <a class="hms-filter-pill" href="{{ t.url }}" data-filter-path="{{ t.url }}">{{ t.name }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+</div>

@@ -1,0 +1,205 @@
+{
+  "manifest_version": 1,
+  "theme_id": "sac-hoa",
+  "name": "Sắc Hoa",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "sac-hoa",
+  "description": "Giao diện cửa hàng hoa tươi và hộp quà tặng thiết kế Sắc Hoa cho OpenDash CMS.",
+  "author": "OpenDash Team",
+  "license": "MIT",
+  "tags": [
+    "commerce",
+    "storefront",
+    "florist",
+    "gift"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "design_tokens": {
+    "colors": {
+      "primary": "#f4574c",
+      "primary-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#fafafa",
+      "text": "#252525",
+      "muted": "#757575",
+      "border": "#ebebeb",
+      "contrast": "#252525",
+      "contrast-text": "#e5e7eb",
+      "accent": "#f4574c"
+    },
+    "fonts": {
+      "heading": "'Noto Serif', Georgia, serif",
+      "body": "'Roboto', Arial, sans-serif"
+    },
+    "radii": {
+      "card": "0px",
+      "button": "9999px",
+      "input": "9999px"
+    },
+    "spacing": {
+      "container-narrow": "48rem",
+      "container-boxed": "73.125rem",
+      "container-wide": "90rem",
+      "container-gutter": "0.9375rem"
+    }
+  },
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/noto-serif-400-italic-latin-ext.woff2",
+    "assets/fonts/noto-serif-400-italic-latin.woff2",
+    "assets/fonts/noto-serif-400-italic-vietnamese.woff2",
+    "assets/fonts/noto-serif-400-normal-latin-ext.woff2",
+    "assets/fonts/noto-serif-400-normal-latin.woff2",
+    "assets/fonts/noto-serif-400-normal-vietnamese.woff2",
+    "assets/fonts/noto-serif-500-normal-latin-ext.woff2",
+    "assets/fonts/noto-serif-500-normal-latin.woff2",
+    "assets/fonts/noto-serif-500-normal-vietnamese.woff2",
+    "assets/fonts/noto-serif-600-normal-latin-ext.woff2",
+    "assets/fonts/noto-serif-600-normal-latin.woff2",
+    "assets/fonts/noto-serif-600-normal-vietnamese.woff2",
+    "assets/fonts/noto-serif-700-normal-latin-ext.woff2",
+    "assets/fonts/noto-serif-700-normal-latin.woff2",
+    "assets/fonts/noto-serif-700-normal-vietnamese.woff2",
+    "assets/fonts/roboto-400-normal-latin-ext.woff2",
+    "assets/fonts/roboto-400-normal-latin.woff2",
+    "assets/fonts/roboto-400-normal-vietnamese.woff2",
+    "assets/fonts/roboto-500-normal-latin-ext.woff2",
+    "assets/fonts/roboto-500-normal-latin.woff2",
+    "assets/fonts/roboto-500-normal-vietnamese.woff2",
+    "assets/fonts/roboto-700-normal-latin-ext.woff2",
+    "assets/fonts/roboto-700-normal-latin.woff2",
+    "assets/fonts/roboto-700-normal-vietnamese.woff2",
+    "assets/images/background-title.png",
+    "assets/images/people-footer.png",
+    "assets/images/qts-bottom.png",
+    "assets/images/qts-top.png",
+    "assets/images/sac-hoa-logo-inverse.svg",
+    "assets/images/sac-hoa-logo.svg",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ],
+  "styles": [
+    {
+      "handle": "sac-hoa-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "sac-hoa-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "services": "template-part/services.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "services": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang Sắc Hoa",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang & Nhận tin",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "services": {
+      "label": "Dải dịch vụ Sắc Hoa",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "archive"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang tiêu chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Trang chủ & Toàn rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Trang giới thiệu / Landing",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Khung trống",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

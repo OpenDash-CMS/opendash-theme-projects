@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "id": "lo-banh-nho/store-locator",
+  "title": "Hệ thống chi nhánh & bộ lọc khu vực",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "type": "repeater",
+      "key": "highlights",
+      "label": "3 cam kết hệ thống cửa hàng",
+      "min_items": 1,
+      "max_items": 3,
+      "item_label_field": "title",
+      "default": [
+        {
+          "icon_asset": "assets/images/store-icon-1.png",
+          "title": "Hệ thống 6 cửa hàng",
+          "subtitle": "Phục vụ tại TP.HCM, Bình Dương, Cần Thơ & Hà Nội"
+        },
+        {
+          "icon_asset": "assets/images/store-icon-2.png",
+          "title": "Hơn 80 thợ bánh & tư vấn",
+          "subtitle": "Tận tâm phục vụ quý khách mỗi ngày"
+        },
+        {
+          "icon_asset": "assets/images/store-icon-3.png",
+          "title": "Mở cửa 07:30 – 21:30",
+          "subtitle": "Phục vụ cả Chủ nhật & các ngày lễ"
+        }
+      ],
+      "fields": [
+        {
+          "type": "text",
+          "key": "icon_asset",
+          "label": "Ảnh icon trong theme (assets/images/...)",
+          "default": "assets/images/store-icon-1.png"
+        },
+        {
+          "type": "text",
+          "key": "title",
+          "label": "Tiêu đề cam kết",
+          "required": true,
+          "default": "Hệ thống 6 cửa hàng"
+        },
+        {
+          "type": "text",
+          "key": "subtitle",
+          "label": "Mô tả ngắn",
+          "default": "Phục vụ bánh tươi mỗi ngày"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "key": "section_heading",
+      "label": "Tiêu đề danh sách chi nhánh",
+      "default": "Tìm chi nhánh gần bạn"
+    },
+    {
+      "type": "media",
+      "key": "showcase_image",
+      "label": "Ảnh không gian tiệm bánh",
+      "media_kind": "image"
+    },
+    {
+      "type": "text",
+      "key": "showcase_title",
+      "label": "Tiêu đề khung giới thiệu tiệm",
+      "default": "Bánh tươi ra lò mỗi sáng"
+    },
+    {
+      "type": "textarea",
+      "key": "showcase_note",
+      "label": "Mô tả dịch vụ tại cửa hàng",
+      "default": "Ghé trực tiếp các chi nhánh Lò Bánh Nhỏ để thưởng thức bánh nướng nóng giòn, chọn hộp quà biếu hoặc đặt bánh kem thiết kế riêng."
+    },
+    {
+      "type": "repeater",
+      "key": "stores",
+      "label": "Danh sách cửa hàng",
+      "min_items": 1,
+      "max_items": 20,
+      "item_label_field": "name",
+      "default": [
+        {
+          "name": "Lò Bánh Nhỏ Phú Nhuận",
+          "province": "TP.HCM",
+          "district": "Quận Phú Nhuận",
+          "address": "128 Đường Hoa Sữa, Phường 7, Quận Phú Nhuận, TP.HCM",
+          "hotline": "1900 6789",
+          "hours": "07:30 – 21:30"
+        },
+        {
+          "name": "Lò Bánh Nhỏ Quận 1",
+          "province": "TP.HCM",
+          "district": "Quận 1",
+          "address": "45 Lý Tự Trọng, Phường Bến Nghé, Quận 1, TP.HCM",
+          "hotline": "1900 6789",
+          "hours": "07:30 – 21:30"
+        },
+        {
+          "name": "Lò Bánh Nhỏ Thủ Đức",
+          "province": "TP.HCM",
+          "district": "TP. Thủ Đức",
+          "address": "210 Võ Văn Ngân, Phường Bình Thọ, TP. Thủ Đức, TP.HCM",
+          "hotline": "1900 6789",
+          "hours": "07:30 – 21:30"
+        },
+        {
+          "name": "Lò Bánh Nhỏ Bình Dương",
+          "province": "Bình Dương",
+          "district": "TP. Thủ Dầu Một",
+          "address": "169 Đại lộ Bình Dương, Phường Phú Thọ, TP. Thủ Dầu Một, Bình Dương",
+          "hotline": "1900 6789",
+          "hours": "08:00 – 21:30"
+        },
+        {
+          "name": "Lò Bánh Nhỏ Cần Thơ",
+          "province": "Cần Thơ",
+          "district": "Quận Ninh Kiều",
+          "address": "81 Phan Huy Chú, Phường An Khánh, Quận Ninh Kiều, TP. Cần Thơ",
+          "hotline": "1900 6789",
+          "hours": "08:00 – 21:30"
+        },
+        {
+          "name": "Lò Bánh Nhỏ Hà Nội",
+          "province": "Hà Nội",
+          "district": "Quận Hoàn Kiếm",
+          "address": "54 Tràng Tiền, Phường Tràng Tiền, Quận Hoàn Kiếm, Hà Nội",
+          "hotline": "1900 6789",
+          "hours": "07:30 – 21:30"
+        }
+      ],
+      "fields": [
+        {
+          "type": "text",
+          "key": "name",
+          "label": "Tên chi nhánh",
+          "required": true,
+          "default": "Lò Bánh Nhỏ Phú Nhuận"
+        },
+        {
+          "type": "text",
+          "key": "province",
+          "label": "Tỉnh / Thành phố",
+          "required": true,
+          "default": "TP.HCM"
+        },
+        {
+          "type": "text",
+          "key": "district",
+          "label": "Quận / Huyện",
+          "required": true,
+          "default": "Quận Phú Nhuận"
+        },
+        {
+          "type": "text",
+          "key": "address",
+          "label": "Địa chỉ chi tiết",
+          "required": true,
+          "default": "128 Đường Hoa Sữa, Phường 7, Quận Phú Nhuận, TP.HCM"
+        },
+        {
+          "type": "text",
+          "key": "hotline",
+          "label": "Hotline",
+          "default": "1900 6789"
+        },
+        {
+          "type": "text",
+          "key": "hours",
+          "label": "Giờ mở cửa",
+          "default": "07:30 – 21:30"
+        }
+      ]
+    }
+  ]
+}

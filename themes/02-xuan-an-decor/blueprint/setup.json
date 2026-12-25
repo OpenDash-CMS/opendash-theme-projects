@@ -1,0 +1,109 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Xuân An Decor",
+    "tagline": "Đồ trang trí Tết & không gian lễ hội Việt",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "permalinks": {
+    "post_structure": "/%postname%",
+    "taxonomy_bases": {
+      "product_brand": "product-brand",
+      "product_cat": "product-category",
+      "product_collection": "product-collection",
+      "product_tag": "product-tag"
+    }
+  },
+  "commerce": {
+    "enabled": true,
+    "settings": {
+      "currency": {
+        "code": "VND",
+        "symbol": "₫",
+        "symbol_position": "after",
+        "decimal_digits": 0,
+        "thousand_sep": ".",
+        "decimal_sep": ","
+      },
+      "tax": {
+        "mode": "none",
+        "default_rate_bps": 0,
+        "label": "VAT"
+      },
+      "checkout": {
+        "require_email": false,
+        "require_phone": true,
+        "allow_guest_checkout": true,
+        "order_prefix": "OD-",
+        "reservation_ttl_secs": 900
+      },
+      "payments": {
+        "cod_enabled": true,
+        "cod_label": "Thanh toán khi nhận hàng (COD)",
+        "bank_transfer_enabled": true,
+        "bank_transfer_label": "Chuyển khoản ngân hàng (VietQR)",
+        "bank_bin": "",
+        "bank_name": "Ngân hàng TMCP Xuân An (Demo)",
+        "account_number": "098765432100",
+        "account_name": "CONG TY TNHH XUAN AN DECOR",
+        "qr_note_prefix": "XAD"
+      },
+      "reviews": {
+        "enabled": true,
+        "require_verified_purchase": false,
+        "auto_approve_verified": true
+      },
+      "slugs": {
+        "shop": "shop",
+        "cart": "cart",
+        "checkout": "checkout",
+        "order_received": "order-received",
+        "orders_lookup": "orders/lookup",
+        "account": "account",
+        "downloads_claim": "downloads/claim"
+      }
+    },
+    "shipping_zones": [
+      {
+        "name": "Việt Nam (Nội địa)",
+        "countries": [
+          "VN",
+          "*"
+        ],
+        "active": true,
+        "rates": [
+          {
+            "label": "Giao tiêu chuẩn toàn quốc (Miễn phí từ 500.000₫)",
+            "kind": "free_over_subtotal",
+            "amount_minor": 30000,
+            "min_subtotal_minor": 500000,
+            "min_weight_grams": 0,
+            "active": true
+          },
+          {
+            "label": "Giao hỏa tốc 2 giờ nội thành HN & TP.HCM",
+            "kind": "flat",
+            "amount_minor": 45000,
+            "min_subtotal_minor": 0,
+            "min_weight_grams": 0,
+            "active": true
+          }
+        ]
+      }
+    ],
+    "discounts": [
+      {
+        "code": "XUAN2027",
+        "kind": "percentage",
+        "value_minor": 1000,
+        "min_subtotal_minor": 300000,
+        "active": true
+      }
+    ]
+  },
+  "theme": {
+    "activate": "folder:xuan-an-decor"
+  }
+}

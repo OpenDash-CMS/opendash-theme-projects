@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body>
+  <a class="hms-skip" href="#main-content">{{ "Chuyển đến nội dung chính" }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="hms-main hms-taxonomy-shell hms-dishes-archive">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-dcat-crumb","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":10,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"hms-breadcrumb-bar"}} -->
+    <!-- od:core/row {"id":"row-dcat-crumb","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-dcat-crumb","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"el-dcat-breadcrumbs","props":{"separator":"chevron","hide_on_home":true}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-dcat-list","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"right":0,"bottom":44,"left":0}},"meta":{"class_name":"hms-archive-sec"}} -->
+    <!-- od:core/row {"id":"row-dcat-toolbar","props":{"columns":1,"gap":0},"meta":{"class_name":"hms-archive-toolbar"}} -->
+    <!-- od:core/column {"id":"col-dcat-toolbar","props":{"span":12},"meta":{"class_name":"hms-toolbar-col"}} -->
+    <!-- od:core/stack {"id":"stack-dcat-toolbar","props":{"direction":"row","justify":"between","align":"center","gap":12,"wrap":true},"meta":{"class_name":"hms-toolbar-inner"}} -->
+    <!-- od:core/archive-title {"id":"el-dcat-title","props":{"tag":"h1","size":"lg","show_prefix":false},"meta":{"class_name":"hms-archive-heading"}} /-->
+    <!-- od:hien-may-stay/archive-filter-bar {"id":"el-dcat-filter","props":{"taxonomy_key":"dish_category","all_label":"Tất cả thực đơn","all_url":"/am-thuc","toggle_label":"Lọc thực đơn"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/row {"id":"row-dcat-list","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-dcat-list","props":{"span":12}} -->
+    <!-- od:core/archive-loop {"id":"el-dcat-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":14},"empty_message":"Chưa có món ăn nào trong danh mục này."},"meta":{"class_name":"hms-archive-dish-loop"}} -->
+    <!-- od:core/loop-item {"id":"el-dcat-loop-item","props":{"layout":"vertical","surface":"none","card_link_to_entry":false,"padding":{"top":0,"right":0,"bottom":0,"left":0}}} -->
+    <!-- od:hien-may-stay/dish-card-body {"id":"el-dcat-card-body","props":{"show_badge":true}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/row {"id":"row-dcat-pager","props":{"columns":1,"gap":0},"meta":{"class_name":"hms-pager-row"}} -->
+    <!-- od:core/column {"id":"col-dcat-pager","props":{"span":12}} -->
+    <!-- od:core/archive-pagination {"id":"el-dcat-pagination","props":{"pagination_mode":"numbers","prev_label":"«","next_label":"»","align":"right","appearance":"outlined"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

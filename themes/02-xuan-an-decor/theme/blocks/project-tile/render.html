@@ -1,0 +1,18 @@
+{% set has_link = link and link.url %}
+<figure class="xad-project-tile">
+  {% if has_link %}<a class="xad-project-tile__link" href="{{ link.url }}"{% if link.target %} target="{{ link.target }}"{% endif %}{% if link.rel %} rel="{{ link.rel }}"{% endif %}>{% endif %}
+    <div class="xad-project-tile__media">
+      {% if image and image.url %}
+        {{ od_image(image, class="xad-project-tile__img", picture_class="xad-pic", alt=image_alt or label or "", loading="eager", sizes="(max-width: 767px) 84vw, 340px") }}
+      {% else %}
+        <span class="xad-media-fallback xad-media-fallback--warm" aria-hidden="true">{{ od_icon("building", class="xad-icon-lg") }}</span>
+      {% endif %}
+    </div>
+    {% if label %}
+    <figcaption class="xad-project-tile__caption">
+      {% if icon and icon.name %}<span class="xad-project-tile__icon" aria-hidden="true">{{ od_icon(icon.name, class="xad-icon-sm") }}</span>{% endif %}
+      <span>{{ label }}</span>
+    </figcaption>
+    {% endif %}
+  {% if has_link %}</a>{% endif %}
+</figure>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="{{ theme_assets['assets/images/favicon.svg'] }}" type="image/svg+xml">
+  {{ od_head() }}
+</head>
+<body class="kmb-body kmb-is-404">
+  <a class="kmb-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "kien-moc-build") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="kmb-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-404-hero","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"kmb-breadcrumb-hero"}} -->
+    <!-- od:core/row {"id":"row-404-hero","props":{"columns":1,"gap":8}} -->
+    <!-- od:core/column {"id":"col-404-hero","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-404-hero","props":{"direction":"column","gap":10,"align":"start"}} -->
+    <!-- od:core/heading {"id":"hd-404-title","props":{"level":"h1","text":"Không tìm thấy trang (404)","size":"4xl","weight":"extrabold","align":"left"},"meta":{"class_name":"kmb-breadcrumb-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"el-404-breadcrumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"kmb-breadcrumb-trail"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-404-body","props":{"tag":"section","content_width":"boxed","padding":{"top":56,"right":0,"bottom":64,"left":0}}} -->
+    <!-- od:core/row {"id":"row-404-body","props":{"columns":1,"gap":16}} -->
+    <!-- od:core/column {"id":"col-404-body","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-404-body","props":{"direction":"column","align":"center","gap":16},"meta":{"class_name":"kmb-empty-box"}} -->
+    <!-- od:core/heading {"id":"hd-404-code","props":{"level":"h2","text":"Trang bạn tìm kiếm không tồn tại hoặc đã được di chuyển","size":"2xl","weight":"bold","align":"center"}} /-->
+    <!-- od:core/text {"id":"txt-404-desc","props":{"align":"center","tone":"muted"}} -->
+    <p>Vui lòng kiểm tra lại đường dẫn, tìm kiếm nội dung bên dưới hoặc quay lại Trang chủ Kiến Mộc Build.</p>
+    <!-- /od:core/text -->
+    <!-- od:core/search-form {"id":"el-404-search","props":{"placeholder":"Nhập từ khóa cần tìm...","submit_label":"Tìm kiếm"}} /-->
+    <!-- od:core/stack {"id":"stack-404-actions","props":{"direction":"row","wrap":true,"justify":"center","align":"center","gap":12},"meta":{"class_name":"kmb-404-actions"}} -->
+    <!-- od:core/button {"id":"btn-404-home","props":{"link_source":"custom","cta":{"label":"VỀ TRANG CHỦ","url":"/","new_tab":false,"nofollow":false},"variant":"primary","size":"md","radius":"full"},"meta":{"class_name":"kmb-cta-orange"}} /-->
+    <!-- od:core/button {"id":"btn-404-products","props":{"link_source":"custom","cta":{"label":"XEM THIẾT BỊ","url":"/san-pham","new_tab":false,"nofollow":false},"variant":"outline","size":"md","radius":"full"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

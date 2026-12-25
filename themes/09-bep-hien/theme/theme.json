@@ -1,0 +1,265 @@
+{
+  "manifest_version": 1,
+  "theme_id": "bep-hien",
+  "name": "Bếp Hiên",
+  "version": "0.1.0",
+  "default_locale": "vi",
+  "description": "Nhà hàng ẩm thực Việt đương đại & thực đơn tinh tuyển theo mùa · Commerce OFF · CPT dish.",
+  "author": "Bếp Hiên",
+  "tailwind": "core",
+  "options": [],
+  "design_tokens": {
+    "colors": {
+      "primary": "#c09342",
+      "primary-text": "#062928",
+      "surface": "#0d2f2e",
+      "surface-alt": "#042020",
+      "text": "#ffffff",
+      "muted": "#b4bcbc",
+      "border": "#364d4c",
+      "contrast": "#062928",
+      "contrast-text": "#ffffff",
+      "accent": "#e6b15f",
+      "gold": "#c09342",
+      "emerald-dark": "#042020",
+      "emerald-card": "#143534"
+    },
+    "fonts": {
+      "heading": "\"Fraunces\", Georgia, serif",
+      "body": "\"Montserrat\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "10px",
+      "button": "8px",
+      "input": "8px",
+      "badge": "9999px"
+    },
+    "spacing": {
+      "container-boxed": "1274px",
+      "container-wide": "1274px",
+      "container-gutter": "20px"
+    }
+  },
+  "field_groups": [
+    {
+      "local_key": "post_article_steps",
+      "title": "Nội dung các bước bài viết",
+      "target_types": ["post"],
+      "fields": [
+        {
+          "key": "article_steps",
+          "label": "Các phần minh họa chi tiết",
+          "type": "repeater",
+          "acl": {
+            "public_exposure": "public"
+          },
+          "fields": [
+            {
+              "key": "heading",
+              "label": "Tiêu đề phần",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "label": "Nội dung chi tiết",
+              "type": "textarea"
+            },
+            {
+              "key": "photo",
+              "label": "Ảnh minh họa",
+              "type": "media"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "local_key": "dish_menu_meta",
+      "title": "Thông tin thực đơn món ăn",
+      "target_types": ["dish"],
+      "fields": [
+        {
+          "key": "sale_price",
+          "label": "Giá ưu đãi hiển thị",
+          "type": "text",
+          "acl": {
+            "public_exposure": "public"
+          }
+        },
+        {
+          "key": "original_price",
+          "label": "Giá niêm yết gốc",
+          "type": "text",
+          "acl": {
+            "public_exposure": "public"
+          }
+        },
+        {
+          "key": "discount_badge",
+          "label": "Nhãn ưu đãi (%)",
+          "type": "text",
+          "acl": {
+            "public_exposure": "public"
+          }
+        },
+        {
+          "key": "portion_note",
+          "label": "Khẩu phần gợi ý",
+          "type": "text",
+          "acl": {
+            "public_exposure": "public"
+          }
+        },
+        {
+          "key": "dish_sku",
+          "label": "Mã món thực đơn",
+          "type": "text",
+          "acl": {
+            "public_exposure": "public"
+          }
+        },
+        {
+          "key": "availability_label",
+          "label": "Trạng thái phục vụ",
+          "type": "text",
+          "acl": {
+            "public_exposure": "public"
+          }
+        }
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "key": "main",
+      "label": "Điều hướng chính"
+    },
+    {
+      "key": "footer_policy",
+      "label": "Chính sách & Hướng dẫn"
+    },
+    {
+      "key": "footer_menu",
+      "label": "Thực đơn Bếp Hiên"
+    }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng (Trang chủ & Thực đơn)",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    }
+  ],
+  "templates": [
+    {
+      "file": "index.html",
+      "kind": "index"
+    },
+    {
+      "file": "page.html",
+      "kind": "page"
+    },
+    {
+      "file": "single.html",
+      "kind": "single"
+    },
+    {
+      "file": "single-dish.html",
+      "kind": "single",
+      "content_type": "dish"
+    },
+    {
+      "file": "archive.html",
+      "kind": "archive"
+    },
+    {
+      "file": "search.html",
+      "kind": "search"
+    },
+    {
+      "file": "404.html",
+      "kind": "not_found"
+    }
+  ],
+  "styles": [
+    {
+      "handle": "bep-hien-main",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "bep-hien-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/fraunces-600-latin.woff2",
+    "assets/fonts/fraunces-600-vietnamese.woff2",
+    "assets/fonts/fraunces-700-latin.woff2",
+    "assets/fonts/fraunces-700-vietnamese.woff2",
+    "assets/fonts/montserrat-400-latin.woff2",
+    "assets/fonts/montserrat-400-vietnamese.woff2",
+    "assets/fonts/montserrat-500-latin.woff2",
+    "assets/fonts/montserrat-500-vietnamese.woff2",
+    "assets/fonts/montserrat-600-latin.woff2",
+    "assets/fonts/montserrat-600-vietnamese.woff2",
+    "assets/fonts/montserrat-700-latin.woff2",
+    "assets/fonts/montserrat-700-vietnamese.woff2",
+    "assets/images/divider-utensils.svg",
+    "assets/images/footer-bg.jpg",
+    "assets/images/icon-about-clean.png",
+    "assets/images/icon-about-space.png",
+    "assets/images/icon-branch-1.png",
+    "assets/images/icon-branch-2.png",
+    "assets/images/icon-branch-3.png",
+    "assets/images/icon-contact-mail.svg",
+    "assets/images/icon-contact-phone.svg",
+    "assets/images/icon-contact-pin.svg",
+    "assets/images/icon-play.svg",
+    "assets/images/icon-stat-1.png",
+    "assets/images/icon-stat-2.png",
+    "assets/images/icon-stat-3.png",
+    "assets/images/icon-stat-4.png",
+    "assets/images/social-facebook.png",
+    "assets/images/social-instagram.png",
+    "assets/images/social-phone.svg",
+    "assets/images/social-tiktok.png",
+    "assets/images/social-youtube.png",
+    "assets/images/subhero-bg.jpg",
+    "assets/images/video-bg.jpg",
+    "assets/site.mjs",
+    "assets/style.css"
+  ]
+}

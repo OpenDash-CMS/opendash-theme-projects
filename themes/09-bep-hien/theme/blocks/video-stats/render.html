@@ -1,0 +1,71 @@
+{% set t = title | default("Những Khoảnh Khắc Tại Bếp Hiên", true) %}
+{% set s = subtitle | default("Cùng thưởng thức những thước phim ghi lại không gian ấm cúng, quy trình chế biến tinh tế và từng món ngon chăm chút tại Bếp Hiên.", true) %}
+{% set n1 = stat_1_num | default("99+", true) %}
+{% set l1 = stat_1_label | default("Chuyên Gia Ẩm Thực", true) %}
+{% set n2 = stat_2_num | default("270+", true) %}
+{% set l2 = stat_2_label | default("Đánh Giá Tích Cực", true) %}
+{% set n3 = stat_3_num | default("100+", true) %}
+{% set l3 = stat_3_label | default("Thực Đơn Đa Dạng", true) %}
+{% set n4 = stat_4_num | default("4.500+", true) %}
+{% set l4 = stat_4_label | default("Khách Hàng Hài Lòng", true) %}
+{% set pv = preview_image | default(none) %}
+
+<div class="bh-video-stats-wrap">
+  <div class="bh-video-stats-scrim" aria-hidden="true"></div>
+  <div class="bh-video-stats-inner">
+    <button type="button" class="bh-video-play-btn" data-bh-video-open aria-label="Xem giới thiệu không gian Bếp Hiên">
+      <img src="/themes/bep-hien/assets/images/icon-play.svg" alt="Phát giới thiệu" width="66" height="66">
+    </button>
+    <h2 class="bh-section-heading">{{ t }}</h2>
+    <p class="bh-video-stats-sub">{{ s }}</p>
+    <div class="bh-kpi-open-grid">
+      <div class="bh-kpi-open-item">
+        <img class="bh-kpi-icon" src="/themes/bep-hien/assets/images/icon-stat-1.png" alt="" width="44" height="44">
+        <div class="bh-kpi-text">
+          <p class="bh-kpi-open-num">{{ n1 }}</p>
+          <p class="bh-kpi-open-label">{{ l1 }}</p>
+        </div>
+      </div>
+      <div class="bh-kpi-open-item">
+        <img class="bh-kpi-icon" src="/themes/bep-hien/assets/images/icon-stat-2.png" alt="" width="44" height="44">
+        <div class="bh-kpi-text">
+          <p class="bh-kpi-open-num">{{ n2 }}</p>
+          <p class="bh-kpi-open-label">{{ l2 }}</p>
+        </div>
+      </div>
+      <div class="bh-kpi-open-item">
+        <img class="bh-kpi-icon" src="/themes/bep-hien/assets/images/icon-stat-3.png" alt="" width="44" height="44">
+        <div class="bh-kpi-text">
+          <p class="bh-kpi-open-num">{{ n3 }}</p>
+          <p class="bh-kpi-open-label">{{ l3 }}</p>
+        </div>
+      </div>
+      <div class="bh-kpi-open-item">
+        <img class="bh-kpi-icon" src="/themes/bep-hien/assets/images/icon-stat-4.png" alt="" width="44" height="44">
+        <div class="bh-kpi-text">
+          <p class="bh-kpi-open-num">{{ n4 }}</p>
+          <p class="bh-kpi-open-label">{{ l4 }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <dialog class="bh-video-dialog" data-bh-video-dialog aria-label="{{ t }}">
+    <div class="bh-dialog-card">
+      <div class="bh-dialog-head">
+        <h3>{{ t }}</h3>
+        <button type="button" class="bh-dialog-close" data-bh-dialog-close aria-label="Đóng">×</button>
+      </div>
+      <div class="bh-dialog-media">
+        {% if pv and pv.url %}
+        {{ od_image(pv, alt=t, class="bh-dialog-img") }}
+        {% else %}
+        <img src="/themes/bep-hien/assets/images/video-bg.jpg" alt="{{ t }}" class="bh-dialog-img">
+        {% endif %}
+      </div>
+      <p class="bh-dialog-desc">{{ s }}</p>
+      <div class="bh-dialog-actions">
+        <a class="bh-btn bh-btn--gold" href="/dat-ban">Đặt bàn trải nghiệm ngay →</a>
+      </div>
+    </div>
+  </dialog>
+</div>

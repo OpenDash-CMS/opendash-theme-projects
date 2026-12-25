@@ -1,0 +1,14 @@
+{% set program_groups = od_terms("nhom_chuong_trinh", limit=16, hide_empty=false) %}
+<aside class="nst-sidebar nst-sidebar--programs" aria-label="Danh mục chương trình học">
+  <div class="nst-sidebar-group">
+    <h2 class="nst-wave-title nst-wave-title--left nst-sidebar-wave-h2">Danh mục</h2>
+    <ul class="nst-cat-list">
+      <li class="{% if not term is defined or not term %}is-active{% endif %}"><a href="/chuong-trinh">Tất cả chương trình</a></li>
+      {% for grp in program_groups %}
+      <li class="{% if term is defined and term and term.slug == grp.slug %}is-active{% endif %}">
+        <a href="{{ grp.url }}">{{ grp.name }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</aside>

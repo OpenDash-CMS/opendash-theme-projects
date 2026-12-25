@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ncl-body ncl-single-solution">
+  <a class="ncl-skip" href="#main-content">{{ __("Bỏ qua đến nội dung chính", "nhip-cau-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ncl-main" data-ncl-root>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ncl-sgp-bc-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":48,"left":16}},"meta":{"class_name":"ncl-breadcrumb-sec","name":"Tiêu đề giải pháp"}} -->
+    <!-- od:core/row {"id":"ncl-sgp-bc-row","props":{"columns":1,"gap":{"desktop":0},"h_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-sgp-bc-col","props":{"span":{"desktop":12},"text_align":"start"}} -->
+    <!-- od:core/stack {"id":"ncl-sgp-bc-stack","props":{"direction":"column","align":"start","gap":8}} -->
+    <!-- od:core/entry-title {"id":"ncl-sgp-title","props":{"tag":"h1","size":"3xl","weight":"extrabold","align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"ncl-sgp-bc","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-trail"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-sgp-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":60,"left":16}},"meta":{"class_name":"ncl-single-sec","name":"Chi tiết giải pháp"}} -->
+    <!-- od:core/row {"id":"ncl-sgp-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"mobile":28},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-sgp-body-col","props":{"span":{"desktop":8,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"ncl-sgp-body-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/entry-title {"id":"ncl-sgp-h2","props":{"tag":"h2","size":"2xl","weight":"extrabold","link_to_entry":false},"meta":{"class_name":"ncl-article-heading"}} /-->
+    <!-- od:core/stack {"id":"ncl-sgp-meta-row","props":{"direction":"row","align":"center","gap":12,"wrap":true},"meta":{"class_name":"ncl-article-meta-row"}} -->
+    <!-- od:core/entry-meta {"id":"ncl-sgp-meta","props":{"items":["published_date","reading_time"],"date_format":"dmy_slash","separator":"dot","show_icons":true}} /-->
+    <!-- od:core/text {"id":"ncl-sgp-author","props":{"content":"<p>Đăng bởi: <strong>Nhịp Cầu Logistics</strong></p>","font_size":"sm"},"meta":{"class_name":"ncl-article-author"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/toc {"id":"ncl-sgp-toc","props":{"title":"Các nội dung chính","max_level":"h3","style":"bordered","collapsible_mobile":true},"meta":{"class_name":"ncl-article-toc"}} /-->
+    <!-- od:core/entry-featured-image {"id":"ncl-sgp-img","props":{"aspect_ratio":"16_9","object_fit":"cover","radius":"lg","link_to_entry":false,"hide_if_empty":true},"meta":{"class_name":"ncl-article-lead-img"}} /-->
+    <!-- od:core/entry-content {"id":"ncl-sgp-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"ncl-article-prose od-prose"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ncl-sgp-side-col","props":{"span":{"desktop":4,"mobile":12}},"meta":{"class_name":"ncl-sidebar"}} -->
+    <!-- od:core/stack {"id":"ncl-sgp-side-stack","props":{"direction":"column","gap":20}} -->
+    <!-- od:core/stack {"id":"ncl-sgp-other-box","props":{"direction":"column","gap":12,"surface":"bordered","radius":"lg","padding":{"top":20,"right":20,"bottom":20,"left":20}},"meta":{"class_name":"ncl-sidebar-box"}} -->
+    <!-- od:core/heading {"id":"ncl-sgp-other-h","props":{"level":"h2","text":"Các Giải Pháp Khác","size":"md","weight":"extrabold"},"meta":{"class_name":"ncl-sidebar-title"}} /-->
+    <!-- od:core/list {"id":"ncl-sgp-other-list","props":{"query_mode":"dynamic","type_key":"giai_phap","exclude_current":true,"sort":"id_asc","limit":5,"pagination_mode":"none","layout":"list","columns":1,"gap":14},"meta":{"class_name":"ncl-sidebar-ranked-list"}} -->
+    <!-- od:core/loop-item {"id":"ncl-sgp-other-item","props":{"layout":"horizontal","surface":"none","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"ncl-sidebar-ranked-item"}} -->
+    <!-- od:core/entry-featured-image {"id":"ncl-sgp-other-img","props":{"aspect_ratio":"4_3","object_fit":"cover","radius":"sm","link_to_entry":false,"hide_if_empty":false}} /-->
+    <!-- od:core/entry-title {"id":"ncl-sgp-other-t","props":{"tag":"h3","size":"sm","weight":"bold","link_to_entry":false,"max_lines":"2"}} /-->
+    <!-- od:core/entry-meta {"id":"ncl-sgp-other-d","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"ncl-sgp-cta-box","props":{"direction":"column","gap":10,"surface":"bordered","radius":"lg","padding":{"top":20,"right":20,"bottom":20,"left":20}},"meta":{"class_name":"ncl-sidebar-box ncl-sidebar-cta-box"}} -->
+    <!-- od:core/heading {"id":"ncl-sgp-cta-h","props":{"level":"h3","text":"Tư vấn giải pháp riêng","size":"md","weight":"extrabold"}} /-->
+    <!-- od:core/text {"id":"ncl-sgp-cta-p","props":{"content":"<p>Đội ngũ kỹ sư logistics khảo sát miễn phí chuỗi cung ứng và đề xuất phương án tối ưu chi phí.</p>","font_size":"sm","tone":"muted"}} /-->
+    <!-- od:core/button {"id":"ncl-sgp-cta-btn","props":{"link_source":"custom","cta":{"url":"/lien-he","label":"Nhận tư vấn ngay","new_tab":false,"nofollow":false},"variant":"primary","size":"sm","icon":"arrow-right","icon_pos":"right"},"meta":{"class_name":"ncl-btn-red"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="bh-body bh-single-dish">
+  {{ od_part("header") }}
+  <main id="main-content" class="bh-main bh-dish-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"bh-dish-hero","meta":{"class_name":"bh-subhero"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/entry-title {"id":"bh-dish-h1","meta":{"class_name":"bh-subhero-title"},"props":{"tag":"h1"}} /-->
+    <!-- od:core/breadcrumbs {"id":"bh-dish-crumb","meta":{"class_name":"bh-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"bh-dish-top-sec","meta":{"class_name":"bh-dish-top-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:bep-hien/dish-hero-panel {"id":"bh-dish-hero-panel"} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"bh-dish-detail-sec","meta":{"class_name":"bh-dish-detail-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/row {"id":"bh-dish-detail-row","meta":{"class_name":"bh-dish-detail-split"},"props":{"layout_mode":"equal","columns":2,"gap":28,"v_align":"start"}} -->
+    <!-- od:core/column {"id":"bh-dish-prose-col","meta":{"class_name":"bh-dish-tabs-col"}} -->
+    <!-- od:core/stack {"id":"bh-dish-tabs-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/tabs {"id":"bh-dish-tabs","meta":{"class_name":"bh-dish-detail-tabs"},"props":{"style":"boxed","default_tab":1,"aria_label":"Thông tin chi tiết món ăn"}} -->
+    <!-- od:core/tab-panel {"id":"bh-dish-tab-desc","props":{"title":"Mô tả"}} -->
+    <!-- od:core/entry-content {"id":"bh-dish-prose","props":{"prose_style":"none"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"bh-dish-tab-guide","props":{"title":"Hướng dẫn"}} -->
+    <!-- od:core/text {"id":"bh-dish-guide-copy","props":{"content":"<h4>Gợi ý thưởng thức chuẩn vị</h4><p>Thưởng thức ngay khi món ăn còn giữ nhiệt độ lý tưởng từ bếp. Có thể kết hợp cùng đồ uống ép lạnh thảo mộc hoặc nước trái cây tươi để cân bằng vị giác.</p><ul><li>Khẩu phần phục vụ tiêu chuẩn 1–2 thực khách hoặc đặt theo bàn tiệc gia đình.</li><li>Hỗ trợ điều chỉnh độ đậm nhạt, ít cay hoặc khẩu phần không dị ứng theo yêu cầu trước giờ dùng bữa.</li><li>Đặt bàn trước 2 giờ qua hotline 1900 6822 để bếp chuẩn bị nguyên liệu tươi nhất.</li></ul>"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"bh-dish-tab-rev","props":{"title":"Đánh giá"}} -->
+    <!-- od:core/text {"id":"bh-dish-rev-copy","props":{"content":"<h4>Đánh giá từ thực khách (4.9 / 5.0)</h4><p><strong>Chị Minh Châu (Q.1):</strong> Hương vị nêm nếm tinh tế, trình bày đẹp mắt, khẩu phần đầy đặn và phục vụ cực kỳ chu đáo.</p><p><strong>Anh Quốc Bảo (Thảo Điền):</strong> Món lên bàn luôn nóng hổi, gia vị hài hòa và không gian nhà hàng rất phù hợp tiếp khách.</p>"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- /od:core/tabs -->
+    <!-- od:core/entry-nav {"id":"bh-dish-nav","meta":{"class_name":"bh-single-nav"},"props":{"same_taxonomy":false,"show_thumbnail":false,"prev_label":"← Món trước","next_label":"Món tiếp theo →"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"bh-dish-side-col","meta":{"class_name":"bh-blog-sidebar"}} -->
+    <!-- od:core/stack {"id":"bh-dish-side-box","meta":{"class_name":"bh-side-box"},"props":{"direction":"column","gap":12}} -->
+    <!-- od:core/heading {"id":"bh-dish-side-h","meta":{"class_name":"bh-side-heading"},"props":{"level":"h3","text":"CÓ THỂ BẠN YÊU THÍCH"}} /-->
+    <!-- od:bep-hien/dish-grid {"id":"bh-dish-side-list","props":{"layout":"sidebar","limit":4,"exclude_current":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"bh-dish-rel-sec","meta":{"class_name":"bh-dish-rel-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/heading {"id":"bh-dish-rel-h","meta":{"class_name":"bh-section-heading"},"props":{"level":"h2","text":"Món ngon khác tại Bếp Hiên"}} /-->
+    <!-- od:bep-hien/dish-grid {"id":"bh-dish-rel-grid","props":{"layout":"grid","columns":4,"limit":4,"exclude_current":true}} /-->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

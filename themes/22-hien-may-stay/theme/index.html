@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body>
+  <a class="hms-skip" href="#main-content">{{ "Chuyển đến nội dung chính" }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="hms-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-index-hero","props":{"tag":"section","content_width":"boxed","surface":"alt","spacing_y":"lg"},"meta":{"class_name":"hms-empty-hero"}} -->
+    <!-- od:core/row {"id":"row-index-hero","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-index-hero","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-index-hero","props":{"direction":"column","gap":12,"align":"center"}} -->
+    <!-- od:core/heading {"id":"hd-index-title","props":{"level":"h1","text":"Hiên Mây Stay","size":"4xl","align":"center"}} /-->
+    <!-- od:core/text {"id":"txt-index-sub","props":{"font_size":"lg","align":"center","tone":"muted"}} -->
+    <p>Không gian lưu trú thanh lịch, ẩm thực tinh tế và dịch vụ nghỉ dưỡng trọn vẹn.</p>
+    <!-- /od:core/text -->
+    <!-- od:core/button {"id":"btn-index-booking","props":{"link_source":"custom","cta":{"url":"/dat-phong","label":"Đặt phòng ngay"},"variant":"primary","size":"md","align":"center"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-index-posts","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"}} -->
+    <!-- od:core/row {"id":"row-index-posts","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-index-posts","props":{"span":12}} -->
+    <!-- od:core/archive-loop {"id":"el-index-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"empty_message":"Chưa có bài viết nào được xuất bản."}} -->
+    <!-- od:core/loop-item {"id":"el-index-loop-item","props":{"layout":"vertical","surface":"bordered","card_link_to_entry":true,"padding":{"top":16,"right":16,"bottom":16,"left":16}}} -->
+    <!-- od:core/entry-featured-image {"id":"el-index-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"el-index-item-title","props":{"tag":"h2","size":"lg","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"el-index-excerpt","props":{"font_size":"sm","max_lines":"2","hide_if_empty":true}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

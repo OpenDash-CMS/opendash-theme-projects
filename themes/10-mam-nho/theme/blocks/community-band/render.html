@@ -1,0 +1,36 @@
+{% set cb_title = title | default("Cộng đồng Mầm Nhỏ", true) %}
+{% set cb_sub = subtitle | default("Những khoảnh khắc đáng yêu từ các thiên thần nhỏ của chúng mình", true) %}
+{% set cb_cta = cta_label | default("Xem bộ sưu tập mới", true) %}
+{% set cb_url = cta_url | default("/shop", true) %}
+{% set photos = [
+  p1_img | default(none), p2_img | default(none), p3_img | default(none), p4_img | default(none)
+] %}
+
+<section class="mn-section mn-community-band" aria-label="{{ cb_title }}">
+  <div class="mn-container">
+    <div class="mn-community-box">
+      <div class="mn-community-left">
+        <h2 class="mn-community-title">{{ cb_title }}</h2>
+        <p class="mn-community-sub">{{ cb_sub }}</p>
+        {% if cb_cta %}
+        <a href="{{ cb_url }}" class="mn-pink-solid-btn">{{ cb_cta }} &rarr;</a>
+        {% endif %}
+      </div>
+
+      <div class="mn-community-grid">
+        {% for ph in photos %}
+          {% if ph and ph.url %}
+          <a href="{{ cb_url }}" class="mn-community-tile">
+            <img src="{{ ph.url }}" alt="{{ ph.alt | default(cb_title, true) }}" decoding="sync">
+          </a>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="mn-community-right">
+        <p class="mn-community-tagline">Cùng lan tỏa những khoảnh khắc tuổi thơ rực rỡ</p>
+        <span class="mn-community-hash">#MamNho</span>
+      </div>
+    </div>
+  </div>
+</section>

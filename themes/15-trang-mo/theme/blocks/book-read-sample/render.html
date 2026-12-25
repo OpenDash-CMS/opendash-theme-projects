@@ -1,0 +1,36 @@
+{% set has_entry = entry is defined and entry is not none %}
+{% set efields = entry.fields if (has_entry and entry.fields is defined and entry.fields) else {} %}
+{% set book_title = entry.title if (has_entry and entry.title is defined and entry.title) else 'Tác phẩm chọn lọc' %}
+{% set author_name = efields.tac_gia if ('tac_gia' in efields and efields.tac_gia) else '' %}
+{% set chapter_title = efields.doc_thu_tieu_de if ('doc_thu_tieu_de' in efields and efields.doc_thu_tieu_de) else (sample_title if sample_title is defined else '') %}
+{% set excerpt_body = efields.doc_thu_noi_dung if ('doc_thu_noi_dung' in efields and efields.doc_thu_noi_dung) else (sample_excerpt if sample_excerpt is defined else '') %}
+{% if excerpt_body %}
+{% set modal_id = 'tm-sample-' ~ (entry.id if (has_entry and entry.id is defined and entry.id) else 'preview') %}
+{% set clean_excerpt = excerpt_body | replace('</p><p>', '\n\n') | replace('<p>', '') | replace('</p>', '') | replace('<br>', '\n') | replace('<br/>', '\n') | replace('<br />', '\n') | trim %}
+<div class="tm-read-sample-wrap" data-tm-read-sample>
+  <button type="button" class="tm-read-sample-btn" data-tm-open-sample="{{ modal_id }}">
+    <span class="tm-read-sample-icon" aria-hidden="true"></span>
+    <span>{{ button_label | default('Đọc thử trích đoạn') }}</span>
+  </button>
+  <dialog id="{{ modal_id }}" class="tm-sample-dialog" aria-labelledby="{{ modal_id }}-title">
+    <div class="tm-sample-paper">
+      <div class="tm-sample-header">
+        <div>
+          <p class="tm-sample-eyebrow">{{ dialog_heading | default('Trang Mở — Trích đoạn đọc thử') }}</p>
+          <h2 id="{{ modal_id }}-title" class="tm-sample-book-title">{{ book_title }}</h2>
+          {% if author_name %}<p class="tm-sample-author">Tác giả: {{ author_name }}</p>{% endif %}
+        </div>
+        <button type="button" class="tm-sample-close" data-tm-close-sample aria-label="Đóng cửa sổ đọc thử">&#215;</button>
+      </div>
+      <div class="tm-sample-body">
+        {% if chapter_title %}<h3 class="tm-sample-chapter">{{ chapter_title }}</h3>{% endif %}
+        <div class="tm-sample-prose">{{ clean_excerpt }}</div>
+      </div>
+      <div class="tm-sample-footer">
+        <span class="tm-sample-note">Bản trích đọc thử biên tập bởi Nhà Sách Trang Mở</span>
+        <button type="button" class="tm-btn-secondary" data-tm-close-sample>Đóng lại</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+{% endif %}

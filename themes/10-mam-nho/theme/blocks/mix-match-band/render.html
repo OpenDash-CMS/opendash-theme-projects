@@ -1,0 +1,54 @@
+{% set mm_title = title | default("MIX & MATCH MÙA HÈ", true) %}
+{% set mm_sub = subtitle | default("Phối trọn bộ 3 món đi chơi cuối tuần — tiết kiệm thêm khi mua cùng lúc", true) %}
+{% set mm_img = bundle_img | default(none) %}
+{% set mm_cat = category_slug | default("be-trai", true) %}
+{% set items = od_products({"category": mm_cat, "limit": 3}) %}
+{% if not items or (items | length) < 3 %}
+  {% set items = od_products({"limit": 3}) %}
+{% endif %}
+
+<section class="mn-section mn-mixmatch-band" aria-label="{{ mm_title }}" data-mn-stl>
+  <div class="mn-container">
+    <div class="mn-mixmatch-box" data-mn-mix-panel>
+      <div class="mn-mixmatch-photo">
+        {% if mm_img and mm_img.url %}
+        <img src="{{ mm_img.url }}" alt="{{ mm_title }}" decoding="sync">
+        {% endif %}
+      </div>
+      <div class="mn-mixmatch-content">
+        <span class="mn-mix-kicker">COMBO TIẾT KIỆM</span>
+        <h2 class="mn-sec-title">{{ mm_title }}</h2>
+        <p class="mn-sec-sub">{{ mm_sub }}</p>
+
+        <div class="mn-stl-list">
+          {% for p in items %}
+          <article class="mn-stl-item od-product-card">
+            <label class="mn-stl-check-wrap">
+              <input type="checkbox"
+                     class="mn-stl-check"
+                     {% if p.in_stock and p.default_variant_id %}data-mn-set-variant="{{ p.default_variant_id }}" checked{% else %}disabled{% endif %}
+                     aria-label="Chọn {{ p.title }}">
+            </label>
+            <a href="{{ p.url }}" class="mn-stl-thumb">
+              {% if p.thumbnail_url %}<img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" decoding="sync">{% endif %}
+            </a>
+            <div class="mn-stl-meta">
+              <h3 class="mn-stl-name"><a href="{{ p.url }}">{{ p.title }}</a></h3>
+              <div class="mn-price-row">
+                <span class="mn-price-now tabular-nums">{{ p.price_formatted }}</span>
+                {% if p.compare_at_formatted %}<s class="mn-price-old tabular-nums">{{ p.compare_at_formatted }}</s>{% endif %}
+              </div>
+            </div>
+            <a href="{{ p.url }}" class="mn-card-circle-btn" aria-label="Xem {{ p.title }}">{{ od_icon('arrow-right', 'w-4 h-4') }}</a>
+          </article>
+          {% endfor %}
+        </div>
+
+        <div class="mn-stl-actions">
+          <button type="button" class="mn-pink-solid-btn" data-mn-buy-set>Mua cả combo 3 món</button>
+          <a href="/shop" class="mn-outline-pink-btn">Khám phá thêm &rsaquo;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

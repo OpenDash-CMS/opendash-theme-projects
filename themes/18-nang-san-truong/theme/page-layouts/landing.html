@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nst-body nst-body--landing">
+  <a class="nst-skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="nst-main nst-layout-landing">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/entry-content {"id":"el-landing-entry-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"nst-landing-content"}} /-->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

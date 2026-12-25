@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tm-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="tm-main tm-main-shop">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tm-shop-crumbs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":10,"bottom":10}},"meta":{"class_name":"tm-breadcrumb-sec"}} -->
+<!-- od:core/row {"id":"tm-shop-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"tm-shop-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"tm-shop-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tm-shop-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":20,"bottom":16}},"meta":{"class_name":"tm-shop-head-sec","name":"Tiêu đề cửa hàng"}} -->
+<!-- od:core/row {"id":"tm-shop-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"tm-shop-head-col","props":{"span":12}} -->
+<!-- od:core/archive-title {"id":"tm-shop-title","props":{"tag":"h1","size":"3xl","font_family":"heading","align":"center"},"meta":{"class_name":"tm-archive-h1"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tm-shop-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":48}},"meta":{"class_name":"tm-shop-body-sec","name":"Danh mục và lưới sản phẩm"}} -->
+<!-- od:core/row {"id":"tm-shop-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":14},"v_align":"start"},"meta":{"class_name":"tm-shop-grid"}} -->
+<!-- od:core/column {"id":"tm-shop-sidebar-col","props":{"span":{"desktop":3,"tablet":4,"mobile":12}},"meta":{"class_name":"tm-shop-sidebar"}} -->
+<!-- od:core/stack {"id":"tm-shop-sidebar-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/product-search {"id":"tm-shop-search","props":{"placeholder":"Tìm tên sách, tác giả...","show_live_suggestions":true,"show_button":true,"button_label":"Tìm"}} /-->
+<!-- od:core/heading {"id":"tm-shop-cat-h","props":{"level":"h2","text":"Danh mục sản phẩm","size":"lg","font_family":"heading"}} /-->
+<!-- od:core/product-categories {"id":"tm-shop-cats","props":{"query_mode":"dynamic","parent_only":false,"hide_empty":true,"limit":24,"show_count":true,"layout":"pills"}} /-->
+<!-- od:core/stack {"id":"tm-shop-price-box","props":{"direction":"column","gap":8},"meta":{"class_name":"tm-price-box"}} -->
+<!-- od:core/heading {"id":"tm-shop-price-h","props":{"level":"h2","text":"Chọn mức giá","size":"lg","font_family":"heading"}} /-->
+<!-- od:core/button {"id":"tm-shop-pr-0","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/shop","label":"Tất cả mức giá","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-price-link"}} /-->
+<!-- od:core/button {"id":"tm-shop-pr-1","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/shop?max_price=100000","label":"Dưới 100.000đ","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-price-link"}} /-->
+<!-- od:core/button {"id":"tm-shop-pr-2","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/shop?min_price=100000&max_price=200000","label":"100.000đ – 200.000đ","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-price-link"}} /-->
+<!-- od:core/button {"id":"tm-shop-pr-3","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/shop?min_price=200000&max_price=500000","label":"200.000đ – 500.000đ","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-price-link"}} /-->
+<!-- od:core/button {"id":"tm-shop-pr-4","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/shop?min_price=500000","label":"Trên 500.000đ","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-price-link"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/product-filters {"id":"tm-shop-filters","props":{"label":"Bộ lọc"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tm-shop-main-col","props":{"span":{"desktop":9,"tablet":8,"mobile":12}},"meta":{"class_name":"tm-shop-main"}} -->
+<!-- od:core/stack {"id":"tm-shop-main-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/stack {"id":"tm-shop-toolbar","props":{"direction":"row","justify":"between","align":"center","gap":12,"wrap":true},"meta":{"class_name":"tm-shop-toolbar"}} -->
+<!-- od:core/stack {"id":"tm-shop-sort-bar","props":{"direction":"row","justify":"start","align":"center","gap":12,"wrap":true},"meta":{"class_name":"tm-sort-bar"}} -->
+<!-- od:core/text {"id":"tm-shop-sort-lbl","props":{"content":"<p class=\"tm-sort-label\">Sắp xếp:</p>","font_size":"sm"}} /-->
+<!-- od:core/button {"id":"tm-sort-def","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/shop","label":"Mặc định","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-sort-link"}} /-->
+<!-- od:core/button {"id":"tm-sort-az","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/shop?sort=title_asc","label":"Tên A–Z","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-sort-link"}} /-->
+<!-- od:core/button {"id":"tm-sort-new","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/shop?sort=newest","label":"Hàng mới","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-sort-link"}} /-->
+<!-- od:core/button {"id":"tm-sort-best","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/shop?sort=best_selling","label":"Bán chạy","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-sort-link"}} /-->
+<!-- od:core/button {"id":"tm-sort-pa","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/shop?sort=price_asc","label":"Giá thấp đến cao","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-sort-link"}} /-->
+<!-- od:core/button {"id":"tm-sort-pd","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/shop?sort=price_desc","label":"Giá cao xuống thấp","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-sort-link"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/product-active-filters {"id":"tm-shop-active-filters","props":{}} /-->
+<!-- od:core/product-sort {"id":"tm-shop-sort","props":{}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/product-list {"id":"tm-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":20,"show_pagination":true,"layout":"grid","columns":{"desktop":4,"tablet":3,"mobile":2},"gap":{"desktop":18,"tablet":14,"mobile":12},"aspect_ratio":"3_4","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":false,"show_category":true,"empty_message":"Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

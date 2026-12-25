@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="mn-body mn-single">
+  {{ od_part("header") }}
+  <main id="main-content" class="mn-main mn-single-main" data-vi-home="Trang chủ">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"mn-single-crumb-sec","meta":{"class_name":"mn-crumb-band"},"props":{"tag":"section","content_width":"full","spacing_y":"none"}} -->
+    <!-- od:core/breadcrumbs {"id":"mn-single-crumb","meta":{"class_name":"mn-crumb"},"props":{"separator":"slash","show_home_icon":false}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"mn-single-sec","meta":{"class_name":"mn-single-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/row {"id":"mn-single-split","meta":{"class_name":"mn-archive-split mn-single-split"},"props":{"layout_mode":"equal","columns":2,"gap":28,"v_align":"start"}} -->
+    <!-- od:core/column {"id":"mn-single-main-col","meta":{"class_name":"mn-single-article-open"}} -->
+    <!-- od:core/stack {"id":"mn-single-main-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/entry-title {"id":"mn-single-title","meta":{"class_name":"mn-page-title mn-single-title"},"props":{"tag":"h1"}} /-->
+    <!-- od:core/stack {"id":"mn-single-meta-bar","meta":{"class_name":"mn-single-meta-bar"},"props":{"direction":"row","justify":"between","align":"center","wrap":true,"gap":12}} -->
+    <!-- od:core/entry-meta {"id":"mn-single-meta","meta":{"class_name":"mn-single-meta"},"props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- od:mam-nho/article-tools {"id":"mn-single-fontsize","props":{"mode":"font_size"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/toc {"id":"mn-single-toc","meta":{"class_name":"mn-toc-box"},"props":{"title":"NỘI DUNG BÀI VIẾT","max_level":"h3","collapsible_mobile":true}} /-->
+    <!-- od:core/entry-content {"id":"mn-single-body","meta":{"class_name":"mn-article-prose"},"props":{"prose_style":"none"}} /-->
+    <!-- od:mam-nho/product-shelf {"id":"mn-article-inline-shop","props":{"title":"Chọn nhanh cho bé","subtitle":"","layout_mode":"carousel","surface_mode":"open","limit":"4","cta_label":"Xem tất cả sản phẩm","cta_url":"/shop"}} /-->
+    <!-- od:mam-nho/article-tools {"id":"mn-single-share","props":{"mode":"share_row"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"mn-single-side-col","meta":{"class_name":"mn-blog-sidebar"}} -->
+    <!-- od:core/stack {"id":"mn-single-side-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/stack {"id":"mn-single-cat-box","meta":{"class_name":"mn-side-box"},"props":{"direction":"column","gap":10}} -->
+    <!-- od:core/heading {"id":"mn-single-cat-h","meta":{"class_name":"mn-side-heading"},"props":{"level":"h3","text":"DANH MỤC"}} /-->
+    <!-- od:core/term-list {"id":"mn-single-terms","meta":{"class_name":"mn-side-terms"},"props":{"taxonomy_key":"category","show_count":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"mn-single-feat-box","meta":{"class_name":"mn-side-box"},"props":{"direction":"column","gap":12}} -->
+    <!-- od:core/heading {"id":"mn-single-feat-h","meta":{"class_name":"mn-side-heading"},"props":{"level":"h3","text":"TIN TỨC NỔI BẬT"}} /-->
+    <!-- od:core/list {"id":"mn-single-feat-list","meta":{"class_name":"mn-side-post-list"},"props":{"type_key":"post","query_mode":"dynamic","limit":3,"columns":1,"gap":12,"pagination_mode":"none","show_image":true,"aspect_ratio":"16_9","show_date":false,"show_taxonomy":false,"show_excerpt":false,"readmore_label":""}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"mn-single-tags-box","meta":{"class_name":"mn-side-box mn-side-tags-open"},"props":{"direction":"column","gap":10}} -->
+    <!-- od:core/heading {"id":"mn-single-tags-h","meta":{"class_name":"mn-side-heading"},"props":{"level":"h3","text":"Tags"}} /-->
+    <!-- od:core/term-list {"id":"mn-single-post-tags","meta":{"class_name":"mn-side-tag-pills"},"props":{"taxonomy_key":"tag","show_count":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"mn-single-rel-side","meta":{"class_name":"mn-side-box"},"props":{"direction":"column","gap":12}} -->
+    <!-- od:core/heading {"id":"mn-single-rel-side-h","meta":{"class_name":"mn-side-heading"},"props":{"level":"h3","text":"BÀI VIẾT LIÊN QUAN"}} /-->
+    <!-- od:core/list {"id":"mn-single-rel-list","meta":{"class_name":"mn-side-post-list"},"props":{"type_key":"post","query_mode":"dynamic","limit":3,"columns":1,"gap":12,"pagination_mode":"none","exclude_current":true,"show_image":true,"aspect_ratio":"16_9","show_date":false,"show_taxonomy":false,"show_excerpt":false,"readmore_label":""}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

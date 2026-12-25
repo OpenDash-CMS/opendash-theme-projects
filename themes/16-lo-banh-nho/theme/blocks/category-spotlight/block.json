@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "id": "lo-banh-nho/category-spotlight",
+  "title": "Thẻ danh mục nổi bật",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "type": "text",
+      "key": "title",
+      "label": "Tên danh mục",
+      "required": true,
+      "default": "Bánh kếp"
+    },
+    {
+      "type": "text",
+      "key": "cta_label",
+      "label": "Nhãn liên kết",
+      "default": "Xem ngay"
+    },
+    {
+      "type": "media",
+      "key": "image",
+      "label": "Ảnh danh mục (tỷ lệ 4:5)",
+      "media_kind": "image"
+    },
+    {
+      "type": "text",
+      "key": "asset",
+      "label": "Ảnh asset dự phòng",
+      "default": ""
+    },
+    {
+      "type": "link",
+      "key": "link",
+      "label": "Đích liên kết",
+      "default": {
+        "url": "/shop",
+        "label": "Xem ngay",
+        "new_tab": false,
+        "nofollow": false
+      }
+    }
+  ]
+}

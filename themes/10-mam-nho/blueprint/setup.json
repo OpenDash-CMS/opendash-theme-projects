@@ -1,0 +1,61 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Mầm Nhỏ",
+    "content_language": "vi"
+  },
+  "field_groups": [
+    {
+      "key": "mn_product_card_meta",
+      "title": "Thông tin thẻ sản phẩm Mầm Nhỏ",
+      "description": "Nhãn độ tuổi và ảnh biến thể thu nhỏ hiển thị trên thẻ sản phẩm",
+      "location_rules": [
+        [
+          {
+            "param": "content_type",
+            "op": "eq",
+            "value": "product"
+          }
+        ]
+      ],
+      "fields": [
+        {
+          "key": "age_label",
+          "label": "Nhãn độ tuổi",
+          "type": "text",
+          "acl": {
+            "min_view_role": "editor",
+            "min_edit_role": "editor",
+            "public_exposure": "public"
+          }
+        },
+        {
+          "key": "swatch_2",
+          "label": "Ảnh biến thể 2",
+          "type": "media",
+          "acl": {
+            "min_view_role": "editor",
+            "min_edit_role": "editor",
+            "public_exposure": "public"
+          }
+        },
+        {
+          "key": "swatch_3",
+          "label": "Ảnh biến thể 3",
+          "type": "media",
+          "acl": {
+            "min_view_role": "editor",
+            "min_edit_role": "editor",
+            "public_exposure": "public"
+          }
+        }
+      ]
+    }
+  ],
+  "theme": {
+    "activate": "folder:mam-nho"
+  },
+  "commerce": {
+    "enabled": true
+  }
+}

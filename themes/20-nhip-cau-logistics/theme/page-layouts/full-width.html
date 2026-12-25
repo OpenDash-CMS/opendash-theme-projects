@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ncl-body">
+  <a class="ncl-skip" href="#main-content">{{ __("Bỏ qua đến nội dung chính", "nhip-cau-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ncl-main" data-ncl-root>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ncl-fw-bc-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":48,"left":16}},"meta":{"class_name":"ncl-breadcrumb-sec","name":"Tiêu đề trang"}} -->
+    <!-- od:core/row {"id":"ncl-fw-bc-row","props":{"columns":1,"gap":{"desktop":0},"h_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-fw-bc-col","props":{"span":{"desktop":12},"text_align":"start"}} -->
+    <!-- od:core/stack {"id":"ncl-fw-bc-stack","props":{"direction":"column","align":"start","gap":8}} -->
+    <!-- od:core/entry-title {"id":"ncl-fw-title","props":{"tag":"h1","size":"3xl","weight":"extrabold","align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"ncl-fw-bc","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-trail"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-fw-sec","props":{"tag":"section","content_width":"full","bleed":true,"padding":{"top":0,"bottom":0,"left":0,"right":0}},"meta":{"class_name":"ncl-fw-body-sec"}} -->
+    <!-- od:core/row {"id":"ncl-fw-row","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"ncl-fw-col","props":{"span":12}} -->
+    <!-- od:core/entry-content {"id":"ncl-fw-content","props":{"prose_style":"none"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

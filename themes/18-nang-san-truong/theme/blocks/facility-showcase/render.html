@@ -1,0 +1,20 @@
+{% set cards = items | default([]) %}
+<div class="nst-facility-grid">
+  {% for item in cards %}
+  {% set is_wide = (loop.index == 3) or (loop.index0 % 3 == 2) %}
+  {% set href = (item.link.url if item.link is mapping and item.link.url else "/co-so-vat-chat") %}
+  <article class="nst-facility-card {% if is_wide %}nst-facility-card--wide{% else %}nst-facility-card--tall{% endif %}">
+    <a class="nst-facility-link" href="{{ href }}" aria-label="{{ item.title }}">
+      <div class="nst-facility-media">
+        {% if item.image %}
+          {{ od_image(item.image, alt=item.title, class="nst-facility-img", loading="eager") }}
+        {% endif %}
+      </div>
+      <div class="nst-facility-body">
+        <h3 class="nst-facility-title">{{ item.title }}</h3>
+        <p class="nst-facility-desc">{{ item.description }}</p>
+      </div>
+    </a>
+  </article>
+  {% endfor %}
+</div>

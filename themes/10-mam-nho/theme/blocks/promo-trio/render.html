@@ -1,0 +1,18 @@
+{% set banners = [
+  {"img": b1_img | default(none), "alt": b1_alt | default("Ưu đãi đồ bé gái", true), "url": b1_url | default("/product-category/be-gai", true)},
+  {"img": b2_img | default(none), "alt": b2_alt | default("Ưu đãi tựu trường", true), "url": b2_url | default("/khuyen-mai", true)},
+  {"img": b3_img | default(none), "alt": b3_alt | default("Phụ kiện cho bé", true), "url": b3_url | default("/product-category/phu-kien", true)}
+] %}
+<section class="mn-section mn-promo-trio" aria-label="Banner ưu đãi nổi bật">
+  <div class="mn-container">
+    <div class="mn-trio-grid">
+      {% for b in banners %}
+      <a href="{{ b.url }}" class="mn-trio-card">
+        {% if b.img and b.img.url %}
+        <img src="{{ b.img.url }}" alt="{{ b.alt }}" class="mn-trio-img" decoding="sync">
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

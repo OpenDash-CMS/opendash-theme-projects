@@ -1,0 +1,14 @@
+{% set has_link = link and link.url %}
+<div class="xad-cat-bubble">
+  {% if has_link %}<a class="xad-cat-bubble__link" href="{{ link.url }}"{% if link.target %} target="{{ link.target }}"{% endif %}{% if link.rel %} rel="{{ link.rel }}"{% endif %}>{% else %}<div class="xad-cat-bubble__link">{% endif %}
+    <span class="xad-cat-bubble__ring">
+      {% if image and image.url %}
+        {{ od_image(image, class="xad-cat-bubble__img", picture_class="xad-pic", alt=image_alt or title or "", loading="eager", sizes="(max-width: 767px) 96px, 128px") }}
+      {% else %}
+        <span class="xad-media-fallback" aria-hidden="true">{{ od_icon("layout-grid", class="xad-icon-lg") }}</span>
+      {% endif %}
+    </span>
+    <span class="xad-cat-bubble__title">{{ title | default("Danh mục Tết", true) }}</span>
+    {% if subtitle %}<span class="xad-cat-bubble__sub">{{ subtitle }}</span>{% endif %}
+  {% if has_link %}</a>{% else %}</div>{% endif %}
+</div>

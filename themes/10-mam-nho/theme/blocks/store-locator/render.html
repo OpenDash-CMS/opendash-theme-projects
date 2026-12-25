@@ -1,0 +1,88 @@
+{% set sl_title = title | default("Hệ thống cửa hàng", true) %}
+{% set stores = [
+  {"id": "hcm-pn", "prov": "Hồ Chí Minh", "name": "Mầm Nhỏ Phú Nhuận (Flagship)", "addr": "142 Phan Xích Long, P. 7, Q. Phú Nhuận, TP.HCM", "phone": "1900 8622 (Nhánh 1)", "hours": "08:30 – 21:30 hằng ngày", "x": "292", "y": "325"},
+  {"id": "hcm-q7", "prov": "Hồ Chí Minh", "name": "Mầm Nhỏ Quận 7 — Phú Mỹ Hưng", "addr": "458 Nguyễn Thị Thập, P. Tân Quy, Q. 7, TP.HCM", "phone": "1900 8622 (Nhánh 2)", "hours": "09:00 – 21:30 hằng ngày", "x": "308", "y": "345"},
+  {"id": "hcm-td", "prov": "Hồ Chí Minh", "name": "Mầm Nhỏ TP. Thủ Đức", "addr": "216 Võ Văn Ngân, P. Bình Thọ, TP. Thủ Đức, TP.HCM", "phone": "1900 8622 (Nhánh 3)", "hours": "08:30 – 21:30 hằng ngày", "x": "322", "y": "315"},
+  {"id": "hn-cg", "prov": "Hà Nội", "name": "Mầm Nhỏ Cầu Giấy", "addr": "108 Trần Thái Tông, P. Dịch Vọng Hậu, Q. Cầu Giấy, Hà Nội", "phone": "1900 8622 (Nhánh 4)", "hours": "08:30 – 21:30 hằng ngày", "x": "275", "y": "92"},
+  {"id": "hn-hb", "prov": "Hà Nội", "name": "Mầm Nhỏ Hai Bà Trưng", "addr": "246 Bà Triệu, P. Lê Đại Hành, Q. Hai Bà Trưng, Hà Nội", "phone": "1900 8622 (Nhánh 5)", "hours": "09:00 – 21:30 hằng ngày", "x": "294", "y": "105"},
+  {"id": "dn-hc", "prov": "Đà Nẵng", "name": "Mầm Nhỏ Hải Châu", "addr": "185 Nguyễn Văn Linh, P. Nam Dương, Q. Hải Châu, Đà Nẵng", "phone": "1900 8622 (Nhánh 6)", "hours": "08:30 – 21:00 hằng ngày", "x": "378", "y": "210"},
+  {"id": "ct-nk", "prov": "Cần Thơ", "name": "Mầm Nhỏ Ninh Kiều", "addr": "89 Nguyễn Trãi, P. Tân An, Q. Ninh Kiều, Cần Thơ", "phone": "1900 8622 (Nhánh 7)", "hours": "08:30 – 21:00 hằng ngày", "x": "238", "y": "375"}
+] %}
+
+<section class="mn-stores-page" aria-label="{{ sl_title }}" data-mn-stores>
+  <div class="mn-container">
+    <h1 class="mn-stores-h1">{{ sl_title }}</h1>
+
+    <div class="mn-stores-grid">
+      <div class="mn-stores-sidebar">
+        <div class="mn-stores-search-head">
+          <h2 class="mn-stores-find-title">Tìm cửa hàng</h2>
+          <div class="mn-stores-filters">
+            <label class="mn-sr-only" for="mn-store-prov">Chọn tỉnh / thành phố</label>
+            <select id="mn-store-prov" class="mn-store-select" data-mn-store-province>
+              <option value="">Tất cả tỉnh / thành phố (7)</option>
+              <option value="Hồ Chí Minh">TP. Hồ Chí Minh (3)</option>
+              <option value="Hà Nội">Hà Nội (2)</option>
+              <option value="Đà Nẵng">Đà Nẵng (1)</option>
+              <option value="Cần Thơ">Cần Thơ (1)</option>
+            </select>
+            <label class="mn-sr-only" for="mn-store-kw">Tìm theo tên đường hoặc quận</label>
+            <input id="mn-store-kw" type="search" class="mn-store-input" placeholder="Nhập tên quận, đường hoặc showroom..." data-mn-store-query>
+          </div>
+        </div>
+
+        <div class="mn-store-list" role="list">
+          {% for st in stores %}
+          <button type="button"
+                  role="listitem"
+                  class="mn-store-item {% if loop.first %}is-active{% endif %}"
+                  data-mn-store-item
+                  data-store-id="{{ st.id }}"
+                  data-store-province="{{ st.prov }}"
+                  data-store-name="{{ st.name }}"
+                  data-store-addr="{{ st.addr }}"
+                  data-store-hours="{{ st.hours }}"
+                  data-store-phone="{{ st.phone }}">
+            <span class="mn-store-pin-dot" aria-hidden="true">{{ loop.index }}</span>
+            <span class="mn-store-item-text">
+              <strong class="mn-store-name">{{ st.name }}</strong>
+              <span class="mn-store-addr">{{ st.addr }}</span>
+              <span class="mn-store-meta">{{ st.hours }} · {{ st.phone }}</span>
+            </span>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="mn-stores-map-wrap">
+        <div class="mn-local-map" aria-label="Bản đồ vị trí showroom Mầm Nhỏ">
+          <svg viewBox="0 0 600 440" class="mn-local-map-svg" role="img" aria-label="Bản đồ hệ thống 7 cửa hàng Mầm Nhỏ tại Việt Nam">
+            <rect width="600" height="440" rx="16" fill="#E9F6FA"/>
+            <!-- Soft map grid & coastal backdrop -->
+            <path d="M0 90 H600 M0 180 H600 M0 270 H600 M0 360 H600 M120 0 V440 M240 0 V440 M360 0 V440 M480 0 V440" stroke="#D4ECF4" stroke-width="1"/>
+            <!-- Stylized Vietnam landmass silhouette -->
+            <path d="M230 35 C280 28, 345 45, 348 82 C350 112, 315 130, 326 155 C340 180, 412 195, 422 238 C432 285, 396 335, 355 358 C318 378, 265 405, 224 398 C195 392, 198 358, 215 335 C242 302, 268 275, 282 232 C295 190, 262 152, 238 118 C218 90, 195 44, 230 35 Z" fill="#FFFFFF" stroke="#9DD5E4" stroke-width="3"/>
+            <text x="455" y="135" font-family="Nunito, sans-serif" font-weight="700" font-size="13" fill="#6AA8BC">Biển Đông</text>
+            <text x="278" y="76" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#0A365C">Hà Nội</text>
+            <text x="385" y="202" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#0A365C">Đà Nẵng</text>
+            <text x="330" y="328" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#0A365C">TP.HCM</text>
+            <text x="176" y="378" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#0A365C">Cần Thơ</text>
+            {% for st in stores %}
+            <g class="mn-svg-pin {% if loop.first %}is-active{% endif %}" data-mn-map-pin="{{ st.id }}" role="button" tabindex="0" aria-label="{{ st.name }}">
+              <circle cx="{{ st.x }}" cy="{{ st.y }}" r="13" fill="#F2487A" stroke="#FFFFFF" stroke-width="2.5"/>
+              <text x="{{ st.x }}" y="{{ (st.y | int) + 4 }}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#FFFFFF">{{ loop.index }}</text>
+            </g>
+            {% endfor %}
+          </svg>
+
+          <div class="mn-map-info-overlay">
+            <span class="mn-map-badge">Đang chọn</span>
+            <h3 class="mn-map-title" data-mn-map-title>{{ stores[0].name }}</h3>
+            <p class="mn-map-addr" data-mn-map-addr>{{ stores[0].addr }}</p>
+            <p class="mn-map-meta"><span data-mn-map-hours>{{ stores[0].hours }}</span> · <strong data-mn-map-phone>{{ stores[0].phone }}</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="nst-body nst-body--search">
+  <a class="nst-skip-link" href="#main-content">Chuyển tới nội dung chính</a>
+  {{ od_part("header") }}
+  {{ od_part("page-breadcrumb") }}
+  <main id="main-content" class="nst-main nst-search-page">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"section-search-main","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"nst-search-section","name":"Kết quả tìm kiếm"}} -->
+    <!-- od:core/row {"id":"row-search-main","props":{"columns":1,"gap":0},"meta":{"class_name":"nst-template-row"}} -->
+    <!-- od:core/column {"id":"col-search-main","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-search-main","props":{"direction":"column","gap":20,"align":"stretch"}} -->
+    <!-- od:core/heading {"id":"el-search-h1","props":{"level":"h1","text":"Tìm kiếm trên Nắng Sân Trường","size":"3xl"},"meta":{"class_name":"nst-wave-title nst-wave-title--left"}} /-->
+    <!-- od:core/search-form {"id":"el-search-page-form","props":{"placeholder":"Nhập tên chương trình hoặc bài viết...","submit_label":"Tìm kiếm","show_type_filter":true,"preserve_type_filter":true,"label":"Tìm kiếm","label_source":"custom"},"meta":{"class_name":"nst-search-page-form"}} /-->
+    <!-- od:core/search-results {"id":"el-search-results","props":{"show_facets":true,"show_excerpt":true,"empty_message":"Không tìm thấy nội dung phù hợp với từ khóa của bạn. Hãy thử từ khóa khác hoặc xem danh sách chương trình học.","empty_message_source":"custom","pagination_style":"numbers"},"meta":{"class_name":"nst-search-results"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("partner-strip") }}
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

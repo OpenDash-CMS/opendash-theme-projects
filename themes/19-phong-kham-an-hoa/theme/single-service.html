@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ah-body ah-template-single-service">
+  <a class="ah-skip-link" href="#main-content">{{ __("Bỏ qua tới nội dung chính", "phong-kham-an-hoa") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ah-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-svc-banner","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"ah-page-banner","name":"Banner dịch vụ"}} -->
+    <!-- od:core/row {"id":"row-svc-banner","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-svc-banner","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-svc-banner","props":{"direction":"column","wrap":false,"gap":8},"meta":{"class_name":"ah-banner-inner"}} -->
+    <!-- od:core/entry-title {"id":"svc-banner-title","props":{"tag":"h1","size":"3xl","weight":"bold"},"meta":{"class_name":"ah-banner-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"svc-banner-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"ah-banner-crumbs"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-svc-detail","props":{"tag":"section","content_width":"boxed","padding":{"top":44,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"ah-svc-detail-sec","name":"Chi tiết dịch vụ và thiết bị"}} -->
+    <!-- od:core/row {"id":"row-svc-detail","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":20},"v_align":"start"},"meta":{"class_name":"ah-svc-detail-row"}} -->
+    <!-- od:core/column {"id":"col-svc-media","props":{"span":{"desktop":5,"mobile":12}},"meta":{"class_name":"ah-svc-media-col"}} -->
+    <!-- od:core/stack {"id":"stack-svc-media","props":{"direction":"column","wrap":false,"gap":12},"meta":{"class_name":"ah-detail-media-stack"}} -->
+    <!-- od:core/entry-featured-image {"id":"svc-detail-img","props":{"aspect_ratio":"1_1","object_fit":"contain","radius":"sm","hide_if_empty":false},"meta":{"class_name":"ah-detail-media"}} /-->
+    <!-- od:core/entry-field {"id":"fld-svc-gallery","props":{"field_key":"gallery_images","label_mode":"hide","display_format":"gallery","hide_if_empty":true},"meta":{"class_name":"ah-detail-gallery"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"col-svc-info","props":{"span":{"desktop":7,"mobile":12}},"meta":{"class_name":"ah-svc-info-col"}} -->
+    <!-- od:core/stack {"id":"stack-svc-info","props":{"direction":"column","wrap":false,"gap":14},"meta":{"class_name":"ah-detail-info"}} -->
+    <!-- od:core/entry-title {"id":"svc-detail-h2","props":{"tag":"h2","size":"2xl","weight":"bold"},"meta":{"class_name":"ah-detail-title"}} /-->
+    <!-- od:core/stack {"id":"stack-svc-meta","props":{"direction":"row","wrap":true,"align":"center","gap":16},"meta":{"class_name":"ah-detail-meta-row"}} -->
+    <!-- od:core/entry-field {"id":"fld-svc-brand","props":{"field_key":"brand_name","label_mode":"inline","custom_label":"Thương hiệu","hide_if_empty":true},"meta":{"class_name":"ah-detail-brand"}} /-->
+    <!-- od:core/entry-field {"id":"fld-svc-avail","props":{"field_key":"availability_label","label_mode":"hide","display_format":"badge","badge_tone":"success","hide_if_empty":true},"meta":{"class_name":"ah-detail-badge"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"stack-svc-price","props":{"direction":"row","wrap":true,"align":"center","gap":12},"meta":{"class_name":"ah-detail-price-row"}} -->
+    <!-- od:core/entry-field {"id":"fld-svc-price","props":{"field_key":"price_display","label_mode":"hide","hide_if_empty":true},"meta":{"class_name":"ah-detail-price"}} /-->
+    <!-- od:core/entry-field {"id":"fld-svc-compare","props":{"field_key":"compare_price_display","label_mode":"hide","hide_if_empty":true},"meta":{"class_name":"ah-price-compare"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/entry-excerpt {"id":"svc-detail-excerpt","props":{"font_size":"base","max_chars":480,"max_lines":"none","hide_if_empty":true},"meta":{"class_name":"ah-detail-excerpt"}} /-->
+    <!-- od:core/entry-terms {"id":"svc-detail-cats","props":{"taxonomy_key":"service_cat","style":"pill","prefix_label":"Danh mục:","max_items":4,"link_to_term":true,"hide_if_empty":true}} /-->
+    <!-- od:core/stack {"id":"stack-svc-ctas","props":{"direction":"row","wrap":true,"align":"center","gap":12},"meta":{"class_name":"ah-detail-ctas"}} -->
+    <!-- od:core/button {"id":"btn-svc-book","props":{"link_source":"custom","cta":{"url":"/dat-lich","label":"Đặt lịch tư vấn","new_tab":false,"nofollow":false},"variant":"primary","size":"md","radius":"full","icon":"calendar","icon_pos":"left"},"meta":{"class_name":"ah-pill-btn"}} /-->
+    <!-- od:core/button {"id":"btn-svc-contact","props":{"link_source":"custom","cta":{"url":"/lien-he","label":"Liên hệ hỗ trợ","new_tab":false,"nofollow":false},"variant":"outline","size":"md","radius":"full","icon":"phone","icon_pos":"left"},"meta":{"class_name":"ah-pill-btn-outline"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/divider {"id":"div-svc-info","props":{"line_style":"solid","thickness":1,"width_pct":100,"align":"center"}} /-->
+    <!-- od:core/spec-list {"id":"spec-svc-highlights","props":{"heading":"Thông tin tiếp nhận & hỗ trợ","variant":"specs","columns":1,"items":[{"label":"Thời gian tiếp nhận","value":"07:30 – 20:30 (Th2 – CN)","detail":"Hỗ trợ đặt lịch ưu tiên không chờ đợi","meta":"","highlight":false},{"label":"Hướng dẫn chuyên môn","value":"Điều dưỡng 1-1","detail":"Kiểm tra, hiệu chuẩn thiết bị trước khi bàn giao","meta":"","highlight":false},{"label":"Bảo hành & hậu mãi","value":"Chính hãng 24 tháng","detail":"Hỗ trợ kiểm tra định kỳ tại Số 28 Phố An Hòa","meta":"","highlight":false},{"label":"Hotline tư vấn","value":"1900 6750","detail":"Tư vấn quy trình thăm khám và sử dụng tại nhà","meta":"","highlight":false}]},"meta":{"class_name":"ah-detail-specs"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/row {"id":"row-svc-tabs","props":{"columns":1,"gap":0},"meta":{"class_name":"ah-svc-tabs-row"}} -->
+    <!-- od:core/column {"id":"col-svc-tabs","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-svc-tabs","props":{"direction":"column","wrap":false,"gap":0}} -->
+    <!-- od:core/tabs {"id":"svc-detail-tabs","props":{"style":"underline","default_tab":1,"aria_label":"Thông tin chi tiết"},"meta":{"class_name":"ah-detail-tabs"}} -->
+    <!-- od:core/tab-panel {"id":"svc-tab-info","props":{"title":"THÔNG TIN SẢN PHẨM & DỊCH VỤ"}} -->
+    <!-- od:core/stack {"id":"stack-svc-tab-info","props":{"direction":"column","wrap":false,"gap":16},"meta":{"class_name":"ah-detail-tab-stack"}} -->
+    <!-- od:core/entry-content {"id":"svc-detail-content","props":{"prose_style":"wide","fallback_to_fields":true},"meta":{"class_name":"ah-detail-prose"}} /-->
+    <!-- od:core/entry-field {"id":"fld-svc-detail-img","props":{"field_key":"detail_image","label_mode":"hide","display_format":"image","hide_if_empty":true},"meta":{"class_name":"ah-detail-tab-img"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"svc-tab-warranty","props":{"title":"QUY ĐỊNH BẢO HÀNH & HỖ TRỢ"}} -->
+    <!-- od:core/entry-field {"id":"fld-svc-warranty","props":{"field_key":"warranty_info","label_mode":"hide","fallback":"Hỗ trợ kiểm tra, tư vấn kỹ thuật và bảo hành chính hãng tại Phòng Khám An Hòa."},"meta":{"class_name":"ah-detail-warranty"}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- /od:core/tabs -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/row {"id":"row-svc-related","props":{"columns":1,"gap":0},"meta":{"class_name":"ah-svc-related-row"}} -->
+    <!-- od:core/column {"id":"col-svc-related","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-svc-related","props":{"direction":"column","wrap":false,"gap":0}} -->
+    <!-- od:core/entry-related {"id":"svc-related-list","props":{"heading":"Dịch vụ & Thiết bị liên quan","limit":4,"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":24,"tablet":20,"mobile":12},"hide_if_empty":true},"meta":{"class_name":"ah-service-grid ah-related-grid-svc"}} -->
+    <!-- od:core/loop-item {"id":"item-svc-related","props":{"layout":"vertical","surface":"bordered","radius":"sm","padding":{"top":14,"right":14,"bottom":16,"left":14},"card_link_to_entry":true},"meta":{"class_name":"ah-service-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"img-svc-related","props":{"aspect_ratio":"1_1","object_fit":"contain","radius":"none","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"title-svc-related","props":{"tag":"h3","size":"sm","weight":"medium","align":"center","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/stack {"id":"price-svc-related","props":{"direction":"row","wrap":true,"justify":"center","align":"center","gap":8},"meta":{"class_name":"ah-service-prices"}} -->
+    <!-- od:core/entry-field {"id":"p1-svc-related","props":{"field_key":"price_display","label_mode":"hide","hide_if_empty":true},"meta":{"class_name":"ah-price-current"}} /-->
+    <!-- od:core/entry-field {"id":"p2-svc-related","props":{"field_key":"compare_price_display","label_mode":"hide","hide_if_empty":true},"meta":{"class_name":"ah-price-compare"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/entry-related -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

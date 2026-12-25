@@ -1,0 +1,184 @@
+<section class="od-commerce-taxonomy-archive tm-catalog-shell" data-od-shop-page>
+  <header class="tm-catalog-header">
+    <div class="min-w-0">
+      <h1 class="tm-archive-h1">{{ commerce.page_title }}</h1>
+      <p class="tm-catalog-total">{{ commerce.labels.total_prefix }} <strong class="tabular-nums">{{ commerce.total }}</strong></p>
+    </div>
+    <nav class="flex flex-wrap items-center gap-3 text-sm" data-od-commerce-subnav>
+      <a href="{{ commerce.shop_url }}" data-od-nav-item="shop">{{ commerce.labels.all }}</a>
+      <a href="{{ commerce.lookup_url }}" data-od-nav-item="lookup">{{ commerce.labels.track_order }}</a>
+      <a href="{{ commerce.account_url }}" data-od-nav-item="account">{{ commerce.labels.account }}</a>
+      <button type="button" data-od-cart-badge data-od-cart-trigger="drawer" data-href="{{ commerce.cart_url }}" data-od-nav-item="cart">
+        <span>{{ commerce.labels.cart }}</span>
+        <span data-od-cart-badge-count>{{ commerce.cart.item_count }}</span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="tm-tax-layout">
+    <aside class="tm-shop-sidebar tm-tax-sidebar">
+      <div class="tm-tax-side-card">
+        <h2 class="tm-tax-side-h2">Danh mục sản phẩm</h2>
+        <div class="od-cat-pills">
+          <a href="{{ commerce.shop_url }}" class="od-cat-pill">Tất cả sản phẩm</a>
+          {% for cat in commerce.categories %}
+          <a href="/product-category/{{ cat.slug }}" class="od-cat-pill {% if commerce.page_title == cat.name %}is-active{% endif %}">{{ cat.name }}</a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="tm-price-box tm-tax-side-card">
+        <h2 class="tm-tax-side-h2">Chọn mức giá</h2>
+        <ul class="tm-tax-price-list">
+          <li><a href="{{ commerce.catalog_base_url }}" class="tm-price-link {% if not commerce.filters.min_price and not commerce.filters.max_price %}is-active{% endif %}">Tất cả mức giá</a></li>
+          <li><a href="{{ commerce.catalog_base_url }}?max_price=100000{% if commerce.filters.sort %}&sort={{ commerce.filters.sort }}{% endif %}" class="tm-price-link {% if not commerce.filters.min_price and commerce.filters.max_price == '100000' %}is-active{% endif %}">Dưới 100.000đ</a></li>
+          <li><a href="{{ commerce.catalog_base_url }}?min_price=100000&max_price=200000{% if commerce.filters.sort %}&sort={{ commerce.filters.sort }}{% endif %}" class="tm-price-link {% if commerce.filters.min_price == '100000' and commerce.filters.max_price == '200000' %}is-active{% endif %}">100.000đ – 200.000đ</a></li>
+          <li><a href="{{ commerce.catalog_base_url }}?min_price=200000&max_price=500000{% if commerce.filters.sort %}&sort={{ commerce.filters.sort }}{% endif %}" class="tm-price-link {% if commerce.filters.min_price == '200000' and commerce.filters.max_price == '500000' %}is-active{% endif %}">200.000đ – 500.000đ</a></li>
+          <li><a href="{{ commerce.catalog_base_url }}?min_price=500000{% if commerce.filters.sort %}&sort={{ commerce.filters.sort }}{% endif %}" class="tm-price-link {% if commerce.filters.min_price == '500000' %}is-active{% endif %}">Trên 500.000đ</a></li>
+        </ul>
+      </div>
+
+      <form method="get" action="{{ commerce.catalog_base_url }}" data-od-facets class="od-commerce-facets tm-tax-facets-form">
+        <details open>
+          <summary class="font-semibold cursor-pointer">Bộ lọc</summary>
+          <div class="tm-tax-facets-fields">
+            <label class="tm-tax-field">
+              <span>Tìm kiếm</span>
+              <input type="search" name="q" value="{{ commerce.filters.q }}" placeholder="Tên sách, tác giả...">
+            </label>
+            <div class="tm-tax-price-row">
+              <label class="tm-tax-field">
+                <span>Giá từ</span>
+                <input type="number" min="0" step="any" name="min_price" value="{{ commerce.filters.min_price }}" placeholder="0">
+              </label>
+              <label class="tm-tax-field">
+                <span>Giá đến</span>
+                <input type="number" min="0" step="any" name="max_price" value="{{ commerce.filters.max_price }}" placeholder="500000">
+              </label>
+            </div>
+            <label class="tm-tax-check">
+              <input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>
+              <span>Chỉ hiện còn hàng</span>
+            </label>
+          </div>
+        </details>
+        <button type="submit">Áp dụng</button>
+      </form>
+    </aside>
+
+    <div class="tm-shop-main tm-tax-main">
+      <div class="tm-sort-bar" role="navigation" aria-label="Sắp xếp sản phẩm">
+        <span class="tm-sort-label">Sắp xếp:</span>
+        <a href="{{ commerce.catalog_base_url }}" class="tm-sort-link {% if not commerce.filters.sort %}is-active{% endif %}">Mặc định</a>
+        <a href="{{ commerce.catalog_base_url }}?sort=title_asc" class="tm-sort-link {% if commerce.filters.sort == 'title_asc' %}is-active{% endif %}">Tên A–Z</a>
+        <a href="{{ commerce.catalog_base_url }}?sort=newest" class="tm-sort-link {% if commerce.filters.sort == 'newest' %}is-active{% endif %}">Hàng mới</a>
+        <a href="{{ commerce.catalog_base_url }}?sort=best_selling" class="tm-sort-link {% if commerce.filters.sort == 'best_selling' %}is-active{% endif %}">Bán chạy</a>
+        <a href="{{ commerce.catalog_base_url }}?sort=price_asc" class="tm-sort-link {% if commerce.filters.sort == 'price_asc' %}is-active{% endif %}">Giá thấp đến cao</a>
+        <a href="{{ commerce.catalog_base_url }}?sort=price_desc" class="tm-sort-link {% if commerce.filters.sort == 'price_desc' %}is-active{% endif %}">Giá cao xuống thấp</a>
+      </div>
+
+      <div class="tm-mobile-catalog-bar">
+        <form method="get" action="{{ commerce.catalog_base_url }}" class="tm-mobile-sort-form">
+          <select name="sort" aria-label="Sắp xếp" data-tm-auto-sort>
+            <option value=""{% if not commerce.filters.sort %} selected{% endif %}>Sắp xếp: Mặc định</option>
+            <option value="title_asc"{% if commerce.filters.sort == "title_asc" %} selected{% endif %}>Tên A–Z</option>
+            <option value="newest"{% if commerce.filters.sort == "newest" %} selected{% endif %}>Hàng mới</option>
+            <option value="best_selling"{% if commerce.filters.sort == "best_selling" %} selected{% endif %}>Bán chạy</option>
+            <option value="price_asc"{% if commerce.filters.sort == "price_asc" %} selected{% endif %}>Giá thấp đến cao</option>
+            <option value="price_desc"{% if commerce.filters.sort == "price_desc" %} selected{% endif %}>Giá cao xuống thấp</option>
+          </select>
+        </form>
+        <details class="tm-mobile-filter-box">
+          <summary class="tm-mobile-filter-trigger">Bộ lọc</summary>
+          <div class="tm-mobile-filter-panel">
+            <div class="tm-mobile-filter-cats">
+              <strong>Danh mục</strong>
+              <div class="tm-mobile-cat-wrap">
+                <a href="{{ commerce.shop_url }}" class="tm-mobile-cat-chip">Tất cả</a>
+                {% for cat in commerce.categories %}
+                <a href="/product-category/{{ cat.slug }}" class="tm-mobile-cat-chip {% if commerce.page_title == cat.name %}is-active{% endif %}">{{ cat.name }}</a>
+                {% endfor %}
+              </div>
+            </div>
+            <form method="get" action="{{ commerce.catalog_base_url }}" class="tm-mobile-facets-inner">
+              <label class="tm-tax-field">
+                <span>Tìm nhanh</span>
+                <input type="search" name="q" value="{{ commerce.filters.q }}" placeholder="Tên sách...">
+              </label>
+              <label class="tm-tax-check">
+                <input type="checkbox" name="in_stock" value="1"{% if commerce.filters.in_stock == "1" %} checked{% endif %}>
+                <span>Chỉ hiện còn hàng</span>
+              </label>
+              <button type="submit" class="tm-mobile-apply-btn">Áp dụng</button>
+            </form>
+          </div>
+        </details>
+      </div>
+
+      <nav data-od-active-filters class="od-active-filters flex flex-wrap items-center gap-2 text-xs">
+        {% if commerce.has_active_filters %}
+          {% if commerce.filters.q %}<span class="od-active-filter-chip">{{ commerce.labels.search }}: {{ commerce.filters.q }}</span>{% endif %}
+          {% if commerce.filters.min_price or commerce.filters.max_price %}<span class="od-active-filter-chip">Giá: {{ commerce.filters.min_price | default('0') }} – {{ commerce.filters.max_price | default('∞') }}</span>{% endif %}
+          {% if commerce.filters.in_stock == "1" %}<span class="od-active-filter-chip">{{ commerce.labels.in_stock_only }}</span>{% endif %}
+          <a href="{{ commerce.catalog_base_url }}" class="underline">{{ commerce.labels.clear_filters }}</a>
+        {% endif %}
+      </nav>
+
+      {% if commerce.products | length == 0 %}
+      <div class="rounded-lg border border-od-border p-10 text-center space-y-3">
+        <p class="text-od-muted">{{ commerce.labels.empty_shop }}</p>
+        <a href="{{ commerce.catalog_base_url }}" class="inline-block rounded border border-od-border px-4 py-2 text-xs font-medium no-underline">{{ commerce.labels.clear_filters }}</a>
+      </div>
+      {% else %}
+      <div class="od-cols-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 tm-tax-grid" style="--od-cols-d:4;--od-cols-t:3;--od-cols-m:2;--od-grid-gap-d:16px;--od-grid-gap-t:14px;--od-grid-gap-m:10px;">
+        {% for item in commerce.products %}
+        <article class="od-product-card group flex flex-col overflow-hidden rounded-lg border border-od-border bg-od-surface">
+          <div class="relative overflow-hidden bg-od-surface-alt">
+            {% if item.url %}<a href="{{ item.url }}" class="block w-full h-full">{% endif %}
+              {% if item.thumbnail_url %}
+              <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager">
+              {% endif %}
+            {% if item.url %}</a>{% endif %}
+            <div class="od-card-badges">
+              {% if not item.in_stock %}
+              <span class="od-status-badge od-badge-soldout">{{ commerce.labels.sold_out }}</span>
+              {% elif item.discount_percent %}
+              <span class="od-status-badge od-badge-sale">-{{ item.discount_percent }}%</span>
+              {% endif %}
+            </div>
+          </div>
+          <div class="flex flex-1 flex-col justify-between">
+            <div>
+              {% if item.primary_category %}
+              <a href="{{ item.primary_category.url | d(commerce.shop_url) }}">{{ item.primary_category.name }}</a>
+              {% endif %}
+              <h2>
+                {% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}
+              </h2>
+            </div>
+            <div>
+              <div class="tabular-nums">{{ item.price_formatted }}{% if item.compare_at_formatted %} <del>{{ item.compare_at_formatted }}</del>{% endif %}</div>
+              {% if item.product_kind == "simple" and item.default_variant_id and item.in_stock %}
+              <button type="button" data-od-quick-add="{{ item.default_variant_id }}" aria-label="{{ commerce.labels.quick_add }}">{{ commerce.labels.quick_add }}</button>
+              {% elif item.url %}
+              <a href="{{ item.url }}" aria-label="{{ commerce.labels.select_options }}">{{ commerce.labels.select_options }}</a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if commerce.total_pages > 1 %}
+      <nav aria-label="Phân trang danh mục" class="od-commerce-pagination od-pagination mt-8">
+        {% if commerce.prev_url %}<a href="{{ commerce.prev_url }}" rel="prev">&larr; Trước</a>{% endif %}
+        <ol>
+          <li aria-current="page"><span aria-current="page">{{ commerce.page }}</span></li>
+        </ol>
+        {% if commerce.next_url %}<a href="{{ commerce.next_url }}" rel="next">Sau &rarr;</a>{% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</section>

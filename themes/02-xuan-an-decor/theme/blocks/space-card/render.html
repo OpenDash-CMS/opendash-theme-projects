@@ -1,0 +1,29 @@
+{% set card_variant = variant | default("compact", true) %}
+<article class="xad-space-card xad-space-card--{{ card_variant }}">
+  <div class="xad-space-card__bg">
+    {% if image and image.url %}
+      {{ od_image(image, class="xad-space-card__img", picture_class="xad-pic", alt=image_alt or title or "", loading="eager", sizes="(max-width: 767px) 84vw, 520px") }}
+    {% else %}
+      <span class="xad-media-fallback xad-media-fallback--warm" aria-hidden="true">{{ od_icon("home", class="xad-icon-lg") }}</span>
+    {% endif %}
+    <span class="xad-space-card__scrim" aria-hidden="true"></span>
+  </div>
+  <div class="xad-space-card__overlay">
+    <div class="xad-space-card__head">
+      {% if icon and icon.name %}
+      <span class="xad-space-card__icon" aria-hidden="true">{{ od_icon(icon.name, class="xad-icon-sm") }}</span>
+      {% endif %}
+      <h3 class="xad-space-card__title">{{ title | default("Không gian Tết", true) }}</h3>
+    </div>
+    {% if subtitle %}<p class="xad-space-card__sub">{{ subtitle }}</p>{% endif %}
+    <div class="xad-space-card__foot">
+      {% if price_from %}<span class="xad-space-card__price">{{ price_from }}</span>{% endif %}
+      {% if cta and cta.url %}
+      <a class="xad-space-card__cta" href="{{ cta.url }}"{% if cta.target %} target="{{ cta.target }}"{% endif %}{% if cta.rel %} rel="{{ cta.rel }}"{% endif %}>
+        <span>{{ cta.label | default("Khám phá", true) }}</span>
+        <span aria-hidden="true">{{ od_icon("chevron-right", class="xad-icon-sm") }}</span>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</article>

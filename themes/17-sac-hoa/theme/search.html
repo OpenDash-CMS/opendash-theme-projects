@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body id="top" class="bg-od-surface text-od-text sh-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="sh-main">
+    <section class="od-section od-section-boxed relative w-full sh-archive-hero sh-search-hero">
+      <div class="od-section-inner relative z-10 w-full sh-search-head-inner">
+        <div class="sh-search-title-row">
+          <h1 class="od-heading font-od-heading font-medium tracking-tight text-3xl">{{ (search.query ~ ' - Tìm kiếm') if (search and search.has_query and search.query) else 'Tìm kiếm' }}</h1>
+          <nav class="od-breadcrumbs" aria-label="{{ 'Điều hướng đường dẫn' }}">
+            <ol class="flex flex-wrap items-center gap-1.5 text-xs text-od-muted list-none p-0 justify-start">
+              <li><a href="{{ '/' }}" class="hover:text-od-text">{{ 'Trang chủ' }}</a></li>
+              <li class="inline-flex items-center" aria-hidden="true"><span>{{ '/' }}</span></li>
+              <li aria-current="page" class="font-medium text-od-text">{{ 'Tìm kiếm' }}</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sh-search-form-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":12}}} -->
+    <!-- od:core/row {"id":"sh-search-form-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"sh-search-form-col","props":{"span":12}} -->
+    <!-- od:core/search-form {"id":"sh-search-form","props":{"placeholder":"Nhập tên bó hoa, hộp quà hoặc chủ đề...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label":""},"meta":{"class_name":"sh-search-inline-form"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+
+    <section class="od-section od-section-boxed relative w-full sh-search-results-sec">
+      <div class="od-section-inner relative z-10 w-full sh-search-body-inner">
+        {% if not search or not search.has_query %}
+        <div class="sh-tax-empty-box">
+          <p class="sh-tax-empty">{{ 'Nhập từ khóa để tìm kiếm bó hoa, hộp quà hoặc bài viết tại Sắc Hoa.' }}</p>
+        </div>
+        {% else %}
+        <div class="sh-search-meta-bar">
+          <p class="sh-search-summary">{{ 'Có ' }}<strong>{{ search.total_items }}</strong>{{ ' kết quả tìm kiếm phù hợp' }}</p>
+          {% if search.facets | length > 0 %}
+          <nav class="od-search-facets-nav" aria-label="{{ 'Lọc theo loại nội dung' }}">
+            <ul class="od-search-facets">
+              <li><a href="{{ search.clear_type_url }}"{% if not search.type_filter %} aria-current="page"{% endif %}>{{ 'Tất cả' }}</a></li>
+              {% for facet in search.facets %}
+              {% set facet_vi = 'Sản phẩm' if facet.type_key == 'product' else ('Bài viết' if facet.type_key == 'post' else ('Trang' if facet.type_key == 'page' else facet.label)) %}
+              <li><a href="{{ facet.url }}"{% if facet.is_active %} aria-current="page"{% endif %}>{{ facet_vi ~ ' (' ~ facet.count ~ ')' }}</a></li>
+              {% endfor %}
+            </ul>
+          </nav>
+          {% endif %}
+        </div>
+
+        {% if entries | length == 0 %}
+        <div class="sh-tax-empty-box">
+          <p class="sh-tax-empty">{{ 'Không tìm thấy kết quả phù hợp. Thử tìm với từ khóa khác như hoa hồng, sinh nhật hoặc hộp quà.' }}</p>
+          <a href="{{ '/shop' }}" class="sh-btn-outline">{{ 'Xem tất cả sản phẩm' }}</a>
+        </div>
+        {% else %}
+        <div class="od-archive-loop sh-open-cards sh-search-cards-grid">
+          {% for item in entries %}
+          {% if item.type_key == "product" %}
+            {% set prod = od_product(item.slug) %}
+            {% set item_url = (prod.url if prod and prod.url else item.url) | d('#') %}
+            {% set thumb = prod.thumbnail_url if (prod and prod.thumbnail_url) else item.cover_url %}
+            <article class="od-product-card sh-search-card sh-search-card-product">
+              <div class="od-product-card-media">
+                <a href="{{ item_url }}">
+                  {% if thumb %}
+                  <img src="{{ thumb }}" alt="{{ item.title }}" loading="lazy">
+                  {% endif %}
+                </a>
+              </div>
+              <div class="od-product-card-body">
+                <h2 class="od-product-card-title">
+                  <a href="{{ item_url }}">{{ item.title }}</a>
+                </h2>
+                {% if prod and prod.price_formatted %}
+                <div class="tabular-nums od-product-price">
+                  {{ prod.price_formatted }}{% if prod.compare_at_formatted %} <del>{{ prod.compare_at_formatted }}</del>{% endif %}
+                </div>
+                {% endif %}
+              </div>
+            </article>
+          {% else %}
+            {% set kind_label = 'Bài viết' if item.type_key == 'post' else 'Trang' %}
+            <article class="sh-search-card sh-search-card-editorial">
+              <div class="sh-search-card-media-box">
+                <a href="{{ item.url | d('#') }}">
+                  {% if item.cover_url %}
+                  <img src="{{ item.cover_url }}" alt="{{ item.title }}" loading="lazy">
+                  {% else %}
+                  <span class="sh-search-card-icon" aria-hidden="true">{{ od_icon('file-text', class='w-8 h-8') }}</span>
+                  {% endif %}
+                </a>
+              </div>
+              <div class="od-product-card-body">
+                <span class="sh-search-card-badge">{{ kind_label }}</span>
+                <h2 class="od-product-card-title">
+                  <a href="{{ item.url | d('#') }}">{{ item.title }}</a>
+                </h2>
+              </div>
+            </article>
+          {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if pagination and pagination.total_pages > 1 %}
+        <nav class="od-search-pagination" aria-label="{{ 'Phân trang kết quả tìm kiếm' }}">
+          {% if pagination.previous_url %}
+          <a href="{{ pagination.previous_url }}" rel="prev">{{ 'Trước' }}</a>
+          {% endif %}
+          <ol>
+            {% for pg in pagination.pages %}
+            <li>
+              {% if pg.is_ellipsis %}
+              <span aria-hidden="true">{{ '…' }}</span>
+              {% elif pg.is_current %}
+              <span aria-current="page">{{ pg.number }}</span>
+              {% elif pg.url %}
+              <a href="{{ pg.url }}">{{ pg.number }}</a>
+              {% endif %}
+            </li>
+            {% endfor %}
+          </ol>
+          {% if pagination.next_url %}
+          <a href="{{ pagination.next_url }}" rel="next">{{ 'Sau' }}</a>
+          {% endif %}
+        </nav>
+        {% endif %}
+        {% endif %}
+      </div>
+    </section>
+  </main>
+  {{ od_part("services") }}
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

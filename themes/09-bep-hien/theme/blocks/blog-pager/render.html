@@ -1,0 +1,12 @@
+{% set step = per_page | default(6, true) | int %}
+{% set all_posts = od_query(type="post", limit=60) %}
+{% set total_count = all_posts | length %}
+{% if total_count > step %}
+  {% set total_pages = ((total_count + step - 1) // step) | int %}
+  <nav class="bh-pager" data-bh-client-pager data-per-page="{{ step }}" aria-label="Phân trang bài viết">
+    {% for p in range(1, total_pages + 1) %}
+    <button type="button" class="bh-page-num{% if loop.first %} is-current{% endif %}" data-bh-page="{{ p }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}">{{ p }}</button>
+    {% endfor %}
+    <button type="button" class="bh-page-num" data-bh-page-next aria-label="Trang tiếp">›</button>
+  </nav>
+{% endif %}

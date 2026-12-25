@@ -1,0 +1,331 @@
+{
+  "manifest_version": 1,
+  "theme_id": "kien-moc-build",
+  "name": "Kiến Mộc Build",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "kien-moc-build",
+  "description": "Giao diện tổng thầu thiết kế, thi công công trình & cung cấp thiết bị bảo hộ (Commerce OFF) theo chuẩn Builder-first.",
+  "author": {
+    "name": "OpenDash Studio"
+  },
+  "license": "Open Source",
+  "tags": [
+    "construction",
+    "architecture",
+    "engineering",
+    "services",
+    "vietnamese"
+  ],
+  "core_tailwind": true,
+  "tailwind": "core",
+  "recent_posts_limit": 6,
+  "screenshot": "assets/screenshot.png",
+  "design_tokens": {
+    "colors": {
+      "primary": "#ff650c",
+      "primary-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#f8f8f8",
+      "text": "#111111",
+      "muted": "#555555",
+      "border": "#e5e7eb",
+      "contrast": "#0b0b0d",
+      "contrast-text": "#ffffff",
+      "accent": "#fc0000"
+    },
+    "fonts": {
+      "heading": "'Raleway', system-ui, sans-serif",
+      "body": "'Manrope', system-ui, sans-serif"
+    },
+    "radii": {
+      "card": "12px",
+      "button": "9999px"
+    },
+    "spacing": {
+      "container-narrow": "48rem",
+      "container-boxed": "1170px",
+      "container-wide": "1320px",
+      "container-gutter": "1rem"
+    },
+    "shadows": {
+      "card": "0 8px 28px rgba(17, 17, 17, 0.08)"
+    }
+  },
+  "menus": [
+    "primary",
+    "footer_policy",
+    "footer_services"
+  ],
+  "styles": [
+    {
+      "handle": "kmb-main",
+      "src": "assets/style.css",
+      "conditions": ["all"]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "kmb-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": ["all"]
+    }
+  ],
+  "templates": [
+    { "kind": "index", "file": "index.html" },
+    { "kind": "page", "file": "page.html" },
+    { "kind": "single", "file": "single.html" },
+    { "kind": "archive", "file": "archive.html" },
+    { "kind": "taxonomy", "file": "taxonomy.html" },
+    { "kind": "search", "file": "search.html" },
+    { "kind": "not_found", "file": "404.html" },
+    { "kind": "archive", "file": "archive-san_pham.html", "content_type": "san_pham" },
+    { "kind": "single", "file": "single-san_pham.html", "content_type": "san_pham" },
+    { "kind": "archive", "file": "archive-du_an.html", "content_type": "du_an" },
+    { "kind": "single", "file": "single-du_an.html", "content_type": "du_an" },
+    { "kind": "archive", "file": "archive-dich_vu.html", "content_type": "dich_vu" },
+    { "kind": "single", "file": "single-dich_vu.html", "content_type": "dich_vu" }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "listing-view": "template-part/listing-view.html",
+    "single-header-summary": "template-part/single-header-summary.html",
+    "single-footer-extras": "template-part/single-footer-extras.html",
+    "consult-orange-card": "template-part/consult-orange-card.html",
+    "article-related": "template-part/article-related.html",
+    "project-gallery": "template-part/project-gallery.html",
+    "product-specs": "template-part/product-specs.html",
+    "product-related": "template-part/product-related.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "listing-view": "html",
+    "single-header-summary": "html",
+    "single-footer-extras": "html",
+    "consult-orange-card": "html",
+    "article-related": "html",
+    "project-gallery": "html",
+    "product-specs": "html",
+    "product-related": "html"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "landing",
+      "label": "Trang chủ (Landing)",
+      "file": "page-layouts/landing.html"
+    },
+    {
+      "key": "subpage_full",
+      "label": "Trang con nhiều phân khu",
+      "file": "page-layouts/subpage-full.html"
+    },
+    {
+      "key": "default",
+      "label": "Mặc định",
+      "file": "page-layouts/default.html"
+    }
+  ],
+  "declarations": {
+    "content_types": [
+      {
+        "key": "san_pham",
+        "label": "Thiết bị & Sản phẩm",
+        "singular_label": "Thiết bị",
+        "description": "Danh mục đồ bảo hộ, dụng cụ cầm tay và thiết bị an toàn công trình (chế độ tham khảo giá).",
+        "taxonomies": ["nhom_san_pham"],
+        "rewrite_base": "san-pham",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt", "menu_order"],
+          "archive_per_page": 12
+        }
+      },
+      {
+        "key": "du_an",
+        "label": "Dự án thi công",
+        "singular_label": "Dự án",
+        "description": "Hồ sơ các công trình kiến trúc và nội thất tiêu biểu.",
+        "taxonomies": ["loai_du_an"],
+        "rewrite_base": "du-an-thi-cong",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt", "menu_order"],
+          "archive_per_page": 6
+        }
+      },
+      {
+        "key": "dich_vu",
+        "label": "Dịch vụ",
+        "singular_label": "Dịch vụ",
+        "description": "Các gói dịch vụ thiết kế, thi công và bảo trì công trình.",
+        "taxonomies": [],
+        "rewrite_base": "dich-vu",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt", "menu_order"],
+          "archive_per_page": 12
+        }
+      }
+    ],
+    "taxonomy_definitions": [
+      {
+        "key": "nhom_san_pham",
+        "label": "Nhóm sản phẩm",
+        "hierarchical": true,
+        "public": true,
+        "rewrite_base": "nhom-san-pham"
+      },
+      {
+        "key": "loai_du_an",
+        "label": "Loại dự án",
+        "hierarchical": true,
+        "public": true,
+        "rewrite_base": "loai-du-an"
+      }
+    ],
+    "field_groups": [
+      {
+        "local_key": "san_pham_specs",
+        "title": "Thông tin thiết bị & giá tham khảo",
+        "target_types": ["san_pham"],
+        "fields": [
+          { "key": "gia_tham_khao", "label": "Giá tham khảo", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "gia_goc", "label": "Giá niêm yết gốc", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "phan_tram_giam", "label": "Nhãn ưu đãi (vd: - 17%)", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "nhan_noi_bat", "label": "Nhãn nổi bật", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "thuong_hieu", "label": "Thương hiệu", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "ma_sp", "label": "Mã thiết bị", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "tinh_trang", "label": "Tình trạng", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "anh_phu", "label": "Ảnh góc phụ (khi rê chuột)", "type": "media", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "thong_so_ky_thuat", "label": "Thông số kỹ thuật", "type": "textarea", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } }
+        ]
+      },
+      {
+        "local_key": "du_an_meta",
+        "title": "Hồ sơ công trình",
+        "target_types": ["du_an"],
+        "fields": [
+          { "key": "chu_dau_tu", "label": "Chủ đầu tư", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "loai_cong_trinh", "label": "Loại dự án", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "quy_mo", "label": "Quy mô", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "vi_tri", "label": "Vị trí", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "nam_hoan_thanh", "label": "Năm hoàn thành", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } }
+        ]
+      },
+      {
+        "local_key": "dich_vu_meta",
+        "title": "Chi tiết dịch vụ",
+        "target_types": ["dich_vu"],
+        "fields": [
+          { "key": "thu_tu_icon", "label": "Số hiệu icon (1-4)", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "thoi_gian_du_kien", "label": "Thời gian dự kiến", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } },
+          { "key": "pham_vi", "label": "Phạm vi thực hiện", "type": "text", "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" } }
+        ]
+      }
+    ]
+  },
+  "assets": [
+    "assets/screenshot.png",
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/manrope-400-latin.woff2",
+    "assets/fonts/manrope-400-vietnamese.woff2",
+    "assets/fonts/manrope-500-latin.woff2",
+    "assets/fonts/manrope-500-vietnamese.woff2",
+    "assets/fonts/manrope-600-latin.woff2",
+    "assets/fonts/manrope-600-vietnamese.woff2",
+    "assets/fonts/manrope-700-latin.woff2",
+    "assets/fonts/manrope-700-vietnamese.woff2",
+    "assets/fonts/manrope-800-latin.woff2",
+    "assets/fonts/manrope-800-vietnamese.woff2",
+    "assets/fonts/raleway-600-latin.woff2",
+    "assets/fonts/raleway-600-vietnamese.woff2",
+    "assets/fonts/raleway-700-latin.woff2",
+    "assets/fonts/raleway-700-vietnamese.woff2",
+    "assets/fonts/raleway-800-latin.woff2",
+    "assets/fonts/raleway-800-vietnamese.woff2",
+    "assets/images/banner-contact-support.png",
+    "assets/images/bg-breadcrumb.jpg",
+    "assets/images/bg-contact.png",
+    "assets/images/bg-cta-quote.jpg",
+    "assets/images/bg-footer.jpg",
+    "assets/images/bg-form.png",
+    "assets/images/bg-step.png",
+    "assets/images/brand-01.jpg",
+    "assets/images/brand-02.jpg",
+    "assets/images/brand-03.jpg",
+    "assets/images/brand-04.jpg",
+    "assets/images/brand-05.jpg",
+    "assets/images/brand-06.jpg",
+    "assets/images/brand-07.jpg",
+    "assets/images/brand-08.jpg",
+    "assets/images/brand-09.jpg",
+    "assets/images/brand-10.jpg",
+    "assets/images/brand-11.jpg",
+    "assets/images/brand-12.jpg",
+    "assets/images/deco-checkmark.svg",
+    "assets/images/deco-quotation.png",
+    "assets/images/deco-ruler-top.png",
+    "assets/images/deco-shadow-glow.png",
+    "assets/images/deco-sparkle.png",
+    "assets/images/deco-team-bot.png",
+    "assets/images/deco-team-top.png",
+    "assets/images/favicon.svg",
+    "assets/images/icon-contact-mail.svg",
+    "assets/images/icon-contact-phone.svg",
+    "assets/images/icon-date-sha.png",
+    "assets/images/icon-phone-team.svg",
+    "assets/images/icon-policy-1.png",
+    "assets/images/icon-policy-2.png",
+    "assets/images/icon-policy-3.png",
+    "assets/images/icon-policy-4.png",
+    "assets/images/icon-service-1.png",
+    "assets/images/icon-service-2.png",
+    "assets/images/icon-service-3.png",
+    "assets/images/icon-service-4.png",
+    "assets/images/icon-stat-1.png",
+    "assets/images/icon-stat-2.png",
+    "assets/images/icon-stat-3.png",
+    "assets/images/icon-stat-4.png",
+    "assets/images/icon-topbar-branch.png",
+    "assets/images/icon-topbar-phone.png",
+    "assets/images/logo-kien-moc.svg",
+    "assets/images/logo-mark.svg",
+    "assets/images/qr-tu-van.svg",
+    "assets/images/social-facebook.png",
+    "assets/images/social-instagram.png",
+    "assets/images/social-lazada.png",
+    "assets/images/social-shopee.png",
+    "assets/images/social-tiktok.png",
+    "assets/images/support-agent.png",
+    "assets/images/tab-icon-1.jpg",
+    "assets/images/tab-icon-2.jpg",
+    "assets/images/tab-icon-3.jpg"
+  ]
+}

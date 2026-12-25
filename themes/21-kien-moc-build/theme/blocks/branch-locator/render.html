@@ -1,0 +1,113 @@
+{% set stats_items = summary_items | default([], true) %}
+{% set branch_list = branches | default([], true) %}
+<div class="kmb-branch-locator" data-kmb-branch-locator>
+  {% if stats_items %}
+  <div class="kmb-branch-summary-strip">
+    {% for st in stats_items %}
+    {% set ic = st.icon | default('store', true) %}
+    <div class="kmb-branch-summary-item">
+      <span class="kmb-branch-summary-icon" aria-hidden="true">
+        {% if ic == 'users' %}
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        {% elif ic == 'clock' %}
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        {% else %}
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>
+        {% endif %}
+      </span>
+      <div class="kmb-branch-summary-text">
+        <strong>{{ st.title | default('', true) }}</strong>
+        <span>{{ st.subtitle | default('', true) }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="kmb-branch-split">
+    <div class="kmb-branch-sidebar">
+      <div class="kmb-branch-filters">
+        <div class="kmb-branch-filter-col">
+          <label for="kmb-branch-city" class="kmb-branch-filter-label">Tỉnh / Thành</label>
+          <select id="kmb-branch-city" class="kmb-branch-select" data-kmb-branch-city>
+            <option value="">Chọn tỉnh thành</option>
+            {% for br in branch_list %}
+            <option value="{{ br.city | default('', true) }}">{{ br.city | default('', true) }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="kmb-branch-filter-col">
+          <label for="kmb-branch-query" class="kmb-branch-filter-label">Nhập tên chi nhánh</label>
+          <input id="kmb-branch-query" type="search" class="kmb-branch-input" placeholder="Nhập tên chi nhánh" data-kmb-branch-search>
+        </div>
+      </div>
+
+      <div class="kmb-branch-cards" data-kmb-branch-list>
+        {% for br in branch_list %}
+        <article class="kmb-branch-card {% if loop.first %}is-selected{% endif %}" data-kmb-branch-card data-city="{{ br.city | default('', true) }}" data-name="{{ br.name | default('', true) }}" data-address="{{ br.address | default('', true) }}" data-phone="{{ br.phone | default('1900 8868', true) }}" data-hours="{{ br.hours | default('08:00 – 20:00', true) }}" data-lat="{{ br.lat | default('10.7782', true) }}" data-lng="{{ br.lng | default('106.6934', true) }}">
+          <h3 class="kmb-branch-name">{{ br.name | default('', true) }}</h3>
+          <p class="kmb-branch-row">
+            <span class="kmb-branch-row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span>{{ br.address | default('', true) }}</span>
+          </p>
+          <p class="kmb-branch-row kmb-branch-phone-row">
+            <span class="kmb-branch-row-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </span>
+            <a href="tel:{{ br.phone | default('19008868', true) | replace(' ', '') }}">{{ br.phone | default('1900 8868', true) }}</a>
+          </p>
+          <button type="button" class="kmb-branch-dir-btn" data-kmb-select-branch>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span>Chỉ đường</span>
+          </button>
+        </article>
+        {% endfor %}
+        <p class="kmb-branch-empty" data-kmb-branch-empty hidden>Không tìm thấy chi nhánh phù hợp từ khóa.</p>
+      </div>
+    </div>
+
+    {% set first_br = branch_list[0] if branch_list else {} %}
+    <div class="kmb-branch-map-panel" data-kmb-branch-stage>
+      <div class="kmb-branch-map-canvas" aria-hidden="true">
+        <svg viewBox="0 0 680 420" class="kmb-branch-svg-map" role="img" aria-label="Bản đồ định vị hệ thống chi nhánh Kiến Mộc Build">
+          <defs>
+            <pattern id="kmb-map-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+            </pattern>
+            <linearGradient id="kmb-map-river" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#dbeafe"/>
+              <stop offset="100%" stop-color="#eff6ff"/>
+            </linearGradient>
+          </defs>
+          <rect width="680" height="420" fill="#f8fafc"/>
+          <rect width="680" height="420" fill="url(#kmb-map-grid)"/>
+          <path d="M0 170 Q 190 120 340 200 T 680 150 L 680 195 Q 480 240 320 230 T 0 215 Z" fill="url(#kmb-map-river)"/>
+          <path d="M90 0 L 90 420 M 240 0 L 240 420 M 440 0 L 440 420 M 575 0 L 575 420" stroke="#e2e8f0" stroke-width="6"/>
+          <path d="M0 95 L 680 95 M 0 285 L 680 285 M 0 360 L 680 360" stroke="#e2e8f0" stroke-width="6"/>
+          <path d="M120 45 L 540 345" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+          <g class="kmb-map-pins">
+            <circle cx="240" cy="95" r="9" fill="#94a3b8"/>
+            <circle cx="575" cy="95" r="9" fill="#94a3b8"/>
+            <circle cx="440" cy="200" r="9" fill="#94a3b8"/>
+            <circle cx="440" cy="285" r="9" fill="#94a3b8"/>
+            <circle cx="240" cy="285" r="18" fill="rgba(255,101,12,0.22)"/>
+            <circle cx="240" cy="285" r="9" fill="#ff650c" stroke="#ffffff" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="kmb-branch-active-card">
+        <div class="kmb-branch-active-badge">Showroom &amp; Văn phòng đang chọn</div>
+        <h3 class="kmb-branch-active-title" data-kmb-active-name>{{ first_br.name | default('Kiến Mộc Hồ Chí Minh', true) }}</h3>
+        <p class="kmb-branch-active-line"><strong>Địa chỉ:</strong> <span data-kmb-active-address>{{ first_br.address | default('128 Nguyễn Thị Minh Khai, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh', true) }}</span></p>
+        <p class="kmb-branch-active-line"><strong>Giờ mở cửa:</strong> <span data-kmb-active-hours>{{ first_br.hours | default('08:00 – 20:00 (Thứ 2 – Chủ nhật)', true) }}</span></p>
+        <p class="kmb-branch-active-line"><strong>Tọa độ:</strong> <span data-kmb-active-coords>{{ first_br.lat | default('10.7782', true) }}, {{ first_br.lng | default('106.6934', true) }}</span></p>
+        <div class="kmb-branch-active-actions">
+          <a href="tel:{{ first_br.phone | default('19008868', true) | replace(' ', '') }}" class="kmb-btn-pill-orange" data-kmb-active-phone-link>Gọi chi nhánh: <span data-kmb-active-phone>{{ first_br.phone | default('1900 8868', true) }}</span></a>
+          <a href="/lien-he" class="kmb-btn-pill-outline">Đặt lịch hẹn tư vấn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

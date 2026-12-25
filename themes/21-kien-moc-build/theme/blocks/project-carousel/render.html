@@ -1,0 +1,61 @@
+{% set q_limit = limit | default(5, true) | int %}
+{% set projects = od_query(type="du_an", sort="menu_order_asc", limit=q_limit) %}
+<div class="kmb-carousel-shell" data-kmb-carousel>
+  {% if projects %}
+  <button type="button" class="kmb-carousel-arrow kmb-carousel-arrow--prev" data-kmb-prev aria-label="Dự án trước">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <div class="kmb-carousel-track kmb-project-track" data-kmb-track>
+    {% for proj in projects %}
+    <article class="kmb-project-slide">
+      <div class="kmb-project-slide-media">
+        {% if proj.cover_media is defined and proj.cover_media %}
+        {{ od_image(proj.cover_media, sizes="(max-width: 768px) 90vw, 33vw", class="kmb-project-slide-img", alt=proj.title, loading="eager") }}
+        {% elif proj.cover_url is defined and proj.cover_url %}
+        <img src="{{ proj.cover_url }}" alt="{{ proj.title }}" class="kmb-project-slide-img" loading="eager">
+        {% else %}
+        <div class="kmb-post-thumb-fallback" aria-hidden="true"></div>
+        {% endif %}
+      </div>
+      <div class="kmb-project-float-card">
+        <h3 class="kmb-project-float-title"><a href="{{ proj.url }}">{{ proj.title }}</a></h3>
+        <ul class="kmb-project-meta-list">
+          {% if proj.fields is defined and proj.fields.chu_dau_tu is defined and proj.fields.chu_dau_tu %}
+          <li>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Chủ đầu tư: <strong>{{ proj.fields.chu_dau_tu }}</strong></span>
+          </li>
+          {% endif %}
+          {% if proj.fields is defined and proj.fields.loai_cong_trinh is defined and proj.fields.loai_cong_trinh %}
+          <li>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18"/><rect x="14" y="8" width="7" height="13"/></svg>
+            <span>Loại dự án: <strong>{{ proj.fields.loai_cong_trinh }}</strong></span>
+          </li>
+          {% endif %}
+          {% if proj.fields is defined and proj.fields.quy_mo is defined and proj.fields.quy_mo %}
+          <li>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10"/></svg>
+            <span>Quy mô: <strong>{{ proj.fields.quy_mo }}</strong></span>
+          </li>
+          {% endif %}
+          {% if proj.fields is defined and proj.fields.vi_tri is defined and proj.fields.vi_tri %}
+          <li>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Vị trí: <strong>{{ proj.fields.vi_tri }}</strong></span>
+          </li>
+          {% endif %}
+        </ul>
+        <a href="{{ proj.url }}" class="kmb-outline-pill-btn">{{ cta_label | default('Xem chi tiết', true) }} <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <button type="button" class="kmb-carousel-arrow kmb-carousel-arrow--next" data-kmb-next aria-label="Dự án tiếp theo">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  {% else %}
+  <div class="kmb-empty-box">
+    <p>{{ empty_text | default('Hồ sơ dự án mới nhất đang được cập nhật.', true) }}</p>
+  </div>
+  {% endif %}
+</div>

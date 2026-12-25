@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "id": "kien-moc-build/core-values-bento",
+  "title": "Lưới Bento Giá Trị Cốt Lõi (Về chúng tôi)",
+  "category": "content",
+  "icon": "layers",
+  "render": "render.html",
+  "allowed_contexts": ["*"],
+  "fields": [
+    {
+      "type": "text",
+      "key": "lead_caption",
+      "label": "Thông điệp trên ảnh đầu",
+      "default": "XÂY NIỀM TIN · KIẾN TẠO GIÁ TRỊ"
+    },
+    {
+      "type": "media",
+      "key": "lead_image",
+      "label": "Ảnh mở đầu lưới (2 cột)",
+      "media_kind": "image"
+    },
+    {
+      "type": "media",
+      "key": "tail_image",
+      "label": "Ảnh kết thúc lưới (2 cột)",
+      "media_kind": "image"
+    },
+    {
+      "type": "repeater",
+      "key": "items",
+      "label": "Danh sách 5 giá trị cốt lõi",
+      "default": [
+        {
+          "number": "01",
+          "title": "Niềm Tin",
+          "description": "Tạo dựng niềm tin và giá trị bền vững đến Khách hàng & Đối tác bằng năng lực và kinh nghiệm thi công vượt trội trong lĩnh vực xây dựng."
+        },
+        {
+          "number": "02",
+          "title": "Chính Trực",
+          "description": "Tính chính trực được thể hiện qua hành vi ứng xử của chúng tôi đối với Khách hàng, Đối tác & Nhân viên, là yếu tố tiên quyết phát triển lâu dài."
+        },
+        {
+          "number": "03",
+          "title": "Tôn Trọng",
+          "description": "Chúng tôi luôn tôn trọng Khách hàng, Đối tác & Nhân viên, hướng đến sự hợp tác bền vững bằng tinh thần làm việc trách nhiệm cao nhất."
+        },
+        {
+          "number": "04",
+          "title": "Chất Lượng",
+          "description": "Không ngừng cải tiến công nghệ, quy trình quản lý, tự tin mang đến những công trình đạt chất lượng cao nhất với tiến độ vượt trội."
+        },
+        {
+          "number": "05",
+          "title": "Con Người",
+          "description": "Đội ngũ Nhân viên chính là tài sản giá trị nhất, luôn đổi mới và nâng cao năng lực để phát huy năng lượng sáng tạo cho từng công trình."
+        }
+      ],
+      "fields": [
+        { "type": "text", "key": "number", "label": "Số thứ tự", "default": "01" },
+        { "type": "text", "key": "title", "label": "Tiêu đề giá trị", "default": "Niềm Tin" },
+        { "type": "textarea", "key": "description", "label": "Mô tả chi tiết", "default": "Cam kết đồng hành cùng chất lượng công trình." }
+      ]
+    }
+  ]
+}

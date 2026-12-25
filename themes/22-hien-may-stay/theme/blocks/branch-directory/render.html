@@ -1,0 +1,92 @@
+{% set list_items = branches | default([], true) %}
+{% set title_txt = heading | default('HỆ THỐNG CHI NHÁNH HIÊN MÂY STAY', true) %}
+{% set room_photos = od_query(type='room', sort='id_asc', limit=6) %}
+{% set ns_opt = namespace(cities=[], districts=[]) %}
+{% for b in list_items %}
+  {% if b.city and b.city not in ns_opt.cities %}{% set ns_opt.cities = ns_opt.cities + [b.city] %}{% endif %}
+  {% if b.district and b.district not in ns_opt.districts %}{% set ns_opt.districts = ns_opt.districts + [b.district] %}{% endif %}
+{% endfor %}
+<div class="hms-branches-wrap" data-hms-branches>
+  <h1 class="hms-branches-heading">{{ title_txt }}</h1>
+  <div class="hms-branches-grid">
+    <div class="hms-branches-sidebar">
+      <div class="hms-branches-filters">
+        <label class="hms-sr-only" for="hms-branch-city">Chọn tỉnh thành</label>
+        <select id="hms-branch-city" class="hms-branch-select" data-branch-city>
+          <option value="">Tất cả tỉnh / thành phố</option>
+          {% for city in ns_opt.cities %}
+          <option value="{{ city }}">{{ city }}</option>
+          {% endfor %}
+        </select>
+        <label class="hms-sr-only" for="hms-branch-district">Chọn khu vực</label>
+        <select id="hms-branch-district" class="hms-branch-select" data-branch-district>
+          <option value="">Tất cả khu vực</option>
+          {% for district in ns_opt.districts %}
+          <option value="{{ district }}">{{ district }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="hms-branches-list" role="tablist" aria-label="Danh sách cơ sở">
+        {% for b in list_items %}
+        <button
+          type="button"
+          role="tab"
+          aria-selected="{{ 'true' if loop.first else 'false' }}"
+          class="hms-branch-item{% if loop.first %} is-active{% endif %}"
+          data-branch-item="{{ loop.index0 }}"
+          data-city="{{ b.city }}"
+          data-district="{{ b.district | default('', true) }}">
+          <strong class="hms-branch-name">{{ b.name }}</strong>
+          <span class="hms-branch-line">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="hms-branch-ico"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>{{ b.address }}</span>
+          </span>
+          <span class="hms-branch-line">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" class="hms-branch-ico"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>{{ b.hotline }}</span>
+          </span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="hms-branches-detail">
+      {% for b in list_items %}
+      {% set photo_item = room_photos[loop.index0] if (room_photos | length) > loop.index0 else none %}
+      <div class="hms-branch-panel" role="tabpanel" data-branch-panel="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+        <div class="hms-branch-spotlight-media">
+          {% if photo_item and photo_item.cover_media is defined and photo_item.cover_media %}
+            {{ od_image(photo_item.cover_media, class="hms-branch-spotlight-img", alt=b.name | default('Hiên Mây Stay', true), loading="eager") }}
+          {% elif photo_item and photo_item.cover_url %}
+            <img class="hms-branch-spotlight-img" src="{{ photo_item.cover_url }}" alt="{{ b.name | default('Hiên Mây Stay', true) }}" loading="eager">
+          {% elif spotlight_image %}
+            {{ od_image(spotlight_image, class="hms-branch-spotlight-img", alt=b.name | default('Hiên Mây Stay', true), loading="eager") }}
+          {% endif %}
+        </div>
+        <div class="hms-branch-spotlight-body">
+          <h2 class="hms-branch-spotlight-title">{{ b.name }}</h2>
+          <p class="hms-branch-spotlight-summary">{{ b.summary | default('', true) }}</p>
+          <dl class="hms-branch-spotlight-meta">
+            <div>
+              <dt>Địa chỉ</dt>
+              <dd>{{ b.address }}</dd>
+            </div>
+            <div>
+              <dt>Hotline đặt phòng</dt>
+              <dd>{{ b.hotline }}</dd>
+            </div>
+            <div>
+              <dt>Thời gian phục vụ</dt>
+              <dd>{{ b.hours | default('Lễ tân 24/24', true) }}</dd>
+            </div>
+          </dl>
+          <div class="hms-branch-spotlight-actions">
+            <a class="hms-btn-gold" href="/dat-phong">Đặt phòng tại cơ sở này</a>
+            <a class="hms-btn-outline-gold" href="/lien-he">Liên hệ tư vấn</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

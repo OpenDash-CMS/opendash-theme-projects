@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "nhip-cau-logistics/branch-locator",
+  "title": "Hệ thống Kho bãi & Chi nhánh",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "stat_1_title",
+      "label": "Chỉ số 1 — Tiêu đề",
+      "type": "text",
+      "default": "Hệ thống 8 kho bãi"
+    },
+    {
+      "key": "stat_1_sub",
+      "label": "Chỉ số 1 — Phụ đề",
+      "type": "text",
+      "default": "Trên toàn quốc"
+    },
+    {
+      "key": "stat_2_title",
+      "label": "Chỉ số 2 — Tiêu đề",
+      "type": "text",
+      "default": "Hơn 150 nhân sự"
+    },
+    {
+      "key": "stat_2_sub",
+      "label": "Chỉ số 2 — Phụ đề",
+      "type": "text",
+      "default": "Điều phối & vận hành 24/7"
+    },
+    {
+      "key": "stat_3_title",
+      "label": "Chỉ số 3 — Tiêu đề",
+      "type": "text",
+      "default": "Mở cửa 7h00 – 22h00"
+    },
+    {
+      "key": "stat_3_sub",
+      "label": "Chỉ số 3 — Phụ đề",
+      "type": "text",
+      "default": "Kể cả cuối tuần & ngày lễ"
+    },
+    {
+      "key": "branches",
+      "label": "Danh sách kho bãi & chi nhánh",
+      "type": "repeater",
+      "default": [
+        {
+          "name": "Trung tâm Điều hành & Kho Quận 11",
+          "city": "TP. Hồ Chí Minh",
+          "address": "70 Lữ Gia, Phường 15, Quận 11, TP. Hồ Chí Minh",
+          "phone": "1900 6750",
+          "hours": "07:00 – 22:00 (Thứ 2 – Chủ nhật)",
+          "capacity": "18.000 m² · Kho trung chuyển & văn phòng"
+        },
+        {
+          "name": "Kho Ngoại quan & Container Cát Lái",
+          "city": "TP. Hồ Chí Minh",
+          "address": "Đường Nguyễn Thị Định, P. Thạnh Mỹ Lợi, TP. Thủ Đức, TP.HCM",
+          "phone": "028 3890 1122",
+          "hours": "06:00 – 22:00 (Vận hành 24/7 theo lịch tàu)",
+          "capacity": "65.000 m² · Bãi container FCL/LCL"
+        },
+        {
+          "name": "Kho Phân phối Sóng Thần",
+          "city": "Bình Dương",
+          "address": "Đại lộ Độc Lập, KCN Sóng Thần 1, Dĩ An, Bình Dương",
+          "phone": "0274 373 4567",
+          "hours": "07:00 – 21:30 (Thứ 2 – Chủ nhật)",
+          "capacity": "52.000 m² · Kho tiêu chuẩn 3PL & Cross-docking"
+        },
+        {
+          "name": "Kho Lạnh & Mỹ phẩm Mỹ Phước",
+          "city": "Bình Dương",
+          "address": "Đường NA3, KCN Mỹ Phước 2, Bến Cát, Bình Dương",
+          "phone": "0274 355 8899",
+          "hours": "07:00 – 20:00 (Thứ 2 – Thứ 7)",
+          "capacity": "30.000 m² · Kiểm soát nhiệt ẩm 15–22°C"
+        },
+        {
+          "name": "Trung tâm Logistics Nội Bài",
+          "city": "Hà Nội",
+          "address": "Khu vực Kho hàng hóa Sân bay Nội Bài, Sóc Sơn, Hà Nội",
+          "phone": "024 3886 2244",
+          "hours": "06:30 – 22:00 (Hỗ trợ thông quan hàng không)",
+          "capacity": "28.000 m² · Kho hàng không & gom hàng miền Bắc"
+        },
+        {
+          "name": "Kho Cảng Biển Đình Vũ",
+          "city": "Hải Phòng",
+          "address": "Lô CN4, KCN Đình Vũ, Q. Hải An, Hải Phòng",
+          "phone": "0225 361 7788",
+          "hours": "06:30 – 22:00 (Thứ 2 – Chủ nhật)",
+          "capacity": "54.000 m² · CFS & Kho hàng xuất nhập khẩu"
+        },
+        {
+          "name": "Kho Trung chuyển Miền Trung Hòa Khánh",
+          "city": "Đà Nẵng",
+          "address": "Đường số 6, KCN Hòa Khánh, Q. Liên Chiểu, Đà Nẵng",
+          "phone": "0236 373 9900",
+          "hours": "07:00 – 21:00 (Thứ 2 – Chủ nhật)",
+          "capacity": "32.000 m² · Tuyến Bắc – Trung – Nam & Hành lang EWEC"
+        },
+        {
+          "name": "Kho Nông sản & Thủy sản Cái Cui",
+          "city": "Cần Thơ",
+          "address": "Khu cảng Cái Cui, P. Tân Phú, Q. Cái Răng, Cần Thơ",
+          "phone": "0292 391 6655",
+          "hours": "07:00 – 21:00 (Thứ 2 – Chủ nhật)",
+          "capacity": "21.000 m² · Kho lạnh & xuất khẩu ĐBSCL"
+        }
+      ],
+      "fields": [
+        { "key": "name", "label": "Tên kho / chi nhánh", "type": "text", "default": "Kho trung chuyển" },
+        { "key": "city", "label": "Tỉnh / Thành phố", "type": "text", "default": "TP. Hồ Chí Minh" },
+        { "key": "address", "label": "Địa chỉ chi tiết", "type": "text", "default": "70 Lữ Gia, Q.11, TP.HCM" },
+        { "key": "phone", "label": "Điện thoại", "type": "text", "default": "1900 6750" },
+        { "key": "hours", "label": "Giờ hoạt động", "type": "text", "default": "07:00 – 22:00" },
+        { "key": "capacity", "label": "Quy mô & chức năng", "type": "text", "default": "Kho tiêu chuẩn 3PL" }
+      ]
+    }
+  ]
+}

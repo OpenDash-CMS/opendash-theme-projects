@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "phong-kham-an-hoa/achievement-banner",
+  "title": "Khối thành tựu phòng khám",
+  "category": "marketing",
+  "icon": "sparkles",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "tab_content",
+      "label": "Nội dung",
+      "type": "tab"
+    },
+    {
+      "key": "heading_prefix",
+      "label": "Tiêu đề phần thường",
+      "type": "text",
+      "default": "Thành tựu của"
+    },
+    {
+      "key": "heading_accent",
+      "label": "Tiêu đề phần nhấn màu",
+      "type": "text",
+      "default": "chúng tôi"
+    },
+    {
+      "key": "banner_image",
+      "label": "Ảnh phòng xét nghiệm / đội ngũ",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "stats",
+      "label": "Chỉ số thành tựu",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 4,
+      "item_label_field": "label",
+      "button_label": "Thêm chỉ số",
+      "default": [
+        {
+          "value": "180K",
+          "label": "Bệnh nhân"
+        },
+        {
+          "value": "50+",
+          "label": "Y, Bác sĩ"
+        },
+        {
+          "value": "250+",
+          "label": "Nhà cung cấp"
+        }
+      ],
+      "fields": [
+        {
+          "key": "value",
+          "label": "Giá trị (VD: 180K, 50+)",
+          "type": "text",
+          "default": "180K",
+          "required": true
+        },
+        {
+          "key": "label",
+          "label": "Mô tả chỉ số",
+          "type": "text",
+          "default": "Bệnh nhân",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

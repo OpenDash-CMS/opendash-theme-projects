@@ -1,0 +1,26 @@
+{% set item = entry | default({}, true) %}
+{% set href = item.url | default('/am-thuc/' ~ (item.slug | default('', true)), true) %}
+{% set price = (item.fields.price_label if item.fields is defined and item.fields.price_label is defined else '') | default('80.000₫', true) %}
+{% set compare_price = (item.fields.compare_price_label if item.fields is defined and item.fields.compare_price_label is defined else '') | default('', true) %}
+{% set badge = (item.fields.discount_badge if item.fields is defined and item.fields.discount_badge is defined else '') | default('', true) %}
+<article class="hms-dish-card">
+  <a class="hms-dish-thumb" href="{{ href }}">
+    {% if item.cover_media is defined and item.cover_media %}
+      {{ od_image(item.cover_media, class="hms-dish-img", alt=item.title | default('Món ăn', true), loading="eager") }}
+    {% elif item.cover_url %}
+      <img class="hms-dish-img" src="{{ item.cover_url }}" alt="{{ item.title | default('Món ăn', true) }}" loading="eager">
+    {% endif %}
+    {% if show_badge and badge %}
+    <span class="hms-dish-badge">{{ badge }}</span>
+    {% endif %}
+  </a>
+  <div class="hms-dish-body">
+    <h2 class="hms-dish-title"><a href="{{ href }}">{{ item.title }}</a></h2>
+    <div class="hms-dish-prices">
+      <span class="hms-dish-price">{{ price }}</span>
+      {% if compare_price %}
+      <s class="hms-dish-compare">{{ compare_price }}</s>
+      {% endif %}
+    </div>
+  </div>
+</article>

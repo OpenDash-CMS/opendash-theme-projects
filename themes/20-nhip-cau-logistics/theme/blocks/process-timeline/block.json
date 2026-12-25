@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "id": "nhip-cau-logistics/process-timeline",
+  "title": "Quy trình Vận hành (Timeline)",
+  "category": "content",
+  "icon": "list-ordered",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "eyebrow",
+      "label": "Nhãn phụ",
+      "type": "text",
+      "default": "Quy trình làm việc"
+    },
+    {
+      "key": "heading_prefix",
+      "label": "Tiêu đề phần đầu",
+      "type": "text",
+      "default": "Xây Dựng Quy Trình Đảm Bảo Vận Hành"
+    },
+    {
+      "key": "heading_accent",
+      "label": "Từ nhấn màu đỏ",
+      "type": "text",
+      "default": "Logistics"
+    },
+    {
+      "key": "heading_suffix",
+      "label": "Tiêu đề phần sau",
+      "type": "text",
+      "default": "Xuyên Suốt Và Hiệu Quả"
+    },
+    {
+      "key": "description",
+      "label": "Mô tả ngắn",
+      "type": "textarea",
+      "default": "Mỗi bước trong quy trình đều được kiểm soát chặt chẽ, đảm bảo tiến độ, độ chính xác và tính minh bạch cho từng lô hàng."
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút hành động",
+      "type": "text",
+      "default": "Liên hệ ngay"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn nút",
+      "type": "url",
+      "default": "/lien-he"
+    },
+    {
+      "key": "steps",
+      "label": "Các bước quy trình",
+      "type": "repeater",
+      "default": [
+        {
+          "number": "01",
+          "title": "Tiếp nhận & Lên kế hoạch",
+          "summary": "Nhịp Cầu Logistics phân tích chi tiết lô hàng, thời gian và yêu cầu vận chuyển để xây dựng phương án tối ưu ngay từ đầu."
+        },
+        {
+          "number": "02",
+          "title": "Điều phối & Triển khai",
+          "summary": "Chúng tôi tổ chức vận chuyển, xử lý chứng từ và điều phối linh hoạt các phương thức đường biển, hàng không và đường bộ đúng tiến độ."
+        },
+        {
+          "number": "03",
+          "title": "Theo dõi & Cập nhật",
+          "summary": "Hàng hóa được theo dõi liên tục theo thời gian thực với thông tin cập nhật minh bạch giúp khách hàng dễ dàng kiểm soát toàn bộ hành trình."
+        },
+        {
+          "number": "04",
+          "title": "Giao hàng & Tối ưu",
+          "summary": "Nhịp Cầu Logistics đảm bảo giao hàng đúng hạn, đồng thời đánh giá và tối ưu quy trình để nâng cao hiệu quả và chất lượng dịch vụ tiếp theo."
+        }
+      ],
+      "fields": [
+        {
+          "key": "number",
+          "label": "Số thứ tự",
+          "type": "text",
+          "default": "01"
+        },
+        {
+          "key": "title",
+          "label": "Tên bước",
+          "type": "text",
+          "default": "Bước quy trình"
+        },
+        {
+          "key": "summary",
+          "label": "Mô tả chi tiết",
+          "type": "textarea",
+          "default": "Mô tả nhiệm vụ và cam kết tại bước vận hành này."
+        }
+      ]
+    }
+  ]
+}

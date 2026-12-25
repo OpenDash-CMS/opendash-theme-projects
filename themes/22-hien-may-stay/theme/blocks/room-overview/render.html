@@ -1,0 +1,47 @@
+{% set item = entry | default({}, true) %}
+{% set heading = services_heading | default('Dịch vụ phòng', true) %}
+{% set guests = (item.fields.guests_label if item.fields is defined and item.fields.guests_label is defined else '') | default('02 Khách', true) %}
+{% set area = (item.fields.area_label if item.fields is defined and item.fields.area_label is defined else '') | default('20m²', true) %}
+{% set am_list = (item.fields.amenities if item.fields is defined and item.fields.amenities is defined else []) | default(['coffee', 'bath', 'wifi'], true) %}
+{% set amenity_labels = {
+  'coffee': 'Cafe Buổi Sáng',
+  'room-service': 'Gọi Đồ Tại Phòng',
+  'kitchen': 'Bếp Nấu Tại Phòng',
+  'bath': 'Bồn Tắm Hoa Sen',
+  'wifi': 'Internet Không Dây'
+} %}
+<div class="hms-room-overview">
+  <div class="hms-room-detail-specs">
+    <span class="hms-detail-spec-item">
+      <img src="/themes/hien-may-stay/assets/images/spec-guests.svg" alt="" aria-hidden="true" width="20" height="20" loading="eager">
+      <span>{{ guests }}</span>
+    </span>
+    <span class="hms-detail-spec-item">
+      <img src="/themes/hien-may-stay/assets/images/spec-area.svg" alt="" aria-hidden="true" width="20" height="20" loading="eager">
+      <span>Phòng {{ area }}</span>
+    </span>
+    <span class="hms-detail-spec-item">
+      <img src="/themes/hien-may-stay/assets/images/amenity-wifi.svg" alt="" aria-hidden="true" width="20" height="20" loading="eager">
+      <span>Wi-Fi Miễn Phí</span>
+    </span>
+  </div>
+  {% if item.excerpt %}
+  <p class="hms-room-detail-excerpt">{{ item.excerpt }}</p>
+  {% endif %}
+  <div class="hms-room-services-box">
+    <div class="hms-pill-tab-head"><span>{{ heading }}</span></div>
+    <div class="hms-room-services-frame">
+      <ul class="hms-room-services-list">
+        {% for am in am_list %}
+          {% set am_key = am.value if (am is mapping and am.value is defined) else am %}
+          {% if am_key in ['coffee', 'room-service', 'kitchen', 'bath', 'wifi'] %}
+          <li class="hms-room-service-item">
+            <img src="/themes/hien-may-stay/assets/images/amenity-{{ am_key }}.svg" alt="" aria-hidden="true" width="22" height="22" loading="eager">
+            <span>{{ amenity_labels[am_key] | default('Tiện nghi', true) }}</span>
+          </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>

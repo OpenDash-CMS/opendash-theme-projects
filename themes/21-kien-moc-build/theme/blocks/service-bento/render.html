@@ -1,0 +1,36 @@
+{% set q_limit = limit | default(4, true) | int %}
+{% set services = od_query(type="dich_vu", sort="menu_order_asc", limit=q_limit) %}
+<div class="kmb-service-bento-wrap">
+  {% if services %}
+  <div class="kmb-service-bento-grid">
+    {% for sv in services %}
+    {% set row_odd = (loop.index0 // 2) % 2 == 1 %}
+    {% set raw_idx = sv.fields.thu_tu_icon if (sv.fields is defined and sv.fields.thu_tu_icon is defined and sv.fields.thu_tu_icon) else ((loop.index0 % 4) + 1) %}
+    {% set idx = raw_idx | string %}
+    <article class="kmb-service-bento-item {% if row_odd %}is-reversed{% endif %}">
+      <div class="kmb-service-bento-media">
+        {% if sv.cover_media is defined and sv.cover_media %}
+        {{ od_image(sv.cover_media, sizes="(max-width: 768px) 100vw, 25vw", class="kmb-service-bento-img", alt=sv.title, loading="eager") }}
+        {% elif sv.cover_url is defined and sv.cover_url %}
+        <img src="{{ sv.cover_url }}" alt="{{ sv.title }}" class="kmb-service-bento-img" loading="eager">
+        {% else %}
+        <div class="kmb-post-thumb-fallback" aria-hidden="true"></div>
+        {% endif %}
+      </div>
+      <div class="kmb-service-bento-body">
+        <div class="kmb-service-bento-icon kmb-service-icon-{{ idx if idx in ['1','2','3','4'] else '1' }}" aria-hidden="true"></div>
+        <h3 class="kmb-service-bento-title"><a href="{{ sv.url }}">{{ sv.title }}</a></h3>
+        {% if sv.excerpt is defined and sv.excerpt %}
+        <p class="kmb-service-bento-desc">{{ sv.excerpt }}</p>
+        {% endif %}
+        <a href="{{ sv.url }}" class="kmb-service-bento-btn">{{ cta_label | default('Xem chi tiết', true) }} <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="kmb-empty-box">
+    <p>{{ empty_text | default('Danh mục dịch vụ đang được cập nhật.', true) }}</p>
+  </div>
+  {% endif %}
+</div>

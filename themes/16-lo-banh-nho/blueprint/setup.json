@@ -1,0 +1,81 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Lò Bánh Nhỏ",
+    "tagline": "Bánh tươi thủ công mỗi ngày",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "commerce": {
+    "enabled": true,
+    "settings": {
+      "currency": {
+        "code": "VND",
+        "symbol": "₫",
+        "symbol_position": "after",
+        "decimal_digits": 0,
+        "thousand_sep": ".",
+        "decimal_sep": ","
+      },
+      "payments": {
+        "cod_enabled": true,
+        "cod_label": "Thanh toán khi nhận hàng (COD)",
+        "bank_transfer_enabled": true,
+        "bank_transfer_label": "Chuyển khoản ngân hàng",
+        "bank_bin": "",
+        "bank_name": "Ngân hàng TMCP Á Châu (ACB)",
+        "account_number": "160888999",
+        "account_name": "TIEM BANH LO BANH NHO"
+      },
+      "reviews": {
+        "enabled": true,
+        "require_verified_purchase": false,
+        "auto_approve_verified": true
+      }
+    },
+    "shipping_zones": [
+      {
+        "name": "Nội thành TP.HCM",
+        "countries": [
+          "VN"
+        ],
+        "active": true,
+        "rates": [
+          {
+            "label": "Miễn phí vận chuyển (Đơn từ 500.000₫)",
+            "kind": "free_over_subtotal",
+            "amount_minor": 25000,
+            "min_subtotal_minor": 500000,
+            "active": true
+          },
+          {
+            "label": "Giao hỏa tốc trong 60 phút",
+            "kind": "flat",
+            "amount_minor": 45000,
+            "active": true
+          }
+        ]
+      }
+    ],
+    "discounts": [
+      {
+        "code": "BANHTUOI10",
+        "kind": "percentage",
+        "value_minor": 1000,
+        "min_subtotal_minor": 200000,
+        "active": true
+      },
+      {
+        "code": "FREESHIP500",
+        "kind": "free_shipping",
+        "value_minor": 0,
+        "min_subtotal_minor": 500000,
+        "active": true
+      }
+    ]
+  },
+  "theme": {
+    "activate": "folder:lo-banh-nho"
+  }
+}

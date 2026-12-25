@@ -1,0 +1,91 @@
+<div class="ah-dept-wrap" data-ah-tabs>
+  <div class="ah-sec-head ah-sec-head-center">
+    {% if watermark_text %}
+      <span class="ah-watermark" aria-hidden="true">{{ watermark_text }}</span>
+    {% endif %}
+    <h2 class="ah-sec-title">{{ heading | default("Xét nghiệm chuẩn đoán", true) }}</h2>
+    <span class="ah-title-bar" aria-hidden="true"></span>
+  </div>
+
+  {% if tabs and tabs | length > 0 %}
+    <div class="ah-dept-tablist" role="tablist" aria-label="{{ heading | default('Xét nghiệm chuẩn đoán', true) }}">
+      {% for item in tabs %}
+        {% set is_first = loop.first %}
+        <button
+          type="button"
+          class="ah-dept-tab{% if is_first %} is-active{% endif %}"
+          role="tab"
+          id="ah-tab-{{ loop.index0 }}"
+          aria-selected="{% if is_first %}true{% else %}false{% endif %}"
+          aria-controls="ah-panel-{{ loop.index0 }}"
+          data-ah-tab-btn="{{ loop.index0 }}"
+        >
+          <span class="ah-dept-tab-icon">
+            {% if item.icon %}
+              {{ od_image(item.icon, class="ah-dept-icon-img", alt=item.title) }}
+            {% else %}
+              {{ od_icon("sparkles", "ah-dept-icon-svg") }}
+            {% endif %}
+          </span>
+          <span class="ah-dept-tab-label">{{ item.title }}</span>
+        </button>
+      {% endfor %}
+    </div>
+
+    <div class="ah-dept-panels">
+      {% for item in tabs %}
+        {% set is_first = loop.first %}
+        <div
+          class="ah-dept-panel{% if is_first %} is-active{% endif %}"
+          role="tabpanel"
+          id="ah-panel-{{ loop.index0 }}"
+          aria-labelledby="ah-tab-{{ loop.index0 }}"
+          data-ah-tab-panel="{{ loop.index0 }}"
+          {% if not is_first %}hidden{% endif %}
+        >
+          <div class="ah-dept-panel-grid">
+            <div class="ah-dept-panel-media">
+              {% if item.panel_image %}
+                {{ od_image(item.panel_image, class="ah-dept-photo", alt=item.title, loading="eager") }}
+              {% else %}
+                <div class="ah-dept-photo-fallback">
+                  {{ od_icon("images", "ah-dept-fallback-svg") }}
+                </div>
+              {% endif %}
+            </div>
+            <div class="ah-dept-panel-body">
+              <h3 class="ah-dept-panel-title">{{ item.title }}</h3>
+              {% if item.description %}
+                <p class="ah-dept-panel-desc">{{ item.description }}</p>
+              {% endif %}
+              {% if item.highlights %}
+                <ul class="ah-check-list">
+                  {% for line in item.highlights | split("\n") %}
+                    {% set clean_line = line | trim %}
+                    {% if clean_line %}
+                      <li>
+                        <span class="ah-check-mark" aria-hidden="true">✓</span>
+                        <span>{{ clean_line }}</span>
+                      </li>
+                    {% endif %}
+                  {% endfor %}
+                </ul>
+              {% endif %}
+              {% if item.summary_note %}
+                <p class="ah-dept-panel-note">{{ item.summary_note }}</p>
+              {% endif %}
+              <div class="ah-dept-panel-actions">
+                {% if item.more_label and item.more_url %}
+                  <a class="ah-pill-btn ah-pill-btn-primary" href="{{ item.more_url }}">{{ item.more_label }}</a>
+                {% endif %}
+                {% if item.cta_label and item.cta_url %}
+                  <a class="ah-pill-btn ah-pill-btn-primary" href="{{ item.cta_url }}">{{ item.cta_label }}</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tm-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="tm-main tm-main-product">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tm-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":10,"bottom":10}},"meta":{"class_name":"tm-breadcrumb-sec"}} -->
+<!-- od:core/row {"id":"tm-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"tm-prod-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"tm-prod-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tm-prod-main-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":20,"bottom":24}},"meta":{"class_name":"tm-prod-main-sec"}} -->
+<!-- od:core/row {"id":"tm-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":16},"v_align":"start"},"meta":{"class_name":"tm-prod-main-row"}} -->
+<!-- od:core/column {"id":"tm-prod-gallery-col","props":{"span":{"desktop":4,"tablet":5,"mobile":12}},"meta":{"class_name":"tm-prod-gallery-col"}} -->
+<!-- od:core/stack {"id":"tm-prod-gallery-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/product-gallery {"id":"tm-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"3_4","radius":"lg"}} /-->
+<!-- od:trang-mo/book-read-sample {"id":"tm-prod-read-sample","props":{"button_label":"Đọc thử trích đoạn","dialog_heading":"Nhà Sách Trang Mở — Đọc thử"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tm-prod-info-col","props":{"span":{"desktop":5,"tablet":7,"mobile":12}},"meta":{"class_name":"tm-prod-info-col"}} -->
+<!-- od:core/stack {"id":"tm-prod-info-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/entry-title {"id":"tm-prod-title","props":{"tag":"h1","size":"3xl","font_family":"heading"}} /-->
+<!-- od:core/row {"id":"tm-prod-meta-row","props":{"columns":2,"layout_mode":"equal","gap":10},"meta":{"class_name":"tm-prod-meta-grid"}} -->
+<!-- od:core/column {"id":"tm-prod-meta-c1","props":{"span":6}} -->
+<!-- od:core/stack {"id":"tm-prod-meta-s1","props":{"direction":"column","gap":4}} -->
+<!-- od:core/entry-field {"id":"tm-prod-author-f","props":{"field_key":"tac_gia","label_mode":"inline","custom_label":"Tác giả","display_format":"text","hide_if_empty":true}} /-->
+<!-- od:core/entry-field {"id":"tm-prod-pub-f","props":{"field_key":"nha_xuat_ban","label_mode":"inline","custom_label":"NXB","display_format":"text","hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tm-prod-meta-c2","props":{"span":6}} -->
+<!-- od:core/stack {"id":"tm-prod-meta-s2","props":{"direction":"column","gap":4}} -->
+<!-- od:core/entry-field {"id":"tm-prod-cover-f","props":{"field_key":"hinh_thuc_bia","label_mode":"inline","custom_label":"Hình thức","display_format":"text","hide_if_empty":true}} /-->
+<!-- od:core/entry-field {"id":"tm-prod-pages-f","props":{"field_key":"so_trang","label_mode":"inline","custom_label":"Số trang","display_format":"text","suffix":" trang","hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/stack {"id":"tm-prod-promo-box","props":{"direction":"column","gap":8},"meta":{"class_name":"tm-prod-promo-box"}} -->
+<!-- od:core/heading {"id":"tm-prod-promo-h","props":{"level":"h3","text":"Đặc quyền dành riêng cho bạn đọc Trang Mở","size":"md","font_family":"heading"}} /-->
+<!-- od:core/text {"id":"tm-prod-promo-list","props":{"content":"<ul><li><strong>Freeship toàn quốc</strong> cho đơn hàng sách từ 249.000đ.</li><li><strong>Đóng gói chống sốc</strong> nhiều lớp, bảo vệ góc bìa nguyên vẹn.</li><li><strong>Đọc thử tại trang</strong> — bấm nút Đọc thử dưới ảnh bìa để xem trước chương đầu.</li></ul>","font_size":"sm"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/feature-list {"id":"tm-prod-vouchers","props":{"columns":{"desktop":2,"tablet":2,"mobile":2},"variant":"compact","items":[{"icon":"tag","title":"MÃ TRANGMO20K","description":"Giảm 20.000đ cho đơn từ 199.000đ"},{"icon":"gift","title":"MÃ FREESHIPTM","description":"Miễn phí giao hàng toàn quốc từ 249.000đ"}]},"meta":{"class_name":"tm-prod-vouchers"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tm-prod-buy-col","props":{"span":{"desktop":3,"tablet":12,"mobile":12}},"meta":{"class_name":"tm-prod-buy-col"}} -->
+<!-- od:core/stack {"id":"tm-prod-buy-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/stack {"id":"tm-prod-author-card","props":{"direction":"column","gap":6},"meta":{"class_name":"tm-prod-author-card"}} -->
+<!-- od:core/text {"id":"tm-prod-author-eyebrow","props":{"content":"<p class=\"tm-prod-author-kicker\">Tác giả ấn phẩm</p>","font_size":"sm"}} /-->
+<!-- od:core/entry-field {"id":"tm-prod-author-card-name","props":{"field_key":"tac_gia","label_mode":"hide","display_format":"text","hide_if_empty":true},"meta":{"class_name":"tm-prod-author-name"}} /-->
+<!-- od:core/text {"id":"tm-prod-author-bio","props":{"content":"<p class=\"tm-prod-author-note\">Ấn phẩm phát hành chính hãng, biên tập chuẩn xác và giữ trọn vẹn câu chữ nguyên bản.</p>","font_size":"sm"}} /-->
+<!-- od:core/button {"id":"tm-prod-author-link","props":{"link_source":"custom","variant":"link","size":"xs","icon":"arrow-right","icon_pos":"right","cta":{"url":"/tac-gia","label":"Khám phá tác giả","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/stack {"id":"tm-prod-buy-panel","props":{"direction":"column","gap":12},"meta":{"class_name":"tm-prod-buy-panel"}} -->
+<!-- od:core/product-buy-box {"id":"tm-prod-buy-box","props":{"source_mode":"current","button_label":"Thêm vào giỏ","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"Mua ngay","sticky_mobile":true}} /-->
+<!-- od:core/feature-list {"id":"tm-prod-promises","props":{"columns":{"desktop":1,"tablet":2,"mobile":1},"variant":"compact","items":[{"icon":"truck","title":"Giao hàng toàn quốc","description":"Đóng gói chống sốc 4 góc, giao nhanh 24–48h."},{"icon":"shield","title":"Sách chính hãng 100%","description":"Đổi mới trong 7 ngày nếu lỗi in ấn từ NXB."}]}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tm-prod-bundle-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":18}},"meta":{"class_name":"tm-prod-bundle-sec"}} -->
+<!-- od:core/row {"id":"tm-prod-bundle-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"tm-prod-bundle-col","props":{"span":12}} -->
+<!-- od:trang-mo/frequently-bought {"id":"tm-prod-fb","props":{"heading":"Thường Được Mua Cùng","limit":6,"subtotal_label":"Tạm tính:","button_label":"Thêm vào giỏ"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tm-prod-details-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"bottom":28}},"meta":{"class_name":"tm-prod-details-sec"}} -->
+<!-- od:core/row {"id":"tm-prod-details-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":20},"v_align":"start"},"meta":{"class_name":"tm-prod-details-row"}} -->
+<!-- od:core/column {"id":"tm-prod-details-col","props":{"span":{"desktop":8,"tablet":12,"mobile":12}},"meta":{"class_name":"tm-prod-details-main"}} -->
+<!-- od:core/stack {"id":"tm-prod-details-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/tabs {"id":"tm-prod-tabs","props":{"style":"underline","default_tab":1,"aria_label":"Thông tin chi tiết sách"}} -->
+<!-- od:core/tab-panel {"id":"tm-prod-tab-desc","props":{"title":"Mô tả nội dung"}} -->
+<!-- od:core/entry-content {"id":"tm-prod-content","props":{"prose_style":"default","fallback_to_fields":true}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"tm-prod-tab-rev","props":{"title":"Đánh giá độc giả"}} -->
+<!-- od:core/product-reviews {"id":"tm-prod-reviews","props":{"source_mode":"current","heading":"Đánh giá độc giả","limit":10,"show_form":true}} /-->
+<!-- /od:core/tab-panel -->
+<!-- /od:core/tabs -->
+<!-- od:core/spec-list {"id":"tm-prod-specs","props":{"heading":"Thông số xuất bản tham khảo","variant":"table","col_label":"Thuộc tính","col_meta":"Phân loại","col_value":"Thông tin","items":[{"label":"Thương hiệu phát hành","meta":"Ấn phẩm chính hãng","value":"Nhà Sách Trang Mở","highlight":false},{"label":"Phiên bản phát hành","meta":"Bản quyền NXB","value":"Ấn bản tái bản chọn lọc","highlight":false},{"label":"Quy chuẩn in ấn","meta":"Màu sắc sắc nét","value":"In offset 4 màu chuẩn NXB","highlight":false},{"label":"Chất liệu giấy","meta":"Chống lóa, dịu mắt","value":"Giấy kem Nhật 80gsm","highlight":false},{"label":"Kích thước tiêu chuẩn","meta":"Khổ sách đọc","value":"14.5 × 20.5 cm","highlight":false},{"label":"Ngôn ngữ trình bày","meta":"Bản biên tập chuẩn","value":"Tiếng Việt / Song ngữ","highlight":false},{"label":"Đóng gói giao hàng","meta":"Chống sốc 4 góc","value":"Bọc màng co & hộp carton","highlight":false}]}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tm-prod-aside-col","props":{"span":{"desktop":4,"tablet":12,"mobile":12}},"meta":{"class_name":"tm-prod-aside-col"}} -->
+<!-- od:core/stack {"id":"tm-prod-aside-box","props":{"direction":"column","gap":14},"meta":{"class_name":"tm-prod-aside-box"}} -->
+<!-- od:core/heading {"id":"tm-prod-aside-h","props":{"level":"h2","text":"Có Thể Bạn Thích","size":"xl","font_family":"heading"}} /-->
+<!-- od:core/product-list {"id":"tm-prod-aside-list","props":{"query_mode":"dynamic","sort":"best_selling","limit":4,"show_pagination":false,"layout":"grid","columns":{"desktop":1,"tablet":2,"mobile":1},"gap":12,"aspect_ratio":"3_4","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":false,"show_category":true},"meta":{"class_name":"tm-hcards tm-aside-hcards"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"tm-prod-related-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"bottom":48}},"meta":{"class_name":"tm-prod-related-sec"}} -->
+<!-- od:core/row {"id":"tm-prod-related-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"tm-prod-related-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tm-prod-related-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/stack {"id":"tm-prod-related-head","props":{"direction":"row","justify":"between","align":"center","gap":12},"meta":{"class_name":"tm-sec-header"}} -->
+<!-- od:core/heading {"id":"tm-prod-related-h","props":{"level":"h2","text":"Sản Phẩm Liên Quan","size":"2xl","font_family":"heading"},"meta":{"class_name":"tm-sec-title"}} /-->
+<!-- od:core/button {"id":"tm-prod-related-all","props":{"link_source":"custom","variant":"link","size":"sm","icon":"arrow-right","icon_pos":"right","cta":{"url":"/shop","label":"Xem tất cả","new_tab":false,"nofollow":false}},"meta":{"class_name":"tm-view-all-link"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/related-products {"id":"tm-prod-related","props":{"source_mode":"current","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":18,"tablet":14,"mobile":12},"aspect_ratio":"3_4","show_quick_add":true,"show_badges":true,"show_rating":false,"card_surface":"bordered"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

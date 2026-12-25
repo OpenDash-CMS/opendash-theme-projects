@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body>
+  <a class="hms-skip" href="#main-content">{{ "Chuyển đến nội dung chính" }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="hms-main hms-single-shell hms-single-item">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-single-head","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":10,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"hms-breadcrumb-bar"}} -->
+    <!-- od:core/row {"id":"row-single-head","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-single-head","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"el-single-breadcrumbs","props":{"separator":"chevron","hide_on_home":true}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-single-body","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"right":0,"bottom":32,"left":0}},"meta":{"class_name":"hms-single-item-sec"}} -->
+    <!-- od:core/row {"id":"row-single-body","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":20},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"col-single-media","props":{"span":{"desktop":6,"tablet":6,"mobile":12}}} -->
+    <!-- od:core/entry-featured-image {"id":"el-single-img","props":{"aspect_ratio":"4_3","hide_if_empty":true},"meta":{"class_name":"hms-single-item-img"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"col-single-info","props":{"span":{"desktop":6,"tablet":6,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"stack-single-info","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/entry-title {"id":"el-single-title","props":{"tag":"h1","size":"2xl"}} /-->
+    <!-- od:hien-may-stay/entry-detail-meta {"id":"el-single-price-meta","props":{"fallback_cta_label":"Đặt bàn / Liên hệ","fallback_cta_url":"/dat-phong"}} /-->
+    <!-- od:core/entry-content {"id":"el-single-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"hms-doc-prose"}} /-->
+    <!-- od:core/button {"id":"btn-single-book","props":{"link_source":"custom","cta":{"url":"/dat-phong","label":"Đặt dịch vụ / Liên hệ"},"variant":"primary","size":"md"},"meta":{"class_name":"hms-gold-btn"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-single-related","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"right":0,"bottom":48,"left":0}},"meta":{"class_name":"hms-single-related-sec"}} -->
+    <!-- od:core/row {"id":"row-single-related","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-single-related","props":{"span":12}} -->
+    <!-- od:core/entry-related {"id":"el-single-related","props":{"heading":"Khám phá thêm","limit":4,"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":20,"hide_if_empty":true},"meta":{"class_name":"hms-service-related-cards"}} -->
+    <!-- od:core/loop-item {"id":"li-single-related","props":{"layout":"vertical","surface":"none","card_link_to_entry":true,"padding":{"top":0,"right":0,"bottom":0,"left":0}}} -->
+    <!-- od:core/entry-featured-image {"id":"img-single-related","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"title-single-related","props":{"tag":"h3","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/entry-related -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

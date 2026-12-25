@@ -1,0 +1,6 @@
+<div class="hms-room-policies-note">
+  {% if free_label %}<p><strong>Dịch vụ miễn phí:</strong> {{ free_label | replace('Dịch vụ miễn phí:', '') | trim }}</p>{% endif %}
+  {% if checkout_label %}<p><strong>Giờ trả phòng:</strong> {{ checkout_label | replace('Giờ trả phòng:', '') | trim }}</p>{% endif %}
+  {% if payment_label %}<p><strong>Hình thức Thanh toán:</strong> {{ payment_label | replace('Hình thức Thanh toán:', '') | trim }}</p>{% endif %}
+  <p class="hms-policy-footnote">* Nếu Quý khách thanh toán bằng ngoại tệ thì theo tỷ giá quy đổi hiện hành tại quầy lễ tân.</p>
+</div>

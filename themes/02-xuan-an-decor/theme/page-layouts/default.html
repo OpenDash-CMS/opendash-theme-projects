@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text xad-body">
+<a href="#main-content" class="xad-skip-link">Bỏ qua đến nội dung chính</a>
+{{ od_part("header") }}
+<main id="main-content" class="xad-main xad-layout-default">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"xad-def-head-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":24,"bottom":24}},"meta":{"class_name":"xad-band-cream xad-page-header","name":"Đầu trang tiêu chuẩn"}} -->
+<!-- od:core/row {"id":"xad-def-head-row","props":{"columns":1,"layout_mode":"equal","gap":10}} -->
+<!-- od:core/column {"id":"xad-def-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"xad-def-crumbs","props":{"separator":"chevron","show_home_icon":true,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/entry-title {"id":"xad-def-title","props":{"tag":"h1","size":"4xl","weight":"bold","font_family":"heading"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"xad-def-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":32,"bottom":48}},"meta":{"class_name":"xad-page-body","name":"Nội dung trang"}} -->
+<!-- od:core/row {"id":"xad-def-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"xad-def-body-col","props":{"span":12}} -->
+<!-- od:core/entry-content {"id":"xad-def-content","props":{"prose_style":"none"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

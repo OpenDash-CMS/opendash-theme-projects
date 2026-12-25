@@ -1,0 +1,33 @@
+{% set pd_title = title | default("Chi tiết tạo nên sự khác biệt", true) %}
+{% set rows = [
+  {"img": d1_img | default(none), "t": d1_title | default("Sợi Cotton Hữu Cơ Thoáng Khí Đa Chiều", true), "d": d1_desc | default("Bề mặt dệt tổ ong mịn mát giúp thoát ẩm nhanh chóng, giữ bé luôn khô thoáng.", true)},
+  {"img": d2_img | default(none), "t": d2_title | default("Cổ Áo & Bo Viền Co Giãn Êm Ái", true), "d": d2_desc | default("Độ đàn hồi tự nhiên ôm nhẹ vừa vặn không bai dão, tránh cọ xát cổ bé.", true)},
+  {"img": d3_img | default(none), "t": d3_title | default("Phom Dáng Rộng Rãi Chuẩn Trẻ Việt", true), "d": d3_desc | default("Nghiên cứu theo từng độ tuổi giúp bé chạy nhảy tự do mà vẫn gọn gàng.", true)}
+] %}
+
+<section class="mn-section mn-promo-details-open" aria-label="{{ pd_title }}">
+  <div class="mn-container">
+    <header class="mn-sec-head-left">
+      <h2 class="mn-sec-title">
+        {% if pd_title == "Chi tiết tạo nên sự khác biệt" %}
+        Chi tiết <span class="mn-accent-pink-line">tạo nên sự khác biệt</span>
+        {% else %}
+        {{ pd_title }}
+        {% endif %}
+      </h2>
+    </header>
+    <div class="mn-open-feature-grid-3">
+      {% for r in rows %}
+      <article class="mn-open-feature-col">
+        <div class="mn-open-feature-media">
+          {% if r.img and r.img.url %}
+          <img src="{{ r.img.url }}" alt="{{ r.t }}" decoding="sync">
+          {% endif %}
+        </div>
+        <h3 class="mn-open-feature-h">{{ r.t }}</h3>
+        <p class="mn-open-feature-p">{{ r.d }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>

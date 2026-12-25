@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ah-body ah-template-index">
+  <a class="ah-skip-link" href="#main-content">{{ __("Bỏ qua tới nội dung chính", "phong-kham-an-hoa") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ah-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-idx-hero","props":{"tag":"section","content_width":"boxed","padding":{"top":64,"right":0,"bottom":64,"left":0}},"meta":{"class_name":"ah-page-banner ah-index-hero","name":"Giới thiệu phòng khám"}} -->
+    <!-- od:core/row {"id":"row-idx-hero","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-idx-hero","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-idx-hero","props":{"direction":"column","gap":14,"max_width":"lg"},"meta":{"class_name":"ah-banner-inner"}} -->
+    <!-- od:core/text {"id":"txt-idx-eyebrow","props":{"font_size":"sm"},"meta":{"class_name":"ah-hero-eyebrow"}} -->
+    <p>— PHÒNG KHÁM ĐA KHOA AN HÒA</p>
+    <!-- /od:core/text -->
+    <!-- od:core/heading {"id":"hdg-idx-hero","props":{"level":"h1","text":"CHĂM SÓC SỨC KHỎE TOÀN DIỆN CÙNG AN HÒA","size":"4xl","weight":"bold"},"meta":{"class_name":"ah-banner-title"}} /-->
+    <!-- od:core/text {"id":"txt-idx-lead","props":{"font_size":"base"},"meta":{"class_name":"ah-index-lead"}} -->
+    <p>Đội ngũ chuyên gia sẵn sàng thăm khám tổng quát, xét nghiệm chẩn đoán và tư vấn thiết bị chăm sóc sức khỏe tại nhà.</p>
+    <!-- /od:core/text -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-idx-posts","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"ah-archive-body","name":"Tin tức y khoa"}} -->
+    <!-- od:core/row {"id":"row-idx-posts","props":{"columns":1,"gap":24}} -->
+    <!-- od:core/column {"id":"col-idx-posts","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-idx-posts","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/heading {"id":"hdg-idx-posts","props":{"level":"h2","text":"Tin tức & Kiến thức y khoa","size":"2xl","weight":"bold"}} /-->
+    <!-- od:core/archive-loop {"id":"loop-idx-posts","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":30,"tablet":24,"mobile":16},"hide_if_empty":false,"empty_message":"Hiện chưa có bài viết nào được xuất bản."},"meta":{"class_name":"ah-post-grid"}} -->
+    <!-- od:core/loop-item {"id":"item-idx-post","props":{"layout":"vertical","surface":"flat","radius":"sm","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"ah-post-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"img-idx-post","props":{"aspect_ratio":"4_3","object_fit":"cover","radius":"none","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-meta {"id":"meta-idx-post","props":{"items":["published_date","author"],"date_format":"site_default","separator":"dot","show_icons":false}} /-->
+    <!-- od:core/entry-title {"id":"title-idx-post","props":{"tag":"h3","size":"lg","weight":"semibold","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"pag-idx-posts","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau","align":"center","appearance":"outlined"},"meta":{"class_name":"ah-pagination"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ncl-body ncl-archive-supplies">
+  <a class="ncl-skip" href="#main-content">{{ __("Bỏ qua đến nội dung chính", "nhip-cau-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ncl-main" data-ncl-root>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ncl-vt-hero-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":48,"left":16}},"meta":{"class_name":"ncl-breadcrumb-sec","name":"Tiêu đề vật tư"}} -->
+    <!-- od:core/row {"id":"ncl-vt-hero-row","props":{"columns":1,"gap":{"desktop":0},"h_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-vt-hero-col","props":{"span":{"desktop":12},"text_align":"start"}} -->
+    <!-- od:core/stack {"id":"ncl-vt-hero-stack","props":{"direction":"column","align":"start","gap":8}} -->
+    <!-- od:core/archive-title {"id":"ncl-vt-title","props":{"tag":"h1","show_prefix":false,"size":"3xl","weight":"extrabold","align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"ncl-vt-bc","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-trail"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-vt-promo-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":32,"right":16,"bottom":12,"left":16}},"meta":{"class_name":"ncl-vat-tu-promo-sec","name":"Banner danh mục vật tư"}} -->
+    <!-- od:core/row {"id":"ncl-vt-promo-row","props":{"columns":1,"gap":{"desktop":0}}} -->
+    <!-- od:core/column {"id":"ncl-vt-promo-col","props":{"span":{"desktop":12}}} -->
+    <!-- od:nhip-cau-logistics/supply-promo-strip {"id":"ncl-vt-promo","props":{"banner_1_url":"/loai-vat-tu/thung-carton","banner_2_url":"/loai-vat-tu/thung-carton"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-vt-list-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":20,"right":16,"bottom":56,"left":16}},"meta":{"class_name":"ncl-archive-sec ncl-catalog-sec","name":"Danh mục vật tư"}} -->
+    <!-- od:core/row {"id":"ncl-vt-list-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"mobile":18},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-vt-side-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"ncl-sidebar ncl-catalog-sidebar"}} -->
+    <!-- od:core/stack {"id":"ncl-vt-side-stack","props":{"direction":"column","gap":20},"meta":{"class_name":"ncl-catalog-sidebar-inner"}} -->
+    <!-- od:core/text {"id":"ncl-vt-drawer-head","props":{"content":"<div class=\"ncl-filter-drawer-head\"><strong>Bộ lọc vật tư</strong><button type=\"button\" class=\"ncl-filter-close-btn\" data-ncl-filter-close aria-label=\"Đóng bộ lọc\">✕</button></div>"},"meta":{"class_name":"ncl-filter-drawer-head-wrap"}} /-->
+    <!-- od:core/stack {"id":"ncl-vt-cats-box","props":{"direction":"column","gap":10},"meta":{"class_name":"ncl-catalog-filter-group"}} -->
+    <!-- od:core/heading {"id":"ncl-vt-cats-h","props":{"level":"h2","text":"DANH MỤC VẬT TƯ","size":"sm","weight":"extrabold"},"meta":{"class_name":"ncl-catalog-filter-title"}} /-->
+    <!-- od:core/term-list {"id":"ncl-vt-cats","props":{"query_mode":"dynamic","taxonomy_key":"loai_vat_tu","hide_empty":true,"limit":12,"show_count":true},"meta":{"class_name":"ncl-catalog-term-list"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"ncl-vt-brands-box","props":{"direction":"column","gap":10},"meta":{"class_name":"ncl-catalog-filter-group"}} -->
+    <!-- od:core/heading {"id":"ncl-vt-brands-h","props":{"level":"h2","text":"THƯƠNG HIỆU SẢN XUẤT","size":"sm","weight":"extrabold"},"meta":{"class_name":"ncl-catalog-filter-title"}} /-->
+    <!-- od:core/term-list {"id":"ncl-vt-brands","props":{"query_mode":"dynamic","taxonomy_key":"thuong_hieu_vat_tu","hide_empty":true,"limit":12,"show_count":true},"meta":{"class_name":"ncl-catalog-term-list"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"ncl-vt-b2b-box","props":{"direction":"column","gap":10,"surface":"subtle","radius":"md","padding":{"top":16,"right":16,"bottom":16,"left":16}},"meta":{"class_name":"ncl-catalog-b2b-box"}} -->
+    <!-- od:core/heading {"id":"ncl-vt-b2b-h","props":{"level":"h3","text":"Đặt hàng số lượng lớn","size":"sm","weight":"extrabold"}} /-->
+    <!-- od:core/text {"id":"ncl-vt-b2b-p","props":{"content":"<p>Hỗ trợ in ấn logo và sản xuất kích thước riêng theo lô hàng xuất khẩu.</p>","font_size":"sm","tone":"muted"}} /-->
+    <!-- od:core/button {"id":"ncl-vt-b2b-btn","props":{"link_source":"custom","cta":{"url":"/lien-he","label":"Yêu cầu báo giá sỉ","new_tab":false,"nofollow":false},"variant":"primary","size":"sm"},"meta":{"class_name":"ncl-btn-red"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ncl-vt-list-col","props":{"span":{"desktop":9,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"ncl-vt-list-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/text {"id":"ncl-vt-toolbar","props":{"content":"<div class=\"ncl-catalog-toolbar\"><div class=\"ncl-sort-links\"><span class=\"ncl-sort-label\">Sắp xếp:</span><a href=\"/vat-tu\" class=\"ncl-sort-chip is-active\">Mặc định</a><a href=\"/loai-vat-tu/thung-carton\" class=\"ncl-sort-chip\">Thùng carton</a><a href=\"/loai-vat-tu/seal-niem-phong\" class=\"ncl-sort-chip\">Seal niêm phong</a><a href=\"/loai-vat-tu/vat-lieu-dong-goi\" class=\"ncl-sort-chip\">Vật liệu đóng gói</a></div><button type=\"button\" class=\"ncl-mobile-filter-btn\" data-ncl-filter-toggle aria-expanded=\"false\"><span>Bộ lọc danh mục</span></button></div>"},"meta":{"class_name":"ncl-catalog-toolbar-wrap"}} /-->
+    <!-- od:core/archive-loop {"id":"ncl-vt-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":2},"gap":{"desktop":18,"tablet":16,"mobile":12},"show_taxonomy_filter":false,"empty_message":"Danh mục vật tư đang được cập nhật."},"meta":{"class_name":"ncl-supplies-archive-wrap"}} -->
+    <!-- od:core/loop-item {"id":"ncl-vt-item","props":{"layout":"vertical","surface":"bordered","radius":"md","hover_effect":"lift","padding":{"top":12,"right":12,"bottom":14,"left":12},"card_link_to_entry":true},"meta":{"class_name":"ncl-supply-loop-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"ncl-vt-img","props":{"aspect_ratio":"1_1","object_fit":"cover","radius":"sm","link_to_entry":false,"hide_if_empty":false}} /-->
+    <!-- od:core/stack {"id":"ncl-vt-badges","props":{"direction":"row","align":"center","wrap":true,"gap":6},"meta":{"class_name":"ncl-supply-badge-row"}} -->
+    <!-- od:core/entry-field {"id":"ncl-vt-badge","props":{"field_key":"nhan_noi_bat","label_mode":"hide","display_format":"badge","badge_tone":"primary","hide_if_empty":true},"meta":{"class_name":"ncl-supply-loop-badge"}} /-->
+    <!-- od:core/entry-field {"id":"ncl-vt-sale","props":{"field_key":"nhan_uu_dai","label_mode":"hide","display_format":"badge","badge_tone":"danger","hide_if_empty":true},"meta":{"class_name":"ncl-supply-sale-badge"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/entry-title {"id":"ncl-vt-item-title","props":{"tag":"h2","size":"sm","weight":"semibold","link_to_entry":false,"max_lines":"2"}} /-->
+    <!-- od:core/stack {"id":"ncl-vt-prices","props":{"direction":"row","align":"center","wrap":true,"gap":8},"meta":{"class_name":"ncl-supply-price-row"}} -->
+    <!-- od:core/entry-field {"id":"ncl-vt-price","props":{"field_key":"gia_tham_khao","label_mode":"hide","display_format":"text","fallback":"Liên hệ báo giá"},"meta":{"class_name":"ncl-supply-loop-price"}} /-->
+    <!-- od:core/entry-field {"id":"ncl-vt-oldprice","props":{"field_key":"gia_niem_yet","label_mode":"hide","display_format":"text","hide_if_empty":true},"meta":{"class_name":"ncl-supply-loop-oldprice"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/text {"id":"ncl-vt-cta","props":{"content":"<p>Xem chi tiết</p>"},"meta":{"class_name":"ncl-supply-loop-cta"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"ncl-vt-pager","props":{"pagination_mode":"numbers","prev_label":"‹","next_label":"›","align":"center","appearance":"outlined"},"meta":{"class_name":"ncl-pagination"}} /-->
+    <!-- od:core/text {"id":"ncl-vt-seo-lead","props":{"content":"<p>Với hệ thống dây chuyền sản xuất carton sóng 3–5 lớp hiện đại và thiết bị kiểm định định lượng đạt chuẩn, Nhịp Cầu Logistics cung cấp giải pháp vật tư đóng gói tối ưu chi phí và bảo vệ hàng hóa an toàn xuyên suốt hành trình vận chuyển.</p>","font_size":"sm","tone":"muted"},"meta":{"class_name":"ncl-catalog-seo-lead"}} /-->
+    <!-- od:core/accordion {"id":"ncl-vt-seo-acc","props":{"source":"manual","style":"minimal","allow_multiple":false,"open_first":false},"meta":{"class_name":"ncl-catalog-seo-acc"}} -->
+    <!-- od:core/accordion-item {"id":"ncl-vt-seo-item","props":{"title":"Quy trình đặt hàng và sản xuất bao bì theo yêu cầu (Xem thêm)","open_by_default":false}} -->
+    <!-- od:core/text {"id":"ncl-vt-seo-txt","props":{"content":"<p>Với hệ thống dây chuyền sản xuất carton sóng 3–5 lớp và thiết bị kiểm định định lượng hiện đại, Nhịp Cầu Logistics cung cấp giải pháp đóng gói tiêu chuẩn xuất khẩu cho doanh nghiệp.</p><ol><li><strong>Tiếp nhận thông tin &amp; tư vấn quy cách:</strong> Đội ngũ kỹ thuật tư vấn loại sóng giấy, độ dày màng PE và mẫu seal niêm phong phù hợp tải trọng hàng.</li><li><strong>Báo giá sản xuất &amp; giao mẫu kiểm tra:</strong> Gửi báo giá chi tiết theo bậc số lượng pallet và cung cấp mẫu thực tế trước khi sản xuất hàng loạt.</li><li><strong>Giao hàng tận kho toàn quốc:</strong> Hỗ trợ giao hỏa tốc nội thành TP.HCM, Bình Dương, Hà Nội và kết hợp tuyến vận tải liên tỉnh.</li></ol>","font_size":"sm","tone":"muted"}} /-->
+    <!-- /od:core/accordion-item -->
+    <!-- /od:core/accordion -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

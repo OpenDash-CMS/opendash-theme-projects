@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body id="top" class="bg-od-surface text-od-text sh-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="sh-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sh-single-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"bottom":12}},"meta":{"class_name":"sh-archive-hero"}} -->
+    <!-- od:core/row {"id":"sh-single-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+    <!-- od:core/column {"id":"sh-single-head-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"sh-single-head-stack","props":{"direction":"column","gap":6}} -->
+    <!-- od:core/entry-title {"id":"sh-single-title","props":{"tag":"h1","size":"3xl","font_family":"heading","weight":"medium"}} /-->
+    <!-- od:core/breadcrumbs {"id":"sh-single-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sh-single-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"}} -->
+    <!-- od:core/row {"id":"sh-single-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":30,"tablet":24,"mobile":20},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"sh-single-sidebar-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"sh-sidebar-col"}} -->
+    <!-- od:core/stack {"id":"sh-single-cat-box","props":{"direction":"column","gap":10},"meta":{"class_name":"sh-sidebar-box"}} -->
+    <!-- od:core/heading {"id":"sh-single-cat-h","props":{"level":"h2","text":"Danh mục bài viết","size":"lg","font_family":"heading","weight":"medium"}} /-->
+    <!-- od:core/term-list {"id":"sh-single-cat-list","props":{"query_mode":"dynamic","taxonomy_key":"category","parent_only":false,"hide_empty":false,"limit":10,"show_count":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"sh-single-pop-box","props":{"direction":"column","gap":10},"meta":{"class_name":"sh-sidebar-box"}} -->
+    <!-- od:core/heading {"id":"sh-single-pop-h","props":{"level":"h2","text":"Tin tức nổi bật","size":"lg","font_family":"heading","weight":"medium"}} /-->
+    <!-- od:core/list {"id":"sh-single-pop-list","props":{"type_key":"post","query_mode":"dynamic","sort":"published_at_desc","limit":5,"exclude_current":true,"pagination_mode":"none","layout":"list","columns":1,"gap":12,"show_image":true,"show_date":true,"show_taxonomy":false,"show_excerpt":false,"show_author":false}} -->
+    <!-- od:core/loop-item {"id":"sh-single-pop-item","props":{"layout":"horizontal","surface":"none","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"sh-sidebar-post-item"}} -->
+    <!-- od:core/entry-featured-image {"id":"sh-single-pop-img","props":{"aspect_ratio":"4_3","object_fit":"cover","radius":"none","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"sh-single-pop-title","props":{"tag":"h3","size":"sm","weight":"normal","font_family":"body","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-meta {"id":"sh-single-pop-date","props":{"items":["published_date"],"show_icons":false}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"sh-single-main-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"sh-article-main"}} -->
+    <!-- od:core/stack {"id":"sh-single-main-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/entry-title {"id":"sh-single-body-title","props":{"tag":"h2","size":"2xl","font_family":"heading","weight":"medium"}} /-->
+    <!-- od:core/entry-meta {"id":"sh-single-meta","props":{"items":["published_date","author"],"separator":"dot","show_icons":true}} /-->
+    <!-- od:core/entry-featured-image {"id":"sh-single-cover","props":{"aspect_ratio":"16_9","object_fit":"cover","radius":"none","hide_if_empty":true}} /-->
+    <!-- od:core/entry-content {"id":"sh-single-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+    <!-- od:core/stack {"id":"sh-single-share-row","props":{"direction":"row","justify":"between","align":"center","wrap":true,"gap":12},"meta":{"class_name":"sh-single-share-row"}} -->
+    <!-- od:core/entry-terms {"id":"sh-single-terms","props":{"taxonomy_key":"category","style":"pill","prefix_label":"Thẻ & Chuyên mục:","link_to_term":true,"hide_if_empty":true}} /-->
+    <!-- od:core/social-share {"id":"sh-single-share","props":{"heading":"Chia sẻ:","show_facebook":true,"show_x":false,"show_linkedin":true,"show_telegram":false,"show_email":true,"show_copy_link":true,"display_style":"icon_only","align":"right"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/entry-nav {"id":"sh-single-nav","props":{"same_taxonomy":false,"show_thumbnail":false,"prev_label":"Bài trước","next_label":"Bài tiếp theo","style":"cards"}} /-->
+    <!-- od:core/stack {"id":"sh-single-comment-box","props":{"direction":"column","gap":10},"meta":{"class_name":"sh-contact-form sh-article-comment-box"}} -->
+    <!-- od:core/heading {"id":"sh-single-comment-h","props":{"level":"h2","text":"Viết bình luận của bạn","size":"xl","font_family":"heading","weight":"medium"}} /-->
+    <!-- od:core/contact-form {"id":"sh-single-comment-form","props":{"form_slug":"article-comment","submit_label":"Gửi bình luận","style":"default"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"sh-single-other-box","props":{"direction":"column","gap":10},"meta":{"class_name":"sh-other-posts-box"}} -->
+    <!-- od:core/heading {"id":"sh-single-other-h","props":{"level":"h2","text":"Các tin khác","size":"xl","font_family":"heading","weight":"medium"}} /-->
+    <!-- od:core/list {"id":"sh-single-other-list","props":{"type_key":"post","query_mode":"dynamic","sort":"published_at_desc","limit":5,"exclude_current":true,"pagination_mode":"none","layout":"list","columns":1,"gap":8,"show_image":false,"show_date":true,"show_taxonomy":false,"show_excerpt":false,"show_author":false}} -->
+    <!-- od:core/loop-item {"id":"sh-single-other-item","props":{"layout":"horizontal","surface":"none","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"sh-other-post-row"}} -->
+    <!-- od:core/entry-title {"id":"sh-single-other-title","props":{"tag":"h3","size":"sm","weight":"normal","font_family":"body","link_to_entry":true}} /-->
+    <!-- od:core/entry-meta {"id":"sh-single-other-date","props":{"items":["published_date"],"show_icons":false}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("services") }}
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

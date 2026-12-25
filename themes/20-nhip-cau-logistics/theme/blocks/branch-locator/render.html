@@ -1,0 +1,111 @@
+<div class="ncl-branch-locator" data-ncl-branch-locator>
+  <div class="ncl-branch-stats-bar">
+    <div class="ncl-branch-stat-item">
+      <img src="/themes/nhip-cau-logistics/assets/images/icon-hethong-1.png" alt="" width="48" height="48" loading="eager">
+      <div>
+        <strong>{{ stat_1_title | default("Hệ thống 8 kho bãi", true) }}</strong>
+        <span>{{ stat_1_sub | default("Trên toàn quốc", true) }}</span>
+      </div>
+    </div>
+    <div class="ncl-branch-stat-item">
+      <img src="/themes/nhip-cau-logistics/assets/images/icon-hethong-2.png" alt="" width="48" height="48" loading="eager">
+      <div>
+        <strong>{{ stat_2_title | default("Hơn 150 nhân sự", true) }}</strong>
+        <span>{{ stat_2_sub | default("Điều phối & vận hành 24/7", true) }}</span>
+      </div>
+    </div>
+    <div class="ncl-branch-stat-item">
+      <img src="/themes/nhip-cau-logistics/assets/images/icon-hethong-3.png" alt="" width="48" height="48" loading="eager">
+      <div>
+        <strong>{{ stat_3_title | default("Mở cửa 7h00 – 22h00", true) }}</strong>
+        <span>{{ stat_3_sub | default("Kể cả cuối tuần & ngày lễ", true) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="ncl-branch-grid">
+    <div class="ncl-branch-left">
+      <div class="ncl-branch-filter-box">
+        <div class="ncl-branch-filter-field">
+          <label for="ncl-branch-city">Tỉnh / Thành</label>
+          <select id="ncl-branch-city" data-ncl-branch-city>
+            <option value="">Tất cả tỉnh thành (8)</option>
+            <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+            <option value="Bình Dương">Bình Dương</option>
+            <option value="Hà Nội">Hà Nội</option>
+            <option value="Hải Phòng">Hải Phòng</option>
+            <option value="Đà Nẵng">Đà Nẵng</option>
+            <option value="Cần Thơ">Cần Thơ</option>
+          </select>
+        </div>
+        <div class="ncl-branch-filter-field">
+          <label for="ncl-branch-search">Nhập tên kho bãi</label>
+          <input id="ncl-branch-search" type="search" placeholder="Tìm theo tên hoặc địa chỉ..." data-ncl-branch-search>
+        </div>
+      </div>
+
+      <div class="ncl-branch-list" role="list" aria-label="Danh sách kho bãi Nhịp Cầu Logistics">
+        {% for item in branches %}
+        <button type="button"
+          class="ncl-branch-card{% if loop.first %} is-active{% endif %}"
+          data-ncl-branch-item
+          data-branch-idx="{{ loop.index0 }}"
+          data-city="{{ item.city }}"
+          data-search="{{ item.name }} {{ item.address }} {{ item.city }}">
+          <span class="ncl-branch-card-top">
+            <strong class="ncl-branch-card-name">{{ item.name }}</strong>
+            <span class="ncl-branch-city-badge">{{ item.city }}</span>
+          </span>
+          <span class="ncl-branch-card-addr">{{ item.address }}</span>
+          <span class="ncl-branch-card-meta">Hotline: {{ item.phone }} · {{ item.hours }}</span>
+        </button>
+        {% endfor %}
+        <p class="ncl-branch-empty" data-ncl-branch-empty hidden>Không tìm thấy điểm kho phù hợp. Vui lòng chọn khu vực khác hoặc liên hệ 1900 6750.</p>
+      </div>
+    </div>
+
+    <div class="ncl-branch-right">
+      {% for item in branches %}
+      <div class="ncl-branch-detail-panel" data-ncl-branch-panel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+        <div class="ncl-branch-map-header">
+          <span class="ncl-eyebrow-pill">Điểm kho đang chọn</span>
+          <h2 class="ncl-branch-detail-title">{{ item.name }}</h2>
+          <p class="ncl-branch-detail-addr">{{ item.address }}</p>
+        </div>
+
+        <div class="ncl-branch-specs">
+          <div class="ncl-branch-spec-row">
+            <span>Khu vực phục vụ</span>
+            <strong>{{ item.city }}</strong>
+          </div>
+          <div class="ncl-branch-spec-row">
+            <span>Đường dây nóng</span>
+            <strong>{{ item.phone }}</strong>
+          </div>
+          <div class="ncl-branch-spec-row">
+            <span>Thời gian tiếp nhận</span>
+            <strong>{{ item.hours }}</strong>
+          </div>
+          <div class="ncl-branch-spec-row">
+            <span>Quy mô &amp; năng lực</span>
+            <strong>{{ item.capacity }}</strong>
+          </div>
+        </div>
+
+        <div class="ncl-branch-hub-banner">
+          <img src="/themes/nhip-cau-logistics/assets/images/bg-stats.jpg" alt="Mạng lưới cảng và kho bãi Nhịp Cầu Logistics" loading="eager">
+          <div class="ncl-branch-hub-caption">
+            <strong>Kết nối đồng bộ Bắc – Trung – Nam &amp; Cửa khẩu quốc tế</strong>
+            <span>Đáp ứng lưu kho ngắn/dài hạn, kiểm đếm mã vạch WMS, đóng gói và điều phối xe tải giao nhận tận nơi.</span>
+          </div>
+        </div>
+
+        <div class="ncl-branch-detail-actions">
+          <a href="/lien-he" class="ncl-btn-red">Đặt lịch gửi hàng tại kho <span aria-hidden="true">→</span></a>
+          <a href="tel:19006750" class="ncl-btn-outline">Gọi điều phối 1900 6750</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text xad-body xad-archive-generic">
+<a href="#main-content" class="xad-skip-link">Bỏ qua đến nội dung chính</a>
+{{ od_part("header") }}
+<main id="main-content" class="xad-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"xad-arch-head-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":28,"bottom":28}},"meta":{"class_name":"xad-band-cream xad-archive-header","name":"Đầu trang lưu trữ"}} -->
+<!-- od:core/row {"id":"xad-arch-head-row","props":{"columns":1,"layout_mode":"equal","gap":10}} -->
+<!-- od:core/column {"id":"xad-arch-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"xad-arch-crumbs","props":{"separator":"chevron","show_home_icon":true,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/archive-title {"id":"xad-arch-title","props":{"tag":"h1","size":"4xl","weight":"bold","font_family":"heading","show_prefix":false,"show_total_count":true}} /-->
+<!-- od:core/archive-description {"id":"xad-arch-desc","props":{"font_size":"base","hide_if_empty":true}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"xad-arch-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":32,"bottom":48}},"meta":{"class_name":"xad-archive-body","name":"Danh sách mục"}} -->
+<!-- od:core/row {"id":"xad-arch-body-row","props":{"columns":1,"layout_mode":"equal","gap":24}} -->
+<!-- od:core/column {"id":"xad-arch-body-col","props":{"span":12}} -->
+<!-- od:core/archive-loop {"id":"xad-arch-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":16},"hide_if_empty":false,"empty_message":"Chưa có bài viết hoặc mục nào được đăng."}} -->
+<!-- od:core/loop-item {"id":"xad-arch-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","hover_effect":"lift","padding":{"top":16,"right":16,"bottom":16,"left":16},"card_link_to_entry":true},"meta":{"class_name":"xad-post-card"}} -->
+<!-- od:core/entry-featured-image {"id":"xad-arch-img","props":{"aspect_ratio":"4_3","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-meta {"id":"xad-arch-meta","props":{"items":["published_date","reading_time"],"date_format":"dmy_slash","separator":"dot","show_icons":true}} /-->
+<!-- od:core/entry-title {"id":"xad-arch-item-title","props":{"tag":"h2","size":"xl","weight":"bold","font_family":"heading","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"xad-arch-item-excerpt","props":{"font_size":"sm","max_chars":140,"max_lines":"3","hide_if_empty":true}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"xad-arch-pag","props":{"pagination_mode":"numbers","prev_label":"Trang trước","next_label":"Trang sau","align":"center","appearance":"outlined"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

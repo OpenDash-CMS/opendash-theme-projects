@@ -1,0 +1,44 @@
+{% set val_items = items | default([], true) %}
+<div class="kmb-values-bento">
+  <div class="kmb-values-photo-wide kmb-values-lead">
+    {% if lead_image is defined and lead_image %}
+    {{ od_image(lead_image, sizes="(max-width: 768px) 100vw, 66vw", class="kmb-values-img", alt=lead_caption | default('Kiến Mộc Build', true), loading="eager") }}
+    {% else %}
+    <div class="kmb-post-thumb-fallback" aria-hidden="true"></div>
+    {% endif %}
+    {% if lead_caption is defined and lead_caption %}
+    <div class="kmb-values-caption">{{ lead_caption }}</div>
+    {% endif %}
+  </div>
+  {% for item in val_items %}
+  <article class="kmb-value-card">
+    <div class="kmb-value-head">
+      <div>
+        <span class="kmb-value-num">{{ item.number | default("0" ~ loop.index, true) }}</span>
+        <h3 class="kmb-value-title">{{ item.title | default('', true) }}</h3>
+      </div>
+      <span class="kmb-value-icon" aria-hidden="true">
+        {% if loop.index == 1 %}
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        {% elif loop.index == 2 %}
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+        {% elif loop.index == 3 %}
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        {% elif loop.index == 4 %}
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        {% else %}
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        {% endif %}
+      </span>
+    </div>
+    <p class="kmb-value-desc">{{ item.description | default('', true) }}</p>
+  </article>
+  {% endfor %}
+  <div class="kmb-values-photo-wide kmb-values-tail">
+    {% if tail_image is defined and tail_image %}
+    {{ od_image(tail_image, sizes="(max-width: 768px) 100vw, 66vw", class="kmb-values-img", alt="Đội ngũ kỹ sư giám sát công trình Kiến Mộc Build", loading="eager") }}
+    {% else %}
+    <div class="kmb-post-thumb-fallback" aria-hidden="true"></div>
+    {% endif %}
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="tm-author-spotlight" style="--tm-author-cols: {{ columns | default(4) | int }}">
+  {% if eyebrow or heading %}
+  <div class="tm-author-spotlight-head">
+    {% if eyebrow %}<p class="tm-eyebrow">{{ eyebrow }}</p>{% endif %}
+    {% if heading %}<h2 class="tm-section-heading">{{ heading }}</h2>{% endif %}
+  </div>
+  {% endif %}
+  <div class="tm-author-spotlight-stage">
+    <button type="button" class="tm-rail-arrow tm-rail-prev" aria-label="Tác giả trước" data-tm-rail-prev>&#8592;</button>
+    <div class="tm-author-spotlight-grid" data-tm-rail>
+    {% for item in authors | default([]) %}
+    <article class="tm-author-card">
+      <a class="tm-author-card-link" href="{{ item.url | default('/tac-gia') }}">
+        <div class="tm-author-media">
+          {% if item.portrait %}
+            {{ od_image(item.portrait, alt=item.name | default('Tác giả'), class="tm-author-portrait", loading="eager") }}
+          {% else %}
+            <div class="tm-author-portrait tm-author-placeholder" aria-hidden="true">{{ item.name | default('TM') | truncate(2, true, '') }}</div>
+          {% endif %}
+          {% if item.book_cover_1 or item.book_cover_2 or item.badge_text %}
+          <div class="tm-author-mini-stack" aria-hidden="true">
+            {% if item.book_cover_2 %}
+            <span class="tm-mini-book tm-mini-book-back">
+              {{ od_image(item.book_cover_2, alt="", class="tm-mini-book-img", loading="eager") }}
+            </span>
+            {% endif %}
+            <span class="tm-mini-book tm-mini-book-front">
+              {% if item.book_cover_1 %}
+                {{ od_image(item.book_cover_1, alt="", class="tm-mini-book-img", loading="eager") }}
+              {% endif %}
+              {% if item.badge_text %}
+              <span class="tm-mini-book-count">{{ item.badge_text }}</span>
+              {% endif %}
+            </span>
+          </div>
+          {% endif %}
+        </div>
+        <h3 class="tm-author-name">{{ item.name | default('Tác giả') }}</h3>
+      </a>
+    </article>
+    {% endfor %}
+    </div>
+    <button type="button" class="tm-rail-arrow tm-rail-next" aria-label="Tác giả tiếp theo" data-tm-rail-next>&#8594;</button>
+  </div>
+</div>

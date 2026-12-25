@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "nang-san-truong/parent-testimonials",
+  "title": "Ý kiến phụ huynh",
+  "category": "marketing",
+  "icon": "quote",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối",
+      "type": "text",
+      "default": "Ý kiến phụ huynh",
+      "required": true,
+      "max_chars": 80
+    },
+    {
+      "key": "items",
+      "label": "Danh sách nhận xét phụ huynh",
+      "type": "repeater",
+      "button_label": "Thêm ý kiến phụ huynh",
+      "item_label_field": "name",
+      "min_items": 1,
+      "max_items": 12,
+      "default": [
+        {
+          "avatar": "",
+          "name": "Chị Phạm Minh Ngọc",
+          "role": "Phụ huynh bé Bông (4 tuổi)",
+          "date_text": "18/11/2026 · Lớp Chồi Nắng Mai",
+          "quote": "Mỗi ngày con đến lớp tại Nắng Sân Trường đều rất háo hức. Về nhà con tự tin kể chuyện, biết tự cất đồ chơi và chủ động giao tiếp cùng bạn bè."
+        },
+        {
+          "avatar": "",
+          "name": "Anh Trần Quang Huy",
+          "role": "Phụ huynh bé Sóc (5 tuổi)",
+          "date_text": "24/11/2026 · Lớp Kỹ năng Tự tin",
+          "quote": "Các cô theo sát từng bạn, cập nhật hoạt động mỗi ngày rất chu đáo. Con dạn dĩ hơn hẳn khi thuyết trình nhóm nhỏ và hào hứng với các buổi ngoại khóa."
+        },
+        {
+          "avatar": "",
+          "name": "Chị Nguyễn Thu Trang",
+          "role": "Phụ huynh bé Mây (3 tuổi)",
+          "date_text": "02/12/2026 · Lớp Mầm Sáng Tạo",
+          "quote": "Không gian lớp học thoáng sạch, thực đơn bán trú đa dạng nên gia đình rất yên tâm gửi gắm con cả ngày."
+        },
+        {
+          "avatar": "",
+          "name": "Anh Lê Hoàng Nam",
+          "role": "Phụ huynh bé Gấu (6 tuổi)",
+          "date_text": "09/12/2026 · Lớp Tiếng Anh & STEM",
+          "quote": "Phương pháp học qua trò chơi giúp con tiếp thu từ vựng tự nhiên, không bị áp lực bài vở mà vẫn rèn được tính kỷ luật."
+        }
+      ],
+      "fields": [
+        {
+          "key": "avatar",
+          "label": "Ảnh đại diện phụ huynh",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "name",
+          "label": "Tên phụ huynh",
+          "type": "text",
+          "default": "Phụ huynh Nắng Sân Trường",
+          "required": true,
+          "max_chars": 80
+        },
+        {
+          "key": "role",
+          "label": "Vai trò / Lớp của bé",
+          "type": "text",
+          "default": "Phụ huynh học sinh",
+          "max_chars": 80
+        },
+        {
+          "key": "date_text",
+          "label": "Ngày & Thời gian",
+          "type": "text",
+          "default": "10/12/2026",
+          "max_chars": 60
+        },
+        {
+          "key": "quote",
+          "label": "Nội dung chia sẻ",
+          "type": "textarea",
+          "default": "Gia đình rất hài lòng với môi trường học tập an toàn, thân thiện và tận tâm của các cô tại Nắng Sân Trường.",
+          "required": true
+        }
+      ]
+    }
+  ]
+}

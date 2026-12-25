@@ -1,0 +1,50 @@
+{% set items = [
+  { "pos": "top", "year": year_1 | default("2020", true), "title": title_1 | default("Khởi Đầu", true), "desc": desc_1 | default("Ra mắt gian bếp đầu tiên tại Quận 1 với 12 món đặc sản tâm huyết chế biến từ nông sản sạch theo mùa.", true), "img": img_1 | default(none) },
+  { "pos": "bottom", "year": year_2 | default("2021", true), "title": title_2 | default("Mở Rộng Thực Đơn", true), "desc": desc_2 | default("Không ngừng sáng tạo và hoàn thiện thực đơn với nhiều món ăn đặc sắc, hợp khẩu vị của thực khách.", true), "img": img_2 | default(none) },
+  { "pos": "top", "year": year_3 | default("2022", true), "title": title_3 | default("Không Gian Mới", true), "desc": desc_3 | default("Bếp Hiên nâng cấp không gian theo phong cách ấm cúng đương đại, mang đến trải nghiệm dùng bữa riêng tư trọn vẹn.", true), "img": img_3 | default(none) },
+  { "pos": "bottom", "year": year_4 | default("2025+", true), "title": title_4 | default("Gắn Kết Thực Khách", true), "desc": desc_4 | default("Mở rộng 4 chi nhánh tại TP.HCM và Hà Nội, phục vụ hơn 4.500 lượt thực khách thân thiết mỗi tháng.", true), "img": img_4 | default(none) }
+] %}
+
+<div class="bh-tl-track" aria-label="Hành trình phát triển Bếp Hiên">
+  {% for item in items %}
+  <div class="bh-tl-col bh-tl-col--{{ item.pos }}">
+    <div class="bh-tl-slot bh-tl-slot--upper">
+      {% if item.pos == "top" %}
+      <div class="bh-tl-copy">
+        <p class="bh-tl-year">{{ item.year }}</p>
+        <h3 class="bh-tl-title">{{ item.title }}</h3>
+        <p class="bh-tl-desc">{{ item.desc }}</p>
+      </div>
+      {% else %}
+      <div class="bh-tl-photo">
+        {% if item.img and item.img.url %}
+        {{ od_image(item.img, alt=item.title, class="bh-tl-img") }}
+        {% else %}
+        <img src="/themes/bep-hien/assets/images/subhero-bg.jpg" alt="{{ item.title }}" class="bh-tl-img">
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="bh-tl-node" aria-hidden="true">
+      <span class="bh-tl-dot"></span>
+    </div>
+    <div class="bh-tl-slot bh-tl-slot--lower">
+      {% if item.pos == "top" %}
+      <div class="bh-tl-photo">
+        {% if item.img and item.img.url %}
+        {{ od_image(item.img, alt=item.title, class="bh-tl-img") }}
+        {% else %}
+        <img src="/themes/bep-hien/assets/images/subhero-bg.jpg" alt="{{ item.title }}" class="bh-tl-img">
+        {% endif %}
+      </div>
+      {% else %}
+      <div class="bh-tl-copy">
+        <p class="bh-tl-year">{{ item.year }}</p>
+        <h3 class="bh-tl-title">{{ item.title }}</h3>
+        <p class="bh-tl-desc">{{ item.desc }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

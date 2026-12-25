@@ -1,0 +1,106 @@
+{% set vr_title = title | default("Bé mặc đẹp mỗi ngày", true) %}
+{% set vr_sub = subtitle | default("", true) %}
+{% set reels = [
+  {"t": v1_title | default("Phối đồ yếm denim năng động", true), "img": v1_img | default(none), "fb": "video-reel-1.webp"},
+  {"t": v2_title | default("Set nỉ thể thao bé trai đi học", true), "img": v2_img | default(none), "fb": "video-reel-2.webp"},
+  {"t": v3_title | default("Đầm hoa nhí cotton dịu mát", true), "img": v3_img | default(none), "fb": "video-reel-3.webp"},
+  {"t": v4_title | default("Cardigan len mềm giữ ấm", true), "img": v4_img | default(none), "fb": "video-reel-4.webp"},
+  {"t": v5_title | default("Váy tiểu thư đi chơi cuối tuần", true), "img": v5_img | default(none), "fb": "video-reel-5.webp"},
+  {"t": v6_title | default("Set áo thun & jean thoáng nhẹ", true), "img": v6_img | default(none), "fb": "video-reel-6.webp"}
+] %}
+{% set prods = od_products({"limit": 6}) %}
+
+<section class="mn-section mn-reels-band" aria-label="{{ vr_title }}">
+  <div class="mn-container">
+    <header class="mn-reels-head">
+      <div class="mn-reels-head-spacer" aria-hidden="true"></div>
+      <div class="mn-reels-head-center">
+        <h2 class="mn-sec-title">
+          {% if vr_title == "Bé mặc đẹp mỗi ngày" %}
+          Bé <span class="mn-accent-pink-line">mặc đẹp</span> mỗi ngày
+          {% else %}
+          {{ vr_title }}
+          {% endif %}
+        </h2>
+        {% if vr_sub %}
+        <p class="mn-sec-sub">{{ vr_sub }}</p>
+        {% endif %}
+      </div>
+      <a href="/shop" class="mn-reels-tiktok-link">
+        <span class="mn-reels-tt-icon" aria-hidden="true">
+          <img src="/themes/mam-nho/assets/images/social-tiktok.png" alt="" width="18" height="18">
+        </span>
+        <span class="mn-reels-tt-copy">
+          <strong>Mầm Nhỏ TikTok</strong>
+          <small>Kết nối với chúng tôi &rsaquo;</small>
+        </span>
+      </a>
+    </header>
+
+    <div class="mn-carousel-wrap" data-mn-carousel>
+      <div class="mn-reels-track" data-mn-track>
+        {% for i in range(reels | length) %}
+          {% set r = reels[i] %}
+          {% set p = prods[i % (prods | length)] if (prods | length) > 0 else none %}
+          {% set poster = r.img.url if (r.img and r.img.url) else ("/themes/mam-nho/assets/images/" ~ r.fb) %}
+          <article class="mn-reel-card">
+            <button type="button"
+                    class="mn-reel-trigger"
+                    data-mn-modal-open="mn-reel-modal"
+                    data-reel-title="{{ r.t }}"
+                    data-reel-img="{{ poster }}"
+                    data-reel-ptitle="{{ p.title if p else r.t }}"
+                    data-reel-pprice="{{ p.price_formatted if p else '' }}"
+                    data-reel-pimg="{{ p.thumbnail_url if (p and p.thumbnail_url) else poster }}"
+                    data-reel-purl="{{ p.url if p else '/shop' }}"
+                    data-reel-pvid="{{ p.default_variant_id if (p and p.default_variant_id) else '' }}"
+                    aria-label="Xem video {{ r.t }}">
+              <img src="{{ poster }}" alt="{{ r.t }}" class="mn-reel-poster" decoding="sync">
+              <span class="mn-reel-play" aria-hidden="true">{{ od_icon('play', 'w-6 h-6') }}</span>
+              <span class="mn-reel-caption">{{ r.t }}</span>
+            </button>
+            {% if p %}
+            <a href="{{ p.url }}" class="mn-reel-prod">
+              {% if p.thumbnail_url %}
+              <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" class="mn-reel-prod-thumb">
+              {% endif %}
+              <span class="mn-reel-prod-meta">
+                <strong>{{ p.title }}</strong>
+                <span class="tabular-nums">{{ p.price_formatted }}</span>
+              </span>
+            </a>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+      <button type="button" class="mn-track-arrow is-prev" data-mn-track-prev aria-label="Video trước">‹</button>
+      <button type="button" class="mn-track-arrow is-next" data-mn-track-next aria-label="Video sau">›</button>
+    </div>
+  </div>
+
+  <div id="mn-reel-modal" class="mn-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mn-reel-modal-title" data-mn-modal hidden>
+    <div class="mn-modal-card mn-reel-dialog">
+      <button type="button" class="mn-modal-close" data-mn-modal-close aria-label="Đóng">✕</button>
+      <div class="mn-reel-modal-body">
+        <div class="mn-reel-modal-stage">
+          <img src="/themes/mam-nho/assets/images/video-reel-1.webp" alt="" class="mn-reel-modal-img" data-reel-target-img>
+        </div>
+        <div class="mn-reel-modal-side">
+          <span class="mn-reel-tag">Video lookbook thực tế</span>
+          <h3 id="mn-reel-modal-title" class="mn-reel-modal-heading" data-reel-target-title>Bé mặc đẹp mỗi ngày</h3>
+          <div class="mn-reel-modal-prod">
+            <img src="/themes/mam-nho/assets/images/brand-1.png" alt="" class="mn-reel-modal-pimg" data-reel-target-pimg>
+            <div>
+              <p class="mn-reel-modal-ptitle" data-reel-target-ptitle>Sản phẩm nổi bật</p>
+              <p class="mn-reel-modal-pprice tabular-nums" data-reel-target-pprice></p>
+            </div>
+          </div>
+          <div class="mn-reel-modal-btns">
+            <a href="/shop" class="mn-outline-pink-btn" data-reel-target-purl>Xem chi tiết sản phẩm</a>
+            <button type="button" class="mn-pink-solid-btn" data-reel-target-quick data-od-quick-add="">Thêm nhanh vào giỏ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

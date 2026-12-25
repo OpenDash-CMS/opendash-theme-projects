@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body id="top" class="bg-od-surface text-od-text sh-body">
+  {{ od_part("header") }}
+  <main id="main-content" class="sh-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sh-idx-hero-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","spacing_y":"md","padding":{"top":40,"right":24,"bottom":40,"left":24}},"meta":{"class_name":"sh-empty-hero"}} -->
+    <!-- od:core/row {"id":"sh-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"sh-idx-hero-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"sh-idx-hero-stack","props":{"direction":"column","gap":12,"align":"center"}} -->
+    <!-- od:core/heading {"id":"sh-idx-h1","props":{"level":"h1","text":"Sắc Hoa — Hoa tươi & Quà tặng thiết kế","size":"4xl","font_family":"heading","align":"center"}} /-->
+    <!-- od:core/text {"id":"sh-idx-lead","props":{"content":"<p>Khám phá các mẫu hoa sinh nhật, hoa tình yêu, hoa khai trương và hộp quà tặng thủ công giao nhanh toàn quốc.</p>","font_size":"lg","align":"center"}} /-->
+    <!-- od:core/button {"id":"sh-idx-cta","props":{"link_source":"custom","variant":"primary","size":"md","align":"center","cta":{"url":"/shop","label":"Khám phá cửa hàng","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sh-idx-prod-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"}} -->
+    <!-- od:core/row {"id":"sh-idx-prod-row","props":{"columns":1,"layout_mode":"equal","gap":20}} -->
+    <!-- od:core/column {"id":"sh-idx-prod-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"sh-idx-prod-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/heading {"id":"sh-idx-prod-h","props":{"level":"h2","text":"Sản phẩm nổi bật","size":"2xl","font_family":"heading","align":"center"}} /-->
+    <!-- od:core/product-list {"id":"sh-idx-prod-list","props":{"query_mode":"dynamic","sort":"newest","limit":8,"show_pagination":false,"layout":"grid","columns":4,"gap":24,"aspect_ratio":"1_1","show_category":false,"show_rating":false,"show_badges":false,"show_quick_add":false,"card_surface":"flat","empty_message":"Chưa có sản phẩm nào được đăng tải."}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

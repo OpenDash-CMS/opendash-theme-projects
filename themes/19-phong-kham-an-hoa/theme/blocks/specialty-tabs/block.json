@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "id": "phong-kham-an-hoa/specialty-tabs",
+  "title": "Tab chuyên khoa xét nghiệm",
+  "category": "interactive",
+  "icon": "layers",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "tab_content",
+      "label": "Nội dung",
+      "type": "tab"
+    },
+    {
+      "key": "watermark_text",
+      "label": "Chữ nền mờ (Watermark)",
+      "type": "text",
+      "default": "Tổng Quát",
+      "instructions": "Chữ trang trí kích thước lớn mờ phía sau tiêu đề mục."
+    },
+    {
+      "key": "heading",
+      "label": "Tiêu đề mục",
+      "type": "text",
+      "default": "Xét nghiệm chuẩn đoán",
+      "required": true
+    },
+    {
+      "key": "tabs",
+      "label": "Danh sách chuyên khoa (Tab)",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 8,
+      "item_label_field": "title",
+      "button_label": "Thêm chuyên khoa",
+      "default": [
+        {
+          "title": "Tầm soát ung thư",
+          "description": "Phòng Khám An Hòa triển khai quy trình tầm soát ung thư đa tầng theo khuyến cáo y khoa hiện hành, giúp phát hiện tổn thương tiền ung thư và điều trị kịp thời với chi phí tối ưu.",
+          "highlights": "Ung thư phổi\nUng thư gan\nUng thư dạ dày\nUng thư vú\nUng thư cổ tử cung",
+          "summary_note": "Tầm soát định kỳ giúp phát hiện sớm mầm mống bệnh lý ngay cả khi chưa có triệu chứng lâm sàng.",
+          "more_label": "Xem thêm »",
+          "more_url": "/tam-soat-ung-thu",
+          "cta_label": "Đặt lịch ngay →",
+          "cta_url": "/dat-lich"
+        },
+        {
+          "title": "Mô học",
+          "description": "Xét nghiệm giải phẫu bệnh mô học phân tích trực tiếp mẫu mô sinh thiết nhằm đánh giá cấu trúc tế bào, xác định tính chất tổn thương lành tính hay ác tính chính xác cao.",
+          "highlights": "Sinh thiết nội soi tiêu hóa\nSinh thiết kim tuyến vú & tuyến giáp\nPhân tích mẫu mô phẫu thuật\nNhuộm hóa mô miễn dịch\nHội chẩn kết quả cùng bác sĩ chuyên khoa",
+          "summary_note": "Thời gian trả kết quả mô học tiêu chuẩn từ 2 đến 4 ngày làm việc.",
+          "more_label": "Xem thêm »",
+          "more_url": "/mo-hoc",
+          "cta_label": "Đặt lịch ngay →",
+          "cta_url": "/dat-lich"
+        },
+        {
+          "title": "Khám tổng quát",
+          "description": "Gói khám sức khỏe tổng quát tại Phòng Khám An Hòa được thiết kế phân tầng theo độ tuổi và giới tính, kết hợp khám lâm sàng, siêu âm và xét nghiệm sinh hóa tự động.",
+          "highlights": "Khám nội tổng quát & tim mạch\nXét nghiệm công thức máu & đường huyết\nĐánh giá chức năng gan, thận, mỡ máu\nSiêu âm ổ bụng tổng quát\nTư vấn chế độ dinh dưỡng cá thể hóa",
+          "summary_note": "Phù hợp kiểm tra sức khỏe định kỳ 6–12 tháng/lần cho cá nhân và doanh nghiệp.",
+          "more_label": "Xem thêm »",
+          "more_url": "/kham-tong-quat",
+          "cta_label": "Đặt lịch ngay →",
+          "cta_url": "/dat-lich"
+        },
+        {
+          "title": "Xét nghiệm máu",
+          "description": "Hệ thống máy xét nghiệm huyết học và sinh hóa miễn dịch tự động giúp sàng lọc nhanh chỉ số hồng cầu, tiểu cầu, men gan, nội tiết tố và các dấu ấn viêm nhiễm.",
+          "highlights": "Tổng phân tích tế bào máu ngoại vi\nĐo HbA1c tầm soát đái tháo đường\nBộ xét nghiệm mỡ máu & axit uric\nSàng lọc viêm gan B, C\nKiểm tra chức năng tuyến giáp TSH, FT4",
+          "summary_note": "Lấy mẫu nhẹ nhàng, trả kết quả nhanh trong ngày qua hồ sơ điện tử bảo mật.",
+          "more_label": "Xem thêm »",
+          "more_url": "/xet-nghiem-mau",
+          "cta_label": "Đặt lịch ngay →",
+          "cta_url": "/dat-lich"
+        },
+        {
+          "title": "Xét nghiệm di truyền",
+          "description": "Phân tích biến thể gen thế hệ mới hỗ trợ đánh giá nguy cơ bệnh lý di truyền gia đình, sàng lọc tiền hôn nhân và cá thể hóa phác đồ theo dõi sức khỏe dài hạn.",
+          "highlights": "Giải mã gen nguy cơ ung thư di truyền\nSàng lọc bệnh lý chuyển hóa bẩm sinh\nTư vấn tiền hôn nhân & trước mang thai\nĐánh giá đáp ứng thuốc cá nhân\nBảo mật dữ liệu di truyền tuyệt đối",
+          "summary_note": "Mỗi hồ sơ di truyền đều được bác sĩ chuyên khoa tư vấn giải thích chi tiết 1-1.",
+          "more_label": "Xem thêm »",
+          "more_url": "/xet-nghiem-di-truyen",
+          "cta_label": "Đặt lịch ngay →",
+          "cta_url": "/dat-lich"
+        },
+        {
+          "title": "Tế bào học",
+          "description": "Xét nghiệm tế bào học khảo sát hình thái tế bào dịch thể và phiến đồ cổ tử cung ThinPrep giúp phát hiện sớm bất thường tế bào trước khi hình thành khối u xâm lấn.",
+          "highlights": "Tầm soát tế bào cổ tử cung ThinPrep\nXét nghiệm tế bào dịch màng phổi, màng bụng\nChọc hút tế bào bằng kim nhỏ FNA\nKiểm tra hạch ngoại vi & tuyến giáp\nQuy trình vô khuẩn, nhẹ nhàng ít đau",
+          "summary_note": "Phương pháp đơn giản, an toàn và có giá trị sàng lọc sớm rất cao.",
+          "more_label": "Xem thêm »",
+          "more_url": "/te-bao-hoc",
+          "cta_label": "Đặt lịch ngay →",
+          "cta_url": "/dat-lich"
+        }
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tên chuyên khoa",
+          "type": "text",
+          "default": "Chuyên khoa xét nghiệm",
+          "required": true
+        },
+        {
+          "key": "icon",
+          "label": "Biểu tượng tab",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "panel_image",
+          "label": "Ảnh minh họa chuyên khoa",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "description",
+          "label": "Mô tả tổng quan",
+          "type": "textarea",
+          "rows": 3,
+          "default": "Thông tin tổng quan về quy trình thăm khám và xét nghiệm chuyên sâu tại Phòng Khám An Hòa."
+        },
+        {
+          "key": "highlights",
+          "label": "Danh mục hạng mục (mỗi dòng 1 mục)",
+          "type": "textarea",
+          "rows": 4,
+          "default": "Khám sàng lọc ban đầu\nXét nghiệm chuyên sâu\nTư vấn kết quả cùng bác sĩ"
+        },
+        {
+          "key": "summary_note",
+          "label": "Ghi chú ngắn dưới danh sách",
+          "type": "text",
+          "default": "Quy trình thực hiện nhanh gọn, bảo mật hồ sơ bệnh án điện tử."
+        },
+        {
+          "key": "more_label",
+          "label": "Nhãn nút Xem thêm",
+          "type": "text",
+          "default": "Xem thêm »"
+        },
+        {
+          "key": "more_url",
+          "label": "Liên kết nút Xem thêm",
+          "type": "text",
+          "default": "/tam-soat-ung-thu"
+        },
+        {
+          "key": "cta_label",
+          "label": "Nhãn nút Đặt lịch",
+          "type": "text",
+          "default": "Đặt lịch ngay →"
+        },
+        {
+          "key": "cta_url",
+          "label": "Liên kết nút Đặt lịch",
+          "type": "text",
+          "default": "/dat-lich"
+        }
+      ]
+    }
+  ]
+}

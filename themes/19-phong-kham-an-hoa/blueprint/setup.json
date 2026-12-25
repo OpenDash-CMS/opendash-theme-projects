@@ -1,0 +1,52 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Phòng Khám An Hòa",
+    "tagline": "Phòng khám Đa khoa & Xét nghiệm Chẩn đoán",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "content_types": [
+    {
+      "key": "service",
+      "label": "Dịch vụ & Thiết bị y tế",
+      "singular_label": "Dịch vụ & Thiết bị",
+      "public": true,
+      "has_archive": true,
+      "publication": "draft_publish"
+    }
+  ],
+  "taxonomies": [
+    {
+      "key": "service_cat",
+      "label": "Hạng mục điều trị",
+      "hierarchical": true,
+      "public": true
+    },
+    {
+      "key": "service_brand",
+      "label": "Thương hiệu",
+      "hierarchical": false,
+      "public": true
+    },
+    {
+      "key": "service_type",
+      "label": "Loại sản phẩm",
+      "hierarchical": false,
+      "public": true
+    },
+    {
+      "key": "service_price",
+      "label": "Giá sản phẩm",
+      "hierarchical": false,
+      "public": true
+    }
+  ],
+  "theme": {
+    "activate": "folder:phong-kham-an-hoa"
+  },
+  "commerce": {
+    "enabled": false
+  }
+}

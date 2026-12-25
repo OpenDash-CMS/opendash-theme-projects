@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body>
+  <a class="hms-skip" href="#main-content">{{ "Chuyển đến nội dung chính" }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="hms-main hms-404-shell">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-404","props":{"tag":"section","content_width":"boxed","spacing_y":"xl"}} -->
+    <!-- od:core/row {"id":"row-404","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-404","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-404","props":{"direction":"column","gap":16,"align":"center","max_width":"md","center_box":true}} -->
+    <!-- od:core/heading {"id":"hd-404","props":{"level":"h1","text":"404 — Không tìm thấy trang","size":"3xl","align":"center"}} /-->
+    <!-- od:core/text {"id":"txt-404","props":{"font_size":"base","align":"center","tone":"muted"}} -->
+    <p>Đường dẫn bạn truy cập không tồn tại hoặc đã được chuyển sang mục khác.</p>
+    <!-- /od:core/text -->
+    <!-- od:core/stack {"id":"stack-404-actions","props":{"direction":"row","gap":12,"justify":"center","wrap":true}} -->
+    <!-- od:core/button {"id":"btn-404-home","props":{"link_source":"custom","cta":{"url":"/","label":"Về trang chủ"},"variant":"primary","size":"md"}} /-->
+    <!-- od:core/button {"id":"btn-404-rooms","props":{"link_source":"custom","cta":{"url":"/phong","label":"Xem danh sách phòng"},"variant":"outline","size":"md"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/search-form {"id":"el-404-search","props":{"placeholder":"Tìm phòng hoặc bài viết...","submit_label":"Tìm kiếm","label":"Tìm kiếm","label_source":"theme"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

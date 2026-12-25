@@ -1,0 +1,56 @@
+{% set qty_limit = limit | default(5) | int %}
+{% set items = od_products(limit=qty_limit, exclude_current=true, in_stock_only=true, sort='best_selling') %}
+{% if items and items | length > 0 %}
+{% set ns = namespace(total=0, valid_count=0) %}
+{% for item in items %}
+  {% if item.default_variant_id %}
+    {% set ns.total = ns.total + (item.price_min_minor | default(0)) %}
+    {% set ns.valid_count = ns.valid_count + 1 %}
+  {% endif %}
+{% endfor %}
+<div class="tm-fb-box" data-tm-frequently-bought>
+  {% if heading %}
+  <h2 class="tm-prod-bundle-h2">{{ heading }}</h2>
+  {% endif %}
+  <div class="tm-fb-row">
+    <div class="tm-fb-rail" role="list">
+      {% for item in items %}
+      {% set vid = item.default_variant_id | default(0) %}
+      {% set pminor = item.price_min_minor | default(0) %}
+      {% set is_stationery = ('ly-su-' in (item.slug | default(''))) or ('balo-' in (item.slug | default(''))) %}
+      <article class="tm-fb-card" role="listitem">
+        <div class="tm-fb-media {% if is_stationery %}is-contain{% endif %}">
+          <label class="tm-fb-check-lbl" title="Chọn {{ item.title }}">
+            <input type="checkbox" class="tm-fb-checkbox" {% if vid %}checked{% else %}disabled{% endif %} data-tm-fb-item data-variant-id="{{ vid }}" data-price-minor="{{ pminor }}" aria-label="Chọn {{ item.title }}">
+          </label>
+          <a href="{{ item.url | default('/shop') }}" class="tm-fb-img-link">
+            {% if item.thumbnail_url %}
+              <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager">
+            {% else %}
+              <span class="tm-fb-noimg" aria-hidden="true">Trang Mở</span>
+            {% endif %}
+          </a>
+        </div>
+        <div class="tm-fb-body">
+          <h3 class="tm-fb-title">
+            <a href="{{ item.url | default('/shop') }}">{{ item.title }}</a>
+          </h3>
+          <div class="tm-fb-price tabular-nums">{{ od_money(pminor) }}</div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="tm-fb-summary" aria-label="Tổng hợp combo mua cùng">
+      <div class="tm-fb-sum-meta">
+        <span class="tm-fb-sum-lbl">{{ subtotal_label | default('Tạm tính:') }}</span>
+        <strong class="tm-fb-sum-val tabular-nums" data-tm-fb-total>{{ od_money(ns.total) }}</strong>
+        <span class="tm-fb-sum-count" data-tm-fb-count>({{ ns.valid_count }} sản phẩm đã chọn)</span>
+      </div>
+      <button type="button" class="tm-fb-add-btn" data-tm-fb-add {% if ns.valid_count == 0 %}disabled{% endif %}>
+        {{ button_label | default('Thêm vào giỏ') }}
+      </button>
+      <p class="tm-fb-status" data-tm-fb-status aria-live="polite"></p>
+    </aside>
+  </div>
+</div>
+{% endif %}

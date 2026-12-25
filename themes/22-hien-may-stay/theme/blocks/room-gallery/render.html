@@ -1,0 +1,24 @@
+{% set item = entry | default({}, true) %}
+{% set gallery = (item.fields.gallery_images if item.fields is defined and item.fields.gallery_images is defined else []) | default([], true) %}
+{% set alt_base = item.title | default(fallback_alt | default('Hình ảnh phòng nghỉ Hiên Mây Stay', true), true) %}
+<div class="hms-room-gallery" data-hms-gallery>
+  <div class="hms-room-gallery-track">
+    {% if gallery | length > 0 %}
+      {% for media in gallery %}
+      <figure class="hms-room-gallery-slide">
+        {{ od_image(media, class="hms-room-gallery-img", alt=alt_base ~ ' - Ảnh ' ~ loop.index, loading="eager") }}
+      </figure>
+      {% endfor %}
+    {% elif item.cover_media is defined and item.cover_media %}
+      <figure class="hms-room-gallery-slide">
+        {{ od_image(item.cover_media, class="hms-room-gallery-img", alt=alt_base, loading="eager") }}
+      </figure>
+    {% elif item.cover_url %}
+      <figure class="hms-room-gallery-slide">
+        <img class="hms-room-gallery-img" src="{{ item.cover_url }}" alt="{{ alt_base }}" loading="eager">
+      </figure>
+    {% endif %}
+  </div>
+  <button type="button" class="hms-gallery-nav hms-gallery-prev" aria-label="Ảnh trước" data-gallery-prev>‹</button>
+  <button type="button" class="hms-gallery-nav hms-gallery-next" aria-label="Ảnh tiếp theo" data-gallery-next>›</button>
+</div>

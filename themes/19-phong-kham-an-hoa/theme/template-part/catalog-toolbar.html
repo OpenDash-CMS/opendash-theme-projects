@@ -1,0 +1,19 @@
+<div class="ah-catalog-toolbar">
+  <div class="ah-sort-control">
+    <label for="ah-catalog-sort" class="ah-sort-label">{{ __("Sắp xếp:", "phong-kham-an-hoa") }}</label>
+    <select id="ah-catalog-sort" class="ah-sort-select" data-ah-catalog-sort>
+      <option value="default">{{ __("Thứ tự", "phong-kham-an-hoa") }}</option>
+      <option value="title-asc">{{ __("Tên: A → Z", "phong-kham-an-hoa") }}</option>
+      <option value="title-desc">{{ __("Tên: Z → A", "phong-kham-an-hoa") }}</option>
+      <option value="price-asc">{{ __("Giá: Thấp → Cao", "phong-kham-an-hoa") }}</option>
+      <option value="price-desc">{{ __("Giá: Cao → Thấp", "phong-kham-an-hoa") }}</option>
+    </select>
+  </div>
+  <button type="button" class="ah-mobile-filter-btn" data-ah-filter-toggle data-drawer-title="{{ __('Bộ lọc dịch vụ & thiết bị', 'phong-kham-an-hoa') }}" data-drawer-close-label="{{ __('Đóng bộ lọc', 'phong-kham-an-hoa') }}" aria-expanded="false" aria-label="{{ __('Mở bộ lọc dịch vụ và thiết bị', 'phong-kham-an-hoa') }}">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="6" y1="12" x2="18" y2="12" />
+      <line x1="9" y1="18" x2="15" y2="18" />
+    </svg>
+  </button>
+</div>

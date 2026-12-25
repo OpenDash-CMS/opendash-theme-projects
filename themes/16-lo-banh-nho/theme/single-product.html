@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="lbn-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="lbn-main lbn-main--subpage">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"lbn-prod-banner-sec","props":{"tag":"section","content_width":"boxed","text_scheme":"light"},"meta":{"class_name":"lbn-page-banner","name":"Banner sản phẩm"}} -->
+<!-- od:core/row {"id":"lbn-prod-banner-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"lbn-prod-banner-col","props":{"span":12,"text_align":"center"}} -->
+<!-- od:core/stack {"id":"lbn-prod-banner-stack","props":{"direction":"column","align":"center","gap":8}} -->
+<!-- od:core/entry-title {"id":"lbn-prod-banner-title","props":{"tag":"h2","size":"4xl","align":"center"},"meta":{"class_name":"lbn-banner-script-title"}} /-->
+<!-- od:core/breadcrumbs {"id":"lbn-prod-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"lbn-prod-main-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"},"meta":{"name":"Thông tin sản phẩm"}} -->
+<!-- od:core/row {"id":"lbn-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":18},"v_align":"start","stack_below":"md"}} -->
+<!-- od:core/column {"id":"lbn-prod-gallery-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/product-gallery {"id":"lbn-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"md"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"lbn-prod-buy-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/stack {"id":"lbn-prod-buy-stack","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+<!-- od:core/entry-title {"id":"lbn-prod-title","props":{"tag":"h1","size":"3xl"}} /-->
+<!-- od:core/product-buy-box {"id":"lbn-prod-buy-box","props":{"show_sku":true,"show_stock":true,"show_buy_now":true,"button_label":"Thêm vào giỏ hàng","buy_now_label":"Mua ngay","sticky_mobile":false}} /-->
+<!-- od:core/stack {"id":"lbn-prod-promo-box","props":{"direction":"column","gap":10,"align":"stretch"},"meta":{"class_name":"lbn-prod-promo-box"}} -->
+<!-- od:core/heading {"id":"lbn-prod-promo-h","props":{"level":"h3","text":"Khuyến mãi đặc biệt","size":"sm","weight":"bold"},"meta":{"class_name":"lbn-prod-promo-box__head"}} /-->
+<!-- od:core/text {"id":"lbn-prod-promo-txt","props":{"font_size":"sm","content":"<ul><li>Áp dụng phiếu quà tặng &amp; mã ưu đãi theo đơn hàng.</li><li>Giảm ngay 10% khi đặt từ 5 sản phẩm trở lên cho tiệc trà &amp; sinh nhật.</li><li>Tặng kèm bộ dao, nĩa, đĩa giấy và thiệp viết tay cho bánh kem nguyên ổ.</li></ul>"},"meta":{"class_name":"lbn-prod-promo-box__list"}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/feature-list {"id":"lbn-prod-usp-list","props":{"columns":{"desktop":2,"tablet":2,"mobile":1},"variant":"cards","items":[{"icon":"truck","title":"Miễn phí vận chuyển","description":"Hỗ trợ freeship nội thành cho đơn từ 300.000₫."},{"icon":"refresh-cw","title":"Đổi trả dễ dàng","description":"Đổi ngay trong ngày nếu bánh chưa đúng yêu cầu."},{"icon":"headphones","title":"Hỗ trợ nhanh chóng","description":"Gọi hotline 1900 6789 để được tư vấn ngay."},{"icon":"credit-card","title":"Thanh toán đa dạng","description":"Thanh toán khi nhận bánh hoặc chuyển khoản."}]},"meta":{"class_name":"lbn-prod-usp-grid"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"lbn-prod-tabs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"},"meta":{"name":"Mô tả & Hướng dẫn"}} -->
+<!-- od:core/row {"id":"lbn-prod-tabs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"lbn-prod-tabs-col","props":{"span":12}} -->
+<!-- od:core/tabs {"id":"lbn-prod-tabs","props":{"style":"underline","default_tab":1,"aria_label":"Thông tin sản phẩm"},"meta":{"class_name":"lbn-prod-tabs"}} -->
+<!-- od:core/tab-panel {"id":"lbn-prod-tab-desc","props":{"title":"Mô tả sản phẩm"}} -->
+<!-- od:core/entry-content {"id":"lbn-prod-content","props":{"prose_style":"none"}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"lbn-prod-tab-guide","props":{"title":"Hướng dẫn mua hàng"}} -->
+<!-- od:core/text {"id":"lbn-prod-guide-txt","props":{"font_size":"base","content":"<p><strong>Bước 1:</strong> Chọn kích thước hoặc hương vị bánh phù hợp rồi bấm <em>Thêm vào giỏ hàng</em> hoặc <em>Mua ngay</em>.</p><p><strong>Bước 2:</strong> Kiểm tra lại số lượng, ghi chú lời chúc viết lên bánh và nhập địa chỉ nhận bánh tại trang Thanh toán.</p><p><strong>Bước 3:</strong> Bảo quản bánh kem, mousse ở ngăn mát 2–5°C và thưởng thức ngon nhất trong vòng 48 giờ kể từ khi xuất lò.</p>"}} /-->
+<!-- /od:core/tab-panel -->
+<!-- /od:core/tabs -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"lbn-prod-related-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"},"meta":{"name":"Đánh giá & sản phẩm liên quan"}} -->
+<!-- od:core/row {"id":"lbn-prod-related-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"lbn-prod-related-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"lbn-prod-related-stack","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+<!-- od:core/heading {"id":"lbn-prod-related-h","props":{"level":"h2","text":"Sản phẩm liên quan","size":"4xl","align":"center"},"meta":{"class_name":"lbn-section-title lbn-section-title--flourish"}} /-->
+<!-- od:core/related-products {"id":"lbn-prod-related","props":{"source_mode":"current","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"1_1","show_quick_add":true,"show_badges":true,"show_rating":false},"meta":{"class_name":"lbn-catalog-products"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

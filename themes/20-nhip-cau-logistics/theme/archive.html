@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ncl-body ncl-archive-page">
+  <a class="ncl-skip" href="#main-content">{{ __("Bỏ qua đến nội dung chính", "nhip-cau-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ncl-main" data-ncl-root>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ncl-arch-hero-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":48,"left":16}},"meta":{"class_name":"ncl-breadcrumb-sec","name":"Tiêu đề danh mục"}} -->
+    <!-- od:core/row {"id":"ncl-arch-hero-row","props":{"columns":1,"gap":{"desktop":0},"h_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-arch-hero-col","props":{"span":{"desktop":12},"text_align":"start"}} -->
+    <!-- od:core/stack {"id":"ncl-arch-hero-stack","props":{"direction":"column","align":"start","gap":8}} -->
+    <!-- od:core/archive-title {"id":"ncl-arch-title","props":{"tag":"h1","show_prefix":false,"size":"3xl","weight":"extrabold","align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"ncl-arch-bc","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-trail"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-arch-list-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":60,"left":16}},"meta":{"class_name":"ncl-archive-sec","name":"Danh sách nội dung"}} -->
+    <!-- od:core/row {"id":"ncl-arch-list-row","props":{"columns":1,"gap":{"desktop":0}}} -->
+    <!-- od:core/column {"id":"ncl-arch-list-col","props":{"span":{"desktop":12}}} -->
+    <!-- od:core/stack {"id":"ncl-arch-list-stack","props":{"direction":"column","gap":28}} -->
+    <!-- od:core/archive-loop {"id":"ncl-arch-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":18},"show_taxonomy_filter":false,"empty_message":"Chưa có nội dung nào trong danh mục này."},"meta":{"class_name":"ncl-archive-wrap"}} -->
+    <!-- od:core/loop-item {"id":"ncl-arch-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","hover_effect":"lift","padding":{"top":14,"right":14,"bottom":16,"left":14},"card_link_to_entry":true},"meta":{"class_name":"ncl-blog-feat-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"ncl-arch-img","props":{"aspect_ratio":"4_3","object_fit":"cover","radius":"md","link_to_entry":false,"hide_if_empty":false}} /-->
+    <!-- od:core/entry-meta {"id":"ncl-arch-meta","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":true},"meta":{"class_name":"ncl-blog-feat-date"}} /-->
+    <!-- od:core/entry-title {"id":"ncl-arch-item-title","props":{"tag":"h2","size":"md","weight":"bold","link_to_entry":false,"max_lines":"2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"ncl-arch-excerpt","props":{"font_size":"sm","max_chars":140,"max_lines":"3","hide_if_empty":true}} /-->
+    <!-- od:core/text {"id":"ncl-arch-more","props":{"content":"<p>Xem chi tiết »</p>"},"meta":{"class_name":"ncl-blog-feat-more"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"ncl-arch-pager","props":{"pagination_mode":"numbers","prev_label":"‹","next_label":"›","align":"center","appearance":"outlined"},"meta":{"class_name":"ncl-pagination"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

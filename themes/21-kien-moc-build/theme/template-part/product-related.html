@@ -1,0 +1,41 @@
+{% set related_products = od_query(type="san_pham", limit=4, exclude_current=true) %}
+{% if related_products %}
+<div class="kmb-related-block">
+  <div class="kmb-related-head">
+    <h2 class="kmb-detail-section-title">{{ __("Sản Phẩm Liên Quan", "kien-moc-build") }}</h2>
+    <a class="kmb-link-more" href="/san-pham">{{ __("Xem tất cả →", "kien-moc-build") }}</a>
+  </div>
+  <div class="kmb-prod-grid kmb-prod-grid--4">
+    {% for rp in related_products %}
+    <article class="kmb-prod-card">
+      <div class="kmb-prod-thumb-wrap">
+        {% if rp.fields is defined and rp.fields.phan_tram_giam is defined and rp.fields.phan_tram_giam %}
+        <span class="kmb-prod-discount">{{ rp.fields.phan_tram_giam }}</span>
+        {% endif %}
+        <a href="{{ rp.url }}" class="kmb-prod-img-link" aria-label="{{ rp.title }}">
+          {% if rp.cover_media is defined and rp.cover_media %}
+          {{ od_image(rp.cover_media, sizes="(max-width: 768px) 50vw, 25vw", class="kmb-prod-img kmb-prod-img-main", alt=rp.title, loading="eager") }}
+          {% elif rp.cover_url is defined and rp.cover_url %}
+          <img src="{{ rp.cover_url }}" alt="{{ rp.title }}" class="kmb-prod-img kmb-prod-img-main" loading="eager">
+          {% endif %}
+        </a>
+        {% if rp.fields is defined and rp.fields.nhan_noi_bat is defined and rp.fields.nhan_noi_bat %}
+        <div class="kmb-prod-badges">
+          {% for tag_lbl in (rp.fields.nhan_noi_bat | split(',')) %}
+          <span class="kmb-prod-badge {% if 'mới' in (tag_lbl | lower) %}is-new{% else %}is-hot{% endif %}">{{ tag_lbl | trim }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="kmb-prod-info">
+        <h3 class="kmb-prod-title"><a href="{{ rp.url }}">{{ rp.title }}</a></h3>
+        <div class="kmb-prod-price-row">
+          <span class="kmb-prod-price">{{ rp.fields.gia_tham_khao if (rp.fields is defined and rp.fields.gia_tham_khao is defined and rp.fields.gia_tham_khao) else __("Liên hệ", "kien-moc-build") }}</span>
+          {% if rp.fields is defined and rp.fields.gia_goc is defined and rp.fields.gia_goc %}<span class="kmb-prod-compare">{{ rp.fields.gia_goc }}</span>{% endif %}
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}

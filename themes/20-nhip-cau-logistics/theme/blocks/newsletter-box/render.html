@@ -1,0 +1,18 @@
+<div class="ncl-footer-newsletter-map">
+  <h3 class="ncl-footer-col-heading">{{ title | default("Đăng Ký Nhận Tin", true) }}</h3>
+  {% if subtitle %}<p class="ncl-footer-nl-sub">{{ subtitle }}</p>{% endif %}
+  <form class="ncl-newsletter-form" action="/lien-he" method="get">
+    <label for="ncl-footer-email" class="ncl-sr-only">Email nhận tin</label>
+    <input id="ncl-footer-email" type="email" name="newsletter_email" placeholder="{{ placeholder | default('Nhập địa chỉ email', true) }}" required>
+    <button type="submit">{{ button_label | default("Đăng ký", true) }}</button>
+  </form>
+  <h3 class="ncl-footer-col-heading ncl-footer-map-heading">{{ map_title | default("Bản Đồ", true) }}</h3>
+  <a href="{{ map_url | default('/he-thong-kho-bai', true) }}" class="ncl-footer-map-card" aria-label="{{ map_address | default('Xem bản đồ hệ thống kho bãi', true) }}">
+    <span class="ncl-map-pin" aria-hidden="true">{{ od_icon("map-pin", "w-4 h-4") }}</span>
+    <span class="ncl-map-info">
+      <strong>Trụ sở điều hành &amp; Kho trung tâm</strong>
+      <small>{{ map_address | default("70 Lữ Gia, P.15, Q.11, TP. Hồ Chí Minh", true) }}</small>
+    </span>
+    <span class="ncl-map-cta">Xem bản đồ ›</span>
+  </a>
+</div>

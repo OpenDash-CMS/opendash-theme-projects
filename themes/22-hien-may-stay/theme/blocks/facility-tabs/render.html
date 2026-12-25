@@ -1,0 +1,72 @@
+{% set line1 = eyebrow_top | default('TIỆN NGHI', true) %}
+{% set line2 = eyebrow_bottom | default('SANG TRỌNG', true) %}
+{% set tab_items = tabs | default([], true) %}
+<div class="hms-facility-tabs" data-hms-tabs>
+  <div class="hms-facility-tablist" role="tablist" aria-label="Tiện nghi nổi bật">
+    {% for tab in tab_items %}
+    {% set active = loop.first %}
+    {% set icon = tab.icon_key | default('hotel', true) %}
+    <button
+      type="button"
+      id="hms-fac-tab-{{ loop.index0 }}"
+      class="hms-facility-tab{% if active %} is-active{% endif %}"
+      role="tab"
+      aria-selected="{{ 'true' if active else 'false' }}"
+      aria-controls="hms-fac-panel-{{ loop.index0 }}"
+      tabindex="{{ '0' if active else '-1' }}">
+      <img
+        class="hms-facility-tab-icon"
+        src="/themes/hien-may-stay/assets/images/tab-{{ icon }}.png"
+        alt=""
+        aria-hidden="true"
+        width="44"
+        height="44"
+        loading="eager">
+      <span class="hms-facility-tab-label">{{ tab.tab_label | default(tab.heading, true) }}</span>
+    </button>
+    {% endfor %}
+  </div>
+  <div class="hms-facility-frame">
+    {% for tab in tab_items %}
+    {% set active = loop.first %}
+    <div
+      id="hms-fac-panel-{{ loop.index0 }}"
+      class="hms-facility-panel"
+      role="tabpanel"
+      aria-labelledby="hms-fac-tab-{{ loop.index0 }}"
+      {% if not active %}hidden{% endif %}>
+      <div class="hms-facility-cols">
+        <div class="hms-facility-col-left">
+          <div class="hms-facility-eyebrow" aria-hidden="true">
+            <span class="hms-facility-eyebrow-1">{{ line1 }}</span>
+            <span class="hms-facility-eyebrow-2">{{ line2 }}</span>
+          </div>
+          <div class="hms-facility-photo-left">
+            {% if tab.photo_left %}
+              {{ od_image(tab.photo_left, class="hms-facility-img", alt=tab.heading | default('Tiện nghi', true), loading="eager") }}
+            {% else %}
+              <div class="hms-facility-photo-placeholder"></div>
+            {% endif %}
+          </div>
+        </div>
+        <div class="hms-facility-col-center">
+          <h3 class="hms-facility-heading">{{ tab.heading }}</h3>
+          {% if tab.subtitle %}
+          <p class="hms-facility-subtitle">{{ tab.subtitle }}</p>
+          {% endif %}
+          {% if tab.description %}
+          <p class="hms-facility-desc">{{ tab.description }}</p>
+          {% endif %}
+        </div>
+        <div class="hms-facility-col-right">
+          {% if tab.photo_right %}
+            {{ od_image(tab.photo_right, class="hms-facility-img", alt=tab.heading | default('Không gian tiện nghi', true), loading="eager") }}
+          {% else %}
+            <div class="hms-facility-photo-placeholder"></div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,342 @@
+{
+  "manifest_version": 1,
+  "theme_id": "nhip-cau-logistics",
+  "name": "Nhịp Cầu Logistics",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "nhip-cau-logistics",
+  "description": "Giao diện doanh nghiệp vận tải, logistics đa phương thức, kho bãi và vật tư đóng gói (Commerce OFF).",
+  "author": "OpenDash Theme Studio",
+  "license": "Open Source",
+  "tags": ["logistics", "transport", "cargo", "corporate", "b2b"],
+  "core_tailwind": true,
+  "recent_posts_limit": 6,
+  "design_tokens": {
+    "colors": {
+      "primary": "#113465",
+      "primary-text": "#ffffff",
+      "accent": "#e31518",
+      "surface": "#ffffff",
+      "surface-alt": "#f8fbff",
+      "text": "#000000",
+      "muted": "#555555",
+      "border": "#e2e8f0",
+      "contrast": "#113465",
+      "contrast-text": "#ffffff"
+    },
+    "fonts": {
+      "heading": "Raleway, sans-serif",
+      "body": "Manrope, sans-serif"
+    },
+    "radii": {
+      "card": "12px",
+      "button": "8px"
+    },
+    "spacing": {
+      "container-narrow": "780px",
+      "container-boxed": "1170px",
+      "container-wide": "1320px",
+      "container-gutter": "16px"
+    }
+  },
+  "menus": [
+    "primary",
+    "footer_policy",
+    "footer_services"
+  ],
+  "declarations": {
+    "content_types": [
+      {
+        "key": "dich_vu",
+        "label": "Dịch vụ vận tải",
+        "singular_label": "Dịch vụ",
+        "rewrite_base": "dich-vu",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt"]
+        }
+      },
+      {
+        "key": "giai_phap",
+        "label": "Giải pháp Logistics",
+        "singular_label": "Giải pháp",
+        "rewrite_base": "giai-phap",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt"]
+        }
+      },
+      {
+        "key": "vat_tu",
+        "label": "Vật tư đóng gói",
+        "singular_label": "Vật tư",
+        "rewrite_base": "vat-tu",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt"]
+        }
+      }
+    ],
+    "taxonomy_definitions": [
+      {
+        "key": "loai_vat_tu",
+        "label": "Loại vật tư",
+        "hierarchical": true,
+        "public": true,
+        "rewrite_base": "loai-vat-tu"
+      },
+      {
+        "key": "thuong_hieu_vat_tu",
+        "label": "Thương hiệu vật tư",
+        "hierarchical": false,
+        "public": true,
+        "rewrite_base": "thuong-hieu"
+      }
+    ],
+    "taxonomy_eligibility": [
+      {
+        "content_type": "vat_tu",
+        "taxonomies": ["loai_vat_tu", "thuong_hieu_vat_tu"]
+      }
+    ],
+    "field_groups": [
+      {
+        "local_key": "dich_vu_meta",
+        "title": "Thông tin dịch vụ vận tải",
+        "description": "Các thông số hiển thị trên thẻ dịch vụ và trang chi tiết",
+        "target_types": ["dich_vu"],
+        "fields": [
+          {
+            "key": "icon_key",
+            "label": "Mã biểu tượng dịch vụ (1-5)",
+            "type": "text",
+            "default": "1",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "pham_vi_tuyen",
+            "label": "Phạm vi tuyến",
+            "type": "text",
+            "default": "Nội địa & Quốc tế",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "thoi_gian_du_kien",
+            "label": "Thời gian dự kiến",
+            "type": "text",
+            "default": "24 – 72 giờ",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "tuyen_chi_tiet",
+            "label": "Chi tiết tuyến vận chuyển",
+            "type": "textarea",
+            "default": "Hải Phòng <=> Miền Trung <=> TP. Hồ Chí Minh\nCát Lái / Cái Mép <=> Châu Á · Châu Âu · Bắc Mỹ",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "gallery_dich_vu",
+            "label": "Thư viện ảnh dịch vụ",
+            "type": "gallery",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          }
+        ]
+      },
+      {
+        "local_key": "giai_phap_meta",
+        "title": "Thông tin giải pháp Logistics",
+        "description": "Số thứ tự và nhóm đối tượng áp dụng",
+        "target_types": ["giai_phap"],
+        "fields": [
+          {
+            "key": "so_thu_tu",
+            "label": "Số thứ tự (01-06)",
+            "type": "text",
+            "default": "01",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "doi_tuong",
+            "label": "Đối tượng doanh nghiệp",
+            "type": "text",
+            "default": "Doanh nghiệp xuất nhập khẩu & phân phối",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          }
+        ]
+      },
+      {
+        "local_key": "vat_tu_meta",
+        "title": "Quy cách & giá tham khảo vật tư",
+        "description": "Thông số kỹ thuật vật tư đóng gói (chế độ tham khảo Commerce OFF)",
+        "target_types": ["vat_tu"],
+        "fields": [
+          {
+            "key": "gia_tham_khao",
+            "label": "Giá tham khảo",
+            "type": "text",
+            "default": "Liên hệ báo giá",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "gia_niem_yet",
+            "label": "Giá gốc (nếu có)",
+            "type": "text",
+            "default": "",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "nhan_noi_bat",
+            "label": "Nhãn nổi bật",
+            "type": "text",
+            "default": "Hàng mới",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "nhan_uu_dai",
+            "label": "Nhãn ưu đãi",
+            "type": "text",
+            "default": "",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "kich_thuoc",
+            "label": "Kích thước / Quy cách",
+            "type": "text",
+            "default": "Theo tiêu chuẩn xuất khẩu",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "chat_lieu",
+            "label": "Chất liệu",
+            "type": "text",
+            "default": "Carton 5 lớp / Thép mạ kẽm",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "ma_vat_tu",
+            "label": "Mã quy cách",
+            "type": "text",
+            "default": "NCL-VT-01",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "tinh_trang",
+            "label": "Tình trạng kho",
+            "type": "text",
+            "default": "Sẵn hàng tại kho",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "gallery_vat_tu",
+            "label": "Thư viện ảnh vật tư",
+            "type": "gallery",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          }
+        ]
+      }
+    ]
+  },
+  "templates": [
+    { "kind": "index", "file": "index.html" },
+    { "kind": "page", "file": "page.html" },
+    { "kind": "single", "file": "single.html" },
+    { "kind": "single", "file": "single-dich_vu.html", "content_type": "dich_vu" },
+    { "kind": "single", "file": "single-giai_phap.html", "content_type": "giai_phap" },
+    { "kind": "single", "file": "single-vat_tu.html", "content_type": "vat_tu" },
+    { "kind": "archive", "file": "archive.html" },
+    { "kind": "archive", "file": "archive-post.html", "content_type": "post" },
+    { "kind": "archive", "file": "archive-dich_vu.html", "content_type": "dich_vu" },
+    { "kind": "archive", "file": "archive-giai_phap.html", "content_type": "giai_phap" },
+    { "kind": "archive", "file": "archive-vat_tu.html", "content_type": "vat_tu" },
+    { "kind": "taxonomy", "file": "taxonomy.html" },
+    { "kind": "search", "file": "search.html" },
+    { "kind": "not_found", "file": "404.html" }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang (Header)",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang (Footer)",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    { "key": "default", "label": "Mặc định", "file": "page-layouts/default.html" },
+    { "key": "full_width", "label": "Toàn chiều rộng", "file": "page-layouts/full-width.html" },
+    { "key": "landing", "label": "Trang chủ (Landing)", "file": "page-layouts/landing.html" }
+  ],
+  "styles": [
+    { "handle": "ncl-main", "src": "assets/style.css", "conditions": ["all"] }
+  ],
+  "scripts": [
+    {
+      "handle": "ncl-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": ["all"]
+    }
+  ],
+  "screenshot": "assets/screenshot.png",
+  "assets": [
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/screenshot.png",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/manrope-latin-ext.woff2",
+    "assets/fonts/manrope-latin.woff2",
+    "assets/fonts/manrope-vietnamese.woff2",
+    "assets/fonts/raleway-latin-ext.woff2",
+    "assets/fonts/raleway-latin.woff2",
+    "assets/fonts/raleway-vietnamese.woff2",
+    "assets/images/bg-stats.jpg",
+    "assets/images/breadcrumb-bg.jpg",
+    "assets/images/ic-list.svg",
+    "assets/images/icon-hethong-1.png",
+    "assets/images/icon-hethong-2.png",
+    "assets/images/icon-hethong-3.png",
+    "assets/images/icon-ser-1.png",
+    "assets/images/icon-ser-2.png",
+    "assets/images/icon-ser-3.png",
+    "assets/images/icon-ser-4.png",
+    "assets/images/icon-ser-5.png",
+    "assets/images/icon-support.png",
+    "assets/images/logo-nhip-cau.svg",
+    "assets/images/quote-side-banner.jpg",
+    "assets/images/quotes.png",
+    "assets/images/sercs-1.png",
+    "assets/images/sercs-2.png",
+    "assets/images/sercs-3.png",
+    "assets/images/sercs-4.png",
+    "assets/images/service-sea-gallery-01.jpg",
+    "assets/images/service-sea-gallery-02.jpg",
+    "assets/images/social-facebook.png",
+    "assets/images/social-instagram.png",
+    "assets/images/social-lazada.png",
+    "assets/images/social-shopee.png",
+    "assets/images/social-tiktok.png",
+    "assets/images/supply-promo-01.jpg",
+    "assets/images/supply-promo-02.jpg"
+  ]
+}

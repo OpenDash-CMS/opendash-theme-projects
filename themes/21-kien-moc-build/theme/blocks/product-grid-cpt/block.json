@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "kien-moc-build/product-grid-cpt",
+  "title": "Lưới thiết bị & sản phẩm theo nhóm",
+  "category": "content",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": ["*"],
+  "fields": [
+    {
+      "type": "text",
+      "key": "term_slug",
+      "label": "Slug nhóm sản phẩm (để trống nếu lấy tất cả)",
+      "default": "do-bao-ho-lao-dong"
+    },
+    {
+      "type": "number",
+      "key": "limit",
+      "label": "Số lượng sản phẩm hiển thị",
+      "default": 8
+    },
+    {
+      "type": "number",
+      "key": "columns",
+      "label": "Số cột trên màn hình lớn",
+      "default": 4
+    },
+    {
+      "type": "text",
+      "key": "empty_text",
+      "label": "Thông báo khi chưa có sản phẩm",
+      "default": "Danh mục sản phẩm đang được cập nhật."
+    }
+  ]
+}

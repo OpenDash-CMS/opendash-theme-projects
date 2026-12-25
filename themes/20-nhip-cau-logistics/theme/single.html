@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ncl-body ncl-single-page">
+  <a class="ncl-skip" href="#main-content">{{ __("Bỏ qua đến nội dung chính", "nhip-cau-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ncl-main" data-ncl-root>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ncl-sng-bc-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":48,"left":16}},"meta":{"class_name":"ncl-breadcrumb-sec","name":"Tiêu đề bài viết"}} -->
+    <!-- od:core/row {"id":"ncl-sng-bc-row","props":{"columns":1,"gap":{"desktop":0},"h_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-sng-bc-col","props":{"span":{"desktop":12},"text_align":"start"}} -->
+    <!-- od:core/stack {"id":"ncl-sng-bc-stack","props":{"direction":"column","align":"start","gap":8}} -->
+    <!-- od:core/entry-title {"id":"ncl-sng-title","props":{"tag":"h1","size":"3xl","weight":"extrabold","align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"ncl-sng-bc","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-trail"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-sng-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":40,"left":16}},"meta":{"class_name":"ncl-single-sec","name":"Nội dung bài viết"}} -->
+    <!-- od:core/row {"id":"ncl-sng-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"mobile":28},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-sng-side-col","props":{"span":{"desktop":4,"mobile":12}},"meta":{"class_name":"ncl-sidebar ncl-article-sidebar-col"}} -->
+    <!-- od:core/stack {"id":"ncl-sng-side-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/stack {"id":"ncl-sng-cats-box","props":{"direction":"column","gap":12,"surface":"bordered","radius":"lg","padding":{"top":20,"right":20,"bottom":20,"left":20}},"meta":{"class_name":"ncl-sidebar-box"}} -->
+    <!-- od:core/heading {"id":"ncl-sng-cats-h","props":{"level":"h2","text":"Danh Mục","size":"md","weight":"extrabold"},"meta":{"class_name":"ncl-sidebar-title"}} /-->
+    <!-- od:core/term-list {"id":"ncl-sng-cats","props":{"query_mode":"dynamic","taxonomy_key":"category","hide_empty":true,"limit":10,"show_count":false},"meta":{"class_name":"ncl-sidebar-cat-list"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"ncl-sng-recent-box","props":{"direction":"column","gap":12,"surface":"bordered","radius":"lg","padding":{"top":20,"right":20,"bottom":20,"left":20}},"meta":{"class_name":"ncl-sidebar-box"}} -->
+    <!-- od:core/heading {"id":"ncl-sng-recent-h","props":{"level":"h2","text":"Bài Viết Mới Nhất","size":"md","weight":"extrabold"},"meta":{"class_name":"ncl-sidebar-title"}} /-->
+    <!-- od:core/list {"id":"ncl-sng-recent-list","props":{"query_mode":"dynamic","type_key":"post","sort":"published_at_desc","limit":5,"pagination_mode":"none","layout":"list","columns":1,"gap":14},"meta":{"class_name":"ncl-sidebar-ranked-list"}} -->
+    <!-- od:core/loop-item {"id":"ncl-sng-recent-item","props":{"layout":"horizontal","surface":"none","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"ncl-sidebar-ranked-item"}} -->
+    <!-- od:core/entry-featured-image {"id":"ncl-sng-recent-img","props":{"aspect_ratio":"4_3","object_fit":"cover","radius":"sm","link_to_entry":false,"hide_if_empty":false}} /-->
+    <!-- od:core/entry-title {"id":"ncl-sng-recent-t","props":{"tag":"h3","size":"sm","weight":"bold","link_to_entry":false,"max_lines":"2"}} /-->
+    <!-- od:core/entry-meta {"id":"ncl-sng-recent-d","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ncl-sng-body-col","props":{"span":{"desktop":8,"mobile":12}},"meta":{"class_name":"ncl-article-main-col"}} -->
+    <!-- od:core/stack {"id":"ncl-sng-body-stack","props":{"direction":"column","gap":16}} -->
+    <!-- od:core/entry-title {"id":"ncl-sng-h2","props":{"tag":"h2","size":"2xl","weight":"extrabold","link_to_entry":false},"meta":{"class_name":"ncl-article-heading"}} /-->
+    <!-- od:core/stack {"id":"ncl-sng-meta-row","props":{"direction":"row","align":"center","gap":12,"wrap":true},"meta":{"class_name":"ncl-article-meta-row"}} -->
+    <!-- od:core/entry-meta {"id":"ncl-sng-meta","props":{"items":["published_date","reading_time"],"date_format":"dmy_slash","separator":"dot","show_icons":true}} /-->
+    <!-- od:core/text {"id":"ncl-sng-author","props":{"content":"<p>Đăng bởi: <strong>Nhịp Cầu Logistics</strong></p>","font_size":"sm"},"meta":{"class_name":"ncl-article-author"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/toc {"id":"ncl-sng-toc","props":{"title":"Các nội dung chính","max_level":"h3","style":"bordered","collapsible_mobile":true},"meta":{"class_name":"ncl-article-toc"}} /-->
+    <!-- od:core/entry-featured-image {"id":"ncl-sng-img","props":{"aspect_ratio":"16_9","object_fit":"cover","radius":"lg","link_to_entry":false,"hide_if_empty":true},"meta":{"class_name":"ncl-article-lead-img"}} /-->
+    <!-- od:core/entry-content {"id":"ncl-sng-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"ncl-article-prose od-prose"}} /-->
+    <!-- od:core/stack {"id":"ncl-sng-share-row","props":{"direction":"row","align":"center","justify":"between","gap":16,"wrap":true},"meta":{"class_name":"ncl-article-share-bar"}} -->
+    <!-- od:core/entry-terms {"id":"ncl-sng-terms","props":{"taxonomy_key":"category","style":"pill","prefix_label":"Tags:","max_items":5,"link_to_term":true,"hide_if_empty":true}} /-->
+    <!-- od:core/social-share {"id":"ncl-sng-share","props":{"heading":"Chia sẻ:","show_facebook":true,"show_x":true,"show_linkedin":true,"show_telegram":false,"show_email":false,"show_copy_link":true,"display_style":"icon_only","align":"left"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/stack {"id":"ncl-sng-comment-box","props":{"direction":"column","gap":12,"surface":"bordered","radius":"lg","padding":{"top":22,"right":22,"bottom":22,"left":22}},"meta":{"class_name":"ncl-comment-box"}} -->
+    <!-- od:core/heading {"id":"ncl-sng-comment-h","props":{"level":"h3","text":"Viết bình luận của bạn","size":"lg","weight":"extrabold"}} /-->
+    <!-- od:core/contact-form {"id":"ncl-sng-comment-form","props":{"form_slug":"binh-luan-bai-viet","submit_label":"Gửi bình luận"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-sng-related-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":28,"right":16,"bottom":60,"left":16}},"meta":{"class_name":"ncl-related-posts-sec","name":"Tin tức liên quan"}} -->
+    <!-- od:core/row {"id":"ncl-sng-related-row","props":{"columns":1,"gap":{"desktop":0}}} -->
+    <!-- od:core/column {"id":"ncl-sng-related-col","props":{"span":{"desktop":12}}} -->
+    <!-- od:core/stack {"id":"ncl-sng-related-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/heading {"id":"ncl-sng-related-h","props":{"level":"h2","text":"Tin Tức Liên Quan","size":"2xl","weight":"extrabold","align":"center"},"meta":{"class_name":"ncl-heading-h2"}} /-->
+    <!-- od:core/list {"id":"ncl-sng-related-list","props":{"query_mode":"dynamic","type_key":"post","exclude_current":true,"sort":"published_at_desc","limit":3,"pagination_mode":"none","layout":"grid","columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":18}},"meta":{"class_name":"ncl-related-posts-grid"}} -->
+    <!-- od:core/loop-item {"id":"ncl-sng-related-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","hover_effect":"lift","padding":{"top":14,"right":14,"bottom":16,"left":14},"card_link_to_entry":true},"meta":{"class_name":"ncl-blog-feat-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"ncl-sng-related-img","props":{"aspect_ratio":"4_3","object_fit":"cover","radius":"md","link_to_entry":false,"hide_if_empty":false}} /-->
+    <!-- od:core/entry-meta {"id":"ncl-sng-related-date","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":true},"meta":{"class_name":"ncl-blog-feat-date"}} /-->
+    <!-- od:core/entry-title {"id":"ncl-sng-related-t","props":{"tag":"h3","size":"md","weight":"bold","link_to_entry":false,"max_lines":"2"}} /-->
+    <!-- od:core/text {"id":"ncl-sng-related-author","props":{"content":"<p>Đăng bởi: <strong>Nhịp Cầu Logistics</strong></p>"},"meta":{"class_name":"ncl-blog-card-author"}} /-->
+    <!-- od:core/entry-excerpt {"id":"ncl-sng-related-exc","props":{"font_size":"sm","max_chars":135,"max_lines":"2","hide_if_empty":true}} /-->
+    <!-- od:core/text {"id":"ncl-sng-related-more","props":{"content":"<p>Đọc tiếp »</p>"},"meta":{"class_name":"ncl-blog-feat-more"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,399 @@
+{
+  "manifest_version": 1,
+  "theme_id": "nang-san-truong",
+  "name": "Nắng Sân Trường",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "nang-san-truong",
+  "description": "Giao diện trung tâm giáo dục mầm non và lớp kỹ năng Nắng Sân Trường — ấm áp, bo tròn, chuẩn Builder-first.",
+  "core_tailwind": true,
+  "tailwind": "core",
+  "recent_posts_limit": 6,
+  "design_tokens": {
+    "colors": {
+      "primary": "#f6903d",
+      "primary-text": "#ffffff",
+      "accent": "#f7b334",
+      "surface": "#ffffff",
+      "surface-alt": "#f6efe2",
+      "text": "#212529",
+      "muted": "#5b616a",
+      "border": "#f2d5b8",
+      "contrast": "#f5a623",
+      "contrast-text": "#ffffff"
+    },
+    "fonts": {
+      "heading": "'Sriracha', 'Baloo 2', 'Nunito', cursive, sans-serif",
+      "body": "'Nunito', system-ui, sans-serif"
+    },
+    "radii": {
+      "card": "20px",
+      "button": "20px"
+    },
+    "spacing": {
+      "container-narrow": "760px",
+      "container-boxed": "1140px",
+      "container-wide": "1280px",
+      "container-gutter": "15px"
+    },
+    "shadows": {
+      "card": "0 10px 28px rgba(246, 144, 61, 0.08)"
+    }
+  },
+  "menus": [
+    "primary",
+    "footer",
+    "footer_secondary",
+    "footer_bottom"
+  ],
+  "styles": [
+    {
+      "handle": "nang-san-truong-main",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "nang-san-truong-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "screenshot": "assets/screenshot.webp",
+  "assets": [
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/screenshot.webp",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/sriracha-400-latin-ext.woff2",
+    "assets/fonts/sriracha-400-latin.woff2",
+    "assets/fonts/sriracha-400-vietnamese.woff2",
+    "assets/fonts/baloo-2-500-latin-ext.woff2",
+    "assets/fonts/baloo-2-500-latin.woff2",
+    "assets/fonts/baloo-2-500-vietnamese.woff2",
+    "assets/fonts/nunito-400-latin-ext.woff2",
+    "assets/fonts/nunito-400-latin.woff2",
+    "assets/fonts/nunito-400-vietnamese.woff2",
+    "assets/images/arrow-next.png",
+    "assets/images/arrow-prev.png",
+    "assets/images/btn-wave-bg.png",
+    "assets/images/facility-card-bg.jpg",
+    "assets/images/facility-cut-bottom.png",
+    "assets/images/facility-cut-left.png",
+    "assets/images/facility-fly-line.png",
+    "assets/images/footer-bg.jpg",
+    "assets/images/footer-bullet.png",
+    "assets/images/footer-plane.png",
+    "assets/images/header-sky-bg.jpg",
+    "assets/images/header-sky-tablet.jpg",
+    "assets/images/ico-fb.svg",
+    "assets/images/ico-in.svg",
+    "assets/images/ico-mail-white.svg",
+    "assets/images/ico-phone-white.svg",
+    "assets/images/ico-pin-white.svg",
+    "assets/images/ico-search.svg",
+    "assets/images/ico-yt.svg",
+    "assets/images/icon-phone.png",
+    "assets/images/logo-nang-san-truong-white.svg",
+    "assets/images/logo-nang-san-truong.svg",
+    "assets/images/menu-bar.png",
+    "assets/images/nav-home-icon.jpg",
+    "assets/images/partner-01.png",
+    "assets/images/partner-02.png",
+    "assets/images/partner-03.png",
+    "assets/images/partner-04.png",
+    "assets/images/partner-band-bg.png",
+    "assets/images/play-section-bg.jpg",
+    "assets/images/promo-blob-mask.svg",
+    "assets/images/quote-close.png",
+    "assets/images/quote-open.png",
+    "assets/images/service-bath.png",
+    "assets/images/service-care.png",
+    "assets/images/service-meal.png",
+    "assets/images/slide-next.png",
+    "assets/images/slide-prev.png",
+    "assets/images/title-wave-left.png",
+    "assets/images/title-wave-white.png",
+    "assets/images/title-wave.png",
+    "assets/images/wave-bottom-white.png",
+    "assets/images/wave-top-white.png"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "page-breadcrumb": "template-part/page-breadcrumb.html",
+    "partner-strip": "template-part/partner-strip.html",
+    "program-toolbar": "template-part/program-toolbar.html",
+    "sidebar-blog": "template-part/sidebar-blog.html",
+    "sidebar-chuong-trinh": "template-part/sidebar-chuong-trinh.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "page-breadcrumb": "html",
+    "partner-strip": "html",
+    "program-toolbar": "html",
+    "sidebar-blog": "html",
+    "sidebar-chuong-trinh": "html"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang (Header)",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang (Footer)",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "page-breadcrumb": {
+      "label": "Thanh điều hướng Breadcrumb",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "page"
+    },
+    "partner-strip": {
+      "label": "Dải đối tác đồng hành",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "page"
+    },
+    "program-toolbar": {
+      "label": "Thanh sắp xếp chương trình",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "archive"
+    },
+    "sidebar-blog": {
+      "label": "Cột bên Tin tức",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "archive"
+    },
+    "sidebar-chuong-trinh": {
+      "label": "Cột bên Chương trình học",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "archive"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang tiêu chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ Landing",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "post",
+      "file": "single-post.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "chuong_trinh",
+      "file": "single-chuong_trinh.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "post",
+      "file": "archive-post.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "chuong_trinh",
+      "file": "archive-chuong_trinh.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "taxonomy",
+      "taxonomy": "nhom_chuong_trinh",
+      "file": "taxonomy-nhom_chuong_trinh.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ],
+  "declarations": {
+    "taxonomy_definitions": [
+      {
+        "key": "nhom_chuong_trinh",
+        "label": "Nhóm chương trình",
+        "hierarchical": true,
+        "public": true,
+        "rewrite_base": "nhom-chuong-trinh"
+      }
+    ],
+    "content_types": [
+      {
+        "key": "chuong_trinh",
+        "label": "Chương trình học",
+        "taxonomies": [
+          "nhom_chuong_trinh"
+        ],
+        "rewrite_base": "chuong-trinh",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "archive_per_page": 6,
+          "publication": "draft_publish",
+          "supports": [
+            "editor",
+            "featured_image",
+            "excerpt"
+          ]
+        }
+      }
+    ],
+    "field_groups": [
+      {
+        "local_key": "chuong_trinh_fields",
+        "title": "Thông tin chương trình học",
+        "target_types": [
+          "chuong_trinh"
+        ],
+        "fields": [
+          {
+            "key": "hoc_phi_tham_khao",
+            "label": "Học phí tham khảo",
+            "type": "text",
+            "required": false,
+            "acl": {
+              "public_exposure": "public"
+            }
+          },
+          {
+            "key": "hoc_phi_goc",
+            "label": "Học phí gốc (nếu có ưu đãi)",
+            "type": "text",
+            "required": false,
+            "acl": {
+              "public_exposure": "public"
+            }
+          },
+          {
+            "key": "uu_dai_nhan",
+            "label": "Nhãn ưu đãi / Độ tuổi nổi bật",
+            "type": "text",
+            "required": false,
+            "acl": {
+              "public_exposure": "public"
+            }
+          },
+          {
+            "key": "do_tuoi",
+            "label": "Độ tuổi phù hợp",
+            "type": "text",
+            "required": false,
+            "acl": {
+              "public_exposure": "public"
+            }
+          },
+          {
+            "key": "thoi_luong",
+            "label": "Thời lượng khóa học",
+            "type": "text",
+            "required": false,
+            "acl": {
+              "public_exposure": "public"
+            }
+          },
+          {
+            "key": "lich_hoc",
+            "label": "Lịch học dự kiến",
+            "type": "text",
+            "required": false,
+            "acl": {
+              "public_exposure": "public"
+            }
+          },
+          {
+            "key": "trang_thai_tuyen_sinh",
+            "label": "Tình trạng tuyển sinh",
+            "type": "text",
+            "required": false,
+            "acl": {
+              "public_exposure": "public"
+            }
+          },
+          {
+            "key": "si_so",
+            "label": "Sĩ số tối đa mỗi lớp",
+            "type": "text",
+            "required": false,
+            "acl": {
+              "public_exposure": "public"
+            }
+          },
+          {
+            "key": "phuong_phap",
+            "label": "Phương pháp giảng dạy",
+            "type": "textarea",
+            "required": false,
+            "acl": {
+              "public_exposure": "public"
+            }
+          },
+          {
+            "key": "lo_trinh_chi_tiet",
+            "label": "Lộ trình & Mục tiêu đầu ra",
+            "type": "textarea",
+            "required": false,
+            "acl": {
+              "public_exposure": "public"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

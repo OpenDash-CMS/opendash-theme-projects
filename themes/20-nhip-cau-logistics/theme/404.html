@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ncl-body ncl-404-page">
+  <a class="ncl-skip" href="#main-content">{{ __("Bỏ qua đến nội dung chính", "nhip-cau-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ncl-main" data-ncl-root>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ncl-404-bc-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":48,"left":16}},"meta":{"class_name":"ncl-breadcrumb-sec","name":"Tiêu đề 404"}} -->
+    <!-- od:core/row {"id":"ncl-404-bc-row","props":{"columns":1,"gap":{"desktop":0},"h_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-404-bc-col","props":{"span":{"desktop":12},"text_align":"start"}} -->
+    <!-- od:core/stack {"id":"ncl-404-bc-stack","props":{"direction":"column","align":"start","gap":8}} -->
+    <!-- od:core/heading {"id":"ncl-404-h1","props":{"level":"h1","text":"404 — Không tìm thấy trang","size":"3xl","weight":"extrabold","align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"ncl-404-bc","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-trail"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-404-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"xl"},"meta":{"class_name":"ncl-404-sec"}} -->
+    <!-- od:core/row {"id":"ncl-404-row","props":{"columns":1,"gap":16}} -->
+    <!-- od:core/column {"id":"ncl-404-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"ncl-404-stack","props":{"direction":"column","align":"center","gap":16,"max_width":"md","center_box":true}} -->
+    <!-- od:core/heading {"id":"ncl-404-h2","props":{"level":"h2","text":"Đường dẫn bạn truy cập không tồn tại hoặc đã được di chuyển","size":"2xl","weight":"bold","align":"center"}} /-->
+    <!-- od:core/text {"id":"ncl-404-p","props":{"content":"<p>Vui lòng quay lại Trang chủ, xem danh mục Dịch vụ hoặc sử dụng công cụ tìm kiếm bên dưới.</p>","font_size":"base","tone":"muted","align":"center"}} /-->
+    <!-- od:core/search-form {"id":"ncl-404-search","props":{"placeholder":"Tìm dịch vụ, giải pháp, bài viết...","submit_label":"Tìm kiếm"}} /-->
+    <!-- od:core/stack {"id":"ncl-404-btns","props":{"direction":"row","justify":"center","align":"center","gap":12,"wrap":true}} -->
+    <!-- od:core/button {"id":"ncl-404-home","props":{"link_source":"custom","cta":{"url":"/","label":"Về trang chủ","new_tab":false,"nofollow":false},"variant":"primary","size":"md"},"meta":{"class_name":"ncl-btn-red"}} /-->
+    <!-- od:core/button {"id":"ncl-404-svc","props":{"link_source":"custom","cta":{"url":"/dich-vu","label":"Xem dịch vụ","new_tab":false,"nofollow":false},"variant":"outline","size":"md"},"meta":{"class_name":"ncl-btn-outline"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

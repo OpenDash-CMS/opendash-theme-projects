@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ah-body ah-template-single">
+  <a class="ah-skip-link" href="#main-content">{{ __("Bỏ qua tới nội dung chính", "phong-kham-an-hoa") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ah-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-single-banner","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"ah-page-banner","name":"Banner bài viết"}} -->
+    <!-- od:core/row {"id":"row-single-banner","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-single-banner","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-single-banner","props":{"direction":"column","gap":8},"meta":{"class_name":"ah-banner-inner"}} -->
+    <!-- od:core/entry-title {"id":"single-banner-title","props":{"tag":"h1","size":"3xl","weight":"bold"},"meta":{"class_name":"ah-banner-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"single-banner-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"ah-banner-crumbs"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-single-body","props":{"tag":"section","content_width":"boxed","padding":{"top":40,"right":0,"bottom":36,"left":0}},"meta":{"class_name":"ah-article-sec","name":"Nội dung bài viết"}} -->
+    <!-- od:core/row {"id":"row-single-body","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-single-body","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-single-article","props":{"direction":"column","wrap":false,"gap":16},"meta":{"class_name":"ah-article-wrap"}} -->
+    <!-- od:core/entry-title {"id":"single-article-h2","props":{"tag":"h2","size":"2xl","weight":"bold"},"meta":{"class_name":"ah-article-title"}} /-->
+    <!-- od:core/stack {"id":"stack-single-meta","props":{"direction":"row","wrap":true,"align":"center","gap":12},"meta":{"class_name":"ah-article-meta-row"}} -->
+    <!-- od:core/entry-field {"id":"single-article-author","props":{"field_key":"author_name","label_mode":"inline","custom_label":"Đăng bởi","hide_if_empty":false},"meta":{"class_name":"ah-meta-author"}} /-->
+    <!-- od:core/entry-meta {"id":"single-article-meta","props":{"items":["published_date"],"date_format":"site_default","separator":"dot","show_icons":false},"meta":{"class_name":"ah-article-meta"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/entry-featured-image {"id":"single-article-img","props":{"aspect_ratio":"16_9","object_fit":"cover","radius":"sm","hide_if_empty":true},"meta":{"class_name":"ah-article-cover"}} /-->
+    <!-- od:core/entry-content {"id":"single-article-content","props":{"prose_style":"wide","fallback_to_fields":true},"meta":{"class_name":"ah-article-prose"}} /-->
+    <!-- od:core/social-share {"id":"single-article-share","props":{"heading":"Chia sẻ bài viết:","display_style":"pill","align":"left"},"meta":{"class_name":"ah-article-share"}} /-->
+    <!-- od:core/entry-terms {"id":"single-article-tags","props":{"taxonomy_key":"tag","style":"pill","prefix_label":"Tags:","max_items":8,"link_to_term":true,"hide_if_empty":true},"meta":{"class_name":"ah-article-tags"}} /-->
+    <!-- od:core/list {"id":"single-more-links","props":{"query_mode":"dynamic","type_key":"post","exclude_current":true,"sort":"published_at_desc","limit":4,"pagination_mode":"none","layout":"list","columns":1,"gap":4},"meta":{"class_name":"ah-article-bullet-links"}} -->
+    <!-- od:core/loop-item {"id":"item-single-more","props":{"layout":"vertical","surface":"none","radius":"none","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":false}} -->
+    <!-- od:core/entry-title {"id":"title-single-more","props":{"tag":"h3","size":"sm","weight":"medium","link_to_entry":true,"max_lines":"none"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- od:core/stack {"id":"stack-single-comment","props":{"direction":"column","wrap":false,"gap":14},"meta":{"class_name":"ah-comment-section"}} -->
+    <!-- od:core/heading {"id":"hdg-single-comment","props":{"level":"h2","text":"Viết bình luận của bạn","size":"xl","weight":"bold"},"meta":{"class_name":"ah-comment-heading"}} /-->
+    <!-- od:core/contact-form {"id":"form-single-comment","props":{"form_slug":"binh-luan","submit_label":"Gửi bình luận","style":"default"},"meta":{"class_name":"ah-contact-form ah-comment-form"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-single-related","props":{"tag":"section","content_width":"boxed","padding":{"top":20,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"ah-related-sec","name":"Tin liên quan"}} -->
+    <!-- od:core/row {"id":"row-single-related","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-single-related","props":{"span":12}} -->
+    <!-- od:core/entry-related {"id":"single-related-list","props":{"heading":"Tin liên quan","limit":4,"columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":20},"hide_if_empty":true},"meta":{"class_name":"ah-related-grid"}} -->
+    <!-- od:core/loop-item {"id":"item-single-related","props":{"layout":"vertical","surface":"flat","radius":"sm","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"ah-post-card"}} -->
+    <!-- od:core/stack {"id":"media-single-related","props":{"direction":"column","wrap":false,"gap":0},"meta":{"class_name":"ah-card-media-wrap"}} -->
+    <!-- od:core/entry-featured-image {"id":"img-single-related","props":{"aspect_ratio":"4_3","object_fit":"cover","radius":"none","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-meta {"id":"meta-single-related","props":{"items":["published_date"],"date_format":"site_default","separator":"dot","show_icons":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/entry-field {"id":"author-single-related","props":{"field_key":"author_name","label_mode":"inline","custom_label":"Đăng bởi","hide_if_empty":false},"meta":{"class_name":"ah-card-author"}} /-->
+    <!-- od:core/entry-title {"id":"title-single-related","props":{"tag":"h3","size":"md","weight":"semibold","link_to_entry":true,"max_lines":"none"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/entry-related -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

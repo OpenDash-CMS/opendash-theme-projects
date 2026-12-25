@@ -1,0 +1,66 @@
+{% set s1_l1 = s1_eyebrow | default("Tựu trường", true) %}
+{% set s1_l2 = s1_title | default("rộn ràng", true) %}
+{% set s1_l3 = s1_accent_line | default("Bé xinh đến lớp", true) %}
+{% set s1_d = s1_desc | default("Những bộ trang phục thoải mái, xinh xắn cùng phụ kiện đáng yêu cho mùa tựu trường.", true) %}
+{% set s1_l = s1_cta_label | default("Khám phá ngay", true) %}
+{% set s1_u = s1_cta_url | default("/shop", true) %}
+{% set s1_img = s1_image | default(none) %}
+
+{% set s2_l1 = s2_eyebrow | default("Chào xuân", true) %}
+{% set s2_l2 = s2_title | default("tươi xinh", true) %}
+{% set s2_l3 = s2_accent_line | default("Bé diện đồ vui", true) %}
+{% set s2_d = s2_desc | default("Đón mùa mới với những set đồ đáng yêu, màu sắc tươi sáng và thật nhiều niềm vui cho bé.", true) %}
+{% set s2_l = s2_cta_label | default("Mua ngay", true) %}
+{% set s2_u = s2_cta_url | default("/khuyen-mai", true) %}
+{% set s2_img = s2_image | default(none) %}
+
+<section class="mn-hero-full" aria-label="Bộ sưu tập nổi bật Mầm Nhỏ">
+  <div class="mn-hero-carousel" data-mn-hero>
+    <div class="mn-hero-viewport">
+      <article class="mn-hero-slide is-active" data-mn-hero-slide="0">
+        {% if s1_img and s1_img.url %}
+        <img src="{{ s1_img.url }}" alt="{{ s1_img.alt | default(s1_l1 ~ ' ' ~ s1_l2, true) }}" class="mn-hero-bg-img" fetchpriority="high" decoding="sync">
+        {% endif %}
+        <div class="mn-hero-overlay">
+          <div class="mn-hero-copy">
+            <h1 class="mn-hero-display">
+              <span class="is-navy">{{ s1_l1 }}</span>
+              <span class="is-coral">{{ s1_l2 }}</span>
+              <span class="is-teal">{{ s1_l3 }}</span>
+            </h1>
+            <p class="mn-hero-sub">{{ s1_d }}</p>
+            <div class="mn-hero-action">
+              <a class="mn-hero-pill" href="{{ s1_u }}">{{ s1_l }}</a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="mn-hero-slide is-slide-2" data-mn-hero-slide="1" hidden>
+        {% if s2_img and s2_img.url %}
+        <img src="{{ s2_img.url }}" alt="{{ s2_img.alt | default(s2_l1 ~ ' ' ~ s2_l2, true) }}" class="mn-hero-bg-img" decoding="sync">
+        {% endif %}
+        <div class="mn-hero-overlay">
+          <div class="mn-hero-copy">
+            <h2 class="mn-hero-display">
+              <span class="is-navy">{{ s2_l1 }}</span>
+              <span class="is-gold">{{ s2_l2 }}</span>
+              <span class="is-green">{{ s2_l3 }}</span>
+            </h2>
+            <p class="mn-hero-sub">{{ s2_d }}</p>
+            <div class="mn-hero-action">
+              <a class="mn-hero-pill" href="{{ s2_u }}">{{ s2_l }}</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <button type="button" class="mn-hero-arrow is-prev" data-mn-hero-prev aria-label="Slide trước">‹</button>
+    <button type="button" class="mn-hero-arrow is-next" data-mn-hero-next aria-label="Slide tiếp">›</button>
+    <div class="mn-hero-dots" role="tablist" aria-label="Chọn slide hero">
+      <button type="button" class="mn-hero-dot is-active" data-mn-hero-dot="0" aria-label="Slide 1" aria-selected="true"></button>
+      <button type="button" class="mn-hero-dot" data-mn-hero-dot="1" aria-label="Slide 2" aria-selected="false"></button>
+    </div>
+  </div>
+</section>

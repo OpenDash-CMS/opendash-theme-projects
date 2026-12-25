@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ncl-body ncl-single-service">
+  <a class="ncl-skip" href="#main-content">{{ __("Bỏ qua đến nội dung chính", "nhip-cau-logistics") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="ncl-main" data-ncl-root>
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ncl-sdv-bc-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":16,"bottom":48,"left":16}},"meta":{"class_name":"ncl-breadcrumb-sec","name":"Tiêu đề dịch vụ"}} -->
+    <!-- od:core/row {"id":"ncl-sdv-bc-row","props":{"columns":1,"gap":{"desktop":0},"h_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-sdv-bc-col","props":{"span":{"desktop":12},"text_align":"start"}} -->
+    <!-- od:core/stack {"id":"ncl-sdv-bc-stack","props":{"direction":"column","align":"start","gap":8}} -->
+    <!-- od:core/entry-title {"id":"ncl-sdv-title","props":{"tag":"h1","size":"3xl","weight":"extrabold","align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"ncl-sdv-bc","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left","color":"#ffffff"},"meta":{"class_name":"ncl-breadcrumb-trail"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-sdv-intro-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":44,"right":16,"bottom":28,"left":16}},"meta":{"class_name":"ncl-svc-intro-sec","name":"Giới thiệu dịch vụ"}} -->
+    <!-- od:core/row {"id":"ncl-sdv-intro-row","props":{"columns":1,"gap":{"desktop":0},"h_align":"center"}} -->
+    <!-- od:core/column {"id":"ncl-sdv-intro-col","props":{"span":{"desktop":12},"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"ncl-sdv-intro-stack","props":{"direction":"column","align":"center","gap":14,"max_width":"lg","center_box":true}} -->
+    <!-- od:core/stack {"id":"ncl-sdv-pills","props":{"direction":"row","justify":"center","align":"center","gap":12,"wrap":true},"meta":{"class_name":"ncl-svc-anchor-pills"}} -->
+    <!-- od:core/button {"id":"ncl-sdv-pill-1","props":{"link_source":"custom","cta":{"url":"#chi-tiet-dich-vu","label":"Tổng quan dịch vụ","new_tab":false,"nofollow":false},"variant":"primary","size":"sm"},"meta":{"class_name":"ncl-btn-red"}} /-->
+    <!-- od:core/button {"id":"ncl-sdv-pill-2","props":{"link_source":"custom","cta":{"url":"#tuyen-van-chuyen","label":"Tuyến vận chuyển","new_tab":false,"nofollow":false},"variant":"primary","size":"sm"},"meta":{"class_name":"ncl-btn-red"}} /-->
+    <!-- /od:core/stack -->
+    <!-- od:core/entry-title {"id":"ncl-sdv-intro-h2","props":{"tag":"h2","size":"2xl","weight":"extrabold","align":"center"},"meta":{"class_name":"ncl-svc-upper-h2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"ncl-sdv-intro-exc","props":{"font_size":"base","align":"center","max_chars":400,"max_lines":"none","hide_if_empty":true},"meta":{"class_name":"ncl-svc-intro-copy"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-sdv-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"right":16,"bottom":40,"left":16}},"meta":{"class_name":"ncl-svc-detail-sec","name":"Chi tiết dịch vụ"}} -->
+    <!-- od:core/row {"id":"ncl-sdv-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"mobile":24},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"ncl-sdv-body-c1","props":{"span":{"desktop":6,"mobile":12}}} -->
+    <!-- od:core/entry-content {"id":"ncl-sdv-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"ncl-article-prose od-prose"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ncl-sdv-body-c2","props":{"span":{"desktop":6,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"ncl-sdv-gallery-stack","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/entry-featured-image {"id":"ncl-sdv-img","props":{"aspect_ratio":"16_9","object_fit":"cover","radius":"lg","link_to_entry":false,"hide_if_empty":true},"meta":{"class_name":"ncl-main-photo ncl-svc-main-photo"}} /-->
+    <!-- od:core/entry-field {"id":"ncl-sdv-gallery","props":{"field_key":"gallery_dich_vu","label_mode":"hide","display_format":"gallery","hide_if_empty":true},"meta":{"class_name":"ncl-thumbs-row"}} /-->
+    <!-- od:core/stack {"id":"ncl-sdv-meta-box","props":{"direction":"column","gap":10,"surface":"bordered","radius":"lg","padding":{"top":18,"right":20,"bottom":18,"left":20}},"meta":{"class_name":"ncl-svc-meta-card"}} -->
+    <!-- od:core/heading {"id":"ncl-sdv-meta-h","props":{"level":"h3","text":"Thông số khai thác dịch vụ","size":"md","weight":"bold"}} /-->
+    <!-- od:core/entry-field {"id":"ncl-sdv-route-f","props":{"field_key":"pham_vi_tuyen","label_mode":"inline","custom_label":"Phạm vi tuyến","display_format":"text","hide_if_empty":true}} /-->
+    <!-- od:core/entry-field {"id":"ncl-sdv-time-f","props":{"field_key":"thoi_gian_du_kien","label_mode":"inline","custom_label":"Thời gian dự kiến","display_format":"text","hide_if_empty":true}} /-->
+    <!-- od:core/stack {"id":"ncl-sdv-cta-row","props":{"direction":"row","gap":12,"wrap":true,"align":"center"}} -->
+    <!-- od:core/button {"id":"ncl-sdv-quote-btn","props":{"link_source":"custom","cta":{"url":"/lien-he","label":"Yêu cầu báo giá","new_tab":false,"nofollow":false},"variant":"primary","size":"md","icon":"arrow-right","icon_pos":"right"},"meta":{"class_name":"ncl-btn-red"}} /-->
+    <!-- od:core/button {"id":"ncl-sdv-call-btn","props":{"link_source":"custom","cta":{"url":"tel:19006750","label":"Hotline 1900 6750","new_tab":false,"nofollow":false},"variant":"outline","size":"md"},"meta":{"class_name":"ncl-btn-outline"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-sdv-routes-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":28,"right":16,"bottom":36,"left":16}},"meta":{"class_name":"ncl-svc-routes-sec","name":"Tuyến vận chuyển"}} -->
+    <!-- od:core/row {"id":"ncl-sdv-routes-row","props":{"columns":1,"gap":{"desktop":0}}} -->
+    <!-- od:core/column {"id":"ncl-sdv-routes-col","props":{"span":{"desktop":12},"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"ncl-sdv-routes-stack","props":{"direction":"column","align":"center","gap":10},"meta":{"class_name":"ncl-svc-routes-box"}} -->
+    <!-- od:core/heading {"id":"ncl-sdv-routes-h","props":{"level":"h2","text":"TUYẾN VẬN CHUYỂN","size":"xl","weight":"extrabold","align":"center"}} /-->
+    <!-- od:core/entry-field {"id":"ncl-sdv-routes-txt","props":{"field_key":"tuyen_chi_tiet","label_mode":"hide","display_format":"text","hide_if_empty":true},"meta":{"class_name":"ncl-svc-routes-lines"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ncl-sdv-other-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"right":16,"bottom":60,"left":16}},"meta":{"class_name":"ncl-services-section","name":"Dịch vụ khác"}} -->
+    <!-- od:core/row {"id":"ncl-sdv-other-row","props":{"columns":1,"gap":{"desktop":0}}} -->
+    <!-- od:core/column {"id":"ncl-sdv-other-col","props":{"span":{"desktop":12}}} -->
+    <!-- od:nhip-cau-logistics/service-carousel {"id":"ncl-sdv-other-carousel","props":{"heading_prefix":"Dịch Vụ Của Nhịp","heading_accent":"Cầu","description":"Kết nối vận tải toàn cầu, tối ưu chuỗi cung ứng và đảm bảo giao hàng nhanh chóng, an toàn xuyên biên giới.","cta_label":"Xem chi tiết","limit":5,"show_heading":true}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

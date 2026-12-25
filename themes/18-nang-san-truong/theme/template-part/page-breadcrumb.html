@@ -1,0 +1,24 @@
+<nav class="nst-breadcrumb-bar" aria-label="Đường dẫn trang">
+  <div class="nst-container">
+    <ol class="nst-breadcrumb-list">
+      <li><a href="/">Trang chủ</a></li>
+      {% if breadcrumbs is defined and breadcrumbs %}
+        {% for bc in breadcrumbs %}
+          {% if not loop.first and bc.name %}
+            {% if bc.url and not bc.is_current and not loop.last %}
+              <li><span class="nst-bc-sep" aria-hidden="true">›</span><a href="{{ bc.url }}">{{ bc.name }}</a></li>
+            {% else %}
+              <li><span class="nst-bc-sep" aria-hidden="true">›</span><span class="nst-bc-current" aria-current="page">{{ bc.name }}</span></li>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      {% elif term is defined and term %}
+        <li><span class="nst-bc-sep" aria-hidden="true">›</span><span class="nst-bc-current" aria-current="page">{{ term.name }}</span></li>
+      {% elif search_query is defined %}
+        <li><span class="nst-bc-sep" aria-hidden="true">›</span><span class="nst-bc-current" aria-current="page">Tìm kiếm</span></li>
+      {% elif entry is defined and entry %}
+        <li><span class="nst-bc-sep" aria-hidden="true">›</span><span class="nst-bc-current" aria-current="page">{{ entry.title }}</span></li>
+      {% endif %}
+    </ol>
+  </div>
+</nav>

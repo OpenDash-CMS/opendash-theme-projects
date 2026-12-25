@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body>
+  <a class="hms-skip" href="#main-content">{{ "Chuyển đến nội dung chính" }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="hms-main hms-taxonomy-shell hms-services-archive">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-scat-crumb","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":10,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"hms-breadcrumb-bar"}} -->
+    <!-- od:core/row {"id":"row-scat-crumb","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-scat-crumb","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"el-scat-breadcrumbs","props":{"separator":"chevron","hide_on_home":true}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-scat-list","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"right":0,"bottom":48,"left":0}},"meta":{"class_name":"hms-services-sec"}} -->
+    <!-- od:core/row {"id":"row-scat-head","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-scat-head","props":{"span":12}} -->
+    <!-- od:core/archive-title {"id":"el-scat-title","props":{"tag":"h1","size":"2xl","align":"center","show_prefix":false},"meta":{"class_name":"hms-lined-heading"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/row {"id":"row-scat-list","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-scat-list","props":{"span":12}} -->
+    <!-- od:core/archive-loop {"id":"el-scat-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"empty_message":"Chưa có dịch vụ nào trong nhóm này."},"meta":{"class_name":"hms-service-loop"}} -->
+    <!-- od:core/loop-item {"id":"el-scat-loop-item","props":{"layout":"vertical","surface":"none","card_link_to_entry":false,"padding":{"top":0,"right":0,"bottom":0,"left":0}}} -->
+    <!-- od:hien-may-stay/service-card-body {"id":"el-scat-card-body"} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

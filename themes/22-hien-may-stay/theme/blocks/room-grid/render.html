@@ -1,0 +1,58 @@
+{% set slug = term_slug | default('phong-don', true) %}
+{% set max_items = limit | default(4, true) %}
+{% set default_cta = cta_label | default('ĐẶT PHÒNG', true) %}
+{% set rooms = od_query(type='room', taxonomy='room_category', term=slug, sort='id_asc', limit=max_items) %}
+{% set amenity_labels = {
+  'coffee': 'Cafe buổi sáng',
+  'room-service': 'Gọi đồ tại phòng',
+  'kitchen': 'Bếp nấu tại phòng',
+  'bath': 'Bồn tắm hoa sen',
+  'wifi': 'Internet không dây'
+} %}
+{% set default_amenities = ['coffee', 'bath', 'wifi'] %}
+<div class="hms-room-grid" data-room-term="{{ slug }}">
+  {% for item in rooms %}
+  {% set am_list = item.fields.amenities | default(default_amenities, true) %}
+  {% set price_txt = item.fields.price_label | default('500.000₫/Đêm', true) %}
+  {% set guests_txt = item.fields.guests_label | default('02 Khách', true) %}
+  {% set area_txt = item.fields.area_label | default('20m²', true) %}
+  {% set btn_txt = item.fields.cta_label | default(default_cta, true) %}
+  {% set href = item.url | default('/phong/' ~ item.slug, true) %}
+  <article class="hms-room-card">
+    <a class="hms-room-thumb" href="{{ href }}">
+      {% if item.cover_media is defined and item.cover_media %}
+        {{ od_image(item.cover_media, class="hms-room-img", alt=item.title, loading="eager") }}
+      {% elif item.cover_url %}
+        <img class="hms-room-img" src="{{ item.cover_url }}" alt="{{ item.title }}" loading="eager">
+      {% endif %}
+    </a>
+    <div class="hms-room-body">
+      <h3 class="hms-room-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+      <div class="hms-room-amenities">
+        {% for am in am_list %}
+          {% set am_key = am.value if (am is mapping and am.value is defined) else am %}
+          {% if am_key in ['coffee', 'room-service', 'kitchen', 'bath', 'wifi'] %}
+          <img class="hms-amenity-icon" src="/themes/hien-may-stay/assets/images/amenity-{{ am_key }}.svg" alt="{{ amenity_labels[am_key] | default('Tiện nghi', true) }}" width="22" height="22" loading="eager">
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="hms-room-specs">
+        <span class="hms-spec-item">
+          <img src="/themes/hien-may-stay/assets/images/spec-guests.svg" alt="" aria-hidden="true" width="16" height="16" loading="eager">
+          <span>{{ guests_txt }}</span>
+        </span>
+        <span class="hms-spec-item">
+          <img src="/themes/hien-may-stay/assets/images/spec-area.svg" alt="" aria-hidden="true" width="16" height="16" loading="eager">
+          <span>{{ area_txt }}</span>
+        </span>
+      </div>
+      <div class="hms-room-footer">
+        <span class="hms-room-price">{{ price_txt }}</span>
+        <a class="hms-btn-red" href="{{ href }}">{{ btn_txt }}</a>
+      </div>
+    </div>
+  </article>
+  {% else %}
+  <div class="hms-empty-state">Chưa có phòng thuộc nhóm {{ slug }}.</div>
+  {% endfor %}
+</div>

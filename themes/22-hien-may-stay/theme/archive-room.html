@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body>
+  <a class="hms-skip" href="#main-content">{{ "Chuyển đến nội dung chính" }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="hms-main hms-archive-shell hms-rooms-archive">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-rooms-crumb","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":10,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"hms-breadcrumb-bar"}} -->
+    <!-- od:core/row {"id":"row-rooms-crumb","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-rooms-crumb","props":{"span":12}} -->
+    <!-- od:core/breadcrumbs {"id":"el-rooms-breadcrumbs","props":{"separator":"chevron","hide_on_home":true}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-rooms-list","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"right":0,"bottom":44,"left":0}},"meta":{"class_name":"hms-archive-sec"}} -->
+    <!-- od:core/row {"id":"row-rooms-toolbar","props":{"columns":1,"gap":0},"meta":{"class_name":"hms-archive-toolbar"}} -->
+    <!-- od:core/column {"id":"col-rooms-toolbar","props":{"span":12},"meta":{"class_name":"hms-toolbar-col"}} -->
+    <!-- od:core/stack {"id":"stack-rooms-toolbar","props":{"direction":"row","justify":"between","align":"center","gap":12,"wrap":true},"meta":{"class_name":"hms-toolbar-inner"}} -->
+    <!-- od:core/archive-title {"id":"el-rooms-title","props":{"tag":"h1","size":"lg","show_prefix":false},"meta":{"class_name":"hms-archive-heading"}} /-->
+    <!-- od:hien-may-stay/archive-filter-bar {"id":"el-rooms-filter","props":{"taxonomy_key":"room_category","all_label":"Tất cả phòng","all_url":"/phong","toggle_label":"Lọc hạng phòng"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/row {"id":"row-rooms-list","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-rooms-list","props":{"span":12}} -->
+    <!-- od:core/archive-loop {"id":"el-rooms-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"empty_message":"Chưa có phòng nào trong danh mục này."},"meta":{"class_name":"hms-archive-room-loop"}} -->
+    <!-- od:core/loop-item {"id":"el-rooms-loop-item","props":{"layout":"vertical","surface":"none","card_link_to_entry":false,"padding":{"top":0,"right":0,"bottom":0,"left":0}}} -->
+    <!-- od:hien-may-stay/room-card-body {"id":"el-room-card-body","props":{"cta_label":"ĐẶT PHÒNG"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/row {"id":"row-rooms-pager","props":{"columns":1,"gap":0},"meta":{"class_name":"hms-pager-row"}} -->
+    <!-- od:core/column {"id":"col-rooms-pager","props":{"span":12}} -->
+    <!-- od:core/archive-pagination {"id":"el-rooms-pagination","props":{"pagination_mode":"numbers","prev_label":"«","next_label":"»","align":"right","appearance":"outlined"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,3 @@
+{% set item = entry | default({}, true) %}
+{% set price = (item.fields.price_label if item.fields is defined and item.fields.price_label is defined else '') | default(fallback_price | default('500.000₫/Đêm', true), true) %}
+<div class="hms-room-booking-price">{{ price }}</div>

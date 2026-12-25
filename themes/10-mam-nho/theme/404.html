@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="mn-body mn-404">
+  {{ od_part("header") }}
+  <main id="main-content" class="mn-main mn-404-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"mn-404-sec","meta":{"class_name":"mn-404-sec"},"props":{"tag":"section","content_width":"boxed","spacing_y":"none"}} -->
+    <!-- od:core/text {"id":"mn-404-eyebrow","meta":{"class_name":"mn-eyebrow mn-eyebrow--pink"},"props":{"content":"<p>404 · KHÔNG TÌM THẤY TRANG</p>"}} /-->
+    <!-- od:core/heading {"id":"mn-404-h1","meta":{"class_name":"mn-page-title"},"props":{"level":"h1","text":"Trang bạn tìm hiện không có mặt"}} /-->
+    <!-- od:core/text {"id":"mn-404-copy","props":{"content":"<p>Đường dẫn có thể đã đổi hoặc mẫu sản phẩm đã chuyển sang bộ sưu tập mới. Hãy quay về trang chủ hoặc tìm nhanh đồ cho bé bên dưới.</p>"}} /-->
+    <!-- od:core/search-form {"id":"mn-404-search","props":{"placeholder":"Tìm váy công chúa, đồ thể thao, mũ nón...","submit_label":"Tìm kiếm","preserve_type_filter":false,"label":"Tìm kiếm","label_source":"theme"}} /-->
+    <!-- od:core/stack {"id":"mn-404-actions","props":{"direction":"row","wrap":true,"gap":12}} -->
+    <!-- od:core/button {"id":"mn-404-home","meta":{"class_name":"mn-btn mn-btn--primary"},"props":{"cta":{"label":"Về trang chủ","url":"/"}}} /-->
+    <!-- od:core/button {"id":"mn-404-shop","meta":{"class_name":"mn-btn mn-btn--outline"},"props":{"cta":{"label":"Xem cửa hàng","url":"/shop"}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

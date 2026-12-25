@@ -1,0 +1,92 @@
+{% set v = variant | default("services", true) %}
+
+{% if v == "age_badge" %}
+{% if entry and entry.slug %}
+  {% set prod_meta = od_query("product", limit=50) %}
+  {% set ns = namespace(age="") %}
+  {% for m in prod_meta %}
+    {% if m.slug == entry.slug and m.fields %}
+      {% set ns.age = m.fields.age_label | default("", true) %}
+    {% endif %}
+  {% endfor %}
+  {% if ns.age %}
+  <div class="mn-pdp-age-wrap"><span class="mn-card-age mn-pdp-age-pill">{{ ns.age }}</span></div>
+  {% endif %}
+{% endif %}
+{% elif v == "top_banner" %}
+<div class="mn-pdp-top-banner">
+  <div class="mn-container">
+    <a href="/khuyen-mai" class="mn-pdp-top-link">
+      <img src="/themes/mam-nho/assets/images/banner-pdp-top.webp" alt="Ưu đãi tựu trường Mầm Nhỏ — Freeship đơn từ 500k" class="mn-campaign-img is-desktop" decoding="sync">
+      <img src="/themes/mam-nho/assets/images/banner-pdp-top-mobile.webp" alt="Ưu đãi tựu trường Mầm Nhỏ" class="mn-campaign-img is-mobile" decoding="sync">
+    </a>
+  </div>
+</div>
+{% elif v == "coupon_chips" %}
+<div class="mn-pdp-coupons" aria-label="Mã giảm giá nhanh">
+  <span class="mn-pdp-cp-label">Mã ưu đãi:</span>
+  <div class="mn-pdp-cp-list">
+    <button type="button" class="mn-pdp-cp-chip" data-mn-coupon-card data-mn-copy-btn data-copied-label="Đã chép MAMNHO10">
+      <span data-mn-coupon-code data-code="MAMNHO10">Giảm 10% · MAMNHO10</span>
+    </button>
+    <button type="button" class="mn-pdp-cp-chip" data-mn-coupon-card data-mn-copy-btn data-copied-label="Đã chép FREESHIP">
+      <span data-mn-coupon-code data-code="FREESHIP">Freeship · FREESHIP</span>
+    </button>
+    <button type="button" class="mn-pdp-cp-chip" data-mn-coupon-card data-mn-copy-btn data-copied-label="Đã chép MAMNHO50">
+      <span data-mn-coupon-code data-code="MAMNHO50">Giảm 50K · MAMNHO50</span>
+    </button>
+  </div>
+</div>
+{% elif v == "promo_banner" %}
+<div class="mn-pdp-info-banner">
+  <a href="/khuyen-mai">
+    <img src="/themes/mam-nho/assets/images/banner-pdp-info.jpg" alt="Combo Tựu Trường giảm thêm 10% khi mua từ 2 sản phẩm" class="mn-campaign-img is-desktop" decoding="sync">
+    <img src="/themes/mam-nho/assets/images/banner-pdp-info-mobile.webp" alt="Combo Tựu Trường giảm thêm 10%" class="mn-campaign-img is-mobile" decoding="sync">
+  </a>
+</div>
+{% elif v == "services" %}
+<div class="mn-pdp-services">
+  <div class="mn-pdp-srv-head">
+    <strong>Dịch vụ áp dụng tại Mầm Nhỏ</strong>
+    <button type="button" class="mn-pdp-srv-more" data-mn-modal-open="mn-pdp-policy-modal">Xem chi tiết &rsaquo;</button>
+  </div>
+  <ul class="mn-pdp-srv-list">
+    <li>
+      <img src="/themes/mam-nho/assets/images/pdp-policy-1.png" alt="" width="24" height="24">
+      <span>Giao hỏa tốc 4h nội thành &amp; Freeship toàn quốc đơn từ 500.000₫</span>
+    </li>
+    <li>
+      <img src="/themes/mam-nho/assets/images/pdp-policy-2.png" alt="" width="24" height="24">
+      <span>Kiểm tra hàng trước khi thanh toán · Đổi size tận nhà trong 15 ngày</span>
+    </li>
+    <li>
+      <img src="/themes/mam-nho/assets/images/pdp-policy-3.png" alt="" width="24" height="24">
+      <span>Cotton hữu cơ an toàn làn da bé · Xuất hóa đơn VAT theo yêu cầu</span>
+    </li>
+  </ul>
+</div>
+<div id="mn-pdp-policy-modal" class="mn-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mn-pdp-policy-title" data-mn-modal hidden>
+  <div class="mn-modal-card mn-policy-dialog">
+    <button type="button" class="mn-modal-close" data-mn-modal-close aria-label="Đóng">✕</button>
+    <h3 id="mn-pdp-policy-title" class="mn-modal-h3">Chính sách giao hàng &amp; đổi size tại Mầm Nhỏ</h3>
+    <ul class="mn-policy-modal-list">
+      <li><strong>Miễn phí vận chuyển:</strong> Áp dụng cho mọi đơn hàng từ 500.000₫ trở lên trên toàn quốc.</li>
+      <li><strong>Đổi trả linh hoạt 15 ngày:</strong> Hỗ trợ đổi size tại nhà hoặc tại 7 showroom Mầm Nhỏ hoàn toàn miễn phí.</li>
+      <li><strong>Chất lượng cam kết:</strong> Vải cotton hữu cơ dệt mịn không kích ứng, kiểm định an toàn cho bé 0–10 tuổi.</li>
+    </ul>
+    <div class="mn-policy-modal-foot">
+      <a href="/chinh-sach-doi-tra" class="mn-outline-pink-btn">Xem đầy đủ chính sách</a>
+    </div>
+  </div>
+</div>
+{% elif v == "share_strip" %}
+<div class="mn-pdp-share-strip">
+  <span class="mn-pdp-share-text">Chia sẻ sản phẩm xinh cho bé:</span>
+  <div class="mn-share-icons">
+    <a href="/shop" aria-label="Chia sẻ Facebook"><img src="/themes/mam-nho/assets/images/share-facebook.png" alt="Facebook" width="28" height="28"></a>
+    <a href="/lien-he" aria-label="Nhắn Messenger"><img src="/themes/mam-nho/assets/images/share-messenger.png" alt="Messenger" width="28" height="28"></a>
+    <a href="/shop" aria-label="Lưu Pinterest"><img src="/themes/mam-nho/assets/images/share-pinterest.png" alt="Pinterest" width="28" height="28"></a>
+    <a href="/tin-tuc" aria-label="Chia sẻ Twitter"><img src="/themes/mam-nho/assets/images/share-twitter.png" alt="Twitter" width="28" height="28"></a>
+  </div>
+</div>
+{% endif %}

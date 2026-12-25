@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "nang-san-truong/facility-showcase",
+  "title": "Lưới cơ sở vật chất",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh sách không gian (3 thẻ chuẩn 1:1:2)",
+      "type": "repeater",
+      "button_label": "Thêm không gian",
+      "item_label_field": "title",
+      "min_items": 3,
+      "max_items": 6,
+      "default": [
+        {
+          "title": "Phòng ăn",
+          "description": "Bếp ăn một chiều sạch sẽ, thực đơn cân bằng dinh dưỡng mỗi ngày cho bé.",
+          "image": "",
+          "link": { "label": "Xem thêm", "url": "/co-so-vat-chat" }
+        },
+        {
+          "title": "Khu vui chơi",
+          "description": "Khu vận động liên hoàn an toàn giúp bé thỏa sức khám phá và sáng tạo.",
+          "image": "",
+          "link": { "label": "Xem thêm", "url": "/co-so-vat-chat" }
+        },
+        {
+          "title": "Phòng học",
+          "description": "Phòng học khang trang đón ánh nắng tự nhiên, học cụ an toàn, thân thiện để các bé thỏa sức học tập và trải nghiệm.",
+          "image": "",
+          "link": { "label": "Xem thêm", "url": "/co-so-vat-chat" }
+        }
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tên không gian",
+          "type": "text",
+          "default": "Phòng học",
+          "required": true,
+          "max_chars": 60
+        },
+        {
+          "key": "description",
+          "label": "Mô tả ngắn",
+          "type": "textarea",
+          "default": "Không gian học tập và vui chơi thoáng mát, hiện đại giúp trẻ phát triển toàn diện.",
+          "required": true
+        },
+        {
+          "key": "image",
+          "label": "Ảnh không gian",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "link",
+          "label": "Liên kết chi tiết",
+          "type": "link",
+          "default": { "label": "Xem thêm", "url": "/co-so-vat-chat" }
+        }
+      ]
+    }
+  ]
+}

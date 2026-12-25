@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="{{ theme_assets['assets/images/favicon.svg'] }}" type="image/svg+xml">
+  {{ od_head() }}
+</head>
+<body class="kmb-body kmb-is-archive kmb-is-services">
+  <a class="kmb-skip-link" href="#main-content">{{ __("Chuyển đến nội dung chính", "kien-moc-build") }}</a>
+  {{ od_part("header") }}
+  <main id="main-content" class="kmb-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"sec-serv-archive-hero","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"right":0,"bottom":0,"left":0}},"meta":{"class_name":"kmb-breadcrumb-hero"}} -->
+    <!-- od:core/row {"id":"row-serv-archive-hero","props":{"columns":1,"gap":8}} -->
+    <!-- od:core/column {"id":"col-serv-archive-hero","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"stack-serv-archive-hero","props":{"direction":"column","gap":10,"align":"start"}} -->
+    <!-- od:core/archive-title {"id":"el-serv-archive-title","props":{"tag":"h1","size":"4xl","show_prefix":false,"align":"left"},"meta":{"class_name":"kmb-breadcrumb-title"}} /-->
+    <!-- od:core/breadcrumbs {"id":"el-serv-archive-breadcrumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"kmb-breadcrumb-trail"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-serv-archive-body","props":{"tag":"section","content_width":"boxed","padding":{"top":48,"right":0,"bottom":48,"left":0}},"meta":{"class_name":"kmb-section-pad"}} -->
+    <!-- od:core/row {"id":"row-serv-archive-body","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"col-serv-archive-body","props":{"span":12}} -->
+    <!-- od:core/template-part {"id":"el-serv-archive-listing","props":{"part_key":"listing-view"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-serv-contact","props":{"tag":"section","content_width":"boxed","surface":"contrast","padding":{"top":56,"right":0,"bottom":56,"left":0}},"meta":{"class_name":"kmb-dark-band"}} -->
+    <!-- od:core/row {"id":"row-serv-contact","props":{"layout_mode":"grid_12","stack_below":"lg","v_align":"stretch","gap":28}} -->
+    <!-- od:core/column {"id":"col-serv-contact-orange","props":{"span":{"desktop":4,"tablet":12,"mobile":12}},"meta":{"class_name":"kmb-contact-orange-panel"}} -->
+    <!-- od:core/template-part {"id":"part-serv-consult-orange","props":{"part_key":"consult-orange-card"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"col-serv-contact-form","props":{"span":{"desktop":8,"tablet":12,"mobile":12}},"meta":{"class_name":"kmb-contact-white-panel"}} -->
+    <!-- od:core/stack {"id":"stack-serv-contact-form","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/text {"id":"txt-serv-form-eyebrow","props":{"align":"left","tone":"default"}} -->
+    <p class="kmb-eyebrow">TƯ VẤN MIỄN PHÍ</p>
+    <!-- /od:core/text -->
+    <!-- od:core/heading {"id":"hd-serv-form-title","props":{"level":"h2","text":"Liên Hệ Ngay Để Được Tư Vấn","size":"3xl","weight":"extrabold","align":"left"},"meta":{"class_name":"kmb-heading-xl"}} /-->
+    <!-- od:core/text {"id":"txt-serv-form-desc","props":{"align":"left","tone":"muted"}} -->
+    <p>Đội ngũ chuyên viên luôn sẵn sàng hỗ trợ, giải đáp thắc mắc và mang đến giải pháp phù hợp nhất cho bạn.</p>
+    <!-- /od:core/text -->
+    <!-- od:core/contact-form {"id":"cf-serv-quote","props":{"form_slug":"tu-van-bao-gia","submit_label":"GỬI THÔNG TIN"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"sec-serv-partners","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":64,"right":0,"bottom":64,"left":0}}} -->
+    <!-- od:core/row {"id":"row-serv-partners","props":{"layout_mode":"grid_12","stack_below":"lg","v_align":"center","gap":32}} -->
+    <!-- od:core/column {"id":"col-serv-partners-copy","props":{"span":{"desktop":4,"tablet":12,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"stack-serv-partners-copy","props":{"direction":"column","gap":12}} -->
+    <!-- od:core/text {"id":"txt-serv-partners-eyebrow","props":{"align":"left","tone":"default"}} -->
+    <p class="kmb-eyebrow">ĐỐI TÁC CHÚNG TÔI</p>
+    <!-- /od:core/text -->
+    <!-- od:core/heading {"id":"hd-serv-partners-title","props":{"level":"h2","text":"Đối Tác Lâu Năm Của Chúng Tôi","size":"3xl","weight":"extrabold","align":"left"},"meta":{"class_name":"kmb-heading-xl"}} /-->
+    <!-- od:core/text {"id":"txt-serv-partners-desc","props":{"align":"left","tone":"muted"}} -->
+    <p>Chúng tôi tự hào được đồng hành cùng nhiều đối tác uy tín trong và ngoài nước, xây dựng mối quan hệ hợp tác lâu dài dựa trên niềm tin, chất lượng và sự phát triển bền vững.</p>
+    <!-- /od:core/text -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"col-serv-partners-logos","props":{"span":{"desktop":8,"tablet":12,"mobile":12}}} -->
+    <!-- od:kien-moc-build/partner-grid {"id":"pg-serv-partners","props":{"count":12}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

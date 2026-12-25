@@ -1,0 +1,76 @@
+{% set cat_title = cat_heading | default('DANH MỤC', true) %}
+{% set tag_title = tags_heading | default('TAGS', true) %}
+{% set feat_title = featured_heading | default('TIN TỨC NỔI BẬT', true) %}
+{% set feat_max = featured_limit | default(5, true) %}
+{% set primary_menu = od_menu('primary') %}
+{% set nav_items = primary_menu.items if primary_menu is defined and primary_menu.items is defined else (menus.primary.items if menus.primary is defined and menus.primary.items is defined else []) %}
+{% set blog_cats = od_terms('category', limit=6) %}
+{% set featured_posts = od_query(type='post', sort='id_asc', limit=feat_max) %}
+{% set tag_pills = [
+  {'label': 'An toàn', 'url': '/?s=an+to%C3%A0n'},
+  {'label': 'Khách sạn', 'url': '/?s=kh%C3%A1ch+s%E1%BA%A1n'},
+  {'label': 'Nghỉ dưỡng', 'url': '/?s=ngh%E1%BB%89+d%C6%B0%E1%BB%A1ng'}
+] %}
+<aside class="hms-sidebar" aria-label="Thông tin bổ trợ tin tức">
+  <div class="hms-sidebar-card">
+    <h2 class="hms-sidebar-title">{{ cat_title }}</h2>
+    <ul class="hms-sidebar-nav">
+      {% for item in nav_items %}
+        {% set kids = item.children | default([], true) %}
+        <li class="hms-sidebar-nav-item">
+          {% if kids | length > 0 %}
+          <div class="hms-sidebar-cat-row">
+            <a class="hms-sidebar-link" href="{{ item.url }}">{{ item.label }}</a>
+            <button type="button" class="hms-sidebar-acc-toggle" aria-expanded="false" aria-controls="hms-sidebar-sub-{{ loop.index }}" aria-label="Mở danh mục con {{ item.label }}"></button>
+          </div>
+          <ul id="hms-sidebar-sub-{{ loop.index }}" class="hms-sidebar-sublist" hidden>
+            {% for child in kids %}
+            <li><a href="{{ child.url }}">{{ child.label }}</a></li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <a class="hms-sidebar-link" href="{{ item.url }}">{{ item.label }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="hms-sidebar-card">
+    <h2 class="hms-sidebar-title">{{ tag_title }}</h2>
+    <div class="hms-sidebar-tags">
+      {% for cat in blog_cats %}
+        {% if cat.url %}
+        <a class="hms-tag-pill" href="{{ cat.url }}">{{ cat.name }}</a>
+        {% endif %}
+      {% endfor %}
+      {% for pill in tag_pills %}
+        <a class="hms-tag-pill" href="{{ pill.url }}">{{ pill.label }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="hms-sidebar-card">
+    <h2 class="hms-sidebar-title">{{ feat_title }}</h2>
+    <ul class="hms-sidebar-featured">
+      {% for post in featured_posts %}
+      {% set href = post.url | default('/' ~ post.slug, true) %}
+      <li class="hms-sidebar-featured-item">
+        <a class="hms-sidebar-featured-thumb" href="{{ href }}">
+          {% if post.cover_media is defined and post.cover_media %}
+            {{ od_image(post.cover_media, class="hms-sidebar-featured-img", alt=post.title, loading="eager") }}
+          {% elif post.cover_url %}
+            <img class="hms-sidebar-featured-img" src="{{ post.cover_url }}" alt="{{ post.title }}" loading="eager">
+          {% endif %}
+        </a>
+        <div class="hms-sidebar-featured-meta">
+          <a class="hms-sidebar-featured-title" href="{{ href }}">{{ post.title }}</a>
+          {% if post.published_at %}
+          <time class="hms-sidebar-featured-date" datetime="{{ post.published_at }}">{{ post.published_at | date_format("%d/%m/%Y") }}</time>
+          {% endif %}
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</aside>

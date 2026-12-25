@@ -1,0 +1,152 @@
+{
+  "manifest_version": 1,
+  "theme_id": "lo-banh-nho",
+  "name": "Lò Bánh Nhỏ",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "lo-banh-nho",
+  "description": "Giao diện cửa hàng bánh ngọt thủ công Lò Bánh Nhỏ tối ưu cho OpenDash Commerce.",
+  "author": "OpenDash Studio",
+  "license": "MIT",
+  "tags": ["bakery", "commerce", "storefront", "vietnamese"],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "recent_posts_limit": 6,
+  "design_tokens": {
+    "colors": {
+      "primary": "#cd9b32",
+      "primary-text": "#ffffff",
+      "accent": "#e4a53d",
+      "surface": "#ffffff",
+      "surface-alt": "#f3e7cd",
+      "text": "#1f1a14",
+      "muted": "#535353",
+      "border": "#e5dccb",
+      "contrast": "#221b15",
+      "contrast-text": "#ffffff"
+    },
+    "fonts": {
+      "heading": "\"Playball\", Georgia, serif",
+      "body": "\"Quicksand\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "8px",
+      "button": "5px",
+      "input": "5px"
+    },
+    "spacing": {
+      "container-narrow": "780px",
+      "container-boxed": "1300px",
+      "container-wide": "1300px",
+      "container-gutter": "15px"
+    }
+  },
+  "menus": [
+    "primary",
+    "footer"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang tiêu chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Trang chủ toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Khung trống",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "assets": [
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/screenshot.png",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/playball-latin-ext.woff2",
+    "assets/fonts/playball-latin.woff2",
+    "assets/fonts/playball-vietnamese.woff2",
+    "assets/fonts/quicksand-latin-ext.woff2",
+    "assets/fonts/quicksand-latin.woff2",
+    "assets/fonts/quicksand-vietnamese.woff2",
+    "assets/images/breadcrumb-bg.jpg",
+    "assets/images/cart-bag-white.svg",
+    "assets/images/giftbox.png",
+    "assets/images/ico-select-1.png",
+    "assets/images/ico-select-2.png",
+    "assets/images/icon-filter-bg.png",
+    "assets/images/km-1.png",
+    "assets/images/km-2.png",
+    "assets/images/km-3.png",
+    "assets/images/logo-dark.svg",
+    "assets/images/logo-light.svg",
+    "assets/images/logo-mark.svg",
+    "assets/images/market-lazada.png",
+    "assets/images/market-sendo.png",
+    "assets/images/market-shopee.png",
+    "assets/images/market-tiki.png",
+    "assets/images/payment-1.png",
+    "assets/images/payment-2.png",
+    "assets/images/payment-3.png",
+    "assets/images/social-facebook.png",
+    "assets/images/social-google.png",
+    "assets/images/social-youtube.png",
+    "assets/images/social-zalo.png",
+    "assets/images/store-icon-1.png",
+    "assets/images/store-icon-2.png",
+    "assets/images/store-icon-3.png",
+    "assets/images/testimonial-bg.jpg",
+    "assets/images/title-divider.png",
+    "assets/images/usp-payment.png",
+    "assets/images/usp-return.png",
+    "assets/images/usp-shipping.png",
+    "assets/images/usp-support.png",
+    "assets/images/voucher-icon.png"
+  ],
+  "styles": [
+    {
+      "handle": "lo-banh-nho-style",
+      "src": "assets/style.css",
+      "conditions": ["all"]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "lo-banh-nho-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": ["all"]
+    }
+  ]
+}

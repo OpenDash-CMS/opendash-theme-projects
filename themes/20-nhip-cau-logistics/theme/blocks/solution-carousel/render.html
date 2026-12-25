@@ -1,0 +1,38 @@
+{% set items = od_query(type="giai_phap", limit=limit | default(5, true), sort="id_asc") %}
+<div class="ncl-section-head">
+  <h2 class="ncl-heading-h2">{{ heading_prefix | default("Giải Pháp", true) }} <span>{{ heading_accent | default("Logistics", true) }}</span> {{ heading_suffix | default("Hiện Đại", true) }}</h2>
+  {% if description %}<p class="ncl-section-desc">{{ description }}</p>{% endif %}
+</div>
+{% if items and items | length > 0 %}
+<div class="ncl-carousel" data-ncl-carousel data-ncl-cols="3">
+  <div class="ncl-carousel-viewport">
+    <div class="ncl-carousel-track ncl-solution-track" data-ncl-track>
+      {% for item in items %}
+      {% set num_label = item.fields.so_thu_tu | default(("0" ~ loop.index if loop.index < 10 else "" ~ loop.index), true) %}
+      <article class="ncl-solution-card" data-ncl-slide>
+        <a href="{{ item.url }}" class="ncl-solution-thumb">
+          {% if item.cover_media %}
+            {{ od_image(item.cover_media, alt=item.title, class="ncl-solution-img", sizes="(min-width: 1024px) 370px, 100vw") }}
+          {% elif item.cover_url %}
+            <img src="{{ item.cover_url }}" alt="{{ item.title }}" class="ncl-solution-img" loading="eager">
+          {% else %}
+            <img src="/themes/nhip-cau-logistics/assets/images/breadcrumb-bg.jpg" alt="{{ item.title }}" class="ncl-solution-img" loading="eager">
+          {% endif %}
+        </a>
+        <div class="ncl-solution-body">
+          <div class="ncl-solution-num">{{ num_label }}</div>
+          <h3 class="ncl-solution-title"><a href="{{ item.url }}">{{ item.title }}</a></h3>
+          {% if item.excerpt %}<p class="ncl-solution-excerpt">{{ item.excerpt }}</p>{% endif %}
+          <a href="{{ item.url }}" class="ncl-solution-more">{{ cta_label | default("Xem chi tiết", true) }} <span aria-hidden="true">›</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="ncl-carousel-dots" data-ncl-dots aria-label="Điều hướng slide giải pháp"></div>
+</div>
+{% else %}
+<div class="ncl-empty-card">
+  <p>Danh mục giải pháp đang được cập nhật. Xem thêm tại <a href="/giai-phap">trang Giải pháp</a>.</p>
+</div>
+{% endif %}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tc-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="tc-main tc-main--flush tc-sub-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tc-404-hero-sec","props":{"tag":"section","content_width":"full","padding":{"top":52,"bottom":64,"left":16,"right":16}},"meta":{"class_name":"tc-sub-hero"}} -->
+<!-- od:core/row {"id":"tc-404-hero-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"tc-404-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tc-404-hero-stack","props":{"direction":"column","gap":8,"align":"center"}} -->
+<!-- od:core/heading {"id":"tc-404-hd","props":{"level":"h1","text":"404 — Không tìm thấy trang","size":"3xl","align":"center","weight":"bold"}} /-->
+<!-- od:core/breadcrumbs {"id":"tc-404-crumbs","props":{"separator":"slash","show_home_icon":true,"hide_on_home":true,"align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"tc-404-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":56,"bottom":56}},"meta":{"class_name":"tc-404-section"}} -->
+<!-- od:core/row {"id":"tc-404-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"tc-404-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tc-404-stack","props":{"direction":"column","gap":16,"align":"center"}} -->
+<!-- od:core/text {"id":"tc-404-desc","props":{"content":"<p>Đường dẫn bạn truy cập không tồn tại hoặc đã được thay đổi. Mời bạn quay lại trang chủ Thủy Cảnh hoặc xem toàn bộ sản phẩm thủy sinh.</p>","align":"center","tone":"muted","max_width":"prose"}} /-->
+<!-- od:core/button {"id":"tc-404-btn","props":{"cta":{"label":"Quay về trang chủ","url":"/","new_tab":false,"nofollow":false},"variant":"primary","radius":"full","align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

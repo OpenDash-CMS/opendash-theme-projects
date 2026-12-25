@@ -1,0 +1,96 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Bếp Tiện",
+    "tagline": "Siêu thị điện gia dụng và thiết bị nhà bếp chính hãng",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "commerce": {
+    "enabled": true,
+    "settings": {
+      "currency": {
+        "code": "VND",
+        "symbol": "₫",
+        "symbol_position": "after",
+        "decimal_digits": 0,
+        "thousand_sep": ".",
+        "decimal_sep": ","
+      },
+      "payments": {
+        "cod_enabled": true,
+        "cod_label": "Thanh toán khi nhận hàng (COD)",
+        "bank_transfer_enabled": true,
+        "bank_transfer_label": "Chuyển khoản ngân hàng",
+        "bank_bin": "970407",
+        "bank_name": "Ngân hàng TMCP Kỹ Thương Việt Nam",
+        "account_number": "190368686868",
+        "account_name": "CONG TY GIA DUNG BEP TIEN"
+      },
+      "reviews": {
+        "enabled": true,
+        "require_verified_purchase": false,
+        "auto_approve_verified": true
+      }
+    },
+    "shipping_zones": [
+      {
+        "name": "Nội thành TP.HCM & Hà Nội",
+        "countries": [
+          "VN"
+        ],
+        "active": true,
+        "rates": [
+          {
+            "label": "Giao tiêu chuẩn (Miễn phí đơn từ 1.500.000₫)",
+            "kind": "free_over_subtotal",
+            "amount_minor": 30000,
+            "min_subtotal_minor": 1500000,
+            "active": true
+          },
+          {
+            "label": "Giao nhanh trong ngày (2 - 4 giờ)",
+            "kind": "flat",
+            "amount_minor": 45000,
+            "active": true
+          }
+        ]
+      },
+      {
+        "name": "Toàn quốc",
+        "countries": [
+          "*"
+        ],
+        "active": true,
+        "rates": [
+          {
+            "label": "Giao hàng tiêu chuẩn toàn quốc",
+            "kind": "flat",
+            "amount_minor": 45000,
+            "active": true
+          }
+        ]
+      }
+    ],
+    "discounts": [
+      {
+        "code": "BEPTIEN10",
+        "kind": "percentage",
+        "value_minor": 1000,
+        "min_subtotal_minor": 1000000,
+        "active": true
+      },
+      {
+        "code": "FREESHIP",
+        "kind": "free_shipping",
+        "value_minor": 0,
+        "min_subtotal_minor": 1500000,
+        "active": true
+      }
+    ]
+  },
+  "theme": {
+    "activate": "folder:bep-tien"
+  }
+}

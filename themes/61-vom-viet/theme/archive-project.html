@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="vv-body vv-body-archive-project">
+  {{ od_part("header") }}
+  <main id="main-content" class="vv-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"vv-proj-hero-sec","props":{"tag":"section","content_width":"full","surface":"contrast","text_scheme":"light","spacing_y":"none"},"meta":{"class_name":"vv-subpage-hero","name":"Đầu trang dự án"}} -->
+    <!-- od:core/row {"id":"vv-proj-hero-row","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"vv-proj-hero-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"vv-proj-hero-stack","props":{"direction":"column","align":"center","gap":10}} -->
+    <!-- od:core/archive-title {"id":"vv-proj-hero-title","props":{"tag":"h1","show_prefix":false,"size":"4xl","weight":"extrabold","align":"center","color":"#ffffff"}} /-->
+    <!-- od:core/breadcrumbs {"id":"vv-proj-hero-bc","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"center","color":"#ffffff"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"vv-proj-list-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none"},"meta":{"class_name":"vv-archive-body vv-projects-archive-body","name":"Danh sách dự án"}} -->
+    <!-- od:core/row {"id":"vv-proj-list-row","props":{"columns":1,"gap":24}} -->
+    <!-- od:core/column {"id":"vv-proj-list-col","props":{"span":12}} -->
+    <!-- od:core/archive-loop {"id":"vv-proj-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"show_taxonomy_filter":true,"filter_taxonomy":"project_cat","filter_all_label":"Tất cả dự án","filter_hide_empty":false,"hide_if_empty":false,"empty_message":"Danh mục này hiện chưa có dự án."},"meta":{"class_name":"vv-projects-archive-loop"}} -->
+    <!-- od:core/loop-item {"id":"vv-proj-item","props":{"layout":"vertical","surface":"none","radius":"xl","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"vv-project-archive-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"vv-proj-img","props":{"aspect_ratio":"4_3","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"vv-proj-title","props":{"tag":"h2","size":"lg","weight":"bold","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-terms {"id":"vv-proj-terms","props":{"taxonomy_key":"project_cat","style":"text","max_items":1,"primary_only":false,"link_to_term":true,"hide_if_empty":true}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"vv-proj-pag-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none"},"meta":{"class_name":"vv-archive-pag","name":"Phân trang dự án"}} -->
+    <!-- od:core/row {"id":"vv-proj-pag-row","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"vv-proj-pag-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/archive-pagination {"id":"vv-proj-pag","props":{"pagination_mode":"numbers","prev_label":"<","next_label":">","align":"center","appearance":"outlined","margin":{"top":12,"right":0,"bottom":0,"left":0}}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

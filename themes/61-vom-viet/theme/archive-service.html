@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="vv-body vv-body-archive-service">
+  {{ od_part("header") }}
+  <main id="main-content" class="vv-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"vv-svc-hero-sec","props":{"tag":"section","content_width":"full","surface":"contrast","text_scheme":"light","spacing_y":"none"},"meta":{"class_name":"vv-subpage-hero","name":"Đầu trang dịch vụ"}} -->
+    <!-- od:core/row {"id":"vv-svc-hero-row","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"vv-svc-hero-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"vv-svc-hero-stack","props":{"direction":"column","align":"center","gap":10}} -->
+    <!-- od:core/archive-title {"id":"vv-svc-hero-title","props":{"tag":"h1","show_prefix":false,"size":"4xl","weight":"extrabold","align":"center","color":"#ffffff"}} /-->
+    <!-- od:core/breadcrumbs {"id":"vv-svc-hero-bc","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"center","color":"#ffffff"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"vv-svc-list-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none"},"meta":{"class_name":"vv-archive-body vv-services-archive-body","name":"Danh sách dịch vụ"}} -->
+    <!-- od:core/row {"id":"vv-svc-list-row","props":{"columns":1,"gap":24}} -->
+    <!-- od:core/column {"id":"vv-svc-list-col","props":{"span":12}} -->
+    <!-- od:core/archive-loop {"id":"vv-svc-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"hide_if_empty":false,"empty_message":"Danh mục dịch vụ đang được cập nhật."},"meta":{"class_name":"vv-services-archive-loop"}} -->
+    <!-- od:core/loop-item {"id":"vv-svc-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":0,"right":0,"bottom":22,"left":0},"card_link_to_entry":true},"meta":{"class_name":"vv-service-archive-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"vv-svc-img","props":{"aspect_ratio":"4_3","radius":"none","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"vv-svc-title","props":{"tag":"h2","size":"lg","weight":"bold","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"vv-svc-excerpt","props":{"font_size":"sm","max_chars":145,"max_lines":"3","hide_if_empty":true}} /-->
+    <!-- od:core/text {"id":"vv-svc-more","props":{"content":"<p>Xem thêm →</p>","align":"left"},"meta":{"class_name":"vv-service-archive-more"}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"vv-svc-pag-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none"},"meta":{"class_name":"vv-archive-pag","name":"Phân trang dịch vụ"}} -->
+    <!-- od:core/row {"id":"vv-svc-pag-row","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"vv-svc-pag-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/archive-pagination {"id":"vv-svc-pag","props":{"pagination_mode":"numbers","prev_label":"<","next_label":">","align":"center","appearance":"outlined","margin":{"top":14,"right":0,"bottom":0,"left":0}}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

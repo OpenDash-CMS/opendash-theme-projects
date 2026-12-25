@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="vv-body vv-body-index">
+  {{ od_part("header") }}
+  <main id="main-content" class="vv-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"vv-idx-hero-sec","props":{"tag":"section","content_width":"full","surface":"contrast","text_scheme":"light","spacing_y":"none"},"meta":{"class_name":"vv-hero-fallback","name":"Hero mặc định"}} -->
+    <!-- od:core/row {"id":"vv-idx-hero-row","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"vv-idx-hero-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"vv-idx-hero-stack","props":{"direction":"column","align":"start","gap":16,"max_width":"xl"}} -->
+    <!-- od:core/badge {"id":"vv-idx-hero-badge","props":{"text":"Cảm hứng thiết kế","variant":"eyebrow","tone":"contrast"}} /-->
+    <!-- od:core/heading {"id":"vv-idx-hero-h1","props":{"level":"h1","text":"Thiết kế không gian mơ ước của bạn, theo từng phòng một","size":"5xl","weight":"extrabold","color":"#ffffff"}} /-->
+    <!-- od:core/text {"id":"vv-idx-hero-lead","props":{"content":"<p>Vòm Việt kiến tạo không gian sống và công trình kiến trúc mang đậm dấu ấn cá nhân, tối ưu công năng và bền vững theo thời gian.</p>","font_size":"lg"}} /-->
+    <!-- od:core/button {"id":"vv-idx-hero-btn","props":{"link_source":"custom","cta":{"url":"/du-an","label":"Khám phá thêm","new_tab":false,"nofollow":false},"variant":"primary","size":"lg","radius":"md"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"vv-idx-list-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"class_name":"vv-index-archive","name":"Danh sách bài viết"}} -->
+    <!-- od:core/row {"id":"vv-idx-list-row","props":{"columns":1,"gap":24}} -->
+    <!-- od:core/column {"id":"vv-idx-list-col","props":{"span":12}} -->
+    <!-- od:core/archive-loop {"id":"vv-idx-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"hide_if_empty":false,"empty_message":"Chưa có bài viết nào được xuất bản."}} -->
+    <!-- od:core/loop-item {"id":"vv-idx-item","props":{"layout":"vertical","surface":"none","radius":"xl","padding":{"top":0,"right":0,"bottom":0,"left":0},"card_link_to_entry":true},"meta":{"class_name":"vv-post-card"}} -->
+    <!-- od:core/entry-featured-image {"id":"vv-idx-item-img","props":{"aspect_ratio":"4_3","radius":"xl","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"vv-idx-item-title","props":{"tag":"h2","size":"lg","weight":"bold","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"vv-idx-item-excerpt","props":{"font_size":"sm","max_chars":140,"max_lines":"2","hide_if_empty":true}} /-->
+    <!-- od:core/entry-meta {"id":"vv-idx-item-meta","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":false}} /-->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

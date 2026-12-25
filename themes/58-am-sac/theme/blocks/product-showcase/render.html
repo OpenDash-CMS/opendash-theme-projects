@@ -1,0 +1,112 @@
+{% set cols = columns | default(4, true) | int %}
+{% set lim = limit | default(4, true) | int %}
+{% set sort_val = sort | default("newest", true) %}
+{% set items = od_products(
+  category=(category_slug if category_slug else none),
+  tag=(tag_slug if tag_slug else none),
+  on_sale=(true if on_sale_only else none),
+  sort=sort_val,
+  limit=lim
+) %}
+{% if items and (items | length) > 0 %}
+<div class="od-product-grid ams-pgrid ams-pgrid--cols-{{ cols }}{% if mobile_scroll %} ams-pgrid--m-scroll{% endif %}">
+  {% for item in items %}
+    {% set prod = od_product(id=item.entry_id) %}
+    {% set variants = prod.variants if prod and prod.variants else [] %}
+    {% set ns = namespace(def_v=none) %}
+    {% for v in variants %}
+      {% if v.is_default %}
+        {% set ns.def_v = v %}
+      {% endif %}
+    {% endfor %}
+    {% if not ns.def_v and (variants | length) > 0 %}
+      {% set ns.def_v = variants[0] %}
+    {% endif %}
+    {% set active_img = (ns.def_v.image_url if ns.def_v and ns.def_v.image_url else item.thumbnail_url) | default('/themes/am-sac/assets/images/bg-breadcrumb.jpg', true) %}
+    {% set active_price = (ns.def_v.price_formatted if ns.def_v and ns.def_v.price_formatted else item.price_formatted) %}
+    {% set active_compare = (ns.def_v.compare_at_formatted if ns.def_v and ns.def_v.compare_at_formatted else item.compare_at_formatted) %}
+    {% set active_vid = (ns.def_v.id if ns.def_v else item.default_variant_id) %}
+    {% set href = item.url | default('/shop', true) %}
+    <article class="od-product-card ams-pcard" data-ams-pcard>
+      <div class="ams-pcard-media">
+        <a class="ams-pcard-img-link" href="{{ href }}">
+          {% if active_img %}
+            <img class="ams-pcard-img" data-ams-card-img src="{{ active_img }}" alt="{{ item.title }}">
+          {% else %}
+            <img class="ams-pcard-img" data-ams-card-img src="/themes/am-sac/assets/images/bg-breadcrumb.jpg" alt="{{ item.title }}">
+          {% endif %}
+        </a>
+        {% if item.discount_percent %}
+          <span class="od-status-badge od-badge-sale ams-pcard-badge">-{{ item.discount_percent }}%</span>
+        {% endif %}
+        <button type="button" class="ams-pcard-eye" data-od-quick-view="{{ item.entry_id }}" aria-haspopup="dialog" aria-label="Xem nhanh {{ item.title }}">
+          {{ od_icon("eye", "w-4 h-4") }}
+        </button>
+        <div class="ams-pcard-dots" aria-hidden="true">
+          <span class="ams-pcard-dot is-active"></span>
+          <span class="ams-pcard-dot"></span>
+          <span class="ams-pcard-dot"></span>
+        </div>
+      </div>
+      {% if show_sold_bar and item.sales_count and item.sales_count > 0 %}
+        <div class="ams-pcard-sold-wrap">
+          <div class="ams-pcard-sold-txt">Đã bán {{ item.sales_count }}</div>
+          <div class="ams-pcard-sold-track"><span class="ams-pcard-sold-fill" style="width: 65%;"></span></div>
+        </div>
+      {% endif %}
+      <div class="ams-pcard-body">
+        <h3 class="ams-pcard-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+        <div class="ams-pcard-price-row">
+          <span class="ams-pcard-price" data-ams-card-price>{{ active_price }}</span>
+          {% if active_compare %}
+            <del class="ams-pcard-compare" data-ams-card-compare>{{ active_compare }}</del>
+          {% endif %}
+        </div>
+        <div class="ams-pcard-swatch-row">
+          <span class="ams-pcard-swatch-lbl">Màu sắc:</span>
+          <div class="ams-pcard-swatches">
+            {% if (variants | length) > 0 %}
+              {% for v in variants[:4] %}
+                {% set v_img = v.image_url if v.image_url else active_img %}
+                <button
+                  type="button"
+                  class="ams-swatch{% if (ns.def_v and v.id == ns.def_v.id) or (not ns.def_v and loop.first) %} is-active{% endif %}"
+                  data-ams-swatch
+                  data-swatch-img="{{ v_img }}"
+                  data-swatch-price="{{ v.price_formatted | default(active_price, true) }}"
+                  data-swatch-compare="{{ v.compare_at_formatted | default('', true) }}"
+                  data-swatch-vid="{{ v.id }}"
+                  aria-label="Màu {{ v.option1 | default(v.title, true) | default(item.title, true) }}"
+                >
+                  <img src="{{ v_img }}" alt="{{ v.option1 | default(item.title, true) }}">
+                </button>
+              {% endfor %}
+            {% else %}
+              <span class="ams-swatch is-active">
+                <img src="{{ active_img }}" alt="{{ item.title }}">
+              </span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="ams-pcard-actions">
+          <button type="button" class="ams-pcard-circle" data-od-compare-toggle data-entry-id="{{ item.entry_id }}" aria-pressed="false" aria-label="So sánh {{ item.title }}">
+            {{ od_icon("sliders-horizontal", "w-3.5 h-3.5") }}
+          </button>
+          {% if active_vid %}
+            <button type="button" class="ams-pcard-circle" data-od-quick-add="{{ active_vid }}" data-ams-quick-add aria-label="Thêm {{ item.title }} vào giỏ">
+              {{ od_icon("shopping-bag", "w-3.5 h-3.5") }}
+            </button>
+          {% else %}
+            <button type="button" class="ams-pcard-circle" data-od-wishlist-toggle data-entry-id="{{ item.entry_id }}" aria-pressed="false" aria-label="Yêu thích {{ item.title }}">
+              {{ od_icon("heart", "w-3.5 h-3.5") }}
+            </button>
+          {% endif %}
+          <a class="ams-pcard-detail" href="{{ href }}">Xem chi tiết</a>
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="ams-pgrid-empty">Đang cập nhật sản phẩm.</p>
+{% endif %}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "viet-quang-electro/household-showcase",
+  "title": "Sản phẩm đồ gia dụng (3+Banner + 5)",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối",
+      "type": "text",
+      "default": "Đồ gia dụng nhà bếp & chăm sóc nhà cửa",
+      "required": true
+    },
+    {
+      "key": "category_slug",
+      "label": "Slug danh mục",
+      "type": "text",
+      "default": "gia-dung",
+      "required": true
+    },
+    {
+      "key": "banner",
+      "label": "Banner quảng bá",
+      "type": "media"
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút Xem tất cả",
+      "type": "text",
+      "default": "Xem tất cả"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn nút",
+      "type": "text",
+      "default": "/product-category/gia-dung"
+    }
+  ]
+}

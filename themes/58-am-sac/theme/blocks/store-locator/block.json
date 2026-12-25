@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "am-sac/store-locator",
+  "title": "Hệ thống cửa hàng & thống kê Âm Sắc",
+  "category": "marketing",
+  "icon": "map-pin",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "stats",
+      "label": "Thẻ thống kê nổi bật",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 4,
+      "default": [
+        { "label": "Cửa hàng", "value": "50+" },
+        { "label": "Tỉnh thành", "value": "30+" },
+        { "label": "Văn phòng đại diện", "value": "3" },
+        { "label": "Nhân sự", "value": "500+" }
+      ],
+      "fields": [
+        { "key": "label", "label": "Nhãn thống kê", "type": "text", "default": "Cửa hàng" },
+        { "key": "value", "label": "Số liệu hiển thị", "type": "text", "default": "50+" }
+      ]
+    },
+    {
+      "key": "stores",
+      "label": "Danh sách showroom",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 12,
+      "default": [
+        {
+          "name": "Âm Sắc Sài Gòn",
+          "city": "TP. Hồ Chí Minh",
+          "address": "128 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3, TP. Hồ Chí Minh",
+          "phone": "1900 0058",
+          "hours": "08:00 – 21:30 (Thứ 2 – Chủ nhật)",
+          "services": "Phòng nghe thử Hi-Fi · Bảo hành chính hãng · Thu cũ đổi mới"
+        },
+        {
+          "name": "Âm Sắc Bình Dương",
+          "city": "Bình Dương",
+          "address": "169 Đại lộ Bình Dương, Phường Phú Thọ, TP. Thủ Dầu Một, Bình Dương",
+          "phone": "1900 0058",
+          "hours": "08:30 – 21:00 (Thứ 2 – Chủ nhật)",
+          "services": "Trải nghiệm tai nghe ANC · Tư vấn loa di động"
+        },
+        {
+          "name": "Âm Sắc Cần Thơ",
+          "city": "Cần Thơ",
+          "address": "81 Đường 30/4, Phường Xuân Khánh, Quận Ninh Kiều, TP. Cần Thơ",
+          "phone": "1900 0058",
+          "hours": "08:30 – 21:00 (Thứ 2 – Chủ nhật)",
+          "services": "Trải nghiệm loa Bluetooth · Tiếp nhận bảo hành nhanh"
+        },
+        {
+          "name": "Âm Sắc Hà Nội",
+          "city": "Hà Nội",
+          "address": "54 Trần Nhân Tông, Phường Nguyễn Du, Quận Hai Bà Trưng, Hà Nội",
+          "phone": "1900 0058",
+          "hours": "08:00 – 21:30 (Thứ 2 – Chủ nhật)",
+          "services": "Phòng nghe chuẩn studio · Đổi mới sản phẩm 15 ngày"
+        }
+      ],
+      "fields": [
+        { "key": "name", "label": "Tên chi nhánh", "type": "text", "default": "Âm Sắc Showroom" },
+        { "key": "city", "label": "Tỉnh / Thành phố", "type": "text", "default": "TP. Hồ Chí Minh" },
+        { "key": "address", "label": "Địa chỉ chi tiết", "type": "text", "default": "128 Nguyễn Đình Chiểu, Quận 3" },
+        { "key": "phone", "label": "Số điện thoại", "type": "text", "default": "1900 0058" },
+        { "key": "hours", "label": "Giờ mở cửa", "type": "text", "default": "08:00 – 21:30" },
+        { "key": "services", "label": "Dịch vụ nổi bật", "type": "text", "default": "Phòng nghe thử Hi-Fi" },
+        { "key": "image", "label": "Ảnh không gian showroom", "type": "media" }
+      ]
+    }
+  ]
+}

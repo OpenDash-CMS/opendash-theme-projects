@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "gloss-detailing/numbered-service-grid",
+  "title": "Lưới dịch vụ đánh số (01–06)",
+  "category": "content",
+  "icon": "wrench",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "limit",
+      "label": "Số dịch vụ hiển thị",
+      "type": "number",
+      "min": 1,
+      "max": 12,
+      "default": 6
+    },
+    {
+      "key": "cta_aria_prefix",
+      "label": "Nhãn truy cập nút xem chi tiết",
+      "type": "text",
+      "default": "Xem chi tiết dịch vụ"
+    },
+    {
+      "key": "empty_message",
+      "label": "Thông báo khi chưa có dịch vụ",
+      "type": "text",
+      "default": "Chưa có dịch vụ nào được xuất bản."
+    }
+  ]
+}

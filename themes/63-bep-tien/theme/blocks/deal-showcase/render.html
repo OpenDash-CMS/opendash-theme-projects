@@ -1,0 +1,85 @@
+{% set max_items = limit | default(5, true) %}
+{% set d_banner = banner_desktop | default('assets/images/banner-cua-hang-flash.jpg', true) %}
+{% set m_banner = banner_mobile | default('assets/images/banner-cua-hang-flash-mb.jpg', true) %}
+{% set items = od_products(on_sale_only=true, limit=max_items, sort='best_selling') %}
+{% if not items or items | length == 0 %}
+  {% set items = od_products(limit=max_items, sort='newest') %}
+{% endif %}
+<div class="bt-deal-showcase">
+  <div class="bt-deal-blue-panel">
+    <a href="{{ banner_link | default('/xa-kho-gia-soc', true) }}" class="bt-deal-hero-link">
+      <picture class="bt-promo-banner-pic">
+        {% if m_banner %}
+          <source media="(max-width: 767px)" srcset="/themes/bep-tien/{{ m_banner }}">
+        {% endif %}
+        <img src="/themes/bep-tien/{{ d_banner }}" alt="{{ banner_alt | default('Thứ Tư Sale Sập Sàn — Giảm đến 50%', true) }}" loading="eager" decoding="async">
+      </picture>
+    </a>
+
+    <div class="od-product-grid bt-prod-grid-5 bt-deal-grid-5">
+      {% for item in items %}
+        {% set href = item.url | default('/shop', true) %}
+        <article class="od-product-card group border border-od-border bg-od-surface rounded-lg overflow-hidden flex flex-col">
+          <div class="relative aspect-square overflow-hidden bg-od-surface-alt">
+            <a href="{{ href }}" class="block w-full h-full">
+              {% if item.thumbnail_url %}
+                <img class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">
+              {% else %}
+                <span class="bt-card-img-empty" aria-hidden="true">{{ item.title | first }}</span>
+              {% endif %}
+            </a>
+          </div>
+          <div class="p-2.5 space-y-1 flex-1 flex flex-col justify-between">
+            <div class="space-y-1">
+              <h3 class="bt-card-title font-medium leading-snug">
+                {% if item.discount_percent %}<span class="bt-inline-sale">-{{ item.discount_percent }}%</span> {% endif %}<a href="{{ href }}">{{ item.title }}</a>
+              </h3>
+            </div>
+            <div class="space-y-1 pt-1">
+              <div class="bt-card-price-row tabular-nums">
+                <strong class="bt-card-price">{{ item.price_formatted }}</strong>
+                {% if item.compare_at_formatted %}
+                  <del class="bt-card-compare">{{ item.compare_at_formatted }}</del>
+                {% endif %}
+              </div>
+              <div class="bt-card-meta-row">
+                {% if item.rating_avg and item.review_count > 0 %}
+                  <span class="bt-card-rating">
+                    <span>{{ item.rating_avg | round(1) }}</span>
+                    <span class="bt-star" aria-hidden="true">★</span>
+                    <span class="bt-rev-cnt">({{ item.review_count }} Đánh giá)</span>
+                  </span>
+                {% else %}
+                  <span class="bt-card-rating">
+                    <span>0.0</span>
+                    <span class="bt-star" aria-hidden="true">★</span>
+                    <span class="bt-rev-cnt">(0 Đánh giá)</span>
+                  </span>
+                {% endif %}
+              </div>
+              <div class="bt-deal-sold-pill">
+                <span class="bt-deal-sold-fire" aria-hidden="true">🔥</span>
+                <span>Vừa mở bán</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    <div class="bt-shop-deal-more">
+      <a href="{{ cta_url | default('/xa-kho-gia-soc', true) }}">{{ cta_label | default('Xem tất cả ›', true) }}</a>
+    </div>
+  </div>
+
+  {% if show_dual_banners is not defined or show_dual_banners %}
+    <div class="bt-deal-dual-grid">
+      <a href="{{ dual_left_url | default('/product-category/tivi-loa-am-thanh', true) }}" class="bt-deal-dual-link">
+        <img src="/themes/bep-tien/{{ dual_left_asset | default('assets/images/banner-col-tcl.jpg', true) }}" alt="Tháng Tivi TCL ưu đãi lớn tại Bếp Tiện" loading="eager" decoding="async">
+      </a>
+      <a href="{{ dual_right_url | default('/product-category/dien-tu-dien-may', true) }}" class="bt-deal-dual-link">
+        <img src="/themes/bep-tien/{{ dual_right_asset | default('assets/images/banner-col-electrolux.jpg', true) }}" alt="Máy giặt Electrolux ưu đãi tại Bếp Tiện" loading="eager" decoding="async">
+      </a>
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "may-tram/showroom-map",
+  "title": "Hệ thống Showroom & Bản đồ",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "show_locator",
+      "label": "Hiển thị thanh lọc & danh sách showroom đầy đủ",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "heading",
+      "label": "Tiêu đề trang",
+      "type": "text",
+      "default": "Hệ thống cửa hàng"
+    },
+    {
+      "key": "list_heading",
+      "label": "Tiêu đề danh sách cửa hàng",
+      "type": "text",
+      "default": "Danh sách cửa hàng"
+    },
+    {
+      "key": "map_heading",
+      "label": "Tiêu đề khung bản đồ",
+      "type": "text",
+      "default": "Bản đồ"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách showroom",
+      "type": "repeater",
+      "fields": [
+        { "key": "name", "label": "Tên showroom", "type": "text", "default": "Máy Trạm Sài Gòn" },
+        { "key": "city", "label": "Tỉnh / Thành phố", "type": "text", "default": "TP. Hồ Chí Minh" },
+        { "key": "address", "label": "Địa chỉ", "type": "text", "default": "Tầng 3, 70 Lữ Gia, Phường 15, Quận 11, TP. Hồ Chí Minh" },
+        { "key": "phone", "label": "Số điện thoại", "type": "text", "default": "1900 6750" }
+      ],
+      "default": [
+        {
+          "name": "Máy Trạm Sài Gòn",
+          "city": "TP. Hồ Chí Minh",
+          "address": "Tầng 3, 70 Lữ Gia, Phường 15, Quận 11, Thành phố Hồ Chí Minh",
+          "phone": "1900 6750"
+        },
+        {
+          "name": "Máy Trạm Hà Nội",
+          "city": "Hà Nội",
+          "address": "Tầng 6, Tòa Ladeco, 266 Đội Cấn, Quận Ba Đình, TP Hà Nội",
+          "phone": "1900 6750"
+        },
+        {
+          "name": "Máy Trạm Đà Nẵng",
+          "city": "Đà Nẵng",
+          "address": "Số 83 Đường Xô Viết Nghệ Tĩnh, Phường Khuê Trung, Quận Cẩm Lệ, TP Đà Nẵng",
+          "phone": "1900 6750"
+        },
+        {
+          "name": "Máy Trạm Huế",
+          "city": "Thừa Thiên Huế",
+          "address": "Số 06, Đường số 4, Khu đô thị mới An Cựu, Thành phố Huế",
+          "phone": "1900 6750"
+        }
+      ]
+    }
+  ]
+}

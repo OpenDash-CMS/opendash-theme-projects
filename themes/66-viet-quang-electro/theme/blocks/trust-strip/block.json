@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "viet-quang-electro/trust-strip",
+  "title": "Dải cam kết dịch vụ (4 cột)",
+  "category": "marketing",
+  "icon": "shield-check",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh sách cam kết",
+      "type": "repeater",
+      "item_label_field": "title",
+      "button_label": "Thêm cam kết",
+      "min_items": 1,
+      "max_items": 6,
+      "fields": [
+        { "key": "title", "label": "Tiêu đề", "type": "text", "default": "Thương hiệu uy tín", "required": true },
+        { "key": "subtitle", "label": "Mô tả ngắn", "type": "text", "default": "Bảo hành chính hãng" },
+        {
+          "key": "icon_asset",
+          "label": "Biểu tượng màu",
+          "type": "select",
+          "default": "icon-policy-1.png",
+          "options": [
+            { "label": "Thương hiệu uy tín", "value": "icon-policy-1.png" },
+            { "label": "Đổi trả dễ dàng", "value": "icon-policy-2.png" },
+            { "label": "Thanh toán linh hoạt", "value": "icon-policy-3.png" },
+            { "label": "Giao hàng tận nơi", "value": "icon-policy-4.png" }
+          ]
+        }
+      ],
+      "default": [
+        { "title": "Thương hiệu uy tín", "subtitle": "Bảo hành chính hãng", "icon_asset": "icon-policy-1.png" },
+        { "title": "Đổi trả dễ dàng", "subtitle": "Theo chính sách", "icon_asset": "icon-policy-2.png" },
+        { "title": "Thanh toán linh hoạt", "subtitle": "Đa dạng phương thức", "icon_asset": "icon-policy-3.png" },
+        { "title": "Giao hàng tận nơi", "subtitle": "Giao hàng toàn quốc", "icon_asset": "icon-policy-4.png" }
+      ]
+    }
+  ]
+}

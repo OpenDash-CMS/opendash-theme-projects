@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mt-body">
+{{ od_part("header") }}
+<main id="main-content" class="mt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mt-shop-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":14,"bottom":10}},"meta":{"name":"Tiêu đề Cửa hàng"}} -->
+<!-- od:core/row {"id":"mt-shop-head-row","props":{"columns":1,"layout_mode":"equal","gap":6}} -->
+<!-- od:core/column {"id":"mt-shop-head-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-shop-head-stack","props":{"direction":"column","gap":6}} -->
+<!-- od:core/breadcrumbs {"id":"mt-shop-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/archive-title {"id":"mt-shop-title","props":{"tag":"h1","size":"3xl"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-shop-dual-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":12}},"meta":{"class_name":"mt-shop-dual-sec"}} -->
+<!-- od:core/row {"id":"mt-shop-dual-row","props":{"layout_mode":"equal","columns":{"desktop":2,"tablet":2,"mobile":1},"gap":{"desktop":12,"mobile":10}},"meta":{"class_name":"mt-dual-promo-row"}} -->
+<!-- od:core/column {"id":"mt-shop-dual-c1","props":{"span":6}} -->
+<!-- od:may-tram/responsive-poster {"id":"mt-shop-dual-i1","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-dual-01.jpg","mobile_image_path":"/themes/may-tram/assets/images/banner-dual-01.jpg","alt":"Mua PC Gaming tặng màn hình 240Hz","href":"/gaming-deal"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"mt-shop-dual-c2","props":{"span":6}} -->
+<!-- od:may-tram/responsive-poster {"id":"mt-shop-dual-i2","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-dual-02.jpg","mobile_image_path":"/themes/may-tram/assets/images/banner-dual-02.jpg","alt":"Ưu đãi sinh viên giảm ngay đến 300K","href":"/gaming-deal"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-shop-fs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":14}},"meta":{"class_name":"mt-flash-sale-sec"}} -->
+<!-- od:core/row {"id":"mt-shop-fs-head","props":{"layout_mode":"grid_12","gap":{"desktop":12,"mobile":8},"v_align":"center","h_align":"between"},"meta":{"class_name":"mt-flash-sale-header"}} -->
+<!-- od:core/column {"id":"mt-shop-fs-tcol","props":{"span":{"desktop":7,"mobile":12}}} -->
+<!-- od:core/heading {"id":"mt-shop-fs-h","props":{"level":"h2","text":"DEAL HỜI MỖI TUẦN","size":"2xl","color":"#ffee12"},"meta":{"class_name":"mt-flash-sale-title"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"mt-shop-fs-cdcol","props":{"span":{"desktop":5,"mobile":12}}} -->
+<!-- od:core/countdown {"id":"mt-shop-fs-cd","props":{"target_datetime":"2026-12-28T16:59:59Z","label":"","expired_text":"Đang mở bán","days_label":"Ngày","hours_label":"Giờ","minutes_label":"Phút","seconds_label":"Giây","variant":"cards","align":"left"},"meta":{"class_name":"mt-flash-sale-countdown"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/row {"id":"mt-shop-fs-body","props":{"columns":1,"layout_mode":"equal","gap":12},"meta":{"class_name":"mt-flash-sale-body"}} -->
+<!-- od:core/column {"id":"mt-shop-fs-bcol","props":{"span":12}} -->
+<!-- od:may-tram/product-grid {"id":"mt-shop-fs-grid","props":{"category_slug":"","tag_slug":"flash-sale","limit":5,"columns_desktop":5,"show_sold_bar":true,"show_scroll_track":false,"show_actions":true}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-shop-cats-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":14}},"meta":{"class_name":"mt-shop-cats-sec"}} -->
+<!-- od:core/stack {"id":"mt-shop-cats-stack","props":{"direction":"column","gap":10},"meta":{"class_name":"mt-shop-cats-box"}} -->
+<!-- od:core/heading {"id":"mt-shop-cats-h","props":{"level":"h2","text":"Dòng sản phẩm","size":"lg"}} /-->
+<!-- od:core/product-categories {"id":"mt-shop-cats","props":{"query_mode":"dynamic","parent_only":true,"hide_empty":true,"limit":15,"layout":"pills","show_count":false}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-shop-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":20}},"meta":{"class_name":"mt-shop-body-sec","name":"Bộ lọc & Lưới sản phẩm"}} -->
+<!-- od:core/stack {"id":"mt-shop-main-stack","props":{"direction":"column","gap":12}} -->
+<!-- od:core/product-filters {"id":"mt-shop-filters","props":{}} /-->
+<!-- od:core/row {"id":"mt-shop-toolbar-row","props":{"layout_mode":"grid_12","gap":{"desktop":12,"mobile":8},"v_align":"center"},"meta":{"class_name":"mt-shop-toolbar-row"}} -->
+<!-- od:core/column {"id":"mt-shop-af-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/product-active-filters {"id":"mt-shop-active-filters","props":{}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"mt-shop-sort-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/product-sort {"id":"mt-shop-sort","props":{}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/product-list {"id":"mt-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":25,"show_pagination":true,"layout":"grid","columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":10,"mobile":10},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":true,"show_category":false,"empty_message":"Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-shop-seo-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":6,"bottom":16}},"meta":{"class_name":"mt-shop-seo-sec"}} -->
+<!-- od:core/stack {"id":"mt-shop-seo-stack","props":{"direction":"column","gap":12}} -->
+<!-- od:may-tram/responsive-poster {"id":"mt-shop-seo-ban","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-shop-bottom.webp","mobile_image_path":"/themes/may-tram/assets/images/banner-shop-bottom.webp","alt":"Custom PC với phần cứng cao cấp tại Máy Trạm","href":"/xay-dung-cau-hinh"}} /-->
+<!-- od:core/heading {"id":"mt-shop-seo-h","props":{"level":"h2","text":"PC Gaming & Linh kiện chính hãng là gì?","size":"xl"}} /-->
+<!-- od:core/text {"id":"mt-shop-seo-txt","props":{"content":"<p>Máy Trạm cung cấp đầy đủ các dòng PC Gaming tối ưu hiệu năng, Workstation đồ họa – AI chuyên sâu, Laptop văn phòng cao cấp và linh kiện phần cứng chính hãng từ các thương hiệu hàng đầu như ASUS, MSI, Gigabyte, Corsair, Logitech và Razer. Toàn bộ cấu hình được kiểm định tương thích nghiêm ngặt, đi dây thẩm mỹ và hỗ trợ bảo hành minh bạch 12–60 tháng.</p><details class=\"mt-seo-more\"><summary>Xem thêm</summary><p>Khách hàng khi mua sắm tại hệ thống Máy Trạm được hưởng chính sách đổi mới 1-1 trong 30 ngày đầu đối với linh kiện và Gaming Gear, miễn phí công lắp đặt tại showroom TP.HCM, Hà Nội, Đà Nẵng cùng ưu đãi trả góp 0% linh hoạt.</p></details>"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-shop-blog-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":6,"bottom":28}},"meta":{"class_name":"mt-blog-home-sec"}} -->
+<!-- od:core/stack {"id":"mt-shop-blog-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/heading {"id":"mt-shop-blog-h","props":{"level":"h2","text":"Tin tức sản phẩm","size":"xl"}} /-->
+<!-- od:core/list {"id":"mt-shop-blog-list","props":{"query_mode":"dynamic","type_key":"post","limit":8,"pagination_mode":"none","layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":14,"tablet":12,"mobile":10},"show_image":true,"aspect_ratio":"3_2","show_taxonomy":false,"show_date":true,"show_excerpt":true,"excerpt_lines":"3"}} -->
+<!-- od:core/loop-item {"id":"mt-shop-blog-item","props":{"surface":"none","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"mt-shop-blog-img","props":{"aspect_ratio":"3_2","link_to_entry":true,"hide_if_empty":true,"radius":"md"}} /-->
+<!-- od:core/entry-title {"id":"mt-shop-blog-t","props":{"tag":"h3","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"mt-shop-blog-ex","props":{"max_chars":120,"max_lines":"3","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

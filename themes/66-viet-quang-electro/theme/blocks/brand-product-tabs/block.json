@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "viet-quang-electro/brand-product-tabs",
+  "title": "Top hãng sản phẩm bán chạy (Tab logo 1..6)",
+  "category": "marketing",
+  "icon": "award",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "key": "heading", "label": "Tiêu đề mục", "type": "text", "default": "Top hãng sản phẩm bán chạy", "required": true },
+    { "key": "heading_url", "label": "Liên kết tiêu đề", "type": "text", "default": "/shop" },
+    {
+      "key": "quick_links",
+      "label": "Liên kết nhóm ngành phải",
+      "type": "repeater",
+      "item_label_field": "label",
+      "button_label": "Thêm liên kết",
+      "max_items": 8,
+      "fields": [
+        { "key": "label", "label": "Nhãn", "type": "text", "default": "Điện tử", "required": true },
+        { "key": "url", "label": "Đường dẫn", "type": "text", "default": "/product-category/dien-tu" }
+      ],
+      "default": [
+        { "label": "Điện tử", "url": "/product-category/dien-tu" },
+        { "label": "Điện lạnh", "url": "/product-category/dien-lanh" },
+        { "label": "Gia dụng", "url": "/product-category/gia-dung" },
+        { "label": "Máy tính & Văn phòng", "url": "/shop" },
+        { "label": "Thiết bị thông minh", "url": "/shop" }
+      ]
+    },
+    {
+      "key": "tabs",
+      "label": "Danh sách hãng (6 tab xếp hạng)",
+      "type": "repeater",
+      "item_label_field": "brand_name",
+      "button_label": "Thêm hãng",
+      "min_items": 1,
+      "max_items": 8,
+      "fields": [
+        { "key": "brand_name", "label": "Tên hãng", "type": "text", "default": "Samsung", "required": true },
+        { "key": "rank", "label": "Số thứ tự", "type": "number", "default": 1, "min": 1, "max": 12 },
+        {
+          "key": "logo_asset",
+          "label": "Logo hãng",
+          "type": "select",
+          "default": "brand-samsung.png",
+          "options": [
+            { "label": "Samsung", "value": "brand-samsung.png" },
+            { "label": "LG", "value": "brand-lg.png" },
+            { "label": "TCL", "value": "brand-tcl.png" },
+            { "label": "Sony", "value": "brand-sony.png" },
+            { "label": "Aqua", "value": "brand-aqua.png" },
+            { "label": "Toshiba", "value": "brand-toshiba.png" }
+          ]
+        },
+        { "key": "category_slug", "label": "Slug danh mục lọc", "type": "text", "default": "" },
+        { "key": "tag_slug", "label": "Slug thẻ lọc (tùy chọn)", "type": "text", "default": "" },
+        { "key": "offset", "label": "Vị trí bắt đầu", "type": "number", "default": 0, "min": 0, "max": 50 },
+        { "key": "limit", "label": "Số sản phẩm hiển thị", "type": "number", "default": 10, "min": 1, "max": 20 }
+      ],
+      "default": [
+        { "brand_name": "Samsung", "rank": 1, "logo_asset": "brand-samsung.png", "category_slug": "", "tag_slug": "brand-samsung", "offset": 0, "limit": 10 },
+        { "brand_name": "LG", "rank": 2, "logo_asset": "brand-lg.png", "category_slug": "", "tag_slug": "brand-lg", "offset": 0, "limit": 10 },
+        { "brand_name": "TCL", "rank": 3, "logo_asset": "brand-tcl.png", "category_slug": "", "tag_slug": "brand-tcl", "offset": 0, "limit": 10 },
+        { "brand_name": "Sony", "rank": 4, "logo_asset": "brand-sony.png", "category_slug": "", "tag_slug": "brand-sony", "offset": 0, "limit": 10 },
+        { "brand_name": "Aqua", "rank": 5, "logo_asset": "brand-aqua.png", "category_slug": "", "tag_slug": "brand-aqua", "offset": 0, "limit": 10 },
+        { "brand_name": "Toshiba", "rank": 6, "logo_asset": "brand-toshiba.png", "category_slug": "", "tag_slug": "brand-toshiba", "offset": 0, "limit": 10 }
+      ]
+    },
+    { "key": "cta_label", "label": "Nhãn nút xem tất cả", "type": "text", "default": "Xem tất cả" },
+    { "key": "cta_url", "label": "Liên kết xem tất cả", "type": "text", "default": "/shop" }
+  ]
+}

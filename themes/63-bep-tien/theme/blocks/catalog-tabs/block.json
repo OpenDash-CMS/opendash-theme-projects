@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/catalog-tabs",
+  "title": "Khối Tab sản phẩm kèm ảnh danh mục",
+  "category": "marketing",
+  "icon": "layers",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "type": "tab",
+      "key": "tab_content",
+      "label": "Nội dung"
+    },
+    {
+      "type": "text",
+      "key": "heading",
+      "label": "Tiêu đề khối",
+      "max_chars": 120,
+      "default": "Gợi ý cho bạn"
+    },
+    {
+      "type": "text",
+      "key": "cta_label",
+      "label": "Nhãn nút xem thêm",
+      "max_chars": 60,
+      "default": "Xem thêm sản phẩm"
+    },
+    {
+      "type": "url",
+      "key": "cta_url",
+      "label": "Liên kết xem thêm",
+      "default": "/shop"
+    },
+    {
+      "type": "number",
+      "key": "limit",
+      "label": "Số sản phẩm mỗi tab",
+      "default": 10
+    },
+    {
+      "type": "select",
+      "key": "tab_variant",
+      "label": "Kiểu hiển thị tab",
+      "default": "pill",
+      "options": [
+        { "value": "pill", "label": "Nút ngang gọn" },
+        { "value": "tile", "label": "Ô vuông icon trên" }
+      ]
+    },
+    {
+      "type": "repeater",
+      "key": "tabs",
+      "label": "Danh sách các Tab danh mục",
+      "min_items": 1,
+      "max_items": 8,
+      "button_label": "Thêm tab",
+      "item_label_field": "label",
+      "default": [
+        {
+          "label": "Máy giặt",
+          "category_slug": "may-giat",
+          "icon_image": "",
+          "tab_url": "/product-category/may-giat"
+        },
+        {
+          "label": "Máy sấy quần áo",
+          "category_slug": "may-say-quan-ao",
+          "icon_image": "",
+          "tab_url": "/product-category/may-say-quan-ao"
+        }
+      ],
+      "fields": [
+        {
+          "type": "text",
+          "key": "label",
+          "label": "Tên tab",
+          "required": true,
+          "max_chars": 60,
+          "default": "Danh mục"
+        },
+        {
+          "type": "text",
+          "key": "category_slug",
+          "label": "Slug danh mục sản phẩm",
+          "max_chars": 80,
+          "default": "do-dung-bep"
+        },
+        {
+          "type": "media",
+          "key": "icon_image",
+          "label": "Ảnh thu nhỏ trên tab",
+          "media_kind": "image"
+        },
+        {
+          "type": "url",
+          "key": "tab_url",
+          "label": "Liên kết riêng tab",
+          "default": "/shop"
+        }
+      ]
+    }
+  ]
+}

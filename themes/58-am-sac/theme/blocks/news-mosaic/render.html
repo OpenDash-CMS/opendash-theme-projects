@@ -1,0 +1,84 @@
+{% set mode = variant | default("grid", true) %}
+{% set items = od_query(type="post", limit=(limit | default(3, true) | int), sort="published_at_desc") %}
+{% if items and (items | length) > 0 %}
+  {% if mode == "featured" %}
+    <div class="ams-blog-mosaic">
+      {% set lead = items[0] %}
+      <article class="ams-blog-lead">
+        <a class="ams-blog-lead-link" href="{{ lead.url }}">
+          {% if lead.cover_media %}
+            {{ od_image(lead.cover_media, class="ams-blog-lead-img", alt=lead.title) }}
+          {% elif lead.cover_url %}
+            <img class="ams-blog-lead-img" src="{{ lead.cover_url }}" alt="{{ lead.title }}">
+          {% else %}
+            <img class="ams-blog-lead-img" src="/themes/am-sac/assets/images/bg-breadcrumb.jpg" alt="{{ lead.title }}">
+          {% endif %}
+          <span class="ams-blog-lead-scrim" aria-hidden="true"></span>
+        </a>
+        <div class="ams-blog-lead-body">
+          {% if lead.published_at %}
+          <div class="ams-blog-lead-meta">{{ lead.published_at | date_format("%d/%m/%Y") }}</div>
+          {% endif %}
+          <h2 class="ams-blog-lead-title"><a href="{{ lead.url }}">{{ lead.title }}</a></h2>
+          {% if lead.excerpt %}
+          <p class="ams-blog-lead-excerpt">{{ lead.excerpt | truncate(145) }}</p>
+          {% endif %}
+          <a class="ams-blog-lead-more" href="{{ lead.url }}">{{ read_more_label | default("Đọc tiếp", true) }}</a>
+        </div>
+      </article>
+      <div class="ams-blog-side">
+        {% for post in items[1:3] %}
+        <article class="ams-blog-side-card">
+          <a class="ams-blog-side-media" href="{{ post.url }}">
+            {% if post.cover_media %}
+              {{ od_image(post.cover_media, class="ams-blog-side-img", alt=post.title) }}
+            {% elif post.cover_url %}
+              <img class="ams-blog-side-img" src="{{ post.cover_url }}" alt="{{ post.title }}">
+            {% else %}
+              <img class="ams-blog-side-img" src="/themes/am-sac/assets/images/bg-breadcrumb.jpg" alt="{{ post.title }}">
+            {% endif %}
+          </a>
+          <div class="ams-blog-side-body">
+            {% if post.published_at %}
+            <div class="ams-news-meta ams-news-meta--dark">{{ post.published_at | date_format("%d/%m/%Y") }}</div>
+            {% endif %}
+            <h2 class="ams-blog-side-title"><a href="{{ post.url }}">{{ post.title }}</a></h2>
+            {% if post.excerpt %}
+            <p class="ams-news-excerpt ams-news-excerpt--dark">{{ post.excerpt | truncate(110) }}</p>
+            {% endif %}
+            <a class="ams-news-more ams-news-more--dark" href="{{ post.url }}">{{ read_more_label | default("Đọc tiếp", true) }}</a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <div class="ams-news-grid">
+      {% for post in items %}
+      <article class="ams-news-card">
+        <a class="ams-news-card-media" href="{{ post.url }}">
+          {% if post.cover_media %}
+            {{ od_image(post.cover_media, class="ams-news-img", alt=post.title) }}
+          {% elif post.cover_url %}
+            <img class="ams-news-img" src="{{ post.cover_url }}" alt="{{ post.title }}">
+          {% else %}
+            <img class="ams-news-img" src="/themes/am-sac/assets/images/bg-breadcrumb.jpg" alt="{{ post.title }}">
+          {% endif %}
+        </a>
+        <div class="ams-news-card-body">
+          {% if post.published_at %}
+          <div class="ams-news-meta ams-news-meta--dark">{{ post.published_at | date_format("%d/%m/%Y") }}</div>
+          {% endif %}
+          <h3 class="ams-news-title ams-news-title--dark"><a href="{{ post.url }}">{{ post.title }}</a></h3>
+          {% if post.excerpt %}
+          <p class="ams-news-excerpt ams-news-excerpt--dark">{{ post.excerpt | truncate(125) }}</p>
+          {% endif %}
+          <a class="ams-news-more ams-news-more--dark" href="{{ post.url }}">{{ read_more_label | default("Đọc tiếp", true) }}</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% else %}
+<p class="ams-news-empty">{{ empty_message | default("Chưa có bài viết nào được đăng.", true) }}</p>
+{% endif %}

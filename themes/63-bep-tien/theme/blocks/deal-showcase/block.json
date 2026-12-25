@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/deal-showcase",
+  "title": "Khung Flash Sale & Banner đôi danh mục",
+  "category": "marketing",
+  "icon": "sparkles",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "type": "tab", "key": "tab_content", "label": "Nội dung" },
+    { "type": "text", "key": "banner_desktop", "label": "Banner Desktop (asset)", "max_chars": 160, "default": "assets/images/banner-cua-hang-flash.jpg" },
+    { "type": "text", "key": "banner_mobile", "label": "Banner Mobile (asset)", "max_chars": 160, "default": "assets/images/banner-cua-hang-flash-mb.jpg" },
+    { "type": "text", "key": "banner_alt", "label": "Mô tả ảnh banner", "max_chars": 120, "default": "Thứ Tư Sale Sập Sàn — Giảm đến 50%" },
+    { "type": "text", "key": "banner_link", "label": "Liên kết banner", "max_chars": 160, "default": "/xa-kho-gia-soc" },
+    { "type": "number", "key": "limit", "label": "Số sản phẩm nổi bật", "default": 5 },
+    { "type": "text", "key": "cta_label", "label": "Nhãn nút xem thêm", "max_chars": 60, "default": "Xem tất cả ›" },
+    { "type": "text", "key": "cta_url", "label": "Liên kết nút xem thêm", "max_chars": 160, "default": "/xa-kho-gia-soc" },
+    { "type": "boolean", "key": "show_dual_banners", "label": "Hiển thị cặp banner đôi bên dưới", "default": true },
+    { "type": "text", "key": "dual_left_asset", "label": "Banner đôi trái (asset)", "max_chars": 160, "default": "assets/images/banner-col-tcl.jpg" },
+    { "type": "text", "key": "dual_left_url", "label": "Liên kết banner trái", "max_chars": 160, "default": "/product-category/tivi-loa-am-thanh" },
+    { "type": "text", "key": "dual_right_asset", "label": "Banner đôi phải (asset)", "max_chars": 160, "default": "assets/images/banner-col-electrolux.jpg" },
+    { "type": "text", "key": "dual_right_url", "label": "Liên kết banner phải", "max_chars": 160, "default": "/product-category/dien-tu-dien-may" }
+  ]
+}

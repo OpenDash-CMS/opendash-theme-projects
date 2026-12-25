@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mt-body">
+{{ od_part("header") }}
+<main id="main-content" class="mt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mt-taxcat-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":14,"bottom":8}},"meta":{"class_name":"mt-taxcat-head-sec","name":"Tiêu đề Danh mục sản phẩm"}} -->
+<!-- od:core/row {"id":"mt-taxcat-head-row","props":{"columns":1,"layout_mode":"equal","gap":6}} -->
+<!-- od:core/column {"id":"mt-taxcat-head-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-taxcat-head-stack","props":{"direction":"column","gap":6}} -->
+<!-- od:core/breadcrumbs {"id":"mt-taxcat-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/archive-title {"id":"mt-taxcat-title","props":{"tag":"h1","size":"3xl"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-taxcat-dual-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":12}},"meta":{"class_name":"mt-taxcat-dual-sec","name":"Banner đôi khuyến mãi"}} -->
+<!-- od:core/row {"id":"mt-taxcat-dual-row","props":{"layout_mode":"equal","columns":{"desktop":2,"tablet":2,"mobile":1},"gap":{"desktop":12,"mobile":10}},"meta":{"class_name":"mt-dual-promo-row"}} -->
+<!-- od:core/column {"id":"mt-taxcat-dual-c1","props":{"span":6}} -->
+<!-- od:may-tram/responsive-poster {"id":"mt-taxcat-dual-i1","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-dual-01.jpg","mobile_image_path":"/themes/may-tram/assets/images/banner-dual-01.jpg","alt":"Mua PC Gaming tặng màn hình 240Hz","href":"/gaming-deal"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"mt-taxcat-dual-c2","props":{"span":6}} -->
+<!-- od:may-tram/responsive-poster {"id":"mt-taxcat-dual-i2","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-dual-02.jpg","mobile_image_path":"/themes/may-tram/assets/images/banner-dual-02.jpg","alt":"Ưu đãi sinh viên giảm ngay đến 300K","href":"/shop"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-taxcat-fs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":14}},"meta":{"class_name":"mt-flash-sale-sec","name":"Flash Sale Deal hời mỗi tuần"}} -->
+<!-- od:core/row {"id":"mt-taxcat-fs-head","props":{"layout_mode":"grid_12","gap":{"desktop":12,"mobile":8},"v_align":"center","h_align":"between"},"meta":{"class_name":"mt-flash-sale-header"}} -->
+<!-- od:core/column {"id":"mt-taxcat-fs-tcol","props":{"span":{"desktop":7,"mobile":12}}} -->
+<!-- od:core/heading {"id":"mt-taxcat-fs-h","props":{"level":"h2","text":"DEAL HỜI MỖI TUẦN","size":"2xl","color":"#ffee12"},"meta":{"class_name":"mt-flash-sale-title"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"mt-taxcat-fs-cdcol","props":{"span":{"desktop":5,"mobile":12}}} -->
+<!-- od:core/countdown {"id":"mt-taxcat-fs-cd","props":{"target_datetime":"2026-12-28T16:59:59Z","label":"","expired_text":"Đang mở bán","days_label":"Ngày","hours_label":"Giờ","minutes_label":"Phút","seconds_label":"Giây","variant":"cards","align":"left"},"meta":{"class_name":"mt-flash-sale-countdown"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/row {"id":"mt-taxcat-fs-body","props":{"columns":1,"layout_mode":"equal","gap":12},"meta":{"class_name":"mt-flash-sale-body"}} -->
+<!-- od:core/column {"id":"mt-taxcat-fs-bcol","props":{"span":12}} -->
+<!-- od:may-tram/product-grid {"id":"mt-taxcat-fs-grid","props":{"category_slug":"","tag_slug":"flash-sale","limit":5,"columns_desktop":5,"show_sold_bar":true,"show_scroll_track":false,"show_actions":true}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-taxcat-cats-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":12}},"meta":{"class_name":"mt-shop-cats-sec mt-taxcat-cats-sec","name":"Dòng sản phẩm nổi bật"}} -->
+<!-- od:core/row {"id":"mt-taxcat-cats-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mt-taxcat-cats-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-taxcat-cats-stack","props":{"direction":"column","wrap":false,"gap":10},"meta":{"class_name":"mt-shop-cats-box"}} -->
+<!-- od:core/heading {"id":"mt-taxcat-cats-h","props":{"level":"h2","text":"Dòng sản phẩm","size":"lg"}} /-->
+<!-- od:core/stack {"id":"mt-taxcat-pills-row","props":{"direction":"row","wrap":true,"gap":8},"meta":{"class_name":"mt-taxcat-pills-row"}} -->
+<!-- od:core/button {"id":"mt-taxcat-pill-1","props":{"link_source":"custom","variant":"outline","size":"sm","full_width":true,"cta":{"url":"/product-category/pc-gaming?tag=rog","label":"PC Gaming ASUS"}}} /-->
+<!-- od:core/button {"id":"mt-taxcat-pill-2","props":{"link_source":"custom","variant":"outline","size":"sm","full_width":true,"cta":{"url":"/product-category/pc-gaming?tag=vga-msi","label":"PC Gaming MSI"}}} /-->
+<!-- od:core/button {"id":"mt-taxcat-pill-3","props":{"link_source":"custom","variant":"outline","size":"sm","full_width":true,"cta":{"url":"/product-category/pc-gaming?tag=rtx-50-series","label":"PC Gaming RTX 50"}}} /-->
+<!-- od:core/button {"id":"mt-taxcat-pill-4","props":{"link_source":"custom","variant":"outline","size":"sm","full_width":true,"cta":{"url":"/product-category/pc-do-hoa-thiet-ke-ai","label":"PC Đồ họa – AI"}}} /-->
+<!-- od:core/button {"id":"mt-taxcat-pill-5","props":{"link_source":"custom","variant":"outline","size":"sm","full_width":true,"cta":{"url":"/product-category/may-tinh-dong-bo-may-chu","label":"Máy tính đồng bộ"}}} /-->
+<!-- od:core/button {"id":"mt-taxcat-pill-6","props":{"link_source":"custom","variant":"outline","size":"sm","full_width":true,"cta":{"url":"/product-category/pc-van-phong-lam-viec","label":"PC Văn phòng"}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-taxcat-asus-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":16}},"meta":{"class_name":"mt-tax-brand-sec","name":"Showcase PC Gaming ASUS"}} -->
+<!-- od:core/row {"id":"mt-taxcat-asus-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mt-taxcat-asus-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-taxcat-asus-stack","props":{"direction":"column","wrap":false,"gap":12,"align":"center"}} -->
+<!-- od:may-tram/responsive-poster {"id":"mt-taxcat-asus-ban","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-cat-asus.jpg","mobile_image_path":"/themes/may-tram/assets/images/banner-cat-asus.jpg","alt":"Máy tính chơi game ASUS chính hãng","href":"/product-category/pc-gaming"}} /-->
+<!-- od:core/heading {"id":"mt-taxcat-asus-h","props":{"level":"h2","text":"PC Gaming — Cấu hình tuyển chọn","size":"xl"}} /-->
+<!-- od:may-tram/product-grid {"id":"mt-taxcat-asus-grid","props":{"category_slug":"pc-gaming","tag_slug":"","limit":5,"columns_desktop":5,"show_sold_bar":false,"show_scroll_track":false,"show_actions":true}} /-->
+<!-- od:core/button {"id":"mt-taxcat-asus-btn","props":{"link_source":"custom","variant":"primary","align":"center","cta":{"url":"/shop","label":"Xem tất cả sản phẩm"}},"meta":{"class_name":"mt-tax-more-btn"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-taxcat-msi-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":16}},"meta":{"class_name":"mt-tax-brand-sec","name":"Showcase PC Gaming & Card MSI"}} -->
+<!-- od:core/row {"id":"mt-taxcat-msi-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mt-taxcat-msi-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-taxcat-msi-stack","props":{"direction":"column","wrap":false,"gap":12,"align":"center"}} -->
+<!-- od:may-tram/responsive-poster {"id":"mt-taxcat-msi-ban","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-cat-msi.jpg","mobile_image_path":"/themes/may-tram/assets/images/banner-cat-msi.jpg","alt":"Máy tính chơi game MSI chính hãng","href":"/shop?tag=vga-msi"}} /-->
+<!-- od:core/heading {"id":"mt-taxcat-msi-h","props":{"level":"h2","text":"MSI Gaming — PC, Laptop & Card đồ họa","size":"xl"}} /-->
+<!-- od:may-tram/product-grid {"id":"mt-taxcat-msi-grid","props":{"category_slug":"","tag_slug":"vga-msi","limit":5,"columns_desktop":5,"show_sold_bar":false,"show_scroll_track":false,"show_actions":true}} /-->
+<!-- od:core/button {"id":"mt-taxcat-msi-btn","props":{"link_source":"custom","variant":"primary","align":"center","cta":{"url":"/shop?tag=vga-msi","label":"Xem tất cả sản phẩm"}},"meta":{"class_name":"mt-tax-more-btn"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-taxcat-aorus-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":16}},"meta":{"class_name":"mt-tax-brand-sec","name":"Showcase Gigabyte AORUS & Linh kiện"}} -->
+<!-- od:core/row {"id":"mt-taxcat-aorus-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mt-taxcat-aorus-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-taxcat-aorus-stack","props":{"direction":"column","wrap":false,"gap":12,"align":"center"}} -->
+<!-- od:may-tram/responsive-poster {"id":"mt-taxcat-aorus-ban","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-blog-monitor.jpg","mobile_image_path":"/themes/may-tram/assets/images/banner-blog-monitor.jpg","alt":"Gigabyte AORUS — Linh kiện & Màn hình Gaming chính hãng","href":"/product-category/linh-kien-may-tinh"}} /-->
+<!-- od:core/heading {"id":"mt-taxcat-aorus-h","props":{"level":"h2","text":"Bo mạch chủ & Linh kiện hiệu năng cao","size":"xl"}} /-->
+<!-- od:may-tram/product-grid {"id":"mt-taxcat-aorus-grid","props":{"category_slug":"mainboard","tag_slug":"","limit":5,"columns_desktop":5,"show_sold_bar":false,"show_scroll_track":false,"show_actions":true}} /-->
+<!-- od:core/button {"id":"mt-taxcat-aorus-btn","props":{"link_source":"custom","variant":"primary","align":"center","cta":{"url":"/product-category/linh-kien-may-tinh","label":"Xem tất cả sản phẩm"}},"meta":{"class_name":"mt-tax-more-btn"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-taxcat-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":20}},"meta":{"class_name":"mt-shop-body-sec od-commerce-taxonomy-archive","name":"Bộ lọc & Lưới sản phẩm danh mục"}} -->
+<!-- od:core/row {"id":"mt-taxcat-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mt-taxcat-body-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-taxcat-main-stack","props":{"direction":"column","gap":12}} -->
+<!-- od:core/product-filters {"id":"mt-taxcat-filters","props":{}} /-->
+<!-- od:core/row {"id":"mt-taxcat-toolbar-row","props":{"layout_mode":"grid_12","gap":{"desktop":12,"mobile":8},"v_align":"center"},"meta":{"class_name":"mt-shop-toolbar-row"}} -->
+<!-- od:core/column {"id":"mt-taxcat-af-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/product-active-filters {"id":"mt-taxcat-active-filters","props":{}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"mt-taxcat-sort-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/product-sort {"id":"mt-taxcat-sort","props":{}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/product-list {"id":"mt-taxcat-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":25,"show_pagination":true,"layout":"grid","columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":10,"mobile":10},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":true,"show_category":false,"empty_message":"Không tìm thấy sản phẩm phù hợp với bộ lọc hiện tại."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-taxcat-seo-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","margin":{"top":8,"bottom":16}},"meta":{"class_name":"mt-shop-seo-sec mt-taxcat-seo-sec","name":"Giới thiệu danh mục PC Gaming"}} -->
+<!-- od:core/row {"id":"mt-taxcat-seo-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mt-taxcat-seo-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-taxcat-seo-stack","props":{"direction":"column","wrap":false,"gap":14}} -->
+<!-- od:may-tram/responsive-poster {"id":"mt-taxcat-seo-ban","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-shop-bottom.webp","mobile_image_path":"/themes/may-tram/assets/images/banner-shop-bottom.webp","alt":"Custom PC với phần cứng cao cấp tại Máy Trạm","href":"/xay-dung-cau-hinh"}} /-->
+<!-- od:core/heading {"id":"mt-taxcat-seo-h","props":{"level":"h2","text":"PC Gaming là gì?","size":"xl"},"meta":{"class_name":"mt-taxcat-seo-h"}} /-->
+<!-- od:core/text {"id":"mt-taxcat-seo-txt","props":{"content":"<p>PC Gaming (máy tính chơi game chuyên dụng) là hệ thống phần cứng được tối ưu xung nhịp CPU, dung lượng VRAM card đồ họa và luồng khí tản nhiệt nhằm vận hành mượt mà các tựa game AAA, dựng hình 3D, biên tập video và huấn luyện AI cục bộ. Tại Máy Trạm, mọi bộ PC đều được lắp ráp sạch dây, hiệu chuẩn quạt và kiểm thử tải nặng toàn diện trước khi bàn giao.</p><details class=\"mt-seo-more\"><summary>Xem thêm</summary><p>Khách hàng khi mua PC Gaming tại hệ thống Máy Trạm được hưởng chính sách kiểm tra tải nặng 24 giờ trước bàn giao, bảo hành chính hãng 12–60 tháng theo từng linh kiện, đổi mới 1-1 trong 30 ngày đầu và hỗ trợ trả góp 0% linh hoạt tại toàn bộ showroom.</p></details>"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-taxcat-blog-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":28}},"meta":{"class_name":"mt-blog-home-sec","name":"Tin tức sản phẩm"}} -->
+<!-- od:core/row {"id":"mt-taxcat-blog-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mt-taxcat-blog-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-taxcat-blog-stack","props":{"direction":"column","wrap":false,"gap":14}} -->
+<!-- od:core/heading {"id":"mt-taxcat-blog-h","props":{"level":"h2","text":"Tin tức sản phẩm","size":"xl"}} /-->
+<!-- od:core/list {"id":"mt-taxcat-blog-list","props":{"query_mode":"dynamic","type_key":"post","limit":8,"pagination_mode":"none","layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":14,"tablet":12,"mobile":10},"show_image":true,"aspect_ratio":"3_2","show_taxonomy":false,"show_date":true,"show_excerpt":true,"excerpt_lines":"3"}} -->
+<!-- od:core/loop-item {"id":"mt-taxcat-blog-item","props":{"surface":"none","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"mt-taxcat-blog-img","props":{"aspect_ratio":"3_2","link_to_entry":true,"hide_if_empty":true,"radius":"md"}} /-->
+<!-- od:core/entry-title {"id":"mt-taxcat-blog-t","props":{"tag":"h3","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"mt-taxcat-blog-ex","props":{"max_chars":120,"max_lines":"3","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

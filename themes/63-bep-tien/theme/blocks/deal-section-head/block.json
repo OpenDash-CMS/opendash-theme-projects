@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/deal-section-head",
+  "title": "Thanh tiêu đề nhóm sản phẩm xả kho",
+  "category": "marketing",
+  "icon": "sparkles",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "type": "tab", "key": "tab_content", "label": "Nội dung" },
+    { "type": "text", "key": "title", "label": "Tiêu đề nổi bật", "required": true, "max_chars": 80, "default": "TOP DEAL SỐC" },
+    { "type": "text", "key": "anchor_id", "label": "Neo liên kết (ID)", "max_chars": 60, "default": "" },
+    {
+      "type": "select",
+      "key": "tone",
+      "label": "Tông màu thanh tiêu đề",
+      "default": "blue",
+      "options": [
+        { "value": "orange", "label": "Cam đỏ Top Deal" },
+        { "value": "blue", "label": "Xanh dương danh mục" }
+      ]
+    },
+    { "type": "text", "key": "subtitle", "label": "Mô tả phụ", "max_chars": 120, "default": "" },
+    { "type": "text", "key": "image_asset", "label": "Ảnh đồ họa tiêu đề (asset)", "max_chars": 160, "default": "" }
+  ]
+}

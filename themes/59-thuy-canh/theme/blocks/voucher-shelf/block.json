@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "id": "thuy-canh/voucher-shelf",
+  "title": "Kệ Voucher Khuyến Mãi",
+  "category": "marketing",
+  "icon": "ticket",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "copy_label",
+      "label": "Nhãn nút sao chép",
+      "type": "text",
+      "default": "Sao chép mã",
+      "max_chars": 40
+    },
+    {
+      "key": "copied_label",
+      "label": "Nhãn sau khi sao chép",
+      "type": "text",
+      "default": "Đã sao chép",
+      "max_chars": 40
+    },
+    {
+      "key": "info_label",
+      "label": "Nhãn xem điều kiện",
+      "type": "text",
+      "default": "Điều kiện",
+      "max_chars": 40
+    },
+    {
+      "key": "vouchers",
+      "label": "Danh sách mã giảm giá",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 6,
+      "item_label_field": "code",
+      "default": [
+        {
+          "code": "AQUA100",
+          "eyebrow": "Nhập mã khi thanh toán",
+          "headline": "100K",
+          "subline": "GIẢM 100K",
+          "summary": "Cho đơn hàng thủy sinh & phụ kiện từ 1.200.000đ trở lên.",
+          "condition": "Áp dụng cho hóa đơn từ 1.200.000đ. Không cộng dồn Flash Sale.",
+          "tone": "amber"
+        },
+        {
+          "code": "AQUA50",
+          "eyebrow": "Nhập mã khi thanh toán",
+          "headline": "50K",
+          "subline": "GIẢM 50K",
+          "summary": "Cho đơn hàng cây thủy sinh, phân nền & thức ăn từ 500.000đ.",
+          "condition": "Áp dụng cho đơn từ 500.000đ tại cửa hàng và đặt hàng online.",
+          "tone": "sky"
+        },
+        {
+          "code": "FREESHIP",
+          "eyebrow": "Nhập mã khi thanh toán",
+          "headline": "100%",
+          "subline": "MIỄN PHÍ SHIP",
+          "summary": "Hỗ trợ vận chuyển nội thành an toàn cho đơn từ 399.000đ.",
+          "condition": "Tối đa 50.000đ phí vận chuyển nhanh, bảo đảm cá khỏe đến tay.",
+          "tone": "amber"
+        },
+        {
+          "code": "AQUA200",
+          "eyebrow": "Nhập mã khi thanh toán",
+          "headline": "200K",
+          "subline": "GIẢM 200K",
+          "summary": "Cho đơn combo hồ cá kính siêu trong & đèn LED từ 2.500.000đ.",
+          "condition": "Áp dụng cho nhóm Hồ cá, Lọc thùng và Đèn chuyên dụng từ 2.500.000đ.",
+          "tone": "sky"
+        }
+      ],
+      "fields": [
+        {
+          "key": "code",
+          "label": "Mã ưu đãi",
+          "type": "text",
+          "default": "AQUA100",
+          "required": true,
+          "max_chars": 32
+        },
+        {
+          "key": "eyebrow",
+          "label": "Dòng chú thích đầu thẻ",
+          "type": "text",
+          "default": "Nhập mã khi thanh toán",
+          "max_chars": 60
+        },
+        {
+          "key": "headline",
+          "label": "Giá trị nổi bật",
+          "type": "text",
+          "default": "100K",
+          "required": true,
+          "max_chars": 24
+        },
+        {
+          "key": "subline",
+          "label": "Tiêu đề phụ giá trị",
+          "type": "text",
+          "default": "GIẢM 100K",
+          "max_chars": 40
+        },
+        {
+          "key": "summary",
+          "label": "Mô tả điều kiện ngắn",
+          "type": "textarea",
+          "default": "Cho đơn hàng từ 1.200.000đ trở lên.",
+          "max_chars": 160,
+          "rows": 2
+        },
+        {
+          "key": "condition",
+          "label": "Chi tiết áp dụng",
+          "type": "textarea",
+          "default": "Áp dụng trên toàn bộ danh mục sản phẩm thủy sinh.",
+          "max_chars": 240,
+          "rows": 2
+        },
+        {
+          "key": "tone",
+          "label": "Tông màu thẻ",
+          "type": "select",
+          "default": "amber",
+          "options": [
+            { "label": "Vàng hổ phách", "value": "amber" },
+            { "label": "Xanh đại dương nhạt", "value": "sky" }
+          ]
+        }
+      ]
+    }
+  ]
+}

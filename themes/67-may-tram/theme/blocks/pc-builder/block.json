@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "id": "may-tram/pc-builder",
+  "title": "Xây dựng cấu hình PC Máy Trạm",
+  "category": "interactive",
+  "icon": "cpu",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề chính",
+      "type": "text",
+      "default": "Xây dựng cấu hình"
+    },
+    {
+      "key": "summary_heading",
+      "label": "Tiêu đề bảng tóm tắt",
+      "type": "text",
+      "default": "Cấu hình của bạn"
+    },
+    {
+      "key": "empty_note",
+      "label": "Ghi chú khi chưa chọn linh kiện",
+      "type": "text",
+      "default": "Hãy chọn linh kiện để bắt đầu"
+    },
+    {
+      "key": "add_all_label",
+      "label": "Nhãn nút thêm tất cả vào giỏ",
+      "type": "text",
+      "default": "Thêm tất cả vào giỏ hàng"
+    },
+    {
+      "key": "print_label",
+      "label": "Nhãn nút xuất/in cấu hình",
+      "type": "text",
+      "default": "Tải ảnh cấu hình"
+    },
+    {
+      "key": "slots",
+      "label": "12 nhóm linh kiện cấu hình",
+      "type": "repeater",
+      "fields": [
+        { "key": "label", "label": "Tên bước chọn", "type": "text", "default": "1. Chọn Bộ vi xử lý" },
+        { "key": "category_slug", "label": "Slug danh mục sản phẩm", "type": "text", "default": "linh-kien-may-tinh" }
+      ],
+      "default": [
+        { "label": "1. Chọn Bộ vi xử lý", "category_slug": "linh-kien-may-tinh" },
+        { "label": "2. Chọn Main - Bo mạch chủ", "category_slug": "mainboard" },
+        { "label": "3. Chọn Ram - Bộ nhớ trong", "category_slug": "ram" },
+        { "label": "4. Chọn Ổ cứng SSD", "category_slug": "thiet-bi-luu-tru-usb-the-nho" },
+        { "label": "5. Chọn Ổ cứng HDD", "category_slug": "thiet-bi-luu-tru-usb-the-nho" },
+        { "label": "6. Chọn VGA", "category_slug": "card-do-hoa" },
+        { "label": "7. Chọn PSU - Nguồn máy tính", "category_slug": "cooling-tan-nhiet" },
+        { "label": "8. Chọn Case - Vỏ máy tính", "category_slug": "pc-gaming" },
+        { "label": "9. Chọn Màn hình", "category_slug": "man-hinh" },
+        { "label": "10. Chọn Bàn phím", "category_slug": "ban-phim" },
+        { "label": "11. Chọn Chuột", "category_slug": "chuot-choi-game" },
+        { "label": "12. Chọn Tai nghe", "category_slug": "loa-tai-nghe-webcam" }
+      ]
+    }
+  ]
+}

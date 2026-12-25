@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="vq-body vq-layout-search">
+{{ od_part("header") }}
+<main id="main-content" class="vq-main vq-page-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"vq-search-form-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":20,"bottom":12}}} -->
+<!-- od:core/row {"id":"vq-search-form-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"vq-search-form-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"vq-search-form-stack","props":{"direction":"column","gap":12}} -->
+<!-- od:core/breadcrumbs {"id":"vq-search-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/heading {"id":"vq-search-h1","props":{"level":"h1","text":"Tìm kiếm sản phẩm & bài viết","size":"2xl","weight":"bold"}} /-->
+<!-- od:core/search-form {"id":"vq-search-form","props":{"placeholder":"Nhập tên sản phẩm hoặc từ khóa...","submit_label":"Tìm kiếm","preserve_type_filter":true,"label_source":"custom","label":"Từ khóa tìm kiếm"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"vq-search-res-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":32}}} -->
+<!-- od:core/row {"id":"vq-search-res-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"vq-search-res-col","props":{"span":12}} -->
+<!-- od:core/search-results {"id":"vq-search-results","props":{"show_facets":true,"show_excerpt":true,"empty_message_source":"custom","empty_message":"Không tìm thấy kết quả phù hợp. Vui lòng thử từ khóa khác.","pagination_style":"numbers"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

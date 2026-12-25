@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "may-tram/responsive-poster",
+  "title": "Poster quảng cáo đáp ứng Desktop/Mobile",
+  "category": "media",
+  "icon": "image",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "desktop_image",
+      "label": "Ảnh poster dọc Desktop (Media)",
+      "type": "media"
+    },
+    {
+      "key": "desktop_image_path",
+      "label": "Đường dẫn ảnh Desktop (Asset fallback)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "mobile_image_path",
+      "label": "Đường dẫn ảnh ngang Mobile",
+      "type": "text",
+      "default": "/themes/may-tram/assets/images/banner-mouse-mb.jpg"
+    },
+    {
+      "key": "alt",
+      "label": "Văn bản mô tả ảnh",
+      "type": "text",
+      "default": "Khuyến mãi Máy Trạm"
+    },
+    {
+      "key": "href",
+      "label": "Đường dẫn liên kết",
+      "type": "url",
+      "default": "/shop"
+    }
+  ]
+}

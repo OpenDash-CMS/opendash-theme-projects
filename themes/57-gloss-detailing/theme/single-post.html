@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body>
+{{ od_part("header") }}
+<main id="main-content" class="gd-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"sec-spost-body","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"},"meta":{"class_name":"gd-single-body gd-sub-article","name":"Post Body"}} -->
+<!-- od:core/row {"id":"row-spost-grid","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":20},"v_align":"start"}} -->
+<!-- od:core/column {"id":"col-spost-main","props":{"span":{"desktop":9,"tablet":8,"mobile":12}}} -->
+<!-- od:core/stack {"id":"stk-spost-main","props":{"direction":"column","gap":16}} -->
+<!-- od:core/breadcrumbs {"id":"el-spost-bc","props":{"separator":"slash","hide_on_home":true}} /-->
+<!-- od:core/entry-title {"id":"el-spost-title","props":{"tag":"h1","size":"3xl","weight":"extrabold"}} /-->
+<!-- od:core/entry-meta {"id":"el-spost-meta","props":{"items":["author","published_date","reading_time"],"date_format":"dmy_slash","separator":"dot","show_icons":true}} /-->
+<!-- od:core/entry-featured-image {"id":"el-spost-img","props":{"aspect_ratio":"16_9","radius":"lg","hide_if_empty":true}} /-->
+<!-- od:core/entry-content {"id":"el-spost-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+<!-- od:core/social-share {"id":"el-spost-share","props":{"heading":"Chia sẻ bài viết:","show_facebook":true,"show_x":true,"show_linkedin":true,"show_email":true,"show_copy_link":true,"display_style":"icon_only","align":"left"}} /-->
+<!-- od:core/row {"id":"row-spost-comment","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":16},"v_align":"start"},"meta":{"class_name":"gd-article-comment-row"}} -->
+<!-- od:core/column {"id":"col-spost-form","props":{"span":{"desktop":7,"tablet":12,"mobile":12}},"meta":{"class_name":"gd-contact-wrap"}} -->
+<!-- od:core/stack {"id":"stk-spost-form","props":{"direction":"column","gap":12}} -->
+<!-- od:core/heading {"id":"hd-spost-form","props":{"level":"h3","text":"Viết bình luận của bạn","size":"lg","weight":"extrabold"}} /-->
+<!-- od:core/contact-form {"id":"el-spost-form","props":{"form_slug":"booking-inquiry","submit_label":"GỬI BÌNH LUẬN","style":"compact"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"col-spost-note","props":{"span":{"desktop":5,"tablet":12,"mobile":12}}} -->
+<!-- od:core/text {"id":"txt-spost-note","props":{"content":"<div class=\"gd-comment-empty-note\">Bài viết đang mở nhận góp ý kỹ thuật. Đặt câu hỏi ngay để đội ngũ Gloss Detailing giải đáp chi tiết theo dòng xe của bạn.</div>"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+
+<!-- od:core/entry-related {"id":"el-spost-rel","props":{"heading":"Tin tức liên quan","limit":8,"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":16,"hide_if_empty":true}} -->
+<!-- od:core/loop-item {"id":"el-spost-rel-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":10,"right":10,"bottom":12,"left":10},"card_link_to_entry":true},"meta":{"class_name":"gd-archive-card gd-blog-card"}} -->
+<!-- od:core/entry-featured-image {"id":"el-spost-rel-img","props":{"aspect_ratio":"4_3","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-meta {"id":"el-spost-rel-meta","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":true}} /-->
+<!-- od:core/entry-title {"id":"el-spost-rel-title","props":{"tag":"h3","size":"sm","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"el-spost-rel-ex","props":{"max_chars":90,"font_size":"sm","max_lines":"3","hide_if_empty":true}} /-->
+<!-- od:core/text {"id":"el-spost-rel-more","props":{"content":"<p class=\"gd-card-more\">Đọc thêm →</p>"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/entry-related -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+
+<!-- od:core/column {"id":"col-spost-side","props":{"span":{"desktop":3,"tablet":4,"mobile":12}}} -->
+<!-- od:core/stack {"id":"stk-spost-sidebars","props":{"direction":"column","gap":20}} -->
+<!-- od:gloss-detailing/taxonomy-sidebar {"id":"el-spost-sidebar","props":{"title":"DANH MỤC TIN TỨC","taxonomy_key":"category","all_label":"Tất cả tin tức","all_url":"/tin-tuc","limit":10}} /-->
+<!-- od:core/stack {"id":"stk-spost-featured","props":{"direction":"column","gap":0},"meta":{"class_name":"gd-side-featured-box"}} -->
+<!-- od:core/heading {"id":"hd-spost-featured","props":{"level":"h3","text":"BÀI VIẾT NỔI BẬT","size":"sm","weight":"extrabold","uppercase":true},"meta":{"class_name":"gd-side-featured-head"}} /-->
+<!-- od:core/list {"id":"el-spost-featured-list","props":{"query_mode":"dynamic","type_key":"post","sort":"published_at_desc","limit":4,"pagination_mode":"none","layout":"list","columns":1,"gap":12,"show_image":true,"aspect_ratio":"1_1","show_taxonomy":false,"show_date":true,"show_author":false,"show_excerpt":false,"readmore_label":""}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

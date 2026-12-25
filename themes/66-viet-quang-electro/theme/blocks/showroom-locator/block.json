@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "id": "viet-quang-electro/showroom-locator",
+  "title": "Hệ thống showroom & bộ lọc khu vực",
+  "category": "marketing",
+  "icon": "map-pin",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "banner_image",
+      "label": "Ảnh minh họa showroom",
+      "type": "media",
+      "default": null
+    },
+    {
+      "key": "stats",
+      "label": "3 chỉ số cam kết hệ thống",
+      "type": "repeater",
+      "item_label_field": "title",
+      "button_label": "Thêm chỉ số",
+      "min_items": 1,
+      "max_items": 4,
+      "fields": [
+        { "key": "title", "label": "Tiêu đề chính", "type": "text", "default": "Hệ thống 8 cửa hàng", "required": true },
+        { "key": "subtitle", "label": "Phụ đề", "type": "text", "default": "Trên toàn quốc" },
+        {
+          "key": "icon_asset",
+          "label": "Biểu tượng",
+          "type": "select",
+          "default": "icon-hethong-1.png",
+          "options": [
+            { "label": "Cửa hàng", "value": "icon-hethong-1.png" },
+            { "label": "Nhân viên", "value": "icon-hethong-2.png" },
+            { "label": "Giờ mở cửa", "value": "icon-hethong-3.png" }
+          ]
+        }
+      ],
+      "default": [
+        { "title": "Hệ thống 8 cửa hàng", "subtitle": "Trên toàn quốc", "icon_asset": "icon-hethong-1.png" },
+        { "title": "Hơn 100 nhân viên", "subtitle": "Để phục vụ quý khách", "icon_asset": "icon-hethong-2.png" },
+        { "title": "Mở cửa 8h00 – 21h00", "subtitle": "Từ Thứ 2 – Chủ nhật", "icon_asset": "icon-hethong-3.png" }
+      ]
+    },
+    {
+      "key": "stores",
+      "label": "Danh sách chi nhánh showroom",
+      "type": "repeater",
+      "item_label_field": "name",
+      "button_label": "Thêm chi nhánh",
+      "min_items": 1,
+      "max_items": 20,
+      "fields": [
+        { "key": "name", "label": "Tên showroom", "type": "text", "default": "Việt Quang Electro Hà Nội", "required": true },
+        { "key": "province", "label": "Tỉnh / Thành phố", "type": "text", "default": "Hà Nội", "required": true },
+        { "key": "district", "label": "Quận / Huyện", "type": "text", "default": "Q. Long Biên", "required": true },
+        { "key": "address", "label": "Địa chỉ chi tiết", "type": "text", "default": "128 Nguyễn Văn Cừ, Q. Long Biên, Hà Nội", "required": true },
+        { "key": "hotline", "label": "Hotline", "type": "text", "default": "1800 6800" },
+        { "key": "hours", "label": "Giờ mở cửa", "type": "text", "default": "08:00 – 21:00 (Hằng ngày)" },
+        { "key": "services", "label": "Tiện ích tại điểm bán", "type": "text", "default": "Trưng bày đầy đủ Tivi, Tủ lạnh, Máy giặt, Điều hòa · Trạm bảo hành tiếp nhận trực tiếp" }
+      ],
+      "default": [
+        {
+          "name": "Việt Quang Electro Long Biên",
+          "province": "Hà Nội",
+          "district": "Q. Long Biên",
+          "address": "128 Nguyễn Văn Cừ, P. Bồ Đề, Q. Long Biên, Hà Nội",
+          "hotline": "1800 6800",
+          "hours": "08:00 – 21:00 (Thứ 2 – Chủ nhật)",
+          "services": "Trung tâm trải nghiệm tổng hợp · Bãi đỗ ô tô miễn phí · Lắp đặt nội thành trong 4 giờ"
+        },
+        {
+          "name": "Việt Quang Electro Cầu Giấy",
+          "province": "Hà Nội",
+          "district": "Q. Cầu Giấy",
+          "address": "245 Xuân Thủy, P. Dịch Vọng Hậu, Q. Cầu Giấy, Hà Nội",
+          "hotline": "1800 6800",
+          "hours": "08:00 – 21:00 (Thứ 2 – Chủ nhật)",
+          "services": "Khu vực trải nghiệm Smart TV 4K & Robot hút bụi · Hỗ trợ trả góp 0% tại quầy"
+        },
+        {
+          "name": "Việt Quang Electro Vinh",
+          "province": "Nghệ An",
+          "district": "TP. Vinh",
+          "address": "68 Lê Lợi, P. Hưng Bình, TP. Vinh, Nghệ An",
+          "hotline": "1800 6800",
+          "hours": "08:00 – 21:00 (Thứ 2 – Chủ nhật)",
+          "services": "Kho điện lạnh công suất lớn · Tư vấn giải pháp điều hòa cho công trình & gia đình"
+        },
+        {
+          "name": "Việt Quang Electro Quận 3",
+          "province": "TP. Hồ Chí Minh",
+          "district": "Quận 3",
+          "address": "312 Cách Mạng Tháng 8, P. 10, Quận 3, TP. Hồ Chí Minh",
+          "hotline": "1800 6800",
+          "hours": "08:00 – 21:30 (Thứ 2 – Chủ nhật)",
+          "services": "Siêu thị flagship khu vực phía Nam · Thu cũ đổi mới lấy ngay · Giao lắp trong ngày"
+        },
+        {
+          "name": "Việt Quang Electro Hải Châu",
+          "province": "Đà Nẵng",
+          "district": "Q. Hải Châu",
+          "address": "190 Nguyễn Văn Linh, Q. Hải Châu, Đà Nẵng",
+          "hotline": "1800 6800",
+          "hours": "08:00 – 21:00 (Thứ 2 – Chủ nhật)",
+          "services": "Đầy đủ nhóm Gia dụng bếp, Máy lọc nước & Điện lạnh · Tiếp nhận bảo dưỡng định kỳ"
+        }
+      ]
+    }
+  ]
+}

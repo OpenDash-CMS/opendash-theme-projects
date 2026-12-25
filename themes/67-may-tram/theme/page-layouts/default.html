@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mt-body">
+{{ od_part("header") }}
+<main id="main-content" class="mt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mt-layout-def-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":16,"bottom":36}},"meta":{"class_name":"mt-layout-def-sec"}} -->
+<!-- od:core/row {"id":"mt-layout-def-row","props":{"columns":1,"layout_mode":"equal","gap":14}} -->
+<!-- od:core/column {"id":"mt-layout-def-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-layout-def-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/breadcrumbs {"id":"mt-layout-def-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/entry-title {"id":"mt-layout-def-title","props":{"tag":"h1","size":"3xl","align":"center"}} /-->
+<!-- od:core/entry-content {"id":"mt-layout-def-content","props":{"prose_style":"default"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

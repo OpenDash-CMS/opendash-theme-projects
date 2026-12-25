@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "id": "gloss-detailing/before-after-grid",
+  "title": "So sánh trước / sau (Before - After)",
+  "category": "interactive",
+  "icon": "sliders-horizontal",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "before_label",
+      "label": "Nhãn ảnh trước",
+      "type": "text",
+      "default": "BEFORE"
+    },
+    {
+      "key": "after_label",
+      "label": "Nhãn ảnh sau",
+      "type": "text",
+      "default": "AFTER"
+    },
+    {
+      "key": "items",
+      "label": "Các hạng mục so sánh",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 6,
+      "item_label_field": "title",
+      "default": [
+        {
+          "title": "HIỆU CHỈNH SƠN",
+          "description": "Loại bỏ vết xước, xoáy sơn và khôi phục độ bóng sâu như mới.",
+          "icon_asset": "assets/images/ba-icon-paint.svg"
+        },
+        {
+          "title": "CERAMIC COATING",
+          "description": "Bề mặt siêu bóng, chống bám bẩn, chống nước vượt trội.",
+          "icon_asset": "assets/images/ba-icon-ceramic.svg"
+        },
+        {
+          "title": "VỆ SINH NỘI THẤT",
+          "description": "Làm sạch sâu, khử mùi hôi, mang lại không gian sạch sẽ.",
+          "icon_asset": "assets/images/ba-icon-interior.svg"
+        }
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tiêu đề dịch vụ",
+          "type": "text",
+          "default": "HIỆU CHỈNH SƠN"
+        },
+        {
+          "key": "description",
+          "label": "Mô tả kết quả",
+          "type": "textarea",
+          "default": "Loại bỏ vết xước, xoáy sơn và khôi phục độ bóng sâu như mới."
+        },
+        {
+          "key": "before_image",
+          "label": "Ảnh Trước (Before)",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "after_image",
+          "label": "Ảnh Sau (After)",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "icon_asset",
+          "label": "Icon minh họa",
+          "type": "text",
+          "default": "assets/images/ba-icon-paint.svg"
+        }
+      ]
+    }
+  ]
+}

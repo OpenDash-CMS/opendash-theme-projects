@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "gloss-detailing/care-product-tabs",
+  "title": "Tab danh mục & Lưới sản phẩm chăm sóc",
+  "category": "content",
+  "icon": "layout-grid",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "limit_per_tab",
+      "label": "Số sản phẩm tối đa mỗi tab",
+      "type": "number",
+      "min": 2,
+      "max": 20,
+      "default": 10
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút hành động (Commerce OFF)",
+      "type": "text",
+      "default": "Xem chi tiết"
+    },
+    {
+      "key": "tabs",
+      "label": "Danh sách tab danh mục",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 8,
+      "item_label_field": "label",
+      "default": [
+        { "slug": "cham-soc-ngoai-that", "label": "Chăm sóc ngoại thất" },
+        { "slug": "cham-soc-noi-that", "label": "Chăm sóc nội thất" },
+        { "slug": "ve-sinh-khoang-may", "label": "Vệ sinh khoang máy" },
+        { "slug": "phu-kien-va-dung-cu", "label": "Phụ kiện và Dụng cụ" },
+        { "slug": "cham-soc-lop-va-mam", "label": "Chăm sóc lốp và mâm" },
+        { "slug": "cham-soc-kinh-xe", "label": "Chăm sóc kính xe" }
+      ],
+      "fields": [
+        { "key": "slug", "label": "Slug danh mục (product_category)", "type": "text", "default": "cham-soc-ngoai-that" },
+        { "key": "label", "label": "Tên tab", "type": "text", "default": "Chăm sóc ngoại thất" },
+        { "key": "thumb", "label": "Ảnh thu nhỏ tab", "type": "media", "media_kind": "image" }
+      ]
+    }
+  ]
+}

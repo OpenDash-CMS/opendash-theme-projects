@@ -1,0 +1,16 @@
+<figure class="mt-resp-poster">
+  <a href="{{ href | default('/shop', true) }}" class="mt-resp-poster-link">
+    <picture class="mt-resp-poster-pic">
+      {% if mobile_image_path %}
+      <source media="(max-width: 1023px)" srcset="{{ mobile_image_path }}">
+      {% endif %}
+      {% if desktop_image and desktop_image.url %}
+      <img src="{{ desktop_image.url }}" alt="{{ alt | default('', true) }}" class="mt-resp-poster-img" loading="eager" decoding="async">
+      {% elif desktop_image_path %}
+      <img src="{{ desktop_image_path }}" alt="{{ alt | default('', true) }}" class="mt-resp-poster-img" loading="eager" decoding="async">
+      {% elif mobile_image_path %}
+      <img src="{{ mobile_image_path }}" alt="{{ alt | default('', true) }}" class="mt-resp-poster-img" loading="eager" decoding="async">
+      {% endif %}
+    </picture>
+  </a>
+</figure>

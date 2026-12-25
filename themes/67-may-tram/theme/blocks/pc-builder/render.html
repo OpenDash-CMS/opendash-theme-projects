@@ -1,0 +1,79 @@
+<div class="mt-pc-builder" data-mt-pc-builder>
+  <div class="mt-pc-builder-grid">
+    <div class="mt-pc-builder-main">
+      <h1 class="mt-pc-builder-h1">{{ heading }}</h1>
+      <div class="mt-pcb-rows">
+        {% for slot in slots %}
+        {% set slot_idx = loop.index0 %}
+        {% set parts = od_products(category=slot.category_slug, limit=6, sort="newest") %}
+        <div class="mt-pcb-row" data-mt-pcb-row="{{ slot_idx }}">
+          <div class="mt-pcb-row-text">
+            <span class="mt-pcb-row-label">{{ slot.label }}</span>
+            <span class="mt-pcb-row-selected" data-mt-pcb-picked="{{ slot_idx }}" hidden></span>
+          </div>
+          <div class="mt-pcb-row-actions">
+            <button type="button" class="mt-pcb-clear-btn" data-mt-pcb-clear="{{ slot_idx }}" hidden aria-label="Bỏ chọn">×</button>
+            <button type="button" class="mt-pcb-choose-btn" data-mt-pcb-open="{{ slot_idx }}">Chọn</button>
+          </div>
+          <dialog class="mt-pcb-dialog" data-mt-pcb-dialog="{{ slot_idx }}" aria-label="{{ slot.label }}">
+            <div class="mt-pcb-dialog-head">
+              <h3>{{ slot.label }}</h3>
+              <button type="button" class="mt-pcb-dialog-close" data-mt-pcb-close="{{ slot_idx }}" aria-label="Đóng">✕</button>
+            </div>
+            <div class="mt-pcb-dialog-body">
+              {% if parts and (parts | length) > 0 %}
+              <ul class="mt-pcb-pick-list">
+                {% for p in parts %}
+                <li class="mt-pcb-pick-item">
+                  {% if p.thumbnail_url %}
+                  <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" width="56" height="56" class="mt-pcb-pick-thumb" loading="eager">
+                  {% endif %}
+                  <div class="mt-pcb-pick-meta">
+                    <a href="{{ p.url | default('/shop', true) }}" class="mt-pcb-pick-title">{{ p.title }}</a>
+                    <span class="mt-pcb-pick-price tabular-nums">{{ p.price_formatted }}</span>
+                  </div>
+                  {% if p.product_kind == "simple" and p.default_variant_id %}
+                  <button type="button" class="mt-pcb-pick-btn" data-mt-pcb-pick data-slot="{{ slot_idx }}" data-vid="{{ p.default_variant_id }}" data-price="{{ p.price_minor | default(0, true) }}" data-title="{{ p.title }}" data-price-fmt="{{ p.price_formatted }}">Chọn</button>
+                  {% else %}
+                  <a href="{{ p.url | default('/shop', true) }}" class="mt-pcb-pick-btn">Xem chọn</a>
+                  {% endif %}
+                </li>
+                {% endfor %}
+              </ul>
+              {% else %}
+              <p class="mt-pcb-dialog-empty">Đang cập nhật thêm linh kiện cho nhóm này.</p>
+              {% endif %}
+            </div>
+          </dialog>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <aside class="mt-pc-builder-aside">
+      <div class="mt-pcb-summary-card">
+        <h2 class="mt-pcb-summary-h2">{{ summary_heading }}</h2>
+        <div class="mt-pcb-summary-body">
+          <p class="mt-pcb-empty" data-mt-pcb-empty><em>{{ empty_note }}</em></p>
+          <ul class="mt-pcb-summary-list" data-mt-pcb-sum-list hidden>
+            {% for slot in slots %}
+            <li class="mt-pcb-sum-item" data-mt-pcb-sum-item="{{ loop.index0 }}" hidden>
+              <span class="mt-pcb-sum-name" data-mt-pcb-sum-name="{{ loop.index0 }}"></span>
+              <span class="mt-pcb-sum-price tabular-nums" data-mt-pcb-sum-price="{{ loop.index0 }}"></span>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="mt-pcb-total-row">
+          <span>Tổng tiền:</span>
+          <strong class="mt-pcb-total-val tabular-nums" data-mt-pcb-total>0₫</strong>
+        </div>
+        <div class="mt-pcb-summary-actions">
+          <button type="button" class="mt-pcb-btn-add" data-mt-pcb-add-all disabled>{{ add_all_label }}</button>
+          <button type="button" class="mt-pcb-btn-export" data-mt-pcb-print>{{ print_label }}</button>
+        </div>
+        <p class="mt-pcb-status-msg" data-mt-pcb-status hidden></p>
+      </div>
+    </aside>
+  </div>
+</div>

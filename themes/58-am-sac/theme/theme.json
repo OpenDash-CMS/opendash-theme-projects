@@ -1,0 +1,198 @@
+{
+  "manifest_version": 1,
+  "theme_id": "am-sac",
+  "name": "Âm Sắc",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "am-sac",
+  "description": "Giao diện cửa hàng loa, tai nghe và thiết bị âm thanh hiện đại cho OpenDash Commerce.",
+  "author": "OpenDash Theme Studio",
+  "license": "MIT",
+  "tags": [
+    "commerce",
+    "audio",
+    "storefront",
+    "minimal"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "design_tokens": {
+    "colors": {
+      "primary": "#000000",
+      "primary-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#f7f7f7",
+      "text": "#000000",
+      "muted": "#52525b",
+      "border": "#e5e7eb",
+      "contrast": "#000000",
+      "contrast-text": "#ffffff",
+      "accent": "#111827"
+    },
+    "fonts": {
+      "heading": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
+      "body": "'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif"
+    },
+    "radii": {
+      "card": "12px",
+      "button": "9999px",
+      "input": "8px"
+    },
+    "spacing": {
+      "container-narrow": "860px",
+      "container-boxed": "1410px",
+      "container-wide": "1440px",
+      "container-gutter": "15px"
+    }
+  },
+  "assets": [
+    "assets/screenshot.png",
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/inter-latin-vietnamese.woff2",
+    "assets/images/bg-breadcrumb.jpg",
+    "assets/images/bg-collection-dark.jpg",
+    "assets/images/bg-flash-wave.jpg",
+    "assets/images/bg-review-wave.jpg",
+    "assets/images/channel-lazada.png",
+    "assets/images/channel-sendo.png",
+    "assets/images/channel-shopee.png",
+    "assets/images/channel-tiki.png",
+    "assets/images/icon-headphone-dark.png",
+    "assets/images/icon-info-headphone.png",
+    "assets/images/icon-info-mic.png",
+    "assets/images/icon-info-stereo.png",
+    "assets/images/policy-payment.png",
+    "assets/images/policy-returns.png",
+    "assets/images/policy-shipping.png",
+    "assets/images/policy-warranty.png",
+    "assets/images/store-stat-1.png",
+    "assets/images/store-stat-2.png",
+    "assets/images/store-stat-3.png",
+    "assets/images/store-stat-4.png"
+  ],
+  "styles": [
+    {
+      "handle": "amsac-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "amsac-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer_policy",
+    "footer_support",
+    "footer_categories"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "policy-strip": "template-part/policy-strip.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "policy-strip": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "policy-strip": {
+      "label": "Dải cam kết dịch vụ",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang tiêu chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ Landing",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Khung trống",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mt-body">
+{{ od_part("header") }}
+<main id="main-content" class="mt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mt-arch-crumbs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":14,"bottom":8}}} -->
+<!-- od:core/row {"id":"mt-arch-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mt-arch-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"mt-arch-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-arch-feat-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":18}},"meta":{"class_name":"mt-arch-feat-sec"}} -->
+<!-- od:core/stack {"id":"mt-arch-feat-stack","props":{"direction":"column","wrap":false,"gap":14}} -->
+<!-- od:core/heading {"id":"mt-arch-feat-h","props":{"level":"h2","text":"Tin nổi bật","size":"2xl","align":"center"}} /-->
+<!-- od:core/list {"id":"mt-arch-feat-list","props":{"query_mode":"dynamic","type_key":"post","limit":5,"pagination_mode":"none","layout":"grid","columns":{"desktop":2,"tablet":1,"mobile":1},"gap":{"desktop":14,"tablet":12,"mobile":12},"show_image":true,"aspect_ratio":"16_9","show_taxonomy":false,"show_date":true,"show_excerpt":true,"excerpt_lines":"3"}} -->
+<!-- od:core/loop-item {"id":"mt-arch-feat-item","props":{"surface":"none","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"mt-arch-feat-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true,"radius":"md"}} /-->
+<!-- od:core/entry-meta {"id":"mt-arch-feat-meta","props":{"items":["published_date"],"show_icons":true,"align":"left"}} /-->
+<!-- od:core/entry-title {"id":"mt-arch-feat-title","props":{"tag":"h3","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"mt-arch-feat-ex","props":{"max_chars":140,"max_lines":"3","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- od:may-tram/responsive-poster {"id":"mt-arch-banner","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-blog-monitor.jpg","mobile_image_path":"/themes/may-tram/assets/images/banner-blog-monitor.jpg","alt":"Khuyến mãi màn hình Gaming OLED nhận quà tại Máy Trạm","href":"/shop"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-arch-loop-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":32}},"meta":{"class_name":"mt-blog-home-sec mt-arch-loop-sec"}} -->
+<!-- od:core/stack {"id":"mt-arch-loop-stack","props":{"direction":"column","wrap":false,"gap":16}} -->
+<!-- od:core/archive-title {"id":"mt-arch-title","props":{"tag":"h1","size":"2xl","align":"center"}} /-->
+<!-- od:core/stack {"id":"mt-arch-cat-pills","props":{"direction":"row","justify":"center","align":"center","gap":8,"wrap":true},"meta":{"class_name":"mt-blog-cat-pills"}} -->
+<!-- od:core/button {"id":"mt-blog-pill-all","props":{"link_source":"custom","variant":"primary","size":"sm","cta":{"url":"/tin-tuc","label":"Tất cả tin tức"}}} /-->
+<!-- od:core/button {"id":"mt-blog-pill-tech","props":{"link_source":"custom","variant":"outline","size":"sm","cta":{"url":"/category/tin-cong-nghe","label":"Tin công nghệ"}}} /-->
+<!-- od:core/button {"id":"mt-blog-pill-rev","props":{"link_source":"custom","variant":"outline","size":"sm","cta":{"url":"/category/danh-gia-san-pham","label":"Đánh giá sản phẩm"}}} /-->
+<!-- od:core/button {"id":"mt-blog-pill-win","props":{"link_source":"custom","variant":"outline","size":"sm","cta":{"url":"/category/thu-thuat-windows","label":"Thủ thuật Windows"}}} /-->
+<!-- od:core/button {"id":"mt-blog-pill-build","props":{"link_source":"custom","variant":"outline","size":"sm","cta":{"url":"/category/huong-dan-build-pc","label":"Hướng dẫn Build PC"}}} /-->
+<!-- /od:core/stack -->
+<!-- od:core/archive-loop {"id":"mt-arch-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":16,"tablet":12,"mobile":16},"hide_if_empty":false,"empty_message":"Chưa có bài viết nào trong chuyên mục này."}} -->
+<!-- od:core/loop-item {"id":"mt-arch-item","props":{"surface":"none","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"mt-arch-img","props":{"aspect_ratio":"3_2","link_to_entry":true,"hide_if_empty":true,"radius":"md"}} /-->
+<!-- od:core/entry-meta {"id":"mt-arch-meta","props":{"items":["published_date"],"show_icons":true,"align":"left"}} /-->
+<!-- od:core/entry-title {"id":"mt-arch-item-title","props":{"tag":"h2","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"mt-arch-item-excerpt","props":{"max_chars":140,"max_lines":"3","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"mt-arch-pag","props":{"pagination_mode":"numbers","prev_label":"‹","next_label":"›","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

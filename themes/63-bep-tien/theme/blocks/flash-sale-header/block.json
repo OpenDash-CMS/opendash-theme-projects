@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/flash-sale-header",
+  "title": "Đầu khối Giờ Vàng Giá Cực Sốc",
+  "category": "marketing",
+  "icon": "zap",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "type": "tab",
+      "key": "tab_content",
+      "label": "Nội dung"
+    },
+    {
+      "type": "media",
+      "key": "desktop_banner",
+      "label": "Banner chữ Desktop",
+      "media_kind": "image"
+    },
+    {
+      "type": "media",
+      "key": "mobile_banner",
+      "label": "Banner chữ Mobile",
+      "media_kind": "image"
+    },
+    {
+      "type": "text",
+      "key": "alt_text",
+      "label": "Mô tả banner",
+      "max_chars": 120,
+      "default": "Giờ vàng giá cực sốc 19H - 21H"
+    },
+    {
+      "type": "text",
+      "key": "countdown_label",
+      "label": "Nhãn đếm ngược",
+      "max_chars": 40,
+      "default": "Kết thúc trong:"
+    },
+    {
+      "type": "number",
+      "key": "countdown_seconds",
+      "label": "Số giây đếm ngược mặc định",
+      "default": 9704
+    },
+    {
+      "type": "repeater",
+      "key": "slots",
+      "label": "Các khung giờ vàng",
+      "min_items": 1,
+      "max_items": 5,
+      "button_label": "Thêm khung giờ",
+      "item_label_field": "time_range",
+      "default": [
+        {
+          "time_range": "8:00 - 12:00",
+          "status_text": "Đã kết thúc",
+          "is_active": false,
+          "has_countdown": false
+        },
+        {
+          "time_range": "12:00 - 16:00",
+          "status_text": "Đã kết thúc",
+          "is_active": false,
+          "has_countdown": false
+        },
+        {
+          "time_range": "16:00 - 20:00",
+          "status_text": "Đang diễn ra",
+          "is_active": true,
+          "has_countdown": true
+        }
+      ],
+      "fields": [
+        {
+          "type": "text",
+          "key": "time_range",
+          "label": "Khung giờ",
+          "required": true,
+          "max_chars": 40,
+          "default": "16:00 - 20:00"
+        },
+        {
+          "type": "text",
+          "key": "status_text",
+          "label": "Trạng thái",
+          "max_chars": 40,
+          "default": "Đã kết thúc"
+        },
+        {
+          "type": "boolean",
+          "key": "is_active",
+          "label": "Đang chọn mặc định",
+          "default": false
+        },
+        {
+          "type": "boolean",
+          "key": "has_countdown",
+          "label": "Hiện đồng hồ đếm ngược",
+          "default": false
+        }
+      ]
+    }
+  ]
+}

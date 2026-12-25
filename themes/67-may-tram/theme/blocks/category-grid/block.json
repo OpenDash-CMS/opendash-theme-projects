@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "may-tram/category-grid",
+  "title": "Lưới danh mục nổi bật",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề khối",
+      "type": "text",
+      "default": "Danh mục nổi bật"
+    },
+    {
+      "key": "items",
+      "label": "Các ô danh mục",
+      "type": "repeater",
+      "default": [
+        {"label": "Laptop - Máy tính xách tay", "url": "/product-category/laptop-may-tinh-xach-tay"},
+        {"label": "PC Gaming", "url": "/product-category/pc-gaming"},
+        {"label": "Laptop Gaming - Đồ họa", "url": "/product-category/laptop-gaming-do-hoa"},
+        {"label": "Phụ kiện Laptop, PC, Khác", "url": "/product-category/phu-kien-laptop-pc-khac"},
+        {"label": "PC Đồ họa, Thiết kế, AI", "url": "/product-category/pc-do-hoa-thiet-ke-ai"},
+        {"label": "PC Văn phòng - Làm việc", "url": "/product-category/pc-van-phong-lam-viec"},
+        {"label": "Bàn phím, Chuột - Gaming Gear", "url": "/product-category/ban-phim-chuot-gaming-gear"},
+        {"label": "Linh kiện máy tính", "url": "/product-category/linh-kien-may-tinh"},
+        {"label": "Màn hình máy tính", "url": "/product-category/man-hinh-may-tinh"},
+        {"label": "Máy tính đồng bộ - Máy chủ", "url": "/product-category/may-tinh-dong-bo-may-chu"},
+        {"label": "Thiết bị văn phòng & Phần mềm", "url": "/product-category/thiet-bi-van-phong-phan-mem"},
+        {"label": "Thiết bị lưu trữ, USB, thẻ nhớ", "url": "/product-category/thiet-bi-luu-tru-usb-the-nho"},
+        {"label": "Loa, Tai nghe, Webcam", "url": "/product-category/loa-tai-nghe-webcam"},
+        {"label": "Cooling, Tản nhiệt", "url": "/product-category/cooling-tan-nhiet"},
+        {"label": "Thiết bị mạng, Camera", "url": "/product-category/thiet-bi-mang-camera"}
+      ],
+      "fields": [
+        {
+          "key": "label",
+          "label": "Tên danh mục",
+          "type": "text",
+          "default": "Danh mục"
+        },
+        {
+          "key": "url",
+          "label": "Đường dẫn",
+          "type": "url",
+          "default": "/shop"
+        },
+        {
+          "key": "icon_image",
+          "label": "Ảnh danh mục 65x65",
+          "type": "media"
+        }
+      ]
+    }
+  ]
+}

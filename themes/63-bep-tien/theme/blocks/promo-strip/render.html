@@ -1,0 +1,17 @@
+<div class="bt-top-promo">
+  <a href="{{ cta_url | default('/xa-kho-gia-soc', true) }}" class="bt-top-promo-link" aria-label="{{ alt_text | default('Siêu sale Bếp Tiện', true) }}">
+    {% if desktop_image and desktop_image.url %}
+      <picture class="bt-top-promo-pic">
+        {% if mobile_image and mobile_image.url %}
+          <source media="(max-width: 767px)" srcset="{{ mobile_image.url }}">
+        {% endif %}
+        <img src="{{ desktop_image.url }}" alt="{{ alt_text | default('Siêu sale Bếp Tiện', true) }}" loading="eager" decoding="async">
+      </picture>
+    {% else %}
+      <picture class="bt-top-promo-pic">
+        <source media="(max-width: 767px)" srcset="/themes/bep-tien/assets/images/banner-top-bar-mb.jpg">
+        <img src="/themes/bep-tien/assets/images/banner-top-bar.jpg" alt="{{ alt_text | default('Siêu sale Bếp Tiện — Đồ gia dụng giảm đến 40%', true) }}" loading="eager" decoding="async">
+      </picture>
+    {% endif %}
+  </a>
+</div>

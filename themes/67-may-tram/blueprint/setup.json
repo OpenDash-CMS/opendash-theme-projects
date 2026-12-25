@@ -1,0 +1,69 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Máy Trạm",
+    "tagline": "PC Gaming, Laptop Workstation & Linh kiện chính hãng",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "commerce": {
+    "enabled": true,
+    "shipping_zones": [
+      {
+        "name": "Toàn quốc (Việt Nam)",
+        "countries": [
+          "VN"
+        ],
+        "active": true,
+        "rates": [
+          {
+            "label": "Giao nhanh nội thành (2 giờ)",
+            "kind": "flat",
+            "amount_minor": 30000,
+            "active": true
+          },
+          {
+            "label": "Miễn phí vận chuyển đơn từ 2.000.000₫",
+            "kind": "free_over_subtotal",
+            "amount_minor": 0,
+            "min_subtotal_minor": 2000000,
+            "active": true
+          },
+          {
+            "label": "Nhận trực tiếp tại Showroom Máy Trạm",
+            "kind": "local_pickup",
+            "amount_minor": 0,
+            "active": true
+          }
+        ]
+      }
+    ],
+    "discounts": [
+      {
+        "code": "MAYTRAM100",
+        "kind": "fixed_amount",
+        "value_minor": 100000,
+        "min_subtotal_minor": 2000000,
+        "active": true
+      },
+      {
+        "code": "BUILDPC5",
+        "kind": "percentage",
+        "value_minor": 5,
+        "min_subtotal_minor": 5000000,
+        "active": true
+      },
+      {
+        "code": "FREESHIPMT",
+        "kind": "free_shipping",
+        "value_minor": 0,
+        "min_subtotal_minor": 1000000,
+        "active": true
+      }
+    ]
+  },
+  "theme": {
+    "activate": "folder:may-tram"
+  }
+}

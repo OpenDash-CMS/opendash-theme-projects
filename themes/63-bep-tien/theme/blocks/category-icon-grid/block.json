@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/category-icon-grid",
+  "title": "Lưới danh mục nổi bật",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "type": "tab", "key": "tab_content", "label": "Nội dung" },
+    { "type": "text", "key": "heading", "label": "Tiêu đề khối", "max_chars": 100, "default": "Danh mục nổi bật" },
+    {
+      "type": "select",
+      "key": "heading_tag",
+      "label": "Thẻ tiêu đề HTML",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h1", "label": "H1" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "repeater",
+      "key": "items",
+      "label": "Các ô danh mục",
+      "min_items": 1,
+      "max_items": 24,
+      "button_label": "Thêm danh mục",
+      "item_label_field": "label",
+      "default": [
+        { "label": "Gia dụng", "url": "/product-category/do-gia-dung" },
+        { "label": "Máy sấy quần áo", "url": "/product-category/may-say-quan-ao" },
+        { "label": "Máy giặt", "url": "/product-category/may-giat" },
+        { "label": "Tivi", "url": "/product-category/tivi" },
+        { "label": "Máy lạnh", "url": "/product-category/may-lanh" },
+        { "label": "Tủ lạnh", "url": "/product-category/tu-lanh" }
+      ],
+      "fields": [
+        { "type": "text", "key": "label", "label": "Tên danh mục", "required": true, "max_chars": 60, "default": "Danh mục" },
+        { "type": "url", "key": "url", "label": "Liên kết", "default": "/shop" },
+        { "type": "media", "key": "image", "label": "Ảnh danh mục", "media_kind": "image" }
+      ]
+    }
+  ]
+}

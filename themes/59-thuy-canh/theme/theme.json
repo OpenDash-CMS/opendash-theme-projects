@@ -1,0 +1,225 @@
+{
+  "manifest_version": 1,
+  "theme_id": "thuy-canh",
+  "name": "Thủy Cảnh",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "thuy-canh",
+  "description": "Giao diện thương mại điện tử thủy sinh, bể cá cảnh và dịch vụ setup trọn gói Thủy Cảnh.",
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Mặc định (Khung chuẩn)",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ / Landing",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Canvas trống",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "menus": {
+    "slots": {
+      "primary": {
+        "label": "Điều hướng chính"
+      },
+      "footer_policy": {
+        "label": "Chính sách"
+      },
+      "footer_guide": {
+        "label": "Hướng dẫn"
+      }
+    }
+  },
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/google-sans-latin-400.woff2",
+    "assets/fonts/google-sans-latin-500.woff2",
+    "assets/fonts/google-sans-latin-700.woff2",
+    "assets/fonts/google-sans-vietnamese-400.woff2",
+    "assets/fonts/google-sans-vietnamese-500.woff2",
+    "assets/fonts/google-sans-vietnamese-700.woff2",
+    "assets/fonts/nunito-latin-400.woff2",
+    "assets/fonts/nunito-latin-500.woff2",
+    "assets/fonts/nunito-latin-600.woff2",
+    "assets/fonts/nunito-latin-700.woff2",
+    "assets/fonts/nunito-latin-800.woff2",
+    "assets/fonts/nunito-vietnamese-400.woff2",
+    "assets/fonts/nunito-vietnamese-500.woff2",
+    "assets/fonts/nunito-vietnamese-600.woff2",
+    "assets/fonts/nunito-vietnamese-700.woff2",
+    "assets/fonts/nunito-vietnamese-800.woff2",
+    "assets/images/about-contact-bg.png",
+    "assets/images/about-deco.png",
+    "assets/images/about-metric-1.png",
+    "assets/images/about-metric-2.png",
+    "assets/images/about-metric-3.png",
+    "assets/images/about-metric-4.png",
+    "assets/images/about-statistical-bg.jpg",
+    "assets/images/about-time-1.png",
+    "assets/images/about-time-2.png",
+    "assets/images/banner-promo-mobile.png",
+    "assets/images/breadcrumb-bg.jpg",
+    "assets/images/category-deco-left.png",
+    "assets/images/category-deco-right.png",
+    "assets/images/contact-icon-address.png",
+    "assets/images/contact-icon-online.png",
+    "assets/images/contact-icon-store.png",
+    "assets/images/contact-sidebar-bg.png",
+    "assets/images/faq-badge.svg",
+    "assets/images/feedback-deco.png",
+    "assets/images/footer-bg-mobile.jpg",
+    "assets/images/footer-bg.jpg",
+    "assets/images/logo-thuy-canh.png",
+    "assets/images/payment-atm.png",
+    "assets/images/payment-moca.png",
+    "assets/images/payment-momo.png",
+    "assets/images/payment-visa.png",
+    "assets/images/payment-vnpay.png",
+    "assets/images/payment-zalopay.png",
+    "assets/images/qr-zalo.jpg",
+    "assets/images/setup-detail-icon.png",
+    "assets/images/setup-icon-1.png",
+    "assets/images/setup-icon-2.png",
+    "assets/images/setup-icon-3.png",
+    "assets/images/setup-icon-4.png",
+    "assets/images/setup-icon-5.png",
+    "assets/images/setup-icon-6.png",
+    "assets/images/social-facebook.svg",
+    "assets/images/social-instagram.svg",
+    "assets/images/social-lazada.svg",
+    "assets/images/social-shopee.svg",
+    "assets/images/social-tiktok.svg",
+    "assets/images/title-fish-icon.png",
+    "assets/images/video-wave-bg.jpg",
+    "assets/images/wave-pattern.png",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ],
+  "styles": [
+    {
+      "handle": "thuy-canh-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "thuy-canh-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true
+    }
+  ],
+  "design_tokens": {
+    "colors": {
+      "primary": "#007fde",
+      "primary-hover": "#0069ba",
+      "accent": "#fbab18",
+      "surface": "#ffffff",
+      "surface-alt": "#ebf7ff",
+      "surface-subtle": "#f1f9ff",
+      "text": "#333333",
+      "text-muted": "#5c6c7c",
+      "border": "#d6eaf8",
+      "contrast": "#003d6e"
+    },
+    "fonts": {
+      "heading": "\"Google Sans\", \"Nunito\", -apple-system, BlinkMacSystemFont, sans-serif",
+      "body": "\"Nunito\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+    },
+    "radii": {
+      "sm": "6px",
+      "md": "10px",
+      "lg": "14px",
+      "xl": "20px",
+      "2xl": "28px"
+    },
+    "spacing": {
+      "container": "1340px",
+      "container_boxed": "1340px",
+      "container_wide": "1440px",
+      "container_gutter": "16px"
+    }
+  }
+}

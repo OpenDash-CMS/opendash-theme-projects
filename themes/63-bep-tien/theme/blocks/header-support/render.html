@@ -1,0 +1,31 @@
+<div class="bt-hdr-support">
+  <a href="tel:{{ (hotline_number | default('19006868', true)) | replace(' ', '') }}" class="bt-hdr-action bt-hdr-hotline">
+    <svg class="bt-hdr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M4 13v-2a8 8 0 0 1 16 0v2M4 13a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1H4Zm16 0h-1a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2Z"/>
+    </svg>
+    <span class="bt-hdr-lines">
+      <small>{{ hotline_label | default('Bán hàng', true) }}</small>
+      <strong>{{ hotline_number | default('1900 6868', true) }}</strong>
+    </span>
+  </a>
+  <a href="{{ showroom_url | default('/he-thong-cua-hang', true) }}" class="bt-hdr-action bt-hdr-showroom">
+    <svg class="bt-hdr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 9.5 5 4h14l2 5.5M4 10v10h16V10M9 20v-6h6v6"/>
+    </svg>
+    <span class="bt-hdr-lines">
+      <small>Hệ thống</small>
+      <strong>Showroom</strong>
+    </span>
+  </a>
+  <a href="{{ account_url | default('/account', true) }}" class="bt-hdr-account" aria-label="Tài khoản">
+    <svg class="bt-hdr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 7.5a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.5 19.5a7.5 7.5 0 0 1 15 0"/>
+    </svg>
+  </a>
+  <a href="/shop" class="bt-hdr-account bt-hdr-wish" aria-label="Sản phẩm yêu thích">
+    <svg class="bt-hdr-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/>
+    </svg>
+    <span class="bt-hdr-wish-badge" aria-hidden="true">0</span>
+  </a>
+</div>

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "viet-quang-electro/customer-reviews",
+  "title": "Đánh giá khách hàng kèm sản phẩm đã mua",
+  "category": "marketing",
+  "icon": "message-square-quote",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "key": "heading", "label": "Tiêu đề mục", "type": "text", "default": "Đánh giá của khách hàng", "required": true },
+    {
+      "key": "items",
+      "label": "Danh sách đánh giá",
+      "type": "repeater",
+      "item_label_field": "author_name",
+      "button_label": "Thêm đánh giá",
+      "min_items": 1,
+      "max_items": 6,
+      "fields": [
+        { "key": "author_name", "label": "Tên khách hàng", "type": "text", "default": "Hồng Mến", "required": true },
+        { "key": "author_role", "label": "Nghề nghiệp / Khu vực", "type": "text", "default": "Kinh doanh" },
+        { "key": "avatar", "label": "Ảnh đại diện", "type": "media", "default": null },
+        { "key": "avatar_asset", "label": "Ảnh đại diện nội bộ", "type": "text", "default": "review-avatar-01.png" },
+        { "key": "rating", "label": "Số sao (1-5)", "type": "number", "default": 5, "min": 1, "max": 5 },
+        { "key": "quote", "label": "Nội dung đánh giá", "type": "textarea", "default": "Sản phẩm chất lượng cao, hình ảnh sắc nét và giao lắp đúng hẹn." },
+        { "key": "product", "label": "Sản phẩm đã mua", "type": "entry_ref", "target_types": ["product"], "default": null }
+      ],
+      "default": [
+        { "author_name": "Hồng Mến", "author_role": "Kinh doanh", "avatar": null, "rating": 5, "quote": "Tôi mua TV 55 inch tại Việt Quang Electro, hình ảnh sắc nét, âm thanh sống động. Nhân viên tư vấn nhiệt tình, giao hàng nhanh.", "product": null },
+        { "author_name": "Phương Ly", "author_role": "Sinh viên", "avatar": null, "rating": 5, "quote": "Đặt hàng được giao nhanh, đóng gói cẩn thận. Loa hoạt động ổn định, âm thanh vượt mong đợi. Sẽ ủng hộ thêm nhiều lần nữa.", "product": null },
+        { "author_name": "Hà Phương", "author_role": "Kế toán", "avatar": null, "rating": 5, "quote": "Nồi đa năng thật sự tiện lợi, cả nhà mình dùng liên tục mỗi tuần. Đây là một trong những sản phẩm gia dụng đáng mua nhất.", "product": null }
+      ]
+    }
+  ]
+}

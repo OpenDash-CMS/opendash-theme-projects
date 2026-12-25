@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "thuy-canh/footer-trust",
+  "title": "Khối Kênh Kết Nối & Thanh Toán",
+  "category": "layout",
+  "icon": "shield",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Chế độ hiển thị",
+      "type": "select",
+      "default": "payment_bar",
+      "options": [
+        { "label": "Kênh kết nối & Zalo QR", "value": "social_qr" },
+        { "label": "Bản quyền & cổng thanh toán", "value": "payment_bar" }
+      ]
+    },
+    {
+      "key": "social_heading",
+      "label": "Tiêu đề mạng xã hội",
+      "type": "text",
+      "default": "THEO DÕI CHÚNG TÔI",
+      "max_chars": 80
+    },
+    {
+      "key": "qr_title",
+      "label": "Tiêu đề Zalo OA",
+      "type": "text",
+      "default": "Zalo Web App",
+      "max_chars": 60
+    },
+    {
+      "key": "qr_subtitle",
+      "label": "Mô tả quét QR",
+      "type": "text",
+      "default": "Quét mã QR để đặt mua & tư vấn hồ thủy sinh nhanh chóng",
+      "max_chars": 140
+    },
+    {
+      "key": "copyright_text",
+      "label": "Dòng bản quyền",
+      "type": "text",
+      "default": "© Bản quyền thuộc về Thủy Cảnh Studio · Hệ sinh thái thủy sinh chuyên nghiệp",
+      "max_chars": 160
+    },
+    {
+      "key": "social_url",
+      "label": "Đường dẫn trang liên hệ / mạng xã hội",
+      "type": "text",
+      "default": "/lien-he",
+      "max_chars": 160
+    }
+  ]
+}

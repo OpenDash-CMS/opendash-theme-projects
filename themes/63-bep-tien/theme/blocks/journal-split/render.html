@@ -1,0 +1,65 @@
+{% set posts = od_query(type='post', limit=4, sort='published_at_desc') %}
+<div class="bt-panel bt-journal-box">
+  {% if heading %}
+    <h2 class="bt-panel-title">{{ heading }}</h2>
+  {% endif %}
+  {% if posts and posts | length > 0 %}
+    <div class="bt-journal-grid">
+      {% set lead = posts[0] %}
+      <article class="bt-journal-featured">
+        <a href="{{ lead.url }}" class="bt-journal-feat-thumb">
+          {% if lead.featured_image %}
+            {{ od_image(lead.featured_image, alt=lead.title, class="bt-journal-img", loading="eager") }}
+          {% elif lead.cover_url %}
+            <img src="{{ lead.cover_url }}" alt="{{ lead.title }}" class="bt-journal-img" loading="eager" decoding="async">
+          {% else %}
+            <span class="bt-journal-img-ph" aria-hidden="true"></span>
+          {% endif %}
+        </a>
+        <div class="bt-journal-feat-body">
+          <h3 class="bt-journal-feat-title">
+            <a href="{{ lead.url }}">{{ lead.title }}</a>
+          </h3>
+          {% if lead.excerpt %}
+            <p class="bt-journal-feat-excerpt">{{ lead.excerpt }}</p>
+          {% endif %}
+          {% if lead.published_at %}
+            <time class="bt-journal-date" datetime="{{ lead.published_at }}"><svg class="bt-journal-cal-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.8"/><path d="M5 1.8v2.4M11 1.8v2.4M2 6.5h12"/></svg><span>{{ lead.published_at | date_format("%d/%m/%Y") }}</span></time>
+          {% endif %}
+        </div>
+      </article>
+
+      <div class="bt-journal-side">
+        {% for item in posts[1:4] %}
+          <article class="bt-journal-row">
+            <a href="{{ item.url }}" class="bt-journal-row-thumb">
+              {% if item.featured_image %}
+                {{ od_image(item.featured_image, alt=item.title, class="bt-journal-img", loading="eager") }}
+              {% elif item.cover_url %}
+                <img src="{{ item.cover_url }}" alt="{{ item.title }}" class="bt-journal-img" loading="eager" decoding="async">
+              {% else %}
+                <span class="bt-journal-img-ph" aria-hidden="true"></span>
+              {% endif %}
+            </a>
+            <div class="bt-journal-row-body">
+              <h3 class="bt-journal-row-title">
+                <a href="{{ item.url }}">{{ item.title }}</a>
+              </h3>
+              {% if item.excerpt %}
+                <p class="bt-journal-row-excerpt">{{ item.excerpt }}</p>
+              {% endif %}
+              {% if item.published_at %}
+                <time class="bt-journal-date" datetime="{{ item.published_at }}"><svg class="bt-journal-cal-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.8"/><path d="M5 1.8v2.4M11 1.8v2.4M2 6.5h12"/></svg><span>{{ item.published_at | date_format("%d/%m/%Y") }}</span></time>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="bt-journal-footer">
+      <a href="{{ more_url | default('/tin-tuc', true) }}" class="bt-journal-more">{{ more_label | default('Đọc thêm bài viết', true) }}</a>
+    </div>
+  {% else %}
+    <p class="bt-journal-empty">Hiện chưa có bài viết tư vấn nào.</p>
+  {% endif %}
+</div>

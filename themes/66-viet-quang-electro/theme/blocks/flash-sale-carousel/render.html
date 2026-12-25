@@ -1,0 +1,80 @@
+{% set prods = od_products(tag=(tag_slug | default('flash-sale')), on_sale=true, limit=(limit | default(6) | int)) %}
+{% if not prods %}
+  {% set prods = od_products(on_sale=true, limit=(limit | default(6) | int)) %}
+{% endif %}
+{% set sold_counts = [86, 158, 98, 126, 144, 74] %}
+<div class="vq-flash-carousel" data-vq-flash-carousel>
+  <button type="button" class="vq-flash-nav is-prev" data-vq-flash-prev aria-label="Sản phẩm trước">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <div class="vq-flash-track" data-vq-flash-track>
+    {% for p in prods %}
+    {% set sold = p.sales_count if (p.sales_count and p.sales_count > 0) else sold_counts[loop.index0 % 6] %}
+    {% set fill_pct = 55 + ((sold * 7) % 38) %}
+    <article class="vq-pcard vq-flash-card od-product-card" data-entry-id="{{ p.entry_id }}">
+      <div class="vq-pcard-media">
+        <a href="{{ p.url or '#' }}" class="vq-pcard-thumb" aria-label="{{ p.title }}">
+          {% if p.thumbnail_url %}
+          <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" loading="eager">
+          {% else %}
+          <img src="/themes/viet-quang-electro/assets/images/icon-policy-1.png" alt="{{ p.title }}" loading="eager">
+          {% endif %}
+        </a>
+        <div class="vq-pcard-actions">
+          <button type="button" class="od-wishlist-btn" data-od-wishlist-toggle data-entry-id="{{ p.entry_id }}"{% if p.default_variant_id %} data-variant-id="{{ p.default_variant_id }}"{% endif %} aria-pressed="false" aria-label="Thêm vào yêu thích">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+          </button>
+          <button type="button" class="od-quick-view-btn vq-qv-icon" data-od-quick-view="{{ p.entry_id }}" aria-haspopup="dialog" aria-label="Xem nhanh">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-6.75 9.75-6.75S21.75 12 21.75 12s-3.75 6.75-9.75 6.75S2.25 12 2.25 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="vq-pcard-body">
+        <div class="vq-pcard-tags">
+          <span class="vq-installment-tag">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <span>Trả góp</span>
+          </span>
+        </div>
+        <div class="vq-flash-price-box">
+          <div class="vq-fp-text">
+            <strong class="vq-fp-now">{{ p.price_formatted }}</strong>
+            {% if p.compare_at_formatted %}
+            <div class="vq-fp-old-row">
+              <del class="vq-fp-old">{{ p.compare_at_formatted }}</del>
+              {% if p.discount_percent %}
+              <span class="vq-fp-disc">(-{{ p.discount_percent }}%)</span>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
+          <span class="vq-fp-bolt" aria-hidden="true">
+            <svg width="18" height="22" viewBox="0 0 24 24" fill="#FFE600"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+          </span>
+        </div>
+        <h3 class="vq-pcard-title">
+          <a href="{{ p.url or '#' }}">{{ p.title }}</a>
+        </h3>
+        <div class="vq-sold-bar">
+          <span class="vq-sold-flame" aria-hidden="true">
+            <img src="/themes/viet-quang-electro/assets/images/icon-fire.png" alt="" width="18" height="22" loading="eager">
+          </span>
+          <div class="vq-sold-track">
+            <span class="vq-sold-fill" style="width: {{ fill_pct }}%;"></span>
+            <span class="vq-sold-text">{{ sold }} sản phẩm đã bán</span>
+          </div>
+        </div>
+        <div class="vq-pcard-compare">
+          <button type="button" class="od-compare-btn vq-compare-link" data-od-compare-toggle data-entry-id="{{ p.entry_id }}" aria-pressed="false">
+            <span class="vq-plus-circle" aria-hidden="true">+</span>
+            <span>So sánh</span>
+          </button>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <button type="button" class="vq-flash-nav is-next" data-vq-flash-next aria-label="Sản phẩm tiếp theo">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+  </button>
+</div>

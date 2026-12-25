@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ams-body">
+{{ od_part("header") }}
+<main id="main-content" class="ams-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ams-prod-crumbs-sec","props":{"tag":"section","content_width":"full","spacing_y":"none"},"meta":{"class_name":"ams-subpage-hero"}} -->
+<!-- od:core/row {"id":"ams-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ams-prod-crumbs-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ams-prod-crumbs-stack","props":{"direction":"column","gap":12,"align":"center"}} -->
+<!-- od:core/breadcrumbs {"id":"ams-prod-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"center"}} /-->
+<!-- od:core/entry-title {"id":"ams-prod-hero-title","props":{"tag":"h1","size":"5xl","align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ams-prod-main-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":36,"bottom":24}}} -->
+<!-- od:core/row {"id":"ams-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":16},"stack_below":"md"}} -->
+<!-- od:core/column {"id":"ams-prod-gallery-col","props":{"span":{"desktop":7,"mobile":12}}} -->
+<!-- od:core/product-gallery {"id":"ams-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"lg"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ams-prod-buy-col","props":{"span":{"desktop":5,"mobile":12}}} -->
+<!-- od:core/stack {"id":"ams-prod-buy-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/entry-title {"id":"ams-prod-title","props":{"tag":"h2","size":"3xl"}} /-->
+<!-- od:core/product-buy-box {"id":"ams-prod-buy-box","props":{"show_sku":true,"show_stock":true,"show_buy_now":true,"sticky_mobile":false,"button_label":"Thêm vào giỏ hàng","buy_now_label":"Mua ngay"}} /-->
+<!-- od:core/stack {"id":"ams-prod-promo-box","props":{"direction":"column","gap":10,"surface":"bordered","radius":"lg","padding":{"top":14,"right":16,"bottom":14,"left":16}},"meta":{"class_name":"ams-prod-promo"}} -->
+<!-- od:core/heading {"id":"ams-prod-promo-h","props":{"level":"h3","text":"Ưu đãi & cam kết Âm Sắc","size":"md","weight":"bold"}} /-->
+<!-- od:core/feature-list {"id":"ams-prod-promo-list","props":{"columns":1,"variant":"compact","icon_default":"check-circle","items":[{"icon":"check-circle","title":"Giảm thêm 250.000₫ cho đơn từ 3,5 triệu đồng","description":"Áp dụng trực tiếp khi thanh toán tại giỏ hàng hoặc showroom."},{"icon":"truck","title":"Miễn phí vận chuyển & dùng thử 30 ngày","description":"Đóng gói chống sốc hai lớp, hỗ trợ kiểm tra trước khi nhận."},{"icon":"shield-check","title":"Bảo hành chính hãng 24 tháng 1 đổi 1","description":"Kiểm tra bảo hành điện tử theo số serial sản phẩm."}]}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ams-prod-specs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":28}},"meta":{"class_name":"ams-prod-specs-sec"}} -->
+<!-- od:core/row {"id":"ams-prod-specs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ams-prod-specs-col","props":{"span":12}} -->
+<!-- od:core/spec-list {"id":"ams-prod-highlights","props":{"heading":"Thông số nổi bật","variant":"cards","columns":2,"items":[{"label":"40mm","meta":"Driver Size","value":"Neodymium","highlight":true},{"label":"285g","meta":"Trọng lượng","value":"Siêu nhẹ"},{"label":"45h","meta":"Thời lượng pin","value":"Khi bật ANC"},{"label":"v5.3","meta":"Bluetooth®","value":"Đa thiết bị"},{"label":"Hybrid ANC","meta":"Chống ồn","value":"-42 dB"},{"label":"USB-C","meta":"Cổng sạc","value":"Sạc nhanh"}]}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ams-prod-tabs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":36}},"meta":{"class_name":"ams-prod-tabs-sec"}} -->
+<!-- od:core/row {"id":"ams-prod-tabs-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":20},"stack_below":"md"}} -->
+<!-- od:core/column {"id":"ams-prod-tabs-col","props":{"span":{"desktop":9,"mobile":12}}} -->
+<!-- od:core/tabs {"id":"ams-prod-tabs","props":{"style":"pills","default_tab":1,"aria_label":"Thông tin chi tiết sản phẩm"}} -->
+<!-- od:core/tab-panel {"id":"ams-prod-tab-desc","props":{"title":"Mô tả sản phẩm"}} -->
+<!-- od:core/entry-content {"id":"ams-prod-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"ams-prod-tab-spec","props":{"title":"Thông số kỹ thuật"}} -->
+<!-- od:core/spec-list {"id":"ams-prod-spec-table","props":{"heading":"Thông số kỹ thuật chi tiết","variant":"table","columns":1,"col_label":"Hạng mục","col_meta":"Chi tiết","col_value":"Giá trị","items":[{"label":"Màng loa (Driver)","meta":"Dynamic độ nhạy cao","value":"40 mm"},{"label":"Dải tần đáp ứng","meta":"Chuẩn Hi-Res Audio","value":"20 Hz – 20 kHz"},{"label":"Kết nối không dây","meta":"Hỗ trợ codec AAC / LDAC","value":"Bluetooth 5.3"},{"label":"Thời lượng pin","meta":"Sạc đầy trong 2 giờ qua USB-C","value":"45 giờ (ANC) / 60 giờ"},{"label":"Trọng lượng","meta":"Khung hợp kim & đệm Memory Foam","value":"285 g"},{"label":"Bảo hành","meta":"Chính hãng tại hệ thống Âm Sắc","value":"24 tháng"}]}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"ams-prod-tab-guide","props":{"title":"Hướng dẫn mua hàng"}} -->
+<!-- od:core/text {"id":"ams-prod-guide-txt","props":{"content":"<h3>Quy trình đặt hàng & giao nhận tại Âm Sắc</h3><p>Quý khách chọn phiên bản màu sắc phù hợp, nhấn <strong>Thêm vào giỏ hàng</strong> hoặc <strong>Mua ngay</strong> để điền thông tin nhận hàng. Đơn hàng nội thành TP.HCM và Hà Nội được giao nhanh trong ngày; các tỉnh thành khác nhận hàng từ 2–4 ngày làm việc.</p><p>Mọi sản phẩm nguyên seal đều được kiểm tra ngoại quan khi nhận và hưởng chính sách đổi mới 15 ngày đầu nếu phát sinh lỗi phần cứng từ nhà sản xuất.</p>","font_size":"base"}} /-->
+<!-- /od:core/tab-panel -->
+<!-- od:core/tab-panel {"id":"ams-prod-tab-reviews","props":{"title":"Đánh giá sản phẩm"}} -->
+<!-- od:core/product-reviews {"id":"ams-prod-reviews","props":{"heading":"Đánh giá sản phẩm","limit":10,"show_form":true}} /-->
+<!-- /od:core/tab-panel -->
+<!-- /od:core/tabs -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ams-prod-side-col","props":{"span":{"desktop":3,"mobile":12}}} -->
+<!-- od:core/stack {"id":"ams-prod-side-stack","props":{"direction":"column","gap":14,"surface":"bordered","radius":"lg","padding":{"top":18,"right":18,"bottom":18,"left":18}},"meta":{"class_name":"ams-side-news"}} -->
+<!-- od:core/heading {"id":"ams-prod-news-h","props":{"level":"h3","text":"Tin mới nhất","size":"lg","weight":"bold"}} /-->
+<!-- od:core/list {"id":"ams-prod-news-list","props":{"type_key":"post","query_mode":"dynamic","limit":5,"exclude_current":false,"pagination_mode":"none","layout":"list","columns":1,"gap":12}} -->
+<!-- od:core/loop-item {"id":"ams-prod-news-item","props":{"layout":"horizontal","surface":"none","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"ams-prod-news-img","props":{"aspect_ratio":"4_3","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ams-prod-news-t","props":{"tag":"h4","size":"sm","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ams-prod-social-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":48}},"meta":{"class_name":"ams-prod-related-sec"}} -->
+<!-- od:core/row {"id":"ams-prod-social-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ams-prod-social-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ams-prod-social-stack","props":{"direction":"column","gap":24}} -->
+<!-- od:core/related-products {"id":"ams-prod-related","props":{"source_mode":"current","limit":4,"columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"1_1","show_quick_add":true,"show_badges":true,"show_quick_view":true,"show_rating":false}} /-->
+<!-- od:core/heading {"id":"ams-prod-same-h","props":{"level":"h2","text":"Cùng phân khúc giá","size":"2xl","weight":"bold"}} /-->
+<!-- od:core/product-list {"id":"ams-prod-same-list","props":{"query_mode":"dynamic","sort":"price_desc","limit":4,"show_pagination":false,"layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_quick_view":true,"show_rating":false,"show_category":false,"empty_message":"Đang cập nhật sản phẩm."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+{{ od_part("policy-strip") }}
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

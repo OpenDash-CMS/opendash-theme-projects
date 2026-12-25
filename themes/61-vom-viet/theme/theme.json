@@ -1,0 +1,248 @@
+{
+  "manifest_version": 1,
+  "theme_id": "vom-viet",
+  "name": "Vòm Việt",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "vom-viet",
+  "description": "Giao diện kiến trúc, thiết kế nội thất và thi công trọn gói Vòm Việt chuẩn Core-first.",
+  "author": {
+    "name": "Vòm Việt Studio"
+  },
+  "license": "Open Source",
+  "tags": [
+    "architecture",
+    "interior",
+    "portfolio",
+    "vietnamese"
+  ],
+  "core_tailwind": true,
+  "recent_posts_limit": 6,
+  "design_tokens": {
+    "colors": {
+      "primary": "#c5a47e",
+      "primary-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#f8f8f8",
+      "text": "#212529",
+      "muted": "#5c656a",
+      "border": "#eaf0ec",
+      "contrast": "#192324",
+      "contrast-text": "#ffffff",
+      "accent": "#c5a47e"
+    },
+    "fonts": {
+      "heading": "\"Plus Jakarta Sans\", system-ui, -apple-system, sans-serif",
+      "body": "\"Plus Jakarta Sans\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "16px",
+      "button": "8px"
+    },
+    "spacing": {
+      "container-narrow": "48rem",
+      "container-boxed": "1320px",
+      "container-wide": "1400px",
+      "container-gutter": "16px"
+    },
+    "shadows": {
+      "card": "0 12px 30px rgba(25, 35, 36, 0.08)"
+    }
+  },
+  "menus": [
+    "primary",
+    "footer_about",
+    "footer_solutions",
+    "footer_styles"
+  ],
+  "templates": [
+    { "kind": "index", "file": "index.html" },
+    { "kind": "page", "file": "page.html" },
+    { "kind": "single", "file": "single.html" },
+    { "kind": "single", "file": "single-project.html", "content_type": "project" },
+    { "kind": "single", "file": "single-service.html", "content_type": "service" },
+    { "kind": "archive", "file": "archive.html" },
+    { "kind": "archive", "file": "archive-post.html", "content_type": "post" },
+    { "kind": "archive", "file": "archive-project.html", "content_type": "project" },
+    { "kind": "archive", "file": "archive-service.html", "content_type": "service" },
+    { "kind": "taxonomy", "file": "taxonomy.html" },
+    { "kind": "taxonomy", "file": "taxonomy-project_cat.html", "taxonomy": "project_cat" },
+    { "kind": "search", "file": "search.html" },
+    { "kind": "not_found", "file": "404.html" }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Mặc định",
+      "file": "page-layouts/default.html"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ / Landing",
+      "file": "page-layouts/landing.html"
+    }
+  ],
+  "declarations": {
+    "taxonomy_definitions": [
+      {
+        "key": "project_cat",
+        "label": "Loại công trình",
+        "hierarchical": true,
+        "public": true,
+        "rewrite_base": "loai-du-an"
+      }
+    ],
+    "content_types": [
+      {
+        "key": "project",
+        "label": "Dự án",
+        "singular_label": "Dự án",
+        "taxonomies": ["project_cat"],
+        "rewrite_base": "du-an",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "archive_per_page": 9,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt"]
+        }
+      },
+      {
+        "key": "service",
+        "label": "Dịch vụ",
+        "singular_label": "Dịch vụ",
+        "taxonomies": [],
+        "rewrite_base": "dich-vu",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "archive_per_page": 9,
+          "publication": "draft_publish",
+          "supports": ["editor", "featured_image", "excerpt"]
+        }
+      }
+    ],
+    "field_groups": [
+      {
+        "local_key": "project_meta",
+        "title": "Thông tin công trình",
+        "target_types": ["project"],
+        "fields": [
+          {
+            "key": "location",
+            "label": "Địa điểm",
+            "type": "text",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "area",
+            "label": "Diện tích",
+            "type": "text",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "function",
+            "label": "Công năng",
+            "type": "text",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "style",
+            "label": "Phong cách",
+            "type": "text",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "gallery",
+            "label": "Thư viện ảnh",
+            "type": "gallery",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          }
+        ]
+      },
+      {
+        "local_key": "service_meta",
+        "title": "Thông tin dịch vụ",
+        "target_types": ["service"],
+        "fields": [
+          {
+            "key": "duration",
+            "label": "Thời gian dự kiến",
+            "type": "text",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "scope",
+            "label": "Phạm vi triển khai",
+            "type": "text",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          },
+          {
+            "key": "deliverables",
+            "label": "Hồ sơ bàn giao",
+            "type": "text",
+            "acl": { "min_view_role": "editor", "min_edit_role": "editor", "public_exposure": "public" }
+          }
+        ]
+      }
+    ]
+  },
+  "styles": [
+    {
+      "handle": "vom-viet-main",
+      "src": "assets/style.css",
+      "conditions": ["all"]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "vom-viet-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": ["all"]
+    }
+  ],
+  "screenshot": "assets/screenshot.webp",
+  "assets": [
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/screenshot.webp",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/plus-jakarta-sans-vietnamese.woff2",
+    "assets/fonts/plus-jakarta-sans-latin-ext.woff2",
+    "assets/fonts/plus-jakarta-sans-latin.woff2",
+    "assets/images/bg-about-stone.jpg",
+    "assets/images/bg-project-sketch.jpg",
+    "assets/images/bg-contact-sketch.png",
+    "assets/images/bg-breadcrumb.jpg"
+  ]
+}

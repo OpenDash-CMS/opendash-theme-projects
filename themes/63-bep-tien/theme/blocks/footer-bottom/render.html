@@ -1,0 +1,60 @@
+<div class="bt-ftr-bottom">
+  <div class="bt-ftr-bottom-grid">
+    <div class="bt-ftr-hotline-col">
+      <h3 class="bt-ftr-h">{{ hotline_title | default('Hotline hỗ trợ', true) }}</h3>
+      <ul class="bt-ftr-hotline-list">
+        <li>
+          <span>Tư vấn mua hàng (Miễn phí)</span>
+          <a href="tel:19006868" class="bt-ftr-phone">{{ hotline_sales | default('1900 6868 (Nhánh 1)', true) }}</a>
+        </li>
+        <li>
+          <span>Hỗ trợ kỹ thuật</span>
+          <a href="tel:19006868" class="bt-ftr-phone">{{ hotline_tech | default('1900 6868 (Nhánh 2)', true) }}</a>
+        </li>
+        <li>
+          <span>Góp ý, khiếu nại</span>
+          <a href="tel:19006868" class="bt-ftr-phone">{{ hotline_feedback | default('1900 6868 (8h00 - 22h00)', true) }}</a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="bt-ftr-social-col">
+      <h3 class="bt-ftr-h">{{ social_title | default('Kết nối với Bếp Tiện', true) }}</h3>
+      <div class="bt-ftr-socials">
+        <a href="/lien-he" aria-label="Facebook Bếp Tiện"><img src="/themes/bep-tien/assets/images/social-fb.svg" alt="Facebook" width="38" height="38" loading="eager"></a>
+        <a href="/lien-he" aria-label="Instagram Bếp Tiện"><img src="/themes/bep-tien/assets/images/social-insta.svg" alt="Instagram" width="38" height="38" loading="eager"></a>
+        <a href="/shop" aria-label="Shopee Mall Bếp Tiện"><img src="/themes/bep-tien/assets/images/social-shopee.svg" alt="Shopee" width="38" height="38" loading="eager"></a>
+        <a href="/shop" aria-label="Lazada Mall Bếp Tiện"><img src="/themes/bep-tien/assets/images/social-lazada.svg" alt="Lazada" width="38" height="38" loading="eager"></a>
+        <a href="/tin-tuc" aria-label="TikTok Bếp Tiện"><img src="/themes/bep-tien/assets/images/social-tiktok.svg" alt="TikTok" width="38" height="38" loading="eager"></a>
+      </div>
+    </div>
+
+    <div class="bt-ftr-payment-col">
+      <h3 class="bt-ftr-h">{{ payment_title | default('Phương thức thanh toán', true) }}</h3>
+      <div class="bt-ftr-payments">
+        {% for idx in ['01','02','03','04','05','06','07','08','09','10'] %}
+          <span class="bt-pay-chip"><img src="/themes/bep-tien/assets/images/payment-{{ idx }}.svg" alt="Phương thức thanh toán {{ idx }}" width="46" height="28" loading="eager"></span>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="bt-ftr-qr-col">
+      <div class="bt-ftr-qr-wrap">
+        <img class="bt-ftr-qr-img" src="/themes/bep-tien/assets/images/qr-bep-tien.jpg" alt="Mã QR Zalo Mini Apps Bếp Tiện" width="76" height="76" loading="eager">
+        <div class="bt-ftr-qr-text">
+          <strong>{{ qr_title | default('Zalo Mini Apps', true) }}</strong>
+          <p>{{ qr_desc | default('Quét mã QR để mua hàng nhanh chóng', true) }}</p>
+        </div>
+      </div>
+      <div class="bt-ftr-lang-pill" aria-label="Ngôn ngữ Tiếng Việt">
+        <img src="/themes/bep-tien/assets/images/flag-vn.svg" alt="" width="18" height="12" loading="eager">
+        <span>VI</span>
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" width="11" height="11" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m3 4.5 3 3 3-3"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="bt-ftr-copy">
+    <p>{{ copyright_text | default('© Bản quyền thuộc về Bếp Tiện. Hệ thống điện gia dụng chính hãng.', true) }}</p>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="bt-flash-head" data-bt-flash-head>
+  <div class="bt-flash-ribbon">
+    {% if desktop_banner and desktop_banner.url %}
+      <picture class="bt-flash-ribbon-pic">
+        {% if mobile_banner and mobile_banner.url %}
+          <source media="(max-width: 767px)" srcset="{{ mobile_banner.url }}">
+        {% endif %}
+        <img src="{{ desktop_banner.url }}" alt="{{ alt_text | default('Giờ vàng giá cực sốc', true) }}" loading="eager" decoding="async">
+      </picture>
+    {% else %}
+      <div class="bt-flash-ribbon-fallback">
+        <h2>{{ alt_text | default('GIỜ VÀNG GIÁ CỰC SỐC', true) }}</h2>
+      </div>
+    {% endif %}
+  </div>
+  <div class="bt-flash-slots" role="group" aria-label="Khung giờ khuyến mãi">
+    {% for slot in slots %}
+      <button type="button"
+              class="bt-flash-slot {% if slot.is_active %}is-active{% endif %}"
+              data-bt-flash-slot="{{ loop.index0 }}"
+              aria-pressed="{{ 'true' if slot.is_active else 'false' }}">
+        <strong class="bt-flash-slot-time">{{ slot.time_range }}</strong>
+        {% if slot.has_countdown %}
+          <span class="bt-flash-cd-wrap">
+            <span class="bt-flash-cd-lbl">{{ countdown_label | default('Kết thúc trong:', true) }}</span>
+            <span class="bt-flash-cd-digits" data-bt-countdown="{{ countdown_seconds | default(9704, true) }}">
+              <span class="bt-cd-box" data-cd-h>02</span>:<span class="bt-cd-box" data-cd-m>41</span>:<span class="bt-cd-box" data-cd-s>44</span>
+            </span>
+          </span>
+        {% else %}
+          <span class="bt-flash-slot-status">{{ slot.status_text }}</span>
+        {% endif %}
+      </button>
+    {% endfor %}
+  </div>
+</div>

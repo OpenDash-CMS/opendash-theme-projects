@@ -1,0 +1,80 @@
+{% set cat = category_slug | default("", true) | trim %}
+{% set tag = tag_slug | default("", true) | trim %}
+{% set lim = limit | default(5, true) | int %}
+{% set cols_d = columns_desktop | default(5, true) | int %}
+{% if cat and tag %}
+  {% set items = od_products(category=cat, tag=tag, limit=lim, sort="newest") %}
+{% elif cat %}
+  {% set items = od_products(category=cat, limit=lim, sort="newest") %}
+{% elif tag %}
+  {% set items = od_products(tag=tag, limit=lim, sort="newest") %}
+{% else %}
+  {% set items = od_products(limit=lim, sort="newest") %}
+{% endif %}
+<div class="mt-pgrid-wrap" data-mt-cols="{{ cols_d }}">
+  {% if items and (items | length) > 0 %}
+  <div class="mt-pgrid mt-pgrid-cols-{{ cols_d }}">
+    {% for p in items %}
+    {% set href = p.url | default('/shop', true) %}
+    {% set avg_val = p.rating_avg | default(0, true) %}
+    {% set rcnt = p.review_count | default(0, true) %}
+    <article class="mt-pcard od-product-card">
+      <a class="mt-pcard-media" href="{{ href }}">
+        {% if p.thumbnail_url %}
+        <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" class="mt-pcard-img" width="320" height="320" loading="eager" decoding="async">
+        {% endif %}
+        {% if p.discount_percent %}
+        <span class="mt-pcard-badge">-{{ p.discount_percent }}%</span>
+        {% endif %}
+      </a>
+      <div class="mt-pcard-body">
+        <h3 class="mt-pcard-title"><a href="{{ href }}">{{ p.title }}</a></h3>
+        <div class="mt-pcard-rating">
+          <span class="mt-rating-score">{% if avg_val > 0 %}{{ avg_val | round(1) }}{% else %}0.0{% endif %}</span>
+          <span class="mt-rating-star" aria-hidden="true">&#9733;</span>
+          <span class="mt-rating-count">({{ rcnt }} Đánh giá)</span>
+        </div>
+        <div class="mt-pcard-price tabular-nums">
+          <span class="mt-price-cur">{{ p.price_formatted }}</span>
+          {% if p.compare_at_formatted %}<del class="mt-price-old">{{ p.compare_at_formatted }}</del>{% endif %}
+        </div>
+        {% if show_sold_bar %}
+        <div class="mt-pcard-sold">
+          <div class="mt-sold-label">
+            <img src="/themes/may-tram/assets/images/flash-sale-flame.png" alt="" width="13" height="15" class="mt-sold-flame" loading="eager">
+            <span>Vừa mở bán</span>
+          </div>
+          <div class="mt-sold-track" aria-hidden="true"><span class="mt-sold-fill"></span></div>
+        </div>
+        {% endif %}
+        {% if show_actions %}
+        <div class="mt-pcard-actions">
+          {% if not p.in_stock %}
+          <button type="button" class="mt-pcard-add" disabled>Hết hàng</button>
+          {% elif p.product_kind == "simple" and p.default_variant_id %}
+          <button type="button" class="mt-pcard-add" data-od-quick-add="{{ p.default_variant_id }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="mt-pcard-cart-ico" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.1L21 7H6.2"/></svg>
+            <span>Thêm vào giỏ</span>
+          </button>
+          {% else %}
+          <a href="{{ href }}" class="mt-pcard-add">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="mt-pcard-cart-ico" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.5-1.1L21 7H6.2"/></svg>
+            <span>Chọn phân loại</span>
+          </a>
+          {% endif %}
+          <button type="button" class="mt-pcard-wish" data-od-wishlist-toggle data-entry-id="{{ p.entry_id }}"{% if p.product_kind == "simple" and p.default_variant_id %} data-variant-id="{{ p.default_variant_id }}"{% endif %} aria-pressed="false" aria-label="Thêm vào yêu thích">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="mt-pcard-heart-ico" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+          </button>
+        </div>
+        {% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% if show_scroll_track %}
+  <div class="mt-pgrid-scrollbar" aria-hidden="true"><span class="mt-pgrid-thumb"></span></div>
+  {% endif %}
+  {% else %}
+  <p class="mt-pgrid-empty">{{ empty_message | default("Đang cập nhật sản phẩm mới.", true) }}</p>
+  {% endif %}
+</div>

@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/promo-strip",
+  "title": "Dải khuyến mãi đầu trang",
+  "category": "marketing",
+  "icon": "megaphone",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "type": "tab",
+      "key": "tab_content",
+      "label": "Nội dung"
+    },
+    {
+      "type": "media",
+      "key": "desktop_image",
+      "label": "Ảnh banner Desktop",
+      "media_kind": "image"
+    },
+    {
+      "type": "media",
+      "key": "mobile_image",
+      "label": "Ảnh banner Mobile",
+      "media_kind": "image"
+    },
+    {
+      "type": "text",
+      "key": "alt_text",
+      "label": "Mô tả banner",
+      "max_chars": 160,
+      "default": "Siêu sale Bếp Tiện — Đồ gia dụng giảm đến 40%"
+    },
+    {
+      "type": "text",
+      "key": "fallback_text",
+      "label": "Chữ hiển thị dự phòng",
+      "max_chars": 120,
+      "default": "SIÊU SALE BẾP TIỆN — ĐỒ GIA DỤNG GIẢM ĐẾN 40%"
+    },
+    {
+      "type": "text",
+      "key": "cta_label",
+      "label": "Nhãn nút",
+      "max_chars": 40,
+      "default": "Mua ngay"
+    },
+    {
+      "type": "url",
+      "key": "cta_url",
+      "label": "Liên kết đích",
+      "default": "/xa-kho-gia-soc"
+    }
+  ]
+}

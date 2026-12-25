@@ -1,0 +1,146 @@
+{% set q_limit = limit | default(4) | int %}
+{% set q_cols = columns_desktop | default(4) | int %}
+{% set q_style = card_style | default("flash") %}
+{% set q_sort = sort_mode | default("newest") %}
+{% set cat = (category_slug | default("")) | trim %}
+{% set with_sort = show_sort_bar | default(false) %}
+{% if cat != "" %}
+  {% if on_sale_only %}
+    {% set products = od_products(category=cat, on_sale=true, sort=q_sort, limit=q_limit) %}
+  {% else %}
+    {% set products = od_products(category=cat, sort=q_sort, limit=q_limit) %}
+  {% endif %}
+{% else %}
+  {% if on_sale_only %}
+    {% set products = od_products(on_sale=true, sort=q_sort, limit=q_limit) %}
+  {% else %}
+    {% set products = od_products(sort=q_sort, limit=q_limit) %}
+  {% endif %}
+{% endif %}
+
+{% if with_sort %}
+<div class="si-showcase-wrap" data-si-showcase>
+  <div class="si-sort-bar" data-si-sort-bar role="group" aria-label="Sắp xếp sản phẩm">
+    <button type="button" class="si-sort-pill is-active" data-si-sort="default" aria-pressed="true">Mặc định</button>
+    <button type="button" class="si-sort-pill" data-si-sort="alpha-asc" aria-pressed="false">A &rarr; Z</button>
+    <button type="button" class="si-sort-pill" data-si-sort="alpha-desc" aria-pressed="false">Z &rarr; A</button>
+    <button type="button" class="si-sort-pill" data-si-sort="price-asc" aria-pressed="false">Giá tăng dần</button>
+    <button type="button" class="si-sort-pill" data-si-sort="price-desc" aria-pressed="false">Giá giảm dần</button>
+    <button type="button" class="si-sort-pill" data-si-sort="newest" aria-pressed="false">Hàng mới nhất</button>
+    <button type="button" class="si-sort-pill" data-si-sort="oldest" aria-pressed="false">Hàng cũ nhất</button>
+  </div>
+{% endif %}
+
+<div class="si-prod-grid si-prod-grid--{{ q_style }}" style="--si-cols: {{ q_cols }};"{% if with_sort %} data-si-filterable="1"{% endif %}>
+  {% if products and products | length > 0 %}
+    {% for item in products %}
+      {% set detail = od_product(item.slug) %}
+      {% set href = item.url | default("/shop") %}
+      {% set color_ns = namespace(vals="") %}
+      {% if detail and detail["options"] %}
+        {% for opt in detail["options"] %}
+          {% set opt_l = opt.name | lower %}
+          {% if ("màu" in opt_l or "color" in opt_l) and opt.values %}
+            {% for val in opt.values %}
+              {% set vlow = val | trim | lower %}
+              {% if color_ns.vals != "" %}
+                {% set color_ns.vals = color_ns.vals ~ "," ~ vlow %}
+              {% else %}
+                {% set color_ns.vals = vlow %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+      {% set title_l = item.title | lower %}
+      {% set mat_ns = namespace(vals="") %}
+      {% if "cotton" in title_l %}{% set mat_ns.vals = mat_ns.vals ~ ",cotton" %}{% endif %}
+      {% if "su " in title_l or " su" in title_l %}{% set mat_ns.vals = mat_ns.vals ~ ",su" %}{% endif %}
+      {% if "ren" in title_l %}{% set mat_ns.vals = mat_ns.vals ~ ",ren" %}{% endif %}
+      <article class="si-prod-card si-prod-card--{{ q_style }}"{% if with_sort %} data-idx="{{ loop.index0 }}" data-title="{{ title_l }}" data-price="{{ item.price_min_minor | default(0) }}" data-cat="{{ item.primary_category.slug if item.primary_category else '' }}" data-colors="{{ color_ns.vals }}" data-material="{{ mat_ns.vals | trim(',') }}"{% endif %}>
+        <div class="si-prod-media">
+          <a href="{{ href }}" class="si-prod-thumb-link" aria-label="{{ item.title }}">
+            {% if item.thumbnail_url %}
+              <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" class="si-prod-img" loading="eager">
+            {% else %}
+              <div class="si-prod-img-empty" aria-hidden="true"><span>Sora</span></div>
+            {% endif %}
+          </a>
+          {% if item.discount_percent and item.discount_percent > 0 %}
+            <span class="si-prod-badge">-{{ item.discount_percent }}%</span>
+          {% endif %}
+        </div>
+
+        <div class="si-prod-body">
+          {% if detail and detail["options"] %}
+            {% for opt in detail["options"] %}
+              {% set opt_lower = opt.name | lower %}
+              {% if "màu" in opt_lower or "color" in opt_lower %}
+                {% if opt.values and opt.values | length > 0 %}
+                  <ul class="si-swatches" aria-label="{{ opt.name }}">
+                    {% for val in opt.values[:4] %}
+                      {% set val_key = val | trim | lower %}
+                      {% set hex = "#f7819b" %}
+                      {% if val_key == "đỏ" %}{% set hex = "#b91c2c" %}
+                      {% elif val_key == "đỏ đô" %}{% set hex = "#8f1d2c" %}
+                      {% elif val_key == "hồng pastel" %}{% set hex = "#f9b4c4" %}
+                      {% elif val_key == "hồng đất" %}{% set hex = "#c97b84" %}
+                      {% elif val_key == "kem" %}{% set hex = "#efe4d4" %}
+                      {% elif val_key == "be" %}{% set hex = "#e6d2bc" %}
+                      {% elif val_key == "trắng" %}{% set hex = "#ffffff" %}
+                      {% elif val_key == "đen" %}{% set hex = "#222222" %}
+                      {% elif val_key == "nâu" %}{% set hex = "#7c533c" %}
+                      {% elif val_key == "ghi" or val_key == "xám" %}{% set hex = "#9ea3ab" %}
+                      {% elif val_key == "xanh navy" %}{% set hex = "#23395d" %}
+                      {% elif val_key == "xanh mint" %}{% set hex = "#9bd3c8" %}
+                      {% elif val_key == "xanh" %}{% set hex = "#4b7bec" %}
+                      {% elif val_key == "tím" %}{% set hex = "#9c7bb5" %}{% endif %}
+                      {% set ns = namespace(vimg="") %}
+                      {% if detail.variants %}
+                        {% for v in detail.variants %}
+                          {% if (v.option1 == val or v.option2 == val) and v.image_url and ns.vimg == "" %}
+                            {% set ns.vimg = v.image_url %}
+                          {% endif %}
+                        {% endfor %}
+                      {% endif %}
+                      <li>
+                        <button
+                          type="button"
+                          class="si-swatch{% if loop.first %} is-active{% endif %}{% if hex == '#ffffff' %} is-light{% endif %}"
+                          style="--si-swatch-bg: {{ hex }};"
+                          title="{{ val }}"
+                          aria-label="{{ val }}"
+                          aria-pressed="{{ 'true' if loop.first else 'false' }}"
+                          {% if ns.vimg != "" %}data-variant-img="{{ ns.vimg }}"{% endif %}
+                        ></button>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+
+          <h3 class="si-prod-title">
+            <a href="{{ href }}">{{ item.title }}</a>
+          </h3>
+
+          <div class="si-prod-price-row">
+            <span class="si-prod-price">{{ item.price_formatted }}</span>
+            {% if item.compare_at_formatted and item.compare_at_min_minor and item.compare_at_min_minor > item.price_min_minor %}
+              <del class="si-prod-compare">{{ item.compare_at_formatted }}</del>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <div class="si-prod-empty">
+      <p>{{ empty_text | default("Sản phẩm đang được cập nhật.") }}</p>
+    </div>
+  {% endif %}
+</div>
+
+{% if with_sort %}
+</div>
+{% endif %}

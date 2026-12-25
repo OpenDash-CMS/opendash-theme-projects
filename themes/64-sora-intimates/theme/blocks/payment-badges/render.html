@@ -1,0 +1,48 @@
+<div class="si-payment-wrap">
+  <h4 class="si-footer-subhead">{{ heading | default("PHƯƠNG THỨC THANH TOÁN") }}</h4>
+  <img src="/themes/sora-intimates/assets/images/payment.png" alt="Phương thức thanh toán Sora Intimates" class="si-payment-img">
+  {% set all_prods = od_products(limit=40) %}
+  <ul hidden id="si-catalog-swatches" aria-hidden="true">
+    {% for item in all_prods %}
+      {% set detail = od_product(item.slug) %}
+      <li data-slug="{{ item.slug }}" data-disc="{% if item.discount_percent and item.discount_percent > 0 %}-{{ item.discount_percent }}%{% endif %}">
+        {% if detail and detail["options"] %}
+          {% for opt in detail["options"] %}
+            {% set ol = opt.name | lower %}
+            {% if ("màu" in ol or "color" in ol) and opt.values %}
+              {% for val in opt.values[:4] %}
+                {% set vk = val | trim | lower %}
+                {% set hex = "#f7819b" %}
+                {% if vk == "đỏ" %}{% set hex = "#b91c2c" %}
+                {% elif vk == "đỏ đô" %}{% set hex = "#8f1d2c" %}
+                {% elif vk == "hồng pastel" %}{% set hex = "#f9b4c4" %}
+                {% elif vk == "hồng đất" %}{% set hex = "#c97b84" %}
+                {% elif vk == "kem" %}{% set hex = "#efe4d4" %}
+                {% elif vk == "be" %}{% set hex = "#e6d2bc" %}
+                {% elif vk == "trắng" %}{% set hex = "#ffffff" %}
+                {% elif vk == "đen" %}{% set hex = "#222222" %}
+                {% elif vk == "nâu" %}{% set hex = "#7c533c" %}
+                {% elif vk == "ghi" or vk == "xám" %}{% set hex = "#9ea3ab" %}
+                {% elif vk == "xanh navy" %}{% set hex = "#23395d" %}
+                {% elif vk == "xanh mint" %}{% set hex = "#9bd3c8" %}
+                {% elif vk == "xanh" %}{% set hex = "#4b7bec" %}
+                {% elif vk == "tím" %}{% set hex = "#9c7bb5" %}{% endif %}
+                {% set vimg = "" %}
+                {% if detail.variants %}
+                  {% set v_ns = namespace(url="") %}
+                  {% for v in detail.variants %}
+                    {% if (v.option1 == val or v.option2 == val) and v.image_url and v_ns.url == "" %}
+                      {% set v_ns.url = v.image_url %}
+                    {% endif %}
+                  {% endfor %}
+                  {% set vimg = v_ns.url %}
+                {% endif %}
+                <span data-label="{{ val }}" data-hex="{{ hex }}" data-img="{{ vimg }}"></span>
+              {% endfor %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>

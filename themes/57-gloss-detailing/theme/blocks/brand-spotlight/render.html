@@ -1,0 +1,42 @@
+<div class="gd-spotlight-card">
+  <div class="gd-spotlight-bg-wrap" aria-hidden="true">
+    {% if bg_image and bg_image.url is defined and bg_image.url %}
+      {{ od_image(bg_image, class="gd-spotlight-bg", alt=heading_line1, loading="eager") }}
+    {% else %}
+      <img class="gd-spotlight-bg" src="/themes/gloss-detailing/assets/images/bg-collection-header.jpg" alt="{{ heading_line1 }}" loading="eager">
+    {% endif %}
+  </div>
+  <div class="gd-spotlight-left">
+    <div class="gd-spotlight-head">
+      <div class="gd-spotlight-badge">{{ brand_badge or "3M" }}</div>
+      <h3 class="gd-spotlight-title">
+        {{ heading_line1 }}
+        <span>{{ heading_line2 }}</span>
+      </h3>
+    </div>
+    {% if pill_text %}
+      <span class="gd-spotlight-pill">{{ pill_text }}</span>
+    {% endif %}
+    <div class="gd-spotlight-benefits">
+      {% for b in benefits %}
+        <div class="gd-spotlight-benefit">
+          <div class="gd-spotlight-benefit-ico" aria-hidden="true">
+            {% set ico_name = b.icon.name if b.icon and b.icon.name is defined else (b.icon or "shield-check") %}
+            {{ od_icon(ico_name, "w-5 h-5") }}
+          </div>
+          <div>{{ b.title }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="gd-spotlight-right">
+    <div class="gd-spotlight-bottles-captions">
+      {% for c in bottle_captions %}
+        <div class="gd-spotlight-cap">
+          <strong>{{ c.name }}</strong>
+          <span>{{ c.desc }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

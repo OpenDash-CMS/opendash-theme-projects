@@ -1,0 +1,65 @@
+<div class="mt-showroom-wrap{% if not show_locator %} is-compact-map{% endif %}" data-mt-showroom-root>
+  {% if show_locator %}
+  <h1 class="mt-showroom-h1">{{ heading }}</h1>
+  <div class="mt-showroom-filter-bar">
+    <label for="mt-city-filter" class="sr-only">Chọn tỉnh thành</label>
+    <select id="mt-city-filter" class="mt-showroom-select" data-mt-city-select>
+      <option value="">Tất cả tỉnh thành</option>
+      <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+      <option value="Hà Nội">Hà Nội</option>
+      <option value="Đà Nẵng">Đà Nẵng</option>
+      <option value="Thừa Thiên Huế">Thừa Thiên Huế</option>
+    </select>
+    <button type="button" class="mt-showroom-find-btn" data-mt-find-nearest>Tìm cửa hàng gần nhất</button>
+  </div>
+  {% endif %}
+
+  <div class="{% if show_locator %}mt-showroom-grid{% else %}mt-showroom-map-only{% endif %}">
+    {% if show_locator %}
+    <div class="mt-showroom-col-list">
+      <h2 class="mt-showroom-subh">{{ list_heading }}</h2>
+      <div class="mt-showroom-card-list" data-mt-branch-list>
+        {% for item in items %}
+        <button type="button" class="mt-branch-item{% if loop.first %} is-active{% endif %}" data-mt-branch-city="{{ item.city }}" data-mt-branch-idx="{{ loop.index0 }}">
+          <strong class="mt-branch-name">{{ item.name }}</strong>
+          <span class="mt-branch-line"><strong>Địa chỉ:</strong> {{ item.address }}</span>
+          <span class="mt-branch-line"><strong>Số điện thoại:</strong> {{ item.phone }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="mt-showroom-col-map">
+      {% if show_locator %}
+      <h2 class="mt-showroom-subh">{{ map_heading }}</h2>
+      {% endif %}
+      <div class="mt-map-frame" role="region" aria-label="Bản đồ vị trí Showroom Máy Trạm">
+        <svg viewBox="0 0 640 480" class="mt-map-svg" aria-hidden="true">
+          <rect width="640" height="480" fill="#eef2f6"/>
+          <path d="M0 95 L640 135 M0 245 L640 205 M0 375 L640 350 M120 0 L155 480 M310 0 L285 480 M485 0 L510 480" stroke="#ffffff" stroke-width="14" fill="none"/>
+          <path d="M0 95 L640 135 M0 245 L640 205 M120 0 L155 480 M310 0 L285 480" stroke="#dbe3ec" stroke-width="2" fill="none"/>
+          <rect x="172" y="135" width="98" height="72" rx="8" fill="#dcebe4"/>
+          <rect x="332" y="232" width="128" height="88" rx="8" fill="#e2e8f0"/>
+          <rect x="44" y="274" width="84" height="68" rx="8" fill="#e2e8f0"/>
+          <circle cx="310" cy="218" r="36" fill="rgba(219, 1, 28, 0.12)"/>
+          <path d="M310 176c-17 0-30 13-30 30 0 22 30 52 30 52s30-30 30-52c0-17-13-30-30-30Z" fill="#db011c"/>
+          <circle cx="310" cy="206" r="10" fill="#ffffff"/>
+        </svg>
+        <div class="mt-map-overlay-cards">
+          {% for item in items %}
+          <div class="mt-map-pin-info" data-mt-map-panel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+            <div class="mt-map-pin-badge">SHOWROOM CHÍNH HÃNG</div>
+            <strong class="mt-map-pin-title">{{ item.name }}</strong>
+            <p class="mt-map-pin-addr">{{ item.address }}</p>
+            <div class="mt-map-pin-meta">
+              <span>Giờ mở cửa: 08:30 – 21:00 (Thứ 2 – CN)</span>
+              <span>Hotline: <strong>{{ item.phone }}</strong></span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

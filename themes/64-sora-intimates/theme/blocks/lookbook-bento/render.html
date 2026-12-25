@@ -1,0 +1,69 @@
+{% set top_right = [
+  { "img": item2_image, "title": item2_title | default("Mùa Yêu Đầu"), "cta": item2_cta | default("Xem Bộ Sưu Tập"), "url": item2_url | default("/bo-suu-tap") },
+  { "img": item3_image, "title": item3_title | default("Nét Đẹp Tinh Khôi"), "cta": item3_cta | default("Xem Bộ Sưu Tập"), "url": item3_url | default("/product-category/ao-nguc") }
+] %}
+{% set bottom_cards = [
+  { "img": item4_image, "title": item4_title | default("Em Là Nhất"), "cta": item4_cta | default("Xem Bộ Sưu Tập"), "url": item4_url | default("/product-category/ao-nguc") },
+  { "img": item5_image, "title": item5_title | default("Thiết Yếu Mỗi Ngày"), "cta": item5_cta | default("Xem Bộ Sưu Tập"), "url": item5_url | default("/product-category/quan-lot") },
+  { "img": item6_image, "title": item6_title | default("Lụa Tơ Mềm Mại"), "cta": item6_cta | default("Xem Bộ Sưu Tập"), "url": item6_url | default("/product-category/do-mac-nha") }
+] %}
+
+<div class="si-lookbook-wrap">
+  {% if (heading | default("Sora Intimates Collection")) == "Sora Intimates Collection" %}
+    <h2 class="si-floral-heading"><span class="si-floral-text"><span class="si-pink-txt">Sora Intimates</span> <span>Collection</span></span></h2>
+  {% else %}
+    <h2 class="si-floral-heading"><span class="si-floral-text">{{ heading }}</span></h2>
+  {% endif %}
+
+  <div class="si-lookbook-top">
+    <article class="si-lookbook-card si-lookbook-card--tall">
+      <a href="{{ item1_url | default('/product-category/do-ngu') }}" class="si-lookbook-media" aria-label="{{ item1_title | default('Đêm An Nhiên') }}">
+        {% if item1_image and item1_image.url %}
+          <img src="{{ item1_image.url }}" alt="{{ item1_image.alt | default(item1_title) }}" class="si-lookbook-img" loading="eager">
+        {% else %}
+          <div class="si-lookbook-placeholder" aria-hidden="true"></div>
+        {% endif %}
+      </a>
+      <div class="si-lookbook-caption">
+        <h3 class="si-lookbook-title">{{ item1_title | default("Đêm An Nhiên") }}</h3>
+        <a href="{{ item1_url | default('/product-category/do-ngu') }}" class="si-lookbook-pill">{{ item1_cta | default("Xem Bộ Sưu Tập") }}</a>
+      </div>
+    </article>
+
+    <div class="si-lookbook-stack">
+      {% for card in top_right %}
+        <article class="si-lookbook-card si-lookbook-card--wide">
+          <a href="{{ card.url }}" class="si-lookbook-media" aria-label="{{ card.title }}">
+            {% if card.img and card.img.url %}
+              <img src="{{ card.img.url }}" alt="{{ card.img.alt | default(card.title) }}" class="si-lookbook-img" loading="eager">
+            {% else %}
+              <div class="si-lookbook-placeholder" aria-hidden="true"></div>
+            {% endif %}
+          </a>
+          <div class="si-lookbook-caption">
+            <h3 class="si-lookbook-title">{{ card.title }}</h3>
+            <a href="{{ card.url }}" class="si-lookbook-pill">{{ card.cta }}</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="si-lookbook-bottom">
+    {% for card in bottom_cards %}
+      <article class="si-lookbook-card si-lookbook-card--bottom">
+        <a href="{{ card.url }}" class="si-lookbook-media" aria-label="{{ card.title }}">
+          {% if card.img and card.img.url %}
+            <img src="{{ card.img.url }}" alt="{{ card.img.alt | default(card.title) }}" class="si-lookbook-img" loading="lazy">
+          {% else %}
+            <div class="si-lookbook-placeholder" aria-hidden="true"></div>
+          {% endif %}
+        </a>
+        <div class="si-lookbook-caption">
+          <h3 class="si-lookbook-title">{{ card.title }}</h3>
+          <a href="{{ card.url }}" class="si-lookbook-pill">{{ card.cta }}</a>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</div>

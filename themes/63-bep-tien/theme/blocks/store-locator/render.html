@@ -1,0 +1,60 @@
+{% set branch_list = stores if (stores and stores | length > 0) else [
+  {"name":"Bếp Tiện Quận 10 — TP.HCM","province":"TP. Hồ Chí Minh","address":"128 Lý Thường Kiệt, Phường 7, Quận 10, TP. Hồ Chí Minh","phone":"1900 6868","hours":"08:00 – 22:00 (Hằng ngày)"},
+  {"name":"Bếp Tiện Thủ Đức — TP.HCM","province":"TP. Hồ Chí Minh","address":"246 Võ Văn Ngân, Phường Bình Thọ, TP. Thủ Đức, TP.HCM","phone":"1900 6868","hours":"08:00 – 21:30 (Hằng ngày)"},
+  {"name":"Bếp Tiện Ba Đình — Hà Nội","province":"Hà Nội","address":"265 Đội Cấn, Phường Liễu Giai, Quận Ba Đình, TP. Hà Nội","phone":"1900 6868","hours":"08:00 – 21:30 (Hằng ngày)"},
+  {"name":"Bếp Tiện Hải Châu — Đà Nẵng","province":"Đà Nẵng","address":"83 Nguyễn Văn Linh, Phường Nam Dương, Quận Hải Châu, TP. Đà Nẵng","phone":"1900 6868","hours":"08:00 – 21:30 (Hằng ngày)"},
+  {"name":"Bếp Tiện Ninh Kiều — Cần Thơ","province":"Cần Thơ","address":"56 Đường 30 Tháng 4, Phường An Phú, Quận Ninh Kiều, TP. Cần Thơ","phone":"1900 6868","hours":"08:00 – 21:00 (Hằng ngày)"}
+] %}
+<div class="bt-locator" data-bt-locator>
+  <div class="bt-locator-toolbar">
+    <select class="bt-locator-select" aria-label="Chọn tỉnh thành" data-bt-province-select>
+      <option value="">Tất cả tỉnh thành</option>
+      <option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+      <option value="Hà Nội">Hà Nội</option>
+      <option value="Đà Nẵng">Đà Nẵng</option>
+      <option value="Cần Thơ">Cần Thơ</option>
+    </select>
+    <button type="button" class="bt-btn-primary bt-locator-nearest" data-bt-reset-province>Tìm cửa hàng gần nhất</button>
+  </div>
+  <div class="bt-locator-grid">
+    <div class="bt-locator-list-col">
+      <h2 class="bt-locator-col-h">{{ list_heading | default('Danh sách cửa hàng', true) }}</h2>
+      <div class="bt-locator-list" role="list">
+        {% for st in branch_list %}
+          <button type="button"
+                  class="bt-locator-item {% if loop.first %}is-active{% endif %}"
+                  data-bt-store-btn="{{ loop.index0 }}"
+                  data-store-province="{{ st.province }}"
+                  aria-pressed="{{ 'true' if loop.first else 'false' }}">
+            <strong>{{ st.name }}</strong>
+            <span><b>Địa chỉ:</b> {{ st.address }}</span>
+            <span><b>Số điện thoại:</b> {{ st.phone }}</span>
+          </button>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="bt-locator-map-col">
+      <h2 class="bt-locator-col-h">{{ map_heading | default('Bản đồ', true) }}</h2>
+      <div class="bt-locator-map-card" data-bt-map-preview>
+        <div class="bt-locator-map-canvas" aria-hidden="true">
+          <svg viewBox="0 0 600 320" width="600" height="320" fill="none">
+            <rect width="600" height="320" rx="12" fill="#eff6ff"/>
+            <path d="M0 78h600M0 165h600M0 245h600M115 0v320M260 0v320M430 0v320" stroke="#dbeafe" stroke-width="6"/>
+            <path d="M40 280C170 210 290 120 560 46" stroke="#93c5fd" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="260" cy="165" r="44" fill="#2a83e9" fill-opacity="0.14"/>
+            <circle cx="260" cy="165" r="14" fill="#2a83e9"/>
+            <circle cx="260" cy="165" r="6" fill="#ffffff"/>
+          </svg>
+        </div>
+        {% for st in branch_list %}
+          <div class="bt-locator-map-info" data-bt-map-card="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+            <span class="bt-locator-badge">{{ st.province }}</span>
+            <h3>{{ st.name }}</h3>
+            <p><strong>Địa chỉ:</strong> {{ st.address }}</p>
+            <p><strong>Hotline:</strong> {{ st.phone }} · <strong>Giờ mở cửa:</strong> {{ st.hours }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>

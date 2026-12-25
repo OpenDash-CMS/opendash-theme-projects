@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ams-body">
+{{ od_part("header") }}
+<main id="main-content" class="ams-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ams-404-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":56,"bottom":56}},"meta":{"class_name":"ams-empty-state"}} -->
+<!-- od:core/row {"id":"ams-404-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ams-404-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ams-404-stack","props":{"direction":"column","gap":16,"align":"center","max_width":"lg","center_box":true}} -->
+<!-- od:core/heading {"id":"ams-404-h1","props":{"level":"h1","text":"Không tìm thấy trang","size":"4xl","align":"center"}} /-->
+<!-- od:core/text {"id":"ams-404-text","props":{"content":"<p>Đường dẫn bạn truy cập không tồn tại hoặc nội dung đã được chuyển đi.</p>","font_size":"lg","align":"center","tone":"muted"}} /-->
+<!-- od:core/stack {"id":"ams-404-actions","props":{"direction":"row","gap":12,"wrap":true,"justify":"center"}} -->
+<!-- od:core/button {"id":"ams-404-home","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/","label":"Về trang chủ","new_tab":false,"nofollow":false}}} /-->
+<!-- od:core/button {"id":"ams-404-shop","props":{"link_source":"custom","variant":"outline","size":"md","cta":{"url":"/shop","label":"Xem cửa hàng","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+{{ od_part("policy-strip") }}
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

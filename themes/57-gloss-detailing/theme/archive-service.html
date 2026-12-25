@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body>
+{{ od_part("header") }}
+<main id="main-content" class="gd-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"sec-svc-head","props":{"tag":"section","content_width":"boxed","surface":"alt","spacing_y":"md"},"meta":{"class_name":"gd-light-hero gd-light-hero--services","name":"Services Header"}} -->
+<!-- od:core/row {"id":"row-svc-head","props":{"columns":1,"gap":16}} -->
+<!-- od:core/column {"id":"col-svc-head","props":{"span":12}} -->
+<!-- od:core/stack {"id":"stk-svc-head","props":{"direction":"column","gap":12,"align":"start"}} -->
+<!-- od:core/breadcrumbs {"id":"el-svc-bc","props":{"separator":"slash","hide_on_home":true}} /-->
+<!-- od:core/archive-title {"id":"el-svc-title","props":{"tag":"h1","size":"4xl","weight":"extrabold"}} /-->
+<!-- od:core/archive-description {"id":"el-svc-desc","props":{"hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"sec-svc-body","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"gd-archive-main gd-sub-services","name":"Services Main"}} -->
+<!-- od:core/row {"id":"row-svc-promises","props":{"columns":1,"gap":0,"margin":{"bottom":24}}} -->
+<!-- od:core/column {"id":"col-svc-promises","props":{"span":12}} -->
+<!-- od:core/feature-list {"id":"el-svc-promises","props":{"columns":4,"variant":"simple","icon_default":"shield-check","items":[{"icon":"shield-check","title":"Chất lượng hàng đầu","description":"Sản phẩm chính hãng 100%"},{"icon":"settings","title":"Công nghệ hiện đại","description":"Máy móc và kỹ thuật tiên tiến"},{"icon":"users","title":"Kỹ thuật viên chuyên nghiệp","description":"Giàu kinh nghiệm, tận tâm"},{"icon":"award","title":"Bảo hành uy tín","description":"Bảo hành lên đến 5 năm"}]}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+
+<!-- od:core/row {"id":"row-svc-grid","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":24,"mobile":20},"v_align":"start"}} -->
+<!-- od:core/column {"id":"col-svc-sidebar","props":{"span":{"desktop":3,"tablet":4,"mobile":12}}} -->
+<!-- od:gloss-detailing/taxonomy-sidebar {"id":"el-svc-sidebar","props":{"title":"DANH MỤC DỊCH VỤ","taxonomy_key":"service_category","all_label":"Tất cả dịch vụ","all_url":"/dich-vu","limit":12}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"col-svc-loop","props":{"span":{"desktop":9,"tablet":8,"mobile":12}}} -->
+<!-- od:core/stack {"id":"stk-svc-loop","props":{"direction":"column","gap":20}} -->
+<!-- od:core/archive-loop {"id":"el-svc-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":2},"gap":{"desktop":18,"tablet":16,"mobile":12},"hide_if_empty":false,"empty_message":"Chưa có dịch vụ nào được xuất bản."}} -->
+<!-- od:core/loop-item {"id":"el-svc-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":12,"right":12,"bottom":14,"left":12},"card_link_to_entry":true},"meta":{"class_name":"gd-archive-card gd-svc-loop-card"}} -->
+<!-- od:core/entry-featured-image {"id":"el-svc-img","props":{"aspect_ratio":"1_1","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"el-svc-item-title","props":{"tag":"h2","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"el-svc-item-ex","props":{"max_chars":115,"font_size":"sm","max_lines":"3","hide_if_empty":true}} /-->
+<!-- od:core/text {"id":"el-svc-more","props":{"content":"<p class=\"gd-card-more\">Xem chi tiết →</p>"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"el-svc-pag","props":{"pagination_mode":"numbers","align":"center","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"sec-svc-process","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"gd-svc-process-sec","name":"Services Process"}} -->
+<!-- od:core/row {"id":"row-svc-process","props":{"columns":1,"gap":20},"meta":{"class_name":"gd-svc-process-box"}} -->
+<!-- od:core/column {"id":"col-svc-process","props":{"span":12}} -->
+<!-- od:core/stack {"id":"stk-svc-process","props":{"direction":"column","gap":24,"align":"center"}} -->
+<!-- od:core/heading {"id":"hd-svc-process","props":{"level":"h2","text":"QUY TRÌNH CHĂM SÓC XE CHUYÊN NGHIỆP TẠI GLOSS DETAILING","size":"2xl","weight":"extrabold","align":"center","uppercase":true}} /-->
+<!-- od:gloss-detailing/process-steps {"id":"el-svc-process-steps","props":{}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

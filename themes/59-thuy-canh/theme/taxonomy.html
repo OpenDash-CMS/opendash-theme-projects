@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tc-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="tc-main tc-main--flush tc-sub-main tc-blog-archive-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tc-tax-hero-sec","props":{"tag":"section","content_width":"full","padding":{"top":56,"bottom":68,"left":16,"right":16}},"meta":{"class_name":"tc-sub-hero"}} -->
+<!-- od:core/row {"id":"tc-tax-hero-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"tc-tax-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tc-tax-hero-stack","props":{"direction":"column","gap":8,"align":"center"}} -->
+<!-- od:core/archive-title {"id":"tc-tax-title","props":{"tag":"h1","size":"4xl","weight":"bold","align":"center"}} /-->
+<!-- od:core/breadcrumbs {"id":"tc-tax-crumbs","props":{"separator":"slash","show_home_icon":true,"hide_on_home":true,"align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"tc-tax-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":28,"bottom":48}},"meta":{"class_name":"tc-taxonomy-section"}} -->
+<!-- od:core/row {"id":"tc-tax-row","props":{"columns":2,"layout_mode":"grid_12","gap":28,"v_align":"start"},"meta":{"class_name":"tc-blog-layout-row"}} -->
+<!-- od:core/column {"id":"tc-tax-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"tc-blog-main-col"}} -->
+<!-- od:core/stack {"id":"tc-tax-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/archive-description {"id":"tc-tax-desc","props":{}} /-->
+<!-- od:core/archive-loop {"id":"tc-tax-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":18,"tablet":16,"mobile":16},"hide_if_empty":false}} -->
+<!-- od:core/loop-item {"id":"tc-tax-item","props":{"surface":"flat","radius":"lg","card_link_to_entry":true},"meta":{"class_name":"tc-blog-card"}} -->
+<!-- od:core/entry-featured-image {"id":"tc-tax-item-img","props":{"aspect_ratio":"16_9","link_to_entry":true}} /-->
+<!-- od:core/entry-meta {"id":"tc-tax-item-meta","props":{"items":["published_date"]}} /-->
+<!-- od:core/entry-title {"id":"tc-tax-item-title","props":{"tag":"h2","link_to_entry":true,"size":"md","max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"tc-tax-item-excerpt","props":{"max_lines":"3"}} /-->
+<!-- od:core/text {"id":"tc-tax-item-more","props":{"content":"<p class=\"tc-readmore-txt\">Đọc thêm →</p>","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"tc-tax-pg","props":{"pagination_mode":"numbers","prev_label":"←","next_label":"→","align":"center","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+
+<!-- od:core/column {"id":"tc-tax-sidebar-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"tc-blog-sidebar-col"}} -->
+<!-- od:core/stack {"id":"tc-tax-sidebar-stack","props":{"direction":"column","gap":18}} -->
+<!-- od:core/card {"id":"tc-tax-sb-cats","props":{"media_position":"none","surface":"subtle","radius":"xl","padding":{"top":16,"bottom":16,"left":16,"right":16}},"meta":{"class_name":"tc-sidebar-card"}} -->
+<!-- od:core/heading {"id":"tc-tax-sb-cats-hd","props":{"level":"h3","text":"DANH MỤC","size":"sm","weight":"bold","uppercase":true}} /-->
+<!-- od:core/term-list {"id":"tc-tax-sb-cats-list","props":{"query_mode":"dynamic","taxonomy_key":"product_cat","parent_only":true,"limit":8,"show_count":false}} /-->
+<!-- /od:core/card -->
+<!-- od:core/card {"id":"tc-tax-sb-posts","props":{"media_position":"none","surface":"subtle","radius":"xl","padding":{"top":16,"bottom":16,"left":16,"right":16}},"meta":{"class_name":"tc-sidebar-card tc-sidebar-featured-posts"}} -->
+<!-- od:core/heading {"id":"tc-tax-sb-posts-hd","props":{"level":"h3","text":"TIN TỨC NỔI BẬT","size":"sm","weight":"bold","uppercase":true}} /-->
+<!-- od:core/list {"id":"tc-tax-sb-posts-list","props":{"query_mode":"dynamic","type_key":"post","sort":"published_at_desc","limit":3,"pagination_mode":"none","layout":"list","show_image":true,"aspect_ratio":"16_9","show_taxonomy":false,"show_date":true,"show_excerpt":false}} /-->
+<!-- /od:core/card -->
+<!-- od:core/card {"id":"tc-tax-sb-tags","props":{"media_position":"none","surface":"subtle","radius":"xl","padding":{"top":16,"bottom":16,"left":16,"right":16}},"meta":{"class_name":"tc-sidebar-card tc-sidebar-tags"}} -->
+<!-- od:core/heading {"id":"tc-tax-sb-tags-hd","props":{"level":"h3","text":"TAGS","size":"sm","weight":"bold","uppercase":true}} /-->
+<!-- od:core/term-list {"id":"tc-tax-sb-tags-list","props":{"query_mode":"dynamic","taxonomy_key":"category","limit":6,"show_count":false}} /-->
+<!-- /od:core/card -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

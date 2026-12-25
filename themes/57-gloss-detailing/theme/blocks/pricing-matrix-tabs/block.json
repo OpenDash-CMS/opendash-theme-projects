@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "gloss-detailing/pricing-matrix-tabs",
+  "title": "Bảng giá so sánh theo nhóm dịch vụ",
+  "category": "content",
+  "icon": "table",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút đặt lịch",
+      "type": "text",
+      "default": "ĐẶT LỊCH NGAY"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn nút đặt lịch",
+      "type": "url",
+      "default": "/lien-he"
+    },
+    {
+      "key": "note_text",
+      "label": "Ghi chú cuối bảng giá",
+      "type": "text",
+      "default": "Lưu ý: Bảng giá có thể thay đổi tùy thuộc vào kích thước xe (Sedan / SUV / MPV) và tình trạng bề mặt thực tế."
+    },
+    {
+      "key": "tabs",
+      "label": "Các nhóm bảng giá dịch vụ",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 6,
+      "item_label_field": "label",
+      "default": [
+        {
+          "label": "Rửa & Vệ sinh",
+          "matrix_title": "Rửa & Vệ sinh",
+          "matrix_subtitle": "Gói dịch vụ",
+          "packages_spec": "RỬA TIÊU CHUẨN|CƠ BẢN|150.000đ|/lần|0\nRỬA NÂNG CAO|PHỔ BIẾN|250.000đ|/lần|0\nRỬA CHI TIẾT|★ Được khuyến nghị|450.000đ|/lần|1\nRỬA PREMIUM|CAO CẤP|700.000đ|/lần|0",
+          "rows_spec": "Rửa ngoại thất|Bọt tuyết pH trung tính, rửa xe, vệ sinh mâm lốp|y|y|y|y\nVệ sinh nội thất cơ bản|Hút bụi, lau chùi bề mặt taplo & ghế|y|y|y|y\nVệ sinh chi tiết nội thất|Vệ sinh sâu từng khe kẽ, ron cửa & ngóc ngách|-|y|y|y\nVệ sinh khoang máy|Làm sạch chi tiết & dưỡng nhựa khoang động cơ|x|-|y|y\nKhử mùi & diệt khuẩn|Khử mùi điều hòa, diệt khuẩn khoang lái|x|-|y|y\nDưỡng lốp & bảo vệ nhựa|Dưỡng đen lốp cao su, phục hồi nhựa nhám|-|y|y|y"
+        },
+        {
+          "label": "Chăm sóc ngoại thất",
+          "matrix_title": "Ngoại thất & Sơn",
+          "matrix_subtitle": "Gói dịch vụ",
+          "packages_spec": "TẨY Ố & BỤI SƠN|CƠ BẢN|600.000đ|/lần|0\nĐÁNH BÓNG 1 BƯỚC|PHỔ BIẾN|1.800.000đ|/lần|0\nPHỦ CERAMIC 9H|★ Được khuyến nghị|4.500.000đ|/gói|1\nDÁN PPF TOÀN XE|CAO CẤP|28.000.000đ|/gói|0",
+          "rows_spec": "Đo độ dày sơn bằng máy|Kiểm tra thông số lớp sơn zin từng mảng thân xe|y|y|y|y\nTẩy nhựa đường, bụi sắt|Đất sét detailing chuyên dụng không gây xước|-|y|y|y\nHiệu chỉnh xoáy xước sơn|Xử lý 85-95% vết xước dăm dưới đèn soi|-|y|y|y\nPhủ màng bảo vệ UV & hóa chất|Kháng tia UV, mưa axit, hiệu ứng lá sen|-|x|y|y\nTự phục hồi xước nhiệt nhẹ|Màng TPU cao cấp chống đá văng vật lý|x|x|-|y\nBảo dưỡng định kỳ miễn phí|Kiểm tra lớp phủ định kỳ mỗi 6 tháng tại xưởng|x|-|y|y"
+        },
+        {
+          "label": "Chăm sóc nội thất",
+          "matrix_title": "Nội thất & Khử khuẩn",
+          "matrix_subtitle": "Gói dịch vụ",
+          "packages_spec": "DỌN NHANH CABIN|CƠ BẢN|500.000đ|/lần|0\nVỆ SINH CHUYÊN SÂU|PHỔ BIẾN|800.000đ|/lần|0\nDƯỠNG DA NAPA PRO|★ Được khuyến nghị|1.400.000đ|/gói|1\nCOMBO NỘI THẤT + DÀN LẠNH|CAO CẤP|1.900.000đ|/gói|0",
+          "rows_spec": "Hút bụi & làm sạch sàn trần|Xử lý khe cửa, hộc đồ, tapi cửa sạch sâu|y|y|y|y\nGiặt hơi nước nóng diệt khuẩn|Nhiệt độ 140°C an toàn cho vật liệu nội thất|-|y|y|y\nDưỡng mềm chống nứt ghế da|Dung dịch chuyên dụng không nhờn bóng|x|y|y|y\nVệ sinh dàn lạnh nội soi|Làm sạch giàn lạnh & khử ẩm mốc cửa gió|x|-|x|y\nPhủ bảo vệ chống bám bẩn da|Giảm bám mồ hôi, vết ố quần jean trên ghế sáng|x|-|y|y"
+        },
+        {
+          "label": "Dịch vụ khác",
+          "matrix_title": "Kính, Đèn & Khoang máy",
+          "matrix_subtitle": "Gói dịch vụ",
+          "packages_spec": "VỆ SINH KHOANG MÁY|CƠ BẢN|550.000đ|/lần|0\nPHỤC HỒI ĐÈN PHA|PHỔ BIẾN|650.000đ|/đôi|0\nPHỦ NANO KÍNH LÁI|★ Được khuyến nghị|600.000đ|/xe|1\nCOMBO BẢO DƯỠNG TOÀN DIỆN|TIẾT KIỆM|1.500.000đ|/gói|0",
+          "rows_spec": "Che chắn hộp đen ECU & giắc điện|Quy trình an toàn tuyệt đối với hệ thống điện|y|-|y|y\nTẩy ố cặn canxi kính|Loại bỏ màng dầu & vệt nước cứng trước khi phủ|-|y|y|y\nPhủ chống bám nước mưa|Cải thiện tầm nhìn rõ rệt khi chạy cao tốc trên 60km/h|-|x|y|y\nDưỡng ống cao su & chi tiết nhựa|Giữ khoang máy đen sạch, chống chuột bọ|y|-|x|y\nBảo hành kỹ thuật tại xưởng|Kiểm tra miễn phí nếu phát sinh ố mờ trong hạn|y|y|y|y"
+        }
+      ],
+      "fields": [
+        { "key": "label", "label": "Tên tab nhóm", "type": "text", "default": "Rửa & Vệ sinh" },
+        { "key": "matrix_title", "label": "Tiêu đề cột trái", "type": "text", "default": "Rửa & Vệ sinh" },
+        { "key": "matrix_subtitle", "label": "Phụ đề cột trái", "type": "text", "default": "Gói dịch vụ" },
+        { "key": "packages_spec", "label": "4 gói cột (Tên|Tag|Giá|Đơn vị|Nổi bật 1/0)", "type": "textarea", "default": "" },
+        { "key": "rows_spec", "label": "Các dòng hạng mục (Tên|Mô tả|y/-/x|y/-/x|y/-/x|y/-/x)", "type": "textarea", "default": "" }
+      ]
+    }
+  ]
+}

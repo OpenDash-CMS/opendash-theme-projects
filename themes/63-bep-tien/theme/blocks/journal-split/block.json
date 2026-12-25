@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/journal-split",
+  "title": "Khối Tư vấn sản phẩm (1 lớn + 3 nhỏ)",
+  "category": "marketing",
+  "icon": "newspaper",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "type": "tab",
+      "key": "tab_content",
+      "label": "Nội dung"
+    },
+    {
+      "type": "text",
+      "key": "heading",
+      "label": "Tiêu đề khối",
+      "max_chars": 120,
+      "default": "Tư vấn sản phẩm"
+    },
+    {
+      "type": "text",
+      "key": "more_label",
+      "label": "Nhãn xem thêm",
+      "max_chars": 60,
+      "default": "Đọc thêm bài viết"
+    },
+    {
+      "type": "url",
+      "key": "more_url",
+      "label": "Liên kết trang tin tức",
+      "default": "/tin-tuc"
+    }
+  ]
+}

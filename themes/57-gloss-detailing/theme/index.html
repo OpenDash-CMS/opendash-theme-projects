@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body>
+{{ od_part("header") }}
+<main id="main-content" class="gd-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"sec-index-hero","props":{"tag":"section","content_width":"boxed","surface":"contrast","spacing_y":"lg"},"meta":{"class_name":"gd-page-banner","name":"Index Hero"}} -->
+<!-- od:core/row {"id":"row-index-hero","props":{"columns":1,"gap":0}} -->
+<!-- od:core/column {"id":"col-index-hero","props":{"span":12}} -->
+<!-- od:core/stack {"id":"stk-index-hero","props":{"direction":"column","gap":14,"align":"start"}} -->
+<!-- od:core/badge {"id":"bdg-index-hero","props":{"text":"GLOSS DETAILING","variant":"outline","tone":"primary"}} /-->
+<!-- od:core/heading {"id":"hd-index-hero","props":{"level":"h1","text":"CHĂM SÓC XE CHUYÊN NGHIỆP","size":"4xl","weight":"extrabold","italic":true,"uppercase":true}} /-->
+<!-- od:core/text {"id":"txt-index-hero","props":{"font_size":"lg"}} --><p>Sản phẩm chính hãng · Quy trình chuẩn quốc tế · Bảo hành dài lâu.</p><!-- /od:core/text -->
+<!-- od:core/stack {"id":"stk-index-actions","props":{"direction":"row","gap":12,"wrap":true}} -->
+<!-- od:core/button {"id":"btn-index-services","props":{"link_source":"custom","cta":{"url":"/dich-vu","label":"KHÁM PHÁ DỊCH VỤ","new_tab":false,"nofollow":false},"variant":"primary","size":"md","icon":"arrow-right","icon_pos":"right"}} /-->
+<!-- od:core/button {"id":"btn-index-contact","props":{"link_source":"custom","cta":{"url":"/lien-he","label":"ĐẶT LỊCH HẸN","new_tab":false,"nofollow":false},"variant":"outline","size":"md"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"sec-index-posts","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"class_name":"gd-archive-main","name":"Index Posts"}} -->
+<!-- od:core/row {"id":"row-index-posts","props":{"columns":1,"gap":20}} -->
+<!-- od:core/column {"id":"col-index-posts","props":{"span":12}} -->
+<!-- od:core/heading {"id":"hd-index-latest","props":{"level":"h2","text":"KIẾN THỨC & DỊCH VỤ MỚI NHẤT","size":"2xl","weight":"bold","uppercase":true}} /-->
+<!-- od:core/archive-loop {"id":"el-index-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"hide_if_empty":false,"empty_message":"Chưa có bài viết hoặc dịch vụ nào được xuất bản."}} -->
+<!-- od:core/loop-item {"id":"el-index-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":16,"right":16,"bottom":16,"left":16},"card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"el-index-img","props":{"aspect_ratio":"16_9","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"el-index-title","props":{"tag":"h3","size":"lg","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"el-index-excerpt","props":{"max_chars":140,"font_size":"sm","max_lines":"3","hide_if_empty":true}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"el-index-pagination","props":{"pagination_mode":"numbers","align":"center","appearance":"outlined"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

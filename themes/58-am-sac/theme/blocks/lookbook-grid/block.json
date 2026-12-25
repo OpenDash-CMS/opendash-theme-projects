@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "am-sac/lookbook-grid",
+  "title": "Lưới ảnh cộng đồng (Lookbook)",
+  "category": "media",
+  "icon": "images",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "columns",
+      "label": "Số cột desktop",
+      "type": "number",
+      "default": 4,
+      "min": 2,
+      "max": 4
+    },
+    {
+      "key": "items",
+      "label": "Các thẻ lookbook",
+      "type": "repeater",
+      "default": [
+        {
+          "caption": "Trải nghiệm tai nghe chụp tai cao cấp",
+          "url": "/shop"
+        },
+        {
+          "caption": "Âm nhạc năng động mọi lúc",
+          "url": "/shop"
+        },
+        {
+          "caption": "Bộ sưu tập tai nghe không dây",
+          "url": "/shop"
+        },
+        {
+          "caption": "Loa di động cho chuyến đi xa",
+          "url": "/shop"
+        }
+      ],
+      "fields": [
+        {
+          "key": "caption",
+          "label": "Mô tả ảnh",
+          "type": "text",
+          "default": "Bộ sưu tập Âm Sắc"
+        },
+        {
+          "key": "url",
+          "label": "Liên kết khi bấm",
+          "type": "url",
+          "default": "/shop"
+        },
+        {
+          "key": "image",
+          "label": "Ảnh chính thẻ",
+          "type": "media",
+          "default": null
+        },
+        {
+          "key": "thumb_gallery",
+          "label": "Ảnh sản phẩm nhỏ góc dưới",
+          "type": "gallery"
+        }
+      ]
+    }
+  ]
+}

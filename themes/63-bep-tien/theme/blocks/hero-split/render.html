@@ -1,0 +1,62 @@
+<div class="bt-hero-split">
+  <aside class="bt-hero-sidebar" aria-label="Danh mục ngành hàng">
+    <ul class="bt-hero-cat-list">
+      {% for cat in categories %}
+        <li class="bt-hero-cat-item">
+          <a href="{{ cat.url | default('/shop', true) }}" class="bt-hero-cat-link">
+            <span class="bt-hero-cat-thumb">
+              {% if cat.image and cat.image.url %}
+                <img src="{{ cat.image.url }}" alt="{{ cat.label }}" width="26" height="26" loading="eager" decoding="async">
+              {% else %}
+                <span class="bt-hero-cat-dot" aria-hidden="true"></span>
+              {% endif %}
+            </span>
+            <span class="bt-hero-cat-label">{{ cat.label }}</span>
+            {% if cat.has_sub %}
+              <svg class="bt-hero-cat-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 3.5 4.5 4.5L6 12.5"/>
+              </svg>
+            {% endif %}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </aside>
+
+  <div class="hero bt-hero-slider" data-bt-hero-slider>
+    <div class="bt-hero-track" data-bt-hero-track>
+      {% for slide in slides %}
+        <div class="bt-hero-slide {% if loop.first %}is-active{% endif %}" data-bt-slide-idx="{{ loop.index0 }}">
+          <a href="{{ slide.url | default('/shop', true) }}" class="bt-hero-slide-link">
+            {% if slide.desktop_image and slide.desktop_image.url %}
+              <picture class="bt-hero-pic">
+                {% if slide.mobile_image and slide.mobile_image.url %}
+                  <source media="(max-width: 767px)" srcset="{{ slide.mobile_image.url }}">
+                {% endif %}
+                <img src="{{ slide.desktop_image.url }}" alt="{{ slide.alt_text | default('Khuyến mãi Bếp Tiện', true) }}" loading="eager" decoding="async">
+              </picture>
+            {% else %}
+              <div class="bt-hero-fallback">
+                <h1>{{ slide.alt_text | default('Siêu thị gia dụng Bếp Tiện', true) }}</h1>
+                <span>Khám phá ưu đãi ngay</span>
+              </div>
+            {% endif %}
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+    {% if slides | length > 1 %}
+      <button type="button" class="bt-hero-nav bt-hero-prev" data-bt-hero-prev aria-label="Slide trước">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m12.5 4.5-5 5.5 5 5.5"/></svg>
+      </button>
+      <button type="button" class="bt-hero-nav bt-hero-next" data-bt-hero-next aria-label="Slide sau">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m7.5 4.5 5 5.5-5 5.5"/></svg>
+      </button>
+      <div class="bt-hero-dots" role="group" aria-label="Chọn banner">
+        {% for slide in slides %}
+          <button type="button" class="bt-hero-dot {% if loop.first %}is-active{% endif %}" data-bt-hero-dot="{{ loop.index0 }}" aria-label="Banner {{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"></button>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>

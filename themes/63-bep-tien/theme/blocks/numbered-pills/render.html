@@ -1,0 +1,10 @@
+<div class="bt-numbered-pills-wrap">
+  <div class="bt-numbered-pills">
+    {% for item in items %}
+      <a href="{{ item.url | default('/shop', true) }}" class="bt-numbered-pill">
+        <span class="bt-pill-num">{{ loop.index }}</span>
+        <span class="bt-pill-lbl">{{ item.label }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</div>

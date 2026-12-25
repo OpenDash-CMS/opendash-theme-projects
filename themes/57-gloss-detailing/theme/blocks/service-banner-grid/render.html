@@ -1,0 +1,30 @@
+{% set svcs = od_query(type="service", sort="menu_order_asc", limit=(limit or 6)) %}
+<div class="gd-svcban-wrap">
+  <div class="gd-svcban-head">
+    <h2 class="gd-svcban-heading">{{ heading or "DỊCH VỤ GLOSS DETAILING" }}</h2>
+    {% if subtitle %}
+      <p class="gd-svcban-sub">{{ subtitle }}</p>
+    {% endif %}
+  </div>
+  <div class="gd-svcban-grid">
+    {% for s in svcs %}
+      {% set price = s.fields.price_label | default("Tư vấn", true) %}
+      <a class="gd-svcban-card" href="{{ s.url }}">
+        <div class="gd-svcban-bg">
+          {% if s.cover_media %}
+            {{ od_image(s.cover_media, class="gd-svcban-img", alt=s.title, loading="eager") }}
+          {% elif s.cover_url %}
+            <img src="{{ s.cover_url }}" alt="{{ s.title }}" loading="eager">
+          {% else %}
+            <img src="/themes/gloss-detailing/assets/images/bg-service-detail.jpg" alt="{{ s.title }}" loading="eager">
+          {% endif %}
+        </div>
+        <div class="gd-svcban-overlay">
+          <span class="gd-svcban-pill">GLOSS DETAILING · {{ price }}</span>
+          <h3 class="gd-svcban-title">{{ s.title }}</h3>
+          <span class="gd-svcban-cta">Xem chi tiết &amp; đặt lịch →</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</div>

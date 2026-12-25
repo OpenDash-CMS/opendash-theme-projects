@@ -1,0 +1,443 @@
+{
+  "manifest_version": 1,
+  "theme_id": "gloss-detailing",
+  "name": "Gloss Detailing",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "gloss-detailing",
+  "description": "Theme trung tâm chăm sóc & detailing ô tô cao cấp (Commerce OFF), dựng chuẩn Builder-first cho OpenDash CMS.",
+  "tags": [
+    "automotive",
+    "detailing",
+    "car-care",
+    "services",
+    "vietnamese"
+  ],
+  "core_tailwind": true,
+  "recent_posts_limit": 6,
+  "screenshot": "assets/screenshot.png",
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/montserrat-italic-latin-ext.woff2",
+    "assets/fonts/montserrat-italic-latin.woff2",
+    "assets/fonts/montserrat-italic-vietnamese.woff2",
+    "assets/fonts/montserrat-normal-latin-ext.woff2",
+    "assets/fonts/montserrat-normal-latin.woff2",
+    "assets/fonts/montserrat-normal-vietnamese.woff2",
+    "assets/images/article-inline-1.webp",
+    "assets/images/article-inline-2.jpg",
+    "assets/images/ba-icon-ceramic.svg",
+    "assets/images/ba-icon-interior.svg",
+    "assets/images/ba-icon-paint.svg",
+    "assets/images/banner-3m-glass.jpg",
+    "assets/images/banner-3m-tire.jpg",
+    "assets/images/bg-about-header.jpg",
+    "assets/images/bg-collection-header.jpg",
+    "assets/images/bg-pricing.jpg",
+    "assets/images/bg-service-detail.jpg",
+    "assets/images/bg-services-header.jpg",
+    "assets/images/bg-topbar.jpg",
+    "assets/images/brand-mark.svg",
+    "assets/images/info-bulb.svg",
+    "assets/images/info-cycle.svg",
+    "assets/images/info-gear.svg",
+    "assets/images/info-shield.svg",
+    "assets/images/payment-1.svg",
+    "assets/images/payment-10.svg",
+    "assets/images/payment-2.svg",
+    "assets/images/payment-3.svg",
+    "assets/images/payment-4.svg",
+    "assets/images/payment-5.svg",
+    "assets/images/payment-6.svg",
+    "assets/images/payment-7.svg",
+    "assets/images/payment-8.svg",
+    "assets/images/payment-9.svg",
+    "assets/images/pricing-1.png",
+    "assets/images/pricing-2.png",
+    "assets/images/pricing-3.png",
+    "assets/images/pricing-4.png",
+    "assets/images/bct-badge.svg",
+    "assets/images/proce-1.png",
+    "assets/images/proce-2.png",
+    "assets/images/proce-3.png",
+    "assets/images/proce-4.png",
+    "assets/images/proce-5.png",
+    "assets/images/qr-mini-app.png",
+    "assets/images/topbar-1.png",
+    "assets/images/topbar-2.png",
+    "assets/images/topbar-3.png",
+    "assets/images/topbar-4.png",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ],
+  "design_tokens": {
+    "colors": {
+      "primary": "#fa5902",
+      "secondary": "#fd8907",
+      "accent": "#fd8907",
+      "surface": "#ffffff",
+      "surface_alt": "#f8f9fa",
+      "contrast": "#0a0b0a",
+      "contrast_text": "#ffffff",
+      "text": "#0a0b0a",
+      "text_muted": "#6c757d",
+      "border": "#e5e7eb"
+    },
+    "fonts": {
+      "heading": "'Montserrat', system-ui, sans-serif",
+      "body": "'Montserrat', system-ui, sans-serif"
+    },
+    "radii": {
+      "card": "12px",
+      "button": "8px",
+      "badge": "9999px"
+    },
+    "spacing": {
+      "container_boxed": "1320px",
+      "container_wide": "1320px",
+      "container_gutter": "24px",
+      "section_y": "64px"
+    },
+    "shadows": {
+      "card": "0 4px 16px rgba(10, 11, 10, 0.08)",
+      "overlay": "0 18px 40px rgba(0, 0, 0, 0.28)"
+    }
+  },
+  "styles": [
+    {
+      "handle": "gloss-detailing",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "gloss-detailing",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    {
+      "key": "primary",
+      "label": "Menu chính"
+    },
+    {
+      "key": "footer_services",
+      "label": "Dịch vụ (Footer)"
+    },
+    {
+      "key": "footer_products",
+      "label": "Sản phẩm (Footer)"
+    },
+    {
+      "key": "footer_support",
+      "label": "Hỗ trợ (Footer)"
+    }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Header & Topbar",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "page_layout:landing"
+    },
+    "footer": {
+      "label": "Footer",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "page_layout:landing"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Mặc định (Boxed)",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ / Landing",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "subpage",
+      "label": "Trang con (Breadcrumb + Builder)",
+      "file": "page-layouts/subpage.html",
+      "chrome": "default"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "post",
+      "file": "archive-post.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "service",
+      "file": "archive-service.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "care_product",
+      "file": "archive-care_product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "post",
+      "file": "single-post.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "service",
+      "file": "single-service.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "care_product",
+      "file": "single-care_product.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    }
+  ],
+  "declarations": {
+    "content_types": [
+      {
+        "key": "service",
+        "label": "Dịch vụ chăm sóc xe",
+        "singular_label": "Dịch vụ",
+        "description": "Danh sách dịch vụ detailing, hiệu chỉnh sơn, phủ ceramic, PPF và chăm sóc xe chuyên nghiệp.",
+        "taxonomies": [
+          "service_category"
+        ],
+        "rewrite_base": "dich-vu",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "publication": "draft_publish",
+          "supports": [
+            "editor",
+            "featured_image",
+            "builder",
+            "excerpt",
+            "menu_order"
+          ],
+          "archive_per_page": 6,
+          "default_sort": "menu_order_asc"
+        }
+      },
+      {
+        "key": "care_product",
+        "label": "Sản phẩm chăm sóc",
+        "singular_label": "Sản phẩm",
+        "description": "Danh mục sản phẩm, dung dịch và dụng cụ chăm sóc xe chính hãng trưng bày tại xưởng.",
+        "taxonomies": [
+          "product_category",
+          "product_brand"
+        ],
+        "rewrite_base": "san-pham",
+        "settings": {
+          "public": true,
+          "has_archive": true,
+          "publication": "draft_publish",
+          "supports": [
+            "editor",
+            "featured_image",
+            "builder",
+            "excerpt",
+            "menu_order"
+          ],
+          "archive_per_page": 20,
+          "default_sort": "menu_order_asc"
+        }
+      }
+    ],
+    "taxonomy_definitions": [
+      {
+        "key": "service_category",
+        "label": "Danh mục dịch vụ",
+        "hierarchical": true,
+        "public": true,
+        "rewrite_base": "service-category"
+      },
+      {
+        "key": "product_category",
+        "label": "Danh mục sản phẩm",
+        "hierarchical": true,
+        "public": true,
+        "rewrite_base": "product-category"
+      },
+      {
+        "key": "product_brand",
+        "label": "Thương hiệu",
+        "hierarchical": false,
+        "public": true,
+        "rewrite_base": "product-brand"
+      }
+    ],
+    "taxonomy_eligibility": [
+      {
+        "content_type": "service",
+        "taxonomies": [
+          "service_category"
+        ]
+      },
+      {
+        "content_type": "care_product",
+        "taxonomies": [
+          "product_category",
+          "product_brand"
+        ]
+      }
+    ],
+    "field_groups": [
+      {
+        "local_key": "service_details",
+        "title": "Thông số dịch vụ detailing",
+        "target_types": [
+          "service"
+        ],
+        "fields": [
+          {
+            "key": "service_number",
+            "label": "Số thứ tự (01–06)",
+            "type": "text",
+            "acl": {"public_exposure": "public"}
+          },
+          {
+            "key": "price_label",
+            "label": "Giá tham khảo",
+            "type": "text",
+            "acl": {"public_exposure": "public"}
+          },
+          {
+            "key": "duration_label",
+            "label": "Thời gian thực hiện",
+            "type": "text",
+            "acl": {"public_exposure": "public"}
+          },
+          {
+            "key": "warranty_label",
+            "label": "Bảo hành",
+            "type": "text",
+            "acl": {"public_exposure": "public"}
+          },
+          {
+            "key": "highlights",
+            "label": "Điểm nổi bật",
+            "type": "textarea",
+            "acl": {"public_exposure": "public"}
+          }
+        ]
+      },
+      {
+        "local_key": "care_product_details",
+        "title": "Thông tin sản phẩm chăm sóc",
+        "target_types": [
+          "care_product"
+        ],
+        "fields": [
+          {
+            "key": "brand_name",
+            "label": "Thương hiệu",
+            "type": "text",
+            "acl": {"public_exposure": "public"}
+          },
+          {
+            "key": "price_text",
+            "label": "Giá tham khảo",
+            "type": "text",
+            "acl": {"public_exposure": "public"}
+          },
+          {
+            "key": "compare_price_text",
+            "label": "Giá niêm yết",
+            "type": "text",
+            "acl": {"public_exposure": "public"}
+          },
+          {
+            "key": "discount_badge",
+            "label": "Nhãn ưu đãi (%)",
+            "type": "text",
+            "acl": {"public_exposure": "public"}
+          },
+          {
+            "key": "rating_text",
+            "label": "Đánh giá sao",
+            "type": "text",
+            "acl": {"public_exposure": "public"}
+          },
+          {
+            "key": "review_count",
+            "label": "Số lượt đánh giá",
+            "type": "number",
+            "acl": {"public_exposure": "public"}
+          },
+          {
+            "key": "volume_label",
+            "label": "Dung tích / Quy cách",
+            "type": "text",
+            "acl": {"public_exposure": "public"}
+          },
+          {
+            "key": "status_label",
+            "label": "Tình trạng",
+            "type": "text",
+            "acl": {"public_exposure": "public"}
+          }
+        ]
+      }
+    ]
+  }
+}

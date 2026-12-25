@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text si-body si-subpage">
+{{ od_part("header") }}
+<main id="main-content" class="si-main py-6">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"si-arch-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":10}},"meta":{"class_name":"si-crumbs-sec","name":"Điều hướng tin tức"}} -->
+<!-- od:core/row {"id":"si-arch-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"si-arch-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"si-arch-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"si-arch-hero-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":6,"bottom":22}},"meta":{"class_name":"si-blog-hero-sec","name":"Banner tin tức"}} -->
+<!-- od:core/row {"id":"si-arch-hero-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"si-arch-hero-col","props":{"span":12}} -->
+<!-- od:sora-intimates/blog-hero-banner {"id":"si-arch-hero-banner","props":{}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"si-arch-search-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":24}},"meta":{"class_name":"si-blog-search-sec","name":"Tìm kiếm bài viết"}} -->
+<!-- od:core/row {"id":"si-arch-search-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"si-arch-search-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"si-arch-search-stack","props":{"direction":"column","align":"center","gap":12}} -->
+<!-- od:core/heading {"id":"si-arch-search-h","props":{"level":"h2","text":"Tìm kiếm bài viết","size":"2xl","align":"center"},"meta":{"class_name":"si-heading-floral"}} /-->
+<!-- od:core/search-form {"id":"si-arch-search-form","props":{"placeholder":"Tìm kiếm bài viết...","submit_label":"Tìm","preserve_type_filter":false}} /-->
+<!-- od:core/stack {"id":"si-arch-pop-tags","props":{"direction":"row","wrap":true,"justify":"center","align":"center","gap":8},"meta":{"class_name":"si-popular-tags"}} -->
+<!-- od:core/text {"id":"si-arch-pop-lbl","props":{"content":"<p><strong>Tìm kiếm phổ biến:</strong></p>","font_size":"sm"}} /-->
+<!-- od:core/button {"id":"si-arch-tag-1","props":{"link_source":"custom","variant":"outline","size":"xs","cta":{"url":"/?s=lụa","label":"Đồ ngủ lụa","new_tab":false,"nofollow":false}}} /-->
+<!-- od:core/button {"id":"si-arch-tag-2","props":{"link_source":"custom","variant":"outline","size":"xs","cta":{"url":"/?s=áo+ngực","label":"Áo ngực","new_tab":false,"nofollow":false}}} /-->
+<!-- od:core/button {"id":"si-arch-tag-3","props":{"link_source":"custom","variant":"outline","size":"xs","cta":{"url":"/?s=mặc+nhà","label":"Đồ mặc nhà","new_tab":false,"nofollow":false}}} /-->
+<!-- od:core/button {"id":"si-arch-tag-4","props":{"link_source":"custom","variant":"outline","size":"xs","cta":{"url":"/?s=nội+y","label":"Chăm sóc nội y","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"si-arch-feat-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":28}},"meta":{"class_name":"si-blog-sec si-blog-featured-sec","name":"Tin nổi bật"}} -->
+<!-- od:core/row {"id":"si-arch-feat-row","props":{"columns":1,"layout_mode":"equal","gap":14}} -->
+<!-- od:core/column {"id":"si-arch-feat-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"si-arch-feat-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/archive-title {"id":"si-arch-title","props":{"size":"2xl","align":"center"},"meta":{"class_name":"si-heading-floral si-arch-h1-floral"}} /-->
+<!-- od:core/list {"id":"si-arch-feat-list","props":{"query_mode":"dynamic","type_key":"post","sort":"published_at_desc","limit":3,"pagination_mode":"none","layout":"grid","columns":3,"gap":24,"show_image":true,"aspect_ratio":"16_9","show_taxonomy":false,"show_date":true,"show_excerpt":true,"excerpt_lines":"3","readmore_label":"Đọc tiếp"}} -->
+<!-- od:core/loop-item {"id":"si-arch-feat-item","props":{"layout":"vertical","surface":"flat","radius":"xl","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"si-arch-feat-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-meta {"id":"si-arch-feat-meta","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":false}} /-->
+<!-- od:core/entry-title {"id":"si-arch-feat-title","props":{"tag":"h2","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"si-arch-feat-exc","props":{"max_lines":"3","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"si-arch-loop-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":28}},"meta":{"class_name":"si-blog-archive-sec","name":"Danh sách bài viết theo chuyên mục"}} -->
+<!-- od:core/row {"id":"si-arch-loop-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"si-arch-loop-col","props":{"span":12}} -->
+<!-- od:core/list {"id":"si-arch-list","props":{"query_mode":"dynamic","type_key":"post","sort":"published_at_desc","limit":8,"pagination_mode":"numbers","prev_label":"‹","next_label":"›","taxonomy_filter":{"show_taxonomy_filter":true,"filter_taxonomy":"category","filter_all_label":"Tất cả","filter_all_url":"/tin-tuc","filter_hide_empty":true},"layout":"grid","columns":2,"gap":20,"show_image":true,"aspect_ratio":"16_9","show_taxonomy":false,"show_date":true,"show_excerpt":true,"excerpt_lines":"2","readmore_label":"Đọc tiếp"}} -->
+<!-- od:core/loop-item {"id":"si-arch-item","props":{"layout":"horizontal","surface":"bordered","radius":"lg","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"si-arch-item-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"si-arch-item-title","props":{"tag":"h3","size":"md","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"si-arch-item-exc","props":{"max_lines":"2","font_size":"sm"}} /-->
+<!-- od:core/entry-meta {"id":"si-arch-item-meta","props":{"items":["published_date"],"date_format":"dmy_slash","show_icons":true}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"si-arch-sugg-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":20,"bottom":36}},"meta":{"class_name":"si-blog-sugg-sec","name":"Sản phẩm gợi ý"}} -->
+<!-- od:core/row {"id":"si-arch-sugg-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"si-arch-sugg-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"si-arch-sugg-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/heading {"id":"si-arch-sugg-h","props":{"level":"h2","text":"Khám phá bộ sưu tập","size":"2xl","align":"center"},"meta":{"class_name":"si-heading-floral"}} /-->
+<!-- od:sora-intimates/blog-promo-card {"id":"si-arch-sugg-list","props":{"badge_text":"COLLECTIONS","heading":"Khám phá bộ sưu tập","cta_label":"Xem bộ sưu tập →","cta_url":"/shop"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

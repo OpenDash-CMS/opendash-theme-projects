@@ -1,0 +1,124 @@
+{% set showroom_prods = od_products(sort="newest", limit=1) %}
+{% set showroom_img = showroom_prods[0].thumbnail_url if showroom_prods and showroom_prods | length > 0 and showroom_prods[0].thumbnail_url else "" %}
+{% set store_hours = hours | default("08:30 – 21:30 hằng ngày") %}
+<div class="si-locator-grid" data-si-locator>
+  <div class="si-locator-side">
+    <h1 class="si-locator-h1">{{ heading | default("HỆ THỐNG CỦA CHÚNG TÔI TRÊN TOÀN QUỐC") }}</h1>
+
+    <div class="si-locator-controls">
+      <label class="si-locator-label">
+        <span class="sr-only">Chọn tỉnh hoặc thành phố</span>
+        <select class="si-locator-select" data-si-city aria-label="Chọn tỉnh thành">
+          <option value="all">Tất cả tỉnh thành</option>
+          <option value="ha-noi">Hà Nội</option>
+          <option value="da-nang">Đà Nẵng</option>
+          <option value="ho-chi-minh">TP. Hồ Chí Minh</option>
+        </select>
+      </label>
+      <label class="si-locator-label">
+        <span class="sr-only">Chọn quận hoặc huyện</span>
+        <select class="si-locator-select" data-si-district aria-label="Chọn quận huyện">
+          <option value="all">Chọn Quận/ Huyện</option>
+          <option value="ba-dinh" data-city="ha-noi">Quận Ba Đình</option>
+          <option value="cau-giay" data-city="ha-noi">Quận Cầu Giấy</option>
+          <option value="hai-chau" data-city="da-nang">Quận Hải Châu</option>
+          <option value="quan-1" data-city="ho-chi-minh">Quận 1</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="si-locator-list" data-si-store-list>
+      <button type="button" class="si-store-card is-active" data-si-store="ba-dinh" data-city="ha-noi" data-district="ba-dinh" aria-pressed="true">
+        <span class="si-store-name">TRỤ SỞ HÀ NỘI</span>
+        <span class="si-store-line">
+          <img src="/themes/sora-intimates/assets/images/marmap.png" alt="" width="14" height="14" loading="eager">
+          <span>Tầng 6, Số 266 Phố Đội Cấn, Quận Ba Đình, TP. Hà Nội</span>
+        </span>
+        <span class="si-store-line">
+          <img src="/themes/sora-intimates/assets/images/phonemap.png" alt="" width="14" height="14" loading="eager">
+          <span>1800 6750</span>
+        </span>
+      </button>
+
+      <button type="button" class="si-store-card" data-si-store="cau-giay" data-city="ha-noi" data-district="cau-giay" aria-pressed="false">
+        <span class="si-store-name">CHI NHÁNH CẦU GIẤY</span>
+        <span class="si-store-line">
+          <img src="/themes/sora-intimates/assets/images/marmap.png" alt="" width="14" height="14" loading="eager">
+          <span>136 Xuân Thủy, Dịch Vọng Hậu, Quận Cầu Giấy, TP. Hà Nội</span>
+        </span>
+        <span class="si-store-line">
+          <img src="/themes/sora-intimates/assets/images/phonemap.png" alt="" width="14" height="14" loading="eager">
+          <span>024 3768 1821</span>
+        </span>
+      </button>
+
+      <button type="button" class="si-store-card" data-si-store="hai-chau" data-city="da-nang" data-district="hai-chau" aria-pressed="false">
+        <span class="si-store-name">CHI NHÁNH ĐÀ NẴNG</span>
+        <span class="si-store-line">
+          <img src="/themes/sora-intimates/assets/images/marmap.png" alt="" width="14" height="14" loading="eager">
+          <span>142 Lê Duẩn, Thạch Thang, Quận Hải Châu, TP. Đà Nẵng</span>
+        </span>
+        <span class="si-store-line">
+          <img src="/themes/sora-intimates/assets/images/phonemap.png" alt="" width="14" height="14" loading="eager">
+          <span>0236 3829 412</span>
+        </span>
+      </button>
+
+      <button type="button" class="si-store-card" data-si-store="quan-1" data-city="ho-chi-minh" data-district="quan-1" aria-pressed="false">
+        <span class="si-store-name">CHI NHÁNH QUẬN 1</span>
+        <span class="si-store-line">
+          <img src="/themes/sora-intimates/assets/images/marmap.png" alt="" width="14" height="14" loading="eager">
+          <span>118 Hai Bà Trưng, Phường Đa Kao, Quận 1, TP. Hồ Chí Minh</span>
+        </span>
+        <span class="si-store-line">
+          <img src="/themes/sora-intimates/assets/images/phonemap.png" alt="" width="14" height="14" loading="eager">
+          <span>028 3824 6086</span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="si-locator-map-col">
+    <div class="si-locator-map-card">
+      <div class="si-locator-map-canvas" aria-hidden="true">
+        <svg viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice" class="si-map-svg">
+          <rect width="800" height="440" fill="#fbf7f8" />
+          <path d="M0 95 L800 135 M0 230 L800 205 M0 340 L800 320 M160 0 L215 440 M410 0 L375 440 M625 0 L660 440" stroke="#f0e1e6" stroke-width="11" fill="none" />
+          <path d="M220 140 L375 140 L385 210 L220 210 Z" fill="#f5e9ed" />
+          <path d="M440 245 L615 245 L625 325 L440 325 Z" fill="#f5e9ed" />
+          <circle cx="400" cy="210" r="34" fill="rgba(255, 103, 136, 0.16)" />
+          <circle cx="400" cy="210" r="10" fill="#d12953" />
+        </svg>
+      </div>
+      <div class="si-locator-active-panel">
+        {% if showroom_img %}
+          <img src="{{ showroom_img }}" alt="Không gian trải nghiệm Sora Intimates" class="si-locator-thumb" loading="eager">
+        {% endif %}
+        <div class="si-locator-active-meta" data-si-store-panel="ba-dinh">
+          <p class="si-locator-active-badge">Showroom Sora Intimates</p>
+          <h2 class="si-locator-active-title">TRỤ SỞ HÀ NỘI</h2>
+          <p class="si-locator-active-addr">Tầng 6, Số 266 Phố Đội Cấn, Quận Ba Đình, TP. Hà Nội</p>
+          <p class="si-locator-active-hours">Hotline: 1800 6750 · Giờ mở cửa: {{ store_hours }}</p>
+        </div>
+        <div class="si-locator-active-meta" data-si-store-panel="cau-giay" hidden>
+          <p class="si-locator-active-badge">Showroom Sora Intimates</p>
+          <h2 class="si-locator-active-title">CHI NHÁNH CẦU GIẤY</h2>
+          <p class="si-locator-active-addr">136 Xuân Thủy, Dịch Vọng Hậu, Quận Cầu Giấy, TP. Hà Nội</p>
+          <p class="si-locator-active-hours">Hotline: 024 3768 1821 · Giờ mở cửa: {{ store_hours }}</p>
+        </div>
+        <div class="si-locator-active-meta" data-si-store-panel="hai-chau" hidden>
+          <p class="si-locator-active-badge">Showroom Sora Intimates</p>
+          <h2 class="si-locator-active-title">CHI NHÁNH ĐÀ NẴNG</h2>
+          <p class="si-locator-active-addr">142 Lê Duẩn, Thạch Thang, Quận Hải Châu, TP. Đà Nẵng</p>
+          <p class="si-locator-active-hours">Hotline: 0236 3829 412 · Giờ mở cửa: {{ store_hours }}</p>
+        </div>
+        <div class="si-locator-active-meta" data-si-store-panel="quan-1" hidden>
+          <p class="si-locator-active-badge">Showroom Sora Intimates</p>
+          <h2 class="si-locator-active-title">CHI NHÁNH QUẬN 1</h2>
+          <p class="si-locator-active-addr">118 Hai Bà Trưng, Phường Đa Kao, Quận 1, TP. Hồ Chí Minh</p>
+          <p class="si-locator-active-hours">Hotline: 028 3824 6086 · Giờ mở cửa: {{ store_hours }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

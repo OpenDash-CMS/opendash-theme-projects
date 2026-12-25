@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/promo-banner",
+  "title": "Banner quảng bá đáp ứng",
+  "category": "media",
+  "icon": "image",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "type": "tab", "key": "tab_content", "label": "Nội dung" },
+    { "type": "media", "key": "desktop_media", "label": "Ảnh Desktop (Media Library)", "media_kind": "image" },
+    { "type": "media", "key": "mobile_media", "label": "Ảnh Mobile (Media Library)", "media_kind": "image" },
+    { "type": "text", "key": "desktop_asset", "label": "Đường dẫn ảnh Desktop dự phòng", "max_chars": 160, "default": "assets/images/banner-cua-hang-flash.jpg" },
+    { "type": "text", "key": "mobile_asset", "label": "Đường dẫn ảnh Mobile dự phòng", "max_chars": 160, "default": "" },
+    { "type": "text", "key": "alt_text", "label": "Mô tả ảnh (Alt)", "max_chars": 200, "default": "Ưu đãi chính hãng tại Bếp Tiện" },
+    { "type": "url", "key": "link_url", "label": "Liên kết khi bấm banner", "default": "/shop" },
+    {
+      "type": "select",
+      "key": "variant",
+      "label": "Kiểu khung hiển thị",
+      "default": "rounded",
+      "options": [
+        { "value": "rounded", "label": "Bo góc trong khung" },
+        { "value": "hero", "label": "Banner đầu trang tràn khung" },
+        { "value": "rail", "label": "Banner cột bên" }
+      ]
+    }
+  ]
+}

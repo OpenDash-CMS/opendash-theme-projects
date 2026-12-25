@@ -1,0 +1,18 @@
+{% set d_asset = desktop_asset | default('assets/images/banner-cua-hang-flash.jpg', true) %}
+{% set d_src = desktop_media.url if (desktop_media is defined and desktop_media and desktop_media.url) else ('/themes/bep-tien/' ~ d_asset if d_asset else '') %}
+{% set m_asset = mobile_asset | default('', true) %}
+{% set m_src = mobile_media.url if (mobile_media is defined and mobile_media and mobile_media.url) else ('/themes/bep-tien/' ~ m_asset if m_asset else '') %}
+{% set var_cls = variant | default('rounded', true) %}
+{% set href = link_url | default('/shop', true) %}
+{% if d_src %}
+<div class="bt-promo-banner bt-promo-banner--{{ var_cls }}">
+  <a href="{{ href }}" class="bt-promo-banner-link">
+    <picture class="bt-promo-banner-pic">
+      {% if m_src %}
+        <source media="(max-width: 767px)" srcset="{{ m_src }}">
+      {% endif %}
+      <img src="{{ d_src }}" alt="{{ alt_text | default('Ưu đãi Bếp Tiện', true) }}" loading="eager" decoding="async">
+    </picture>
+  </a>
+</div>
+{% endif %}

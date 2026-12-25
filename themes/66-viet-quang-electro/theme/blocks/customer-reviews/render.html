@@ -1,0 +1,61 @@
+<div class="vq-reviews-section">
+  <div class="vq-sec-header">
+    <h2 class="vq-sec-title">{{ heading | default('Đánh giá của khách hàng') }}</h2>
+  </div>
+
+  <div class="vq-reviews-grid">
+    {% for item in items | default([]) %}
+    {% set prod = none %}
+    {% if item.product and item.product.id %}
+      {% set prod_list = od_products(query_mode="manual", include_ids=[item.product.id]) %}
+      {% if prod_list %}{% set prod = prod_list[0] %}{% endif %}
+    {% endif %}
+    <article class="vq-review-card">
+      <div class="vq-review-stars" aria-label="Đánh giá {{ item.rating | default(5) }} trên 5 sao">
+        {% for _ in range(item.rating | default(5) | int) %}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#FFC700" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9L12 2.5z"/></svg>
+        {% endfor %}
+      </div>
+
+      <div class="vq-review-author">
+        <div class="vq-review-avatar">
+          {% set av_file = (item.avatar_asset | default('review-avatar-01.png')) | replace('/', '') | replace('..', '') %}
+          {% if item.avatar %}
+          {{ od_image(item.avatar, alt=item.author_name, class="vq-avatar-img", loading="eager") }}
+          {% else %}
+          <img src="/themes/viet-quang-electro/assets/images/{{ av_file or 'review-avatar-01.png' }}" alt="{{ item.author_name }}" class="vq-avatar-img" loading="eager">
+          {% endif %}
+        </div>
+        <div class="vq-review-meta">
+          <strong class="vq-review-name">{{ item.author_name }}</strong>
+          {% if item.author_role %}
+          <span class="vq-review-role">{{ item.author_role }}</span>
+          {% endif %}
+        </div>
+        <span class="vq-review-quote-icon" aria-hidden="true">
+          <svg width="28" height="22" viewBox="0 0 28 22" fill="none"><path d="M11.6 0H4.4L0 11v11h11v-11H5.6L11.6 0Zm16.4 0h-7.2L16.4 11v11h11v-11h-5.4L28 0Z" fill="#7CA7F7"/></svg>
+        </span>
+      </div>
+
+      <p class="vq-review-text">{{ item.quote }}</p>
+
+      {% if prod %}
+      <a href="{{ prod.url or '#' }}" class="vq-review-product">
+        <span class="vq-rp-thumb">
+          <img src="{{ prod.thumbnail_url or '/themes/viet-quang-electro/assets/images/icon-policy-1.png' }}" alt="{{ prod.title }}" loading="eager">
+        </span>
+        <span class="vq-rp-info">
+          <span class="vq-rp-title">{{ prod.title }}</span>
+          <span class="vq-rp-price-row">
+            <strong class="vq-rp-price">{{ prod.price_formatted }}</strong>
+            {% if prod.compare_at_formatted %}
+            <del class="vq-rp-old">{{ prod.compare_at_formatted }}</del>
+            {% endif %}
+          </span>
+        </span>
+      </a>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</div>

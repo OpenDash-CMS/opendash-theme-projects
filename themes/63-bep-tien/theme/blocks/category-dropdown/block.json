@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/category-dropdown",
+  "title": "Nút danh mục sản phẩm",
+  "category": "layout",
+  "icon": "menu",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "type": "tab",
+      "key": "tab_content",
+      "label": "Nội dung"
+    },
+    {
+      "type": "text",
+      "key": "label",
+      "label": "Nhãn nút danh mục",
+      "max_chars": 60,
+      "default": "Danh mục sản phẩm"
+    },
+    {
+      "type": "text",
+      "key": "menu_slot",
+      "label": "Mã menu danh mục",
+      "max_chars": 40,
+      "default": "categories"
+    }
+  ]
+}

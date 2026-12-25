@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mt-body">
+{{ od_part("header") }}
+<main id="main-content" class="mt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mt-idx-hero-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"}} -->
+<!-- od:core/row {"id":"mt-idx-hero-row","props":{"layout_mode":"grid_12","gap":{"desktop":12,"tablet":12,"mobile":12}}} -->
+<!-- od:core/column {"id":"mt-idx-cat-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"mt-col-cat-sidebar"}} -->
+<!-- od:may-tram/category-sidebar {"id":"mt-idx-cat-sidebar","props":{"footer_hint":"Lăn chuột để khám phá"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"mt-idx-main-col","props":{"span":{"desktop":9,"mobile":12}}} -->
+<!-- od:core/banner {"id":"mt-idx-hero-banner","props":{"bg_color":"#111827","min_height":320,"tone":"contrast","content_layout":"stacked","v_align":"center","h_align":"start","text_scheme":"light","radius":"lg","padding":{"top":32,"right":32,"bottom":32,"left":32}}} -->
+<!-- od:core/stack {"id":"mt-idx-hero-stack","props":{"direction":"column","gap":12}} -->
+<!-- od:core/heading {"id":"mt-idx-h1","props":{"level":"h1","text":"Máy Trạm — PC Gaming, Workstation & Linh kiện chính hãng","size":"3xl","color":"#ffffff"}} /-->
+<!-- od:core/text {"id":"mt-idx-lead","props":{"content":"<p>Cấu hình tối ưu cho game thủ, kỹ sư đồ họa 3D và doanh nghiệp. Giao nhanh toàn quốc, bảo hành chính hãng.</p>","font_size":"base"}} /-->
+<!-- od:core/button {"id":"mt-idx-cta","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Khám phá cửa hàng","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/banner -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-idx-cats-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"},"meta":{"class_name":"mt-surface-card-sec"}} -->
+<!-- od:core/row {"id":"mt-idx-cats-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mt-idx-cats-col","props":{"span":12}} -->
+<!-- od:may-tram/category-grid {"id":"mt-idx-cat-grid","props":{"heading":"Danh mục nổi bật"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-idx-prod-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"},"meta":{"class_name":"mt-surface-card-sec"}} -->
+<!-- od:core/row {"id":"mt-idx-prod-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"mt-idx-prod-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-idx-prod-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/heading {"id":"mt-idx-prod-h","props":{"level":"h2","text":"Sản phẩm nổi bật","size":"2xl"}} /-->
+<!-- od:core/product-list {"id":"mt-idx-prod-list","props":{"query_mode":"dynamic","sort":"newest","limit":10,"layout":"grid","columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":12,"mobile":10},"aspect_ratio":"1_1","show_rating":true,"show_badges":true,"show_quick_add":true,"card_surface":"bordered","empty_message":"Chưa có sản phẩm nào được đăng."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-idx-post-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"sm"},"meta":{"class_name":"mt-surface-card-sec"}} -->
+<!-- od:core/row {"id":"mt-idx-post-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"mt-idx-post-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-idx-post-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/heading {"id":"mt-idx-post-h","props":{"level":"h2","text":"Tin tức - Review","size":"2xl"}} /-->
+<!-- od:core/list {"id":"mt-idx-post-list","props":{"query_mode":"dynamic","type_key":"post","limit":4,"pagination_mode":"none","layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":16,"tablet":12,"mobile":10},"show_image":true,"aspect_ratio":"3_2","show_excerpt":true,"excerpt_lines":"3","empty_state":{"hide_if_empty":false,"empty_message":"Chưa có bài viết nào."}}} -->
+<!-- od:core/loop-item {"id":"mt-idx-post-item","props":{"surface":"bordered","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"mt-idx-post-img","props":{"aspect_ratio":"3_2","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"mt-idx-post-title","props":{"tag":"h3","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"mt-idx-post-excerpt","props":{"max_chars":130,"max_lines":"3","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,12 @@
+<div class="mt-contact-info-box">
+  <h1 class="mt-contact-h1">{{ brand_title }}</h1>
+  <p class="mt-contact-intro">{{ intro }}</p>
+  <ul class="mt-contact-meta">
+    <li><strong>Địa chỉ:</strong> {{ address }}</li>
+    <li><strong>Hotline:</strong> <a href="tel:{{ hotline | replace(' ', '') }}" class="mt-contact-accent">{{ hotline }}</a></li>
+    <li><strong>Email:</strong> <a href="mailto:{{ email }}" class="mt-contact-accent">{{ email }}</a></li>
+  </ul>
+  {% if form_heading %}
+  <h2 class="mt-contact-subh">{{ form_heading }}</h2>
+  {% endif %}
+</div>

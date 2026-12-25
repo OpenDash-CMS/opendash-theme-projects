@@ -1,0 +1,44 @@
+<div class="tc-voucher-shelf" data-tc-vouchers>
+  <div class="tc-voucher-grid">
+    {% for item in vouchers %}
+      <article class="tc-voucher-card tc-voucher-card--{{ item.tone | default('amber') }}" data-tc-voucher>
+        <div class="tc-voucher-top">
+          <span class="tc-voucher-eyebrow">Nhập mã <strong>{{ item.code }}</strong></span>
+        </div>
+        <div class="tc-voucher-main">
+          <strong class="tc-voucher-value">{{ item.headline }}</strong>
+          {% if item.subline %}
+            <span class="tc-voucher-sub">{{ item.subline }}</span>
+          {% endif %}
+        </div>
+        {% if item.summary %}
+          <p class="tc-voucher-summary">{{ item.summary }}</p>
+        {% endif %}
+        <div class="tc-voucher-foot">
+          <button
+            type="button"
+            class="tc-voucher-info-btn"
+            data-tc-voucher-info
+            aria-expanded="false"
+            aria-label="{{ info_label | default('Điều kiện') }} {{ item.code }}"
+            title="{{ info_label | default('Điều kiện') }}"
+          >i</button>
+          <button
+            type="button"
+            class="tc-voucher-copy-btn"
+            data-tc-copy="{{ item.code }}"
+          >
+            <span class="tc-copy-idle" data-tc-copy-idle>{{ copy_label | default('Sao chép mã') }}</span>
+            <span class="tc-copy-done" data-tc-copy-done hidden>{{ copied_label | default('Đã sao chép') }}</span>
+          </button>
+        </div>
+        {% if item.condition %}
+          <div class="tc-voucher-popover" data-tc-voucher-popover hidden>
+            <strong>Mã {{ item.code }}</strong>
+            <p>{{ item.condition }}</p>
+          </div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </div>
+</div>

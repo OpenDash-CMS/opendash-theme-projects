@@ -1,0 +1,15 @@
+{% set terms = od_terms(taxonomy_key or "category", limit=(limit or 12)) %}
+<aside class="gd-sidebar">
+  <div class="gd-sidebar-head">{{ title or "DANH MỤC" }}</div>
+  <ul class="gd-sidebar-list">
+    <li><a href="{{ all_url or '/' }}"><span>{{ all_label or "Tất cả" }}</span><span>→</span></a></li>
+    {% for t in terms %}
+      <li>
+        <a href="{{ t.url }}">
+          <span>{{ t.name }}</span>
+          {% if t.count is defined and t.count %}<span>({{ t.count }})</span>{% endif %}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</aside>

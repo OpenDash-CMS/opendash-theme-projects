@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/header-support",
+  "title": "Công cụ hỗ trợ đầu trang",
+  "category": "layout",
+  "icon": "phone",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "type": "tab",
+      "key": "tab_content",
+      "label": "Nội dung"
+    },
+    {
+      "type": "text",
+      "key": "hotline_label",
+      "label": "Nhãn tổng đài",
+      "max_chars": 40,
+      "default": "Bán hàng"
+    },
+    {
+      "type": "text",
+      "key": "hotline_number",
+      "label": "Số tổng đài",
+      "max_chars": 30,
+      "default": "1900 6868"
+    },
+    {
+      "type": "text",
+      "key": "showroom_label",
+      "label": "Nhãn hệ thống showroom",
+      "max_chars": 60,
+      "default": "Hệ thống Showroom"
+    },
+    {
+      "type": "url",
+      "key": "showroom_url",
+      "label": "Liên kết showroom",
+      "default": "/he-thong-cua-hang"
+    },
+    {
+      "type": "url",
+      "key": "account_url",
+      "label": "Liên kết tài khoản",
+      "default": "/account"
+    }
+  ]
+}

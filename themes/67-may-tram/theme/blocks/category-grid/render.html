@@ -1,0 +1,19 @@
+<div class="mt-cat-grid-wrap">
+  {% if heading %}
+  <h2 class="mt-cat-grid-heading">{{ heading }}</h2>
+  {% endif %}
+  <div class="mt-cat-grid">
+    {% for item in items %}
+    <a class="mt-cat-grid-card" href="{{ item.url | default('/shop', true) }}">
+      <span class="mt-cat-grid-media">
+        {% if item.icon_image and item.icon_image.url %}
+        {{ od_image(item.icon_image, sizes="72px", class="mt-cat-grid-img", alt=item.label | default("", true), loading="eager") }}
+        {% else %}
+        {{ od_icon("box", class="mt-cat-grid-svg") }}
+        {% endif %}
+      </span>
+      <span class="mt-cat-grid-label">{{ item.label }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</div>

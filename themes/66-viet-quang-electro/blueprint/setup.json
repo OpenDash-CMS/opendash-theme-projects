@@ -1,0 +1,89 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Việt Quang Electro",
+    "tagline": "Siêu thị Điện máy & Điện lạnh chính hãng — Giao lắp tận nơi",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "commerce": {
+    "enabled": true,
+    "settings": {
+      "currency": {
+        "code": "VND",
+        "symbol": "₫",
+        "symbol_position": "after",
+        "decimal_digits": 0,
+        "thousand_sep": ".",
+        "decimal_sep": ","
+      },
+      "payments": {
+        "cod_enabled": true,
+        "cod_label": "Thanh toán khi nhận hàng (COD)",
+        "bank_transfer_enabled": true,
+        "bank_transfer_label": "Chuyển khoản ngân hàng",
+        "bank_bin": "970436",
+        "bank_name": "Vietcombank Demo",
+        "account_number": "1029384756",
+        "account_name": "VIET QUANG ELECTRO DEMO"
+      },
+      "reviews": {
+        "enabled": true,
+        "require_verified_purchase": false,
+        "auto_approve_verified": true
+      }
+    },
+    "shipping_zones": [
+      {
+        "name": "Việt Nam (Nội địa)",
+        "countries": [
+          "VN",
+          "*"
+        ],
+        "active": true,
+        "rates": [
+          {
+            "label": "Giao lắp tiêu chuẩn (Miễn phí đơn từ 2.000.000₫)",
+            "kind": "free_over_subtotal",
+            "amount_minor": 50000,
+            "min_subtotal_minor": 2000000,
+            "active": true
+          },
+          {
+            "label": "Giao hỏa tốc 4 giờ (Nội thành)",
+            "kind": "flat",
+            "amount_minor": 80000,
+            "active": true
+          }
+        ]
+      }
+    ],
+    "discounts": [
+      {
+        "code": "VQ500K",
+        "kind": "fixed_amount",
+        "value_minor": 500000,
+        "min_subtotal_minor": 5000000,
+        "active": true
+      },
+      {
+        "code": "GIAM5PT",
+        "kind": "percentage",
+        "value_minor": 500,
+        "min_subtotal_minor": 2000000,
+        "active": true
+      },
+      {
+        "code": "FREESHIP",
+        "kind": "free_shipping",
+        "value_minor": 0,
+        "min_subtotal_minor": 1000000,
+        "active": true
+      }
+    ]
+  },
+  "theme": {
+    "activate": "folder:viet-quang-electro"
+  }
+}

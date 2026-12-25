@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "id": "am-sac/category-showcase",
+  "title": "Lưới danh mục nổi bật",
+  "category": "marketing",
+  "icon": "layout-grid",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "source",
+      "label": "Nguồn danh mục",
+      "type": "select",
+      "default": "manual",
+      "options": [
+        { "value": "manual", "label": "Tùy chỉnh thủ công" },
+        { "value": "product_cat", "label": "Tự động từ danh mục sản phẩm" }
+      ]
+    },
+    {
+      "key": "columns",
+      "label": "Số cột trên desktop",
+      "type": "number",
+      "default": 4,
+      "min": 2,
+      "max": 6
+    },
+    {
+      "key": "items",
+      "label": "Danh sách thẻ danh mục",
+      "type": "repeater",
+      "default": [
+        {
+          "title": "Tất cả sản phẩm",
+          "subtitle": "Xem ngay tất cả sản phẩm",
+          "url": "/shop",
+          "dark_card": true
+        },
+        {
+          "title": "Headphones",
+          "subtitle": "Đắm mình trong âm thanh",
+          "url": "/product-category/headphones",
+          "dark_card": false
+        },
+        {
+          "title": "Earphones",
+          "subtitle": "Thiết kế nhỏ gọn, âm thanh tuyệt vời",
+          "url": "/product-category/earphones",
+          "dark_card": false
+        },
+        {
+          "title": "Speakers",
+          "subtitle": "Âm thanh sống động mọi không gian",
+          "url": "/product-category/speakers",
+          "dark_card": false
+        }
+      ],
+      "fields": [
+        {
+          "key": "title",
+          "label": "Tiêu đề danh mục",
+          "type": "text",
+          "default": "Danh mục"
+        },
+        {
+          "key": "subtitle",
+          "label": "Mô tả ngắn",
+          "type": "text",
+          "default": "Khám phá thiết bị âm thanh"
+        },
+        {
+          "key": "url",
+          "label": "Đường dẫn đích",
+          "type": "url",
+          "default": "/shop"
+        },
+        {
+          "key": "image",
+          "label": "Ảnh danh mục",
+          "type": "media",
+          "default": null
+        },
+        {
+          "key": "dark_card",
+          "label": "Thẻ nền tối phủ ảnh",
+          "type": "boolean",
+          "default": false
+        }
+      ]
+    }
+  ]
+}

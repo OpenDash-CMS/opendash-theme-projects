@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/store-locator",
+  "title": "Tra cứu hệ thống cửa hàng",
+  "category": "interactive",
+  "icon": "map-pin",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "type": "tab", "key": "tab_content", "label": "Nội dung" },
+    { "type": "text", "key": "list_heading", "label": "Tiêu đề danh sách", "max_chars": 80, "default": "Danh sách cửa hàng" },
+    { "type": "text", "key": "map_heading", "label": "Tiêu đề bản đồ", "max_chars": 80, "default": "Bản đồ" },
+    {
+      "type": "repeater",
+      "key": "stores",
+      "label": "Danh sách chi nhánh showroom",
+      "min_items": 1,
+      "max_items": 16,
+      "button_label": "Thêm showroom",
+      "item_label_field": "name",
+      "default": [
+        { "name": "Bếp Tiện Quận 10 — TP.HCM", "province": "TP. Hồ Chí Minh", "address": "128 Lý Thường Kiệt, Phường 7, Quận 10, TP. Hồ Chí Minh", "phone": "1900 6868", "hours": "08:00 – 22:00 (Hằng ngày)" },
+        { "name": "Bếp Tiện Thủ Đức — TP.HCM", "province": "TP. Hồ Chí Minh", "address": "246 Võ Văn Ngân, Phường Bình Thọ, TP. Thủ Đức, TP.HCM", "phone": "1900 6868", "hours": "08:00 – 21:30 (Hằng ngày)" },
+        { "name": "Bếp Tiện Ba Đình — Hà Nội", "province": "Hà Nội", "address": "265 Đội Cấn, Phường Liễu Giai, Quận Ba Đình, TP. Hà Nội", "phone": "1900 6868", "hours": "08:00 – 21:30 (Hằng ngày)" },
+        { "name": "Bếp Tiện Hải Châu — Đà Nẵng", "province": "Đà Nẵng", "address": "83 Nguyễn Văn Linh, Phường Nam Dương, Quận Hải Châu, TP. Đà Nẵng", "phone": "1900 6868", "hours": "08:00 – 21:30 (Hằng ngày)" },
+        { "name": "Bếp Tiện Ninh Kiều — Cần Thơ", "province": "Cần Thơ", "address": "56 Đường 30 Tháng 4, Phường An Phú, Quận Ninh Kiều, TP. Cần Thơ", "phone": "1900 6868", "hours": "08:00 – 21:00 (Hằng ngày)" }
+      ],
+      "fields": [
+        { "type": "text", "key": "name", "label": "Tên showroom", "required": true, "max_chars": 100, "default": "Bếp Tiện" },
+        { "type": "text", "key": "province", "label": "Tỉnh / Thành phố", "required": true, "max_chars": 60, "default": "TP. Hồ Chí Minh" },
+        { "type": "text", "key": "address", "label": "Địa chỉ", "required": true, "max_chars": 200, "default": "128 Lý Thường Kiệt, Quận 10, TP. Hồ Chí Minh" },
+        { "type": "text", "key": "phone", "label": "Số điện thoại", "max_chars": 40, "default": "1900 6868" },
+        { "type": "text", "key": "hours", "label": "Giờ mở cửa", "max_chars": 80, "default": "08:00 – 22:00" }
+      ]
+    }
+  ]
+}

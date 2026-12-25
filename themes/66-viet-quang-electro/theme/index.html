@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="vq-body vq-layout-index">
+{{ od_part("header") }}
+<main id="main-content" class="vq-main vq-page-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"vq-idx-hero-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":24,"bottom":16}}} -->
+<!-- od:core/row {"id":"vq-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"vq-idx-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"vq-idx-hero-stack","props":{"direction":"column","gap":12,"surface":"flat","radius":"lg","padding":{"top":28,"right":28,"bottom":28,"left":28}},"meta":{"class_name":"vq-empty-hero-box"}} -->
+<!-- od:core/heading {"id":"vq-idx-h1","props":{"level":"h1","text":"Việt Quang Electro — Siêu thị Điện máy & Điện lạnh","size":"3xl","weight":"bold"}} /-->
+<!-- od:core/text {"id":"vq-idx-lead","props":{"content":"<p>Khám phá thiết bị điện tử, tủ lạnh, điều hòa, máy giặt và đồ gia dụng chính hãng với bảo hành chuẩn hãng.</p>","font_size":"base","tone":"muted"}} /-->
+<!-- od:core/stack {"id":"vq-idx-actions","props":{"direction":"row","wrap":true,"gap":12}} -->
+<!-- od:core/button {"id":"vq-idx-shop-btn","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Xem tất cả sản phẩm","new_tab":false,"nofollow":false}}} /-->
+<!-- od:core/button {"id":"vq-idx-contact-btn","props":{"link_source":"custom","variant":"outline","size":"md","cta":{"url":"/lien-he","label":"Liên hệ tư vấn","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"vq-idx-prod-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"bottom":20}}} -->
+<!-- od:core/row {"id":"vq-idx-prod-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"vq-idx-prod-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"vq-idx-prod-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/heading {"id":"vq-idx-prod-h2","props":{"level":"h2","text":"Sản phẩm nổi bật","size":"2xl","weight":"bold"}} /-->
+<!-- od:core/product-list {"id":"vq-idx-products","props":{"query_mode":"dynamic","sort":"newest","limit":10,"show_pagination":false,"layout":"grid","columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":12,"mobile":10},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":false,"show_badges":true,"show_rating":false,"show_category":false,"show_wishlist":true,"show_compare":true,"show_quick_view":true,"empty_message":"Chưa có sản phẩm nào được đăng."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"vq-idx-post-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":12,"bottom":32}}} -->
+<!-- od:core/row {"id":"vq-idx-post-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"vq-idx-post-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"vq-idx-post-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/heading {"id":"vq-idx-post-h2","props":{"level":"h2","text":"Tin tức & Tư vấn","size":"2xl","weight":"bold"}} /-->
+<!-- od:core/archive-loop {"id":"vq-idx-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":14},"empty_message":"Chưa có bài viết nào."}} -->
+<!-- od:core/loop-item {"id":"vq-idx-loop-item","props":{"surface":"bordered","radius":"lg"}} -->
+<!-- od:core/entry-featured-image {"id":"vq-idx-item-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"vq-idx-item-title","props":{"tag":"h3","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"vq-idx-item-excerpt","props":{"max_chars":140,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"vq-idx-pag","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

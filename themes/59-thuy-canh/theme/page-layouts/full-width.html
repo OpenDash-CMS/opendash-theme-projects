@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tc-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="tc-main tc-main--flush tc-sub-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tc-wide-hero-sec","props":{"tag":"section","content_width":"full","padding":{"top":56,"bottom":68,"left":16,"right":16}},"meta":{"class_name":"tc-sub-hero"}} -->
+<!-- od:core/row {"id":"tc-wide-hero-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"tc-wide-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tc-wide-hero-stack","props":{"direction":"column","gap":8,"align":"center"}} -->
+<!-- od:core/entry-title {"id":"tc-wide-hero-title","props":{"tag":"h1","size":"4xl","weight":"bold","align":"center"}} /-->
+<!-- od:core/breadcrumbs {"id":"tc-wide-hero-crumbs","props":{"separator":"slash","show_home_icon":true,"hide_on_home":true,"align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/entry-content {"id":"tc-layout-wide-content","props":{"prose_style":"none"}} /-->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

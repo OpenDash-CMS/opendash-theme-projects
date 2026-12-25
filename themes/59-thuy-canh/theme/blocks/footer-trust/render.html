@@ -1,0 +1,35 @@
+<div class="tc-footer-trust tc-footer-trust--{{ variant | default('payment_bar') }}">
+  {% if variant == 'social_qr' %}
+    <div class="tc-social-qr-wrap">
+      {% if social_heading %}
+        <h3 class="tc-footer-subheading">{{ social_heading }}</h3>
+      {% endif %}
+      <ul class="tc-social-list" aria-label="Kênh truyền thông Thủy Cảnh">
+        <li><a class="tc-social-pill tc-social-pill--fb" href="{{ social_url | default('/lien-he') }}" aria-label="Facebook Thủy Cảnh"></a></li>
+        <li><a class="tc-social-pill tc-social-pill--ig" href="{{ social_url | default('/lien-he') }}" aria-label="Instagram Thủy Cảnh"></a></li>
+        <li><a class="tc-social-pill tc-social-pill--sp" href="/shop" aria-label="Gian hàng Thủy Cảnh"></a></li>
+        <li><a class="tc-social-pill tc-social-pill--lz" href="/san-pham-khuyen-mai" aria-label="Ưu đãi Thủy Cảnh"></a></li>
+        <li><a class="tc-social-pill tc-social-pill--tt" href="{{ social_url | default('/lien-he') }}" aria-label="TikTok Thủy Cảnh"></a></li>
+      </ul>
+      <div class="tc-qr-card">
+        <div class="tc-qr-thumb" role="img" aria-label="Mã QR Zalo Thủy Cảnh"></div>
+        <div class="tc-qr-meta">
+          <strong class="tc-qr-title">{{ qr_title | default('Zalo Web App') }}</strong>
+          <span class="tc-qr-desc">{{ qr_subtitle | default('Quét mã QR để đặt mua & tư vấn hồ thủy sinh nhanh chóng') }}</span>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="tc-payment-bar">
+      <div class="tc-payment-logos" aria-label="Phương thức thanh toán hỗ trợ">
+        <span class="tc-pay-ico tc-pay-ico--momo" role="img" aria-label="MoMo"></span>
+        <span class="tc-pay-ico tc-pay-ico--zalopay" role="img" aria-label="ZaloPay"></span>
+        <span class="tc-pay-ico tc-pay-ico--vnpay" role="img" aria-label="VNPAY"></span>
+        <span class="tc-pay-ico tc-pay-ico--moca" role="img" aria-label="Moca"></span>
+        <span class="tc-pay-ico tc-pay-ico--visa" role="img" aria-label="VISA"></span>
+        <span class="tc-pay-ico tc-pay-ico--atm" role="img" aria-label="Thẻ ATM nội địa"></span>
+      </div>
+      <p class="tc-copyright">{{ copyright_text | default('© Bản quyền thuộc về Thủy Cảnh Studio · Hệ sinh thái thủy sinh chuyên nghiệp') }}</p>
+    </div>
+  {% endif %}
+</div>

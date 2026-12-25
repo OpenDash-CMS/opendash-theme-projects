@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body>
+{{ od_part("header") }}
+<main id="main-content" class="gd-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"sec-prod-head","props":{"tag":"section","content_width":"boxed","surface":"alt","spacing_y":"sm"},"meta":{"class_name":"gd-light-hero gd-light-hero--products","name":"Care Products Header"}} -->
+<!-- od:core/row {"id":"row-prod-head","props":{"columns":1,"gap":12}} -->
+<!-- od:core/column {"id":"col-prod-head","props":{"span":12}} -->
+<!-- od:core/stack {"id":"stk-prod-head","props":{"direction":"column","gap":10,"align":"start"}} -->
+<!-- od:core/breadcrumbs {"id":"el-prod-bc","props":{"separator":"slash","hide_on_home":true}} /-->
+<!-- od:core/archive-title {"id":"el-prod-title","props":{"tag":"h1","size":"4xl","weight":"extrabold"}} /-->
+<!-- od:core/archive-description {"id":"el-prod-desc","props":{"hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/row {"id":"row-prod-cats","props":{"columns":1,"gap":0,"margin":{"top":24}}} -->
+<!-- od:core/column {"id":"col-prod-cats","props":{"span":12}} -->
+<!-- od:gloss-detailing/product-category-grid {"id":"el-prod-cat-grid","props":{"heading":"DANH MỤC SẢN PHẨM","limit":7}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"sec-prod-body","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"gd-archive-main gd-sub-products","name":"Care Products Main"}} -->
+<!-- od:core/stack {"id":"stk-prod-main","props":{"direction":"column","gap":28}} -->
+<!-- od:gloss-detailing/product-showcase {"id":"el-prod-deal-hot","props":{"variant":"deal_orange","title":"DEAL TỐT HÔM NAY","subtitle":"Sản phẩm chính hãng · Sẵn hàng tư vấn tại xưởng","taxonomy_key":"none","term_slug":"","limit":5,"cta_label":"Xem chi tiết","view_all_label":"Xem tất cả →","view_all_url":"/uu-dai","show_countdown":false}} /-->
+
+<!-- od:core/row {"id":"row-prod-grid","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":18},"v_align":"start"},"meta":{"class_name":"gd-prod-filter-row"}} -->
+<!-- od:core/column {"id":"col-prod-sidebar","props":{"span":{"desktop":3,"tablet":4,"mobile":12}},"meta":{"class_name":"gd-prod-filter-col"}} -->
+<!-- od:core/text {"id":"txt-prod-drawer","props":{"content":"<button type=\"button\" class=\"gd-filter-drawer-btn\" aria-expanded=\"false\"><span>BỘ LỌC SẢN PHẨM (Thương hiệu · Loại · Giá)</span><span aria-hidden=\"true\">▾</span></button>"},"meta":{"class_name":"gd-filter-drawer-wrap"}} /-->
+<!-- od:core/stack {"id":"stk-prod-sidebars","props":{"direction":"column","gap":16}} -->
+<!-- od:gloss-detailing/taxonomy-sidebar {"id":"el-prod-brand-sidebar","props":{"title":"THƯƠNG HIỆU","taxonomy_key":"product_brand","all_label":"Tất cả thương hiệu","all_url":"/san-pham","limit":10}} /-->
+<!-- od:gloss-detailing/taxonomy-sidebar {"id":"el-prod-cat-sidebar","props":{"title":"LOẠI SẢN PHẨM","taxonomy_key":"product_category","all_label":"Tất cả sản phẩm","all_url":"/san-pham","limit":12}} /-->
+<!-- od:core/text {"id":"txt-prod-price-filter","props":{"content":"<aside class=\"gd-sidebar\"><div class=\"gd-sidebar-head\">KHOẢNG GIÁ THAM KHẢO</div><ul class=\"gd-sidebar-list\"><li><a href=\"/san-pham\"><span>Dưới 200.000đ</span><span>→</span></a></li><li><a href=\"/san-pham\"><span>200.000đ - 500.000đ</span><span>→</span></a></li><li><a href=\"/san-pham\"><span>Trên 500.000đ</span><span>→</span></a></li></ul></aside>"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+
+<!-- od:core/column {"id":"col-prod-loop","props":{"span":{"desktop":9,"tablet":8,"mobile":12}}} -->
+<!-- od:core/stack {"id":"stk-prod-loop","props":{"direction":"column","gap":16}} -->
+<!-- od:core/text {"id":"txt-prod-toolbar","props":{"content":"<div class=\"gd-prod-toolbar\" id=\"san-pham-bo-loc\"><span>Danh sách <strong>sản phẩm chăm sóc xe chính hãng</strong> (Tư vấn trực tiếp tại xưởng)</span><a href=\"/lien-he\" class=\"gd-prod-toolbar-link\">Đặt lịch tư vấn sản phẩm →</a></div>"}} /-->
+<!-- od:core/archive-loop {"id":"el-prod-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":14,"tablet":14,"mobile":12},"hide_if_empty":false,"empty_message":"Chưa có sản phẩm chăm sóc xe nào."}} -->
+<!-- od:core/loop-item {"id":"el-prod-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":10,"right":10,"bottom":12,"left":10},"card_link_to_entry":true},"meta":{"class_name":"gd-archive-card gd-prod-archive-card"}} -->
+<!-- od:core/entry-featured-image {"id":"el-prod-img","props":{"aspect_ratio":"1_1","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-field {"id":"el-prod-disc","props":{"field_key":"discount_badge","label_mode":"hide","display_format":"badge","badge_tone":"primary","hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"el-prod-item-title","props":{"tag":"h2","size":"sm","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-field {"id":"el-prod-price","props":{"field_key":"price_text","label_mode":"hide","display_format":"text","hide_if_empty":true}} /-->
+<!-- od:core/entry-field {"id":"el-prod-old-price","props":{"field_key":"compare_price_text","label_mode":"hide","display_format":"text","hide_if_empty":true}} /-->
+<!-- od:core/text {"id":"el-prod-cta-lbl","props":{"content":"<p class=\"gd-prod-card-cta\">Xem chi tiết</p>"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"el-prod-pag","props":{"pagination_mode":"numbers","align":"center","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+
+<!-- od:core/text {"id":"txt-prod-banners","props":{"content":"<div class=\"gd-prod-banners-row\"><a class=\"gd-prod-banner-link\" href=\"/product-brand/thuong-hieu-3m\"><img src=\"/themes/gloss-detailing/assets/images/banner-3m-tire.jpg\" alt=\"Dung dịch bảo dưỡng lốp xe ô tô 3M Tire Dressing\" loading=\"eager\"></a><a class=\"gd-prod-banner-link\" href=\"/product-brand/thuong-hieu-3m\"><img src=\"/themes/gloss-detailing/assets/images/banner-3m-glass.jpg\" alt=\"Chống bám nước kính xe ô tô 3M Glass Coat\" loading=\"eager\"></a></div>"}} /-->
+
+<!-- od:core/stack {"id":"stk-prod-news","props":{"direction":"column","gap":14},"meta":{"class_name":"gd-prod-news-sec"}} -->
+<!-- od:core/text {"id":"txt-prod-news-hd","props":{"content":"<div class=\"gd-prod-news-head\"><h2>KIẾN THỨC CHĂM SÓC XE</h2><a href=\"/tin-tuc\" class=\"gd-prod-news-more\">Xem thêm →</a></div>"}} /-->
+<!-- od:core/list {"id":"el-prod-news-list","props":{"query_mode":"dynamic","type_key":"post","sort":"published_at_desc","limit":4,"pagination_mode":"none","layout":"grid","columns":4,"gap":16,"show_image":true,"aspect_ratio":"16_9","show_taxonomy":false,"show_date":true,"show_author":false,"show_excerpt":true,"excerpt_lines":"3","readmore_label":"Đọc thêm →"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

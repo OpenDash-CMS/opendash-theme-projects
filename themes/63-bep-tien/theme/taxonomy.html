@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bt-body bt-body-white bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="bt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bt-tax-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":10}},"meta":{"class_name":"bt-page-head","name":"Tiêu đề chuyên mục"}} -->
+<!-- od:core/row {"id":"bt-tax-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"bt-tax-head-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"bt-tax-head-stack","props":{"direction":"column","gap":8,"align":"start"}} -->
+<!-- od:core/breadcrumbs {"id":"bt-tax-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/archive-title {"id":"bt-tax-title","props":{"size":"2xl"}} /-->
+<!-- od:core/term-list {"id":"bt-tax-terms","props":{"query_mode":"dynamic","taxonomy_key":"category","hide_empty":true,"limit":8,"show_count":false}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bt-tax-loop-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":6,"bottom":32}},"meta":{"class_name":"bt-arch-loop-sec","name":"Danh sách bài viết chuyên mục"}} -->
+<!-- od:core/row {"id":"bt-tax-loop-row","props":{"layout_mode":"grid_12","gap":{"desktop":20,"tablet":16,"mobile":14}}} -->
+<!-- od:core/column {"id":"bt-tax-loop-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"bt-news-main-col"}} -->
+<!-- od:core/stack {"id":"bt-tax-main-stack","props":{"direction":"column","gap":18,"align":"stretch"}} -->
+<!-- od:core/archive-loop {"id":"bt-tax-loop","props":{"columns":{"desktop":1,"tablet":1,"mobile":1},"gap":{"desktop":14,"tablet":14,"mobile":14},"empty_message":"Hiện chưa có bài viết nào trong chuyên mục này."},"meta":{"class_name":"bt-news-magazine"}} -->
+<!-- od:core/loop-item {"id":"bt-tax-item","props":{"surface":"flat","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"bt-tax-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"bt-tax-item-title","props":{"tag":"h2","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"bt-tax-item-excerpt","props":{"max_chars":150,"font_size":"sm"}} /-->
+<!-- od:core/entry-meta {"id":"bt-tax-item-meta","props":{"items":["published_date"]}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"bt-tax-pag","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau"}} /-->
+<!-- od:core/button {"id":"bt-tax-more-btn","props":{"link_source":"custom","variant":"outline","size":"sm","align":"center","cta":{"url":"/tin-tuc","label":"Xem thêm bài viết","new_tab":false,"nofollow":false}},"meta":{"class_name":"bt-arch-more-wrap"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"bt-tax-rail-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"bt-news-rail-col"}} -->
+<!-- od:core/stack {"id":"bt-tax-rail-stack","props":{"direction":"column","gap":14,"align":"stretch"}} -->
+<!-- od:bep-tien/promo-banner {"id":"bt-tax-rail-b1","props":{"desktop_asset":"assets/images/banner-collage-small-01.jpg","alt_text":"Ưu đãi máy giặt Inverter cửa trước chính hãng","link_url":"/product-category/may-giat","variant":"rail"}} /-->
+<!-- od:bep-tien/promo-banner {"id":"bt-tax-rail-b2","props":{"desktop_asset":"assets/images/banner-collage-small-02.jpg","alt_text":"Máy giặt chính hãng giảm sốc tại Bếp Tiện","link_url":"/shop","variant":"rail"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ams-body">
+{{ od_part("header") }}
+<main id="main-content" class="ams-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ams-single-head-sec","props":{"tag":"section","content_width":"full","spacing_y":"none"},"meta":{"class_name":"ams-subpage-hero"}} -->
+<!-- od:core/row {"id":"ams-single-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ams-single-head-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ams-single-head-stack","props":{"direction":"column","gap":12,"align":"center"}} -->
+<!-- od:core/breadcrumbs {"id":"ams-single-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"center"}} /-->
+<!-- od:core/entry-title {"id":"ams-single-hero-title","props":{"tag":"h1","size":"4xl","align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ams-single-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":36,"bottom":48}}} -->
+<!-- od:core/row {"id":"ams-single-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":36,"tablet":24,"mobile":20},"stack_below":"md"},"meta":{"class_name":"ams-article-row"}} -->
+<!-- od:core/column {"id":"ams-single-side-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"ams-article-side-col"}} -->
+<!-- od:core/stack {"id":"ams-single-side-stack","props":{"direction":"column","gap":20,"surface":"bordered","radius":"lg","padding":{"top":20,"right":20,"bottom":20,"left":20}},"meta":{"class_name":"ams-article-sidebar"}} -->
+<!-- od:core/toc {"id":"ams-single-toc","props":{"title":"Nội dung chính","max_level":"h3","style":"minimal","collapsible_mobile":false}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ams-single-main-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"ams-article-main-col"}} -->
+<!-- od:core/stack {"id":"ams-single-main-stack","props":{"direction":"column","gap":20},"meta":{"class_name":"ams-article-content"}} -->
+<!-- od:core/entry-title {"id":"ams-single-title","props":{"tag":"h2","size":"3xl","weight":"bold"}} /-->
+<!-- od:core/entry-meta {"id":"ams-single-meta","props":{"items":["published_date","reading_time"],"date_format":"site_default","separator":"dot"}} /-->
+<!-- od:core/entry-content {"id":"ams-single-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+{{ od_part("policy-strip") }}
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "am-sac/news-mosaic",
+  "title": "Lưới tin tức 3 cột",
+  "category": "content",
+  "icon": "newspaper",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Kiểu bố cục",
+      "type": "select",
+      "default": "grid",
+      "options": [
+        { "value": "grid", "label": "Lưới 3 cột bằng nhau" },
+        { "value": "featured", "label": "Mosaic 1 lớn + 2 ngang (Trang Tin tức)" }
+      ]
+    },
+    {
+      "key": "limit",
+      "label": "Số bài viết hiển thị",
+      "type": "number",
+      "default": 3,
+      "min": 1,
+      "max": 6
+    },
+    {
+      "key": "read_more_label",
+      "label": "Nhãn nút đọc tiếp",
+      "type": "text",
+      "default": "Đọc tiếp"
+    },
+    {
+      "key": "empty_message",
+      "label": "Thông báo khi chưa có bài viết",
+      "type": "text",
+      "default": "Chưa có bài viết nào được đăng."
+    }
+  ]
+}

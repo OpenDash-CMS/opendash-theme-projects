@@ -1,0 +1,44 @@
+{% set photos = [
+  { "slot": "1", "img": photo1, "alt": "Trải nghiệm sản phẩm Sora Intimates 1" },
+  { "slot": "2", "img": photo2, "alt": "Trải nghiệm sản phẩm Sora Intimates 2" },
+  { "slot": "3", "img": photo3, "alt": "Trải nghiệm sản phẩm Sora Intimates 3" },
+  { "slot": "4", "img": photo4, "alt": "Trải nghiệm sản phẩm Sora Intimates 4" },
+  { "slot": "5", "img": photo5, "alt": "Trải nghiệm sản phẩm Sora Intimates 5" },
+  { "slot": "6", "img": photo6, "alt": "Trải nghiệm sản phẩm Sora Intimates 6" },
+  { "slot": "7", "img": photo7, "alt": "Trải nghiệm sản phẩm Sora Intimates 7" },
+  { "slot": "8", "img": photo8, "alt": "Trải nghiệm sản phẩm Sora Intimates 8" }
+] %}
+
+<div class="si-feedback-stage">
+  <div class="si-feedback-photos">
+    {% for p in photos %}
+      {% if p.img and p.img.url %}
+        <div class="si-feedback-photo si-feedback-photo--{{ p.slot }}">
+          <img src="{{ p.img.url }}" alt="{{ p.img.alt | default(p.alt) }}" loading="eager">
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="si-feedback-center">
+    {% if (heading | default("Khách hàng cảm nhận về Sora Intimates")) == "Khách hàng cảm nhận về Sora Intimates" %}
+      <h2 class="si-floral-heading si-floral-heading--compact"><span class="si-floral-text"><span class="si-pink-txt">Khách hàng</span> <span>cảm nhận về Sora Intimates</span></span></h2>
+    {% else %}
+      <h2 class="si-floral-heading si-floral-heading--compact"><span class="si-floral-text">{{ heading }}</span></h2>
+    {% endif %}
+    {% if description | default("") %}
+      <p class="si-feedback-desc">{{ description }}</p>
+    {% endif %}
+    {% if description2 | default("") %}
+      <p class="si-feedback-desc">{{ description2 }}</p>
+    {% endif %}
+    {% if description3 | default("") %}
+      <p class="si-feedback-desc">{{ description3 }}</p>
+    {% endif %}
+    <div class="si-feedback-actions">
+      <a href="{{ cta_url | default('/gioi-thieu') }}" class="si-pill-btn si-pill-btn--pink">
+        <span>{{ cta_label | default("Xem thêm") }}</span>
+      </a>
+    </div>
+  </div>
+</div>

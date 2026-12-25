@@ -1,0 +1,91 @@
+<div class="bt-panel bt-catalog-tabs-box" data-od-tabs-root>
+  {% if heading %}
+    <h2 class="bt-panel-title">{{ heading }}</h2>
+  {% endif %}
+  {% set tab_uid = block.id | default('ct', true) %}
+  {% set t_var = tab_variant | default('pill', true) %}
+  <div class="bt-cat-tablist {% if t_var == 'tile' %}is-tile-tabs{% endif %}" role="tablist" aria-label="{{ heading | default('Danh mục sản phẩm', true) }}">
+    {% for tab in tabs %}
+      <button type="button"
+              role="tab"
+              id="bt-tab-{{ tab_uid }}-{{ loop.index0 }}"
+              class="bt-cat-tab"
+              data-od-tab-index="{{ loop.index0 }}"
+              aria-selected="{{ 'true' if loop.first else 'false' }}"
+              aria-controls="bt-panel-{{ tab_uid }}-{{ loop.index0 }}"
+              tabindex="{{ '0' if loop.first else '-1' }}">
+        {% if tab.icon_image and tab.icon_image.url %}
+          <span class="bt-cat-tab-thumb">
+            <img src="{{ tab.icon_image.url }}" alt="{{ tab.label }}" width="40" height="40" loading="eager" decoding="async">
+          </span>
+        {% endif %}
+        <span class="bt-cat-tab-lbl">{{ tab.label }}</span>
+      </button>
+    {% endfor %}
+  </div>
+
+  <div class="od-tab-panels bt-cat-panels">
+    {% set max_items = limit | default(10, true) %}
+    {% for tab in tabs %}
+      {% set items = od_products(category=tab.category_slug, limit=max_items, sort='newest') %}
+      {% if not items or items | length == 0 %}
+        {% set items = od_products(limit=max_items, sort='newest') %}
+      {% endif %}
+      <div id="bt-panel-{{ tab_uid }}-{{ loop.index0 }}"
+           role="tabpanel"
+           aria-labelledby="bt-tab-{{ tab_uid }}-{{ loop.index0 }}"
+           data-od-panel-index="{{ loop.index0 }}"
+           {% if loop.first %}tabindex="0"{% else %}hidden{% endif %}>
+        <div class="od-product-grid bt-prod-grid-5">
+          {% for item in items %}
+            {% set href = item.url | default('/shop', true) %}
+            <article class="od-product-card group border border-od-border bg-od-surface rounded-lg overflow-hidden flex flex-col">
+              <div class="relative aspect-square overflow-hidden bg-od-surface-alt">
+                <a href="{{ href }}" class="block w-full h-full">
+                  {% if item.thumbnail_url %}
+                    <img class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105" src="{{ item.thumbnail_url }}" alt="{{ item.title }}" loading="eager" decoding="async">
+                  {% else %}
+                    <span class="bt-card-img-empty" aria-hidden="true">{{ item.title | first }}</span>
+                  {% endif %}
+                </a>
+              </div>
+              <div class="p-2.5 space-y-1 flex-1 flex flex-col justify-between">
+                <div class="space-y-1">
+                  <h3 class="bt-card-title font-medium leading-snug">
+                    {% if item.discount_percent %}<span class="bt-inline-sale">-{{ item.discount_percent }}%</span> {% endif %}<a href="{{ href }}">{{ item.title }}</a>
+                  </h3>
+                </div>
+                <div class="space-y-1 pt-1">
+                  <div class="bt-card-price-row tabular-nums">
+                    <strong class="bt-card-price">{{ item.price_formatted }}</strong>
+                    {% if item.compare_at_formatted %}
+                      <del class="bt-card-compare">{{ item.compare_at_formatted }}</del>
+                    {% endif %}
+                  </div>
+                  <div class="bt-card-meta-row">
+                    {% if item.rating_avg and item.review_count > 0 %}
+                      <span class="bt-card-rating">
+                        <span>{{ item.rating_avg | round(1) }}</span>
+                        <span class="bt-star" aria-hidden="true">★</span>
+                        <span class="bt-rev-cnt">({{ item.review_count }} Đánh giá)</span>
+                      </span>
+                    {% else %}
+                      <span class="bt-card-rating">
+                        <span>0.0</span>
+                        <span class="bt-star" aria-hidden="true">★</span>
+                        <span class="bt-rev-cnt">(0 Đánh giá)</span>
+                      </span>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+        <div class="bt-tabs-cta-row">
+          <a href="{{ tab.tab_url | default(cta_url | default('/shop', true), true) }}" class="bt-tabs-more-link">{{ cta_label | default('Xem thêm sản phẩm', true) }}</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

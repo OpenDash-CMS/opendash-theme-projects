@@ -1,0 +1,23 @@
+<div class="bt-panel bt-cat-grid-box">
+  {% if heading %}
+    {% if heading_tag == 'h1' %}
+      <h1 class="bt-panel-title">{{ heading }}</h1>
+    {% else %}
+      <h2 class="bt-panel-title">{{ heading }}</h2>
+    {% endif %}
+  {% endif %}
+  <div class="bt-cat-icon-grid">
+    {% for item in items %}
+      <a href="{{ item.url | default('/shop', true) }}" class="bt-cat-icon-tile">
+        <span class="bt-cat-icon-media">
+          {% if item.image and item.image.url %}
+            <img src="{{ item.image.url }}" alt="{{ item.label }}" width="58" height="58" loading="eager" decoding="async">
+          {% else %}
+            <span class="bt-cat-icon-placeholder" aria-hidden="true">{{ item.label | first }}</span>
+          {% endif %}
+        </span>
+        <span class="bt-cat-icon-name">{{ item.label }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</div>

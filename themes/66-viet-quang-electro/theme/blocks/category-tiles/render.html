@@ -1,0 +1,15 @@
+<div class="vq-cate-grid" style="--vq-cate-cols: {{ columns_desktop | default(7) | int }};">
+  {% for item in items | default([]) %}
+  <a href="{{ item.url | default('/shop') }}" class="vq-cate-card">
+    <div class="vq-cate-thumb">
+      {% set fb_file = (item.fallback_asset | default('cat-14-xem-tat-ca.jpg')) | replace('/', '') | replace('..', '') %}
+      {% if item.image %}
+      {{ od_image(item.image, alt=item.title, class="vq-cate-img", loading="eager") }}
+      {% else %}
+      <img src="/themes/viet-quang-electro/assets/images/{{ fb_file or 'cat-14-xem-tat-ca.jpg' }}" alt="{{ item.title }}" class="vq-cate-img" loading="eager">
+      {% endif %}
+    </div>
+    <span class="vq-cate-label">{{ item.title }}</span>
+  </a>
+  {% endfor %}
+</div>

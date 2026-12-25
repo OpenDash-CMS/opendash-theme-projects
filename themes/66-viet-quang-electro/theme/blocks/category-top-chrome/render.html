@@ -1,0 +1,81 @@
+{% set subcats = [
+  {"title": "Tủ lạnh", "count": "3 sản phẩm", "url": "/product-category/tu-lanh", "kind": "fridge"},
+  {"title": "Máy lạnh / Điều hòa", "count": "4 sản phẩm", "url": "/product-category/may-lanh", "kind": "ac"},
+  {"title": "Máy giặt & Máy sấy", "count": "5 sản phẩm", "url": "/product-category/may-giat", "kind": "washer"},
+  {"title": "Quạt & Làm mát", "count": "4 sản phẩm", "url": "/product-category/quat-dieu-hoa", "kind": "fan"},
+  {"title": "Máy lọc nước", "count": "1 sản phẩm", "url": "/product-category/may-loc-nuoc", "kind": "water"}
+] %}
+<div class="vq-tax-top-chrome" data-vq-tax-chrome>
+  <div class="vq-shop-cat-strip vq-tax-subcat-strip">
+    {% for sc in subcats %}
+    <a href="{{ sc.url }}" class="vq-shop-cat-pill">
+      <span class="vq-shop-cat-ico" aria-hidden="true">
+        {% if sc.kind == "fridge" %}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 6v2M9 13v4"/></svg>
+        {% elif sc.kind == "ac" %}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="9" rx="2"/><path d="M6 14v3M12 14v4M18 14v3M6 9h6"/></svg>
+        {% elif sc.kind == "washer" %}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h2M14 6h2"/></svg>
+        {% elif sc.kind == "fan" %}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="2"/><path d="M12 17v4M8 21h8"/></svg>
+        {% else %}
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        {% endif %}
+      </span>
+      <span class="vq-shop-cat-meta">
+        <strong class="vq-shop-cat-name">{{ sc.title }}</strong>
+        <span class="vq-shop-cat-cnt">({{ sc.count }})</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+
+  <button type="button" class="vq-mobile-filter-fab" data-vq-cat-filter-toggle aria-expanded="false" aria-label="Bộ lọc tìm kiếm">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg>
+  </button>
+
+  <aside class="vq-tax-sidebar-panel" data-vq-cat-sidebar aria-label="{{ filter_heading | default('Bộ lọc tìm kiếm') }}">
+    <div class="vq-filter-head">
+      <span class="vq-filter-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z"/></svg>
+        <span>{{ filter_heading | default('Bộ lọc tìm kiếm') }}</span>
+      </span>
+      <button type="button" class="vq-filter-close" data-vq-cat-filter-close aria-label="Đóng bộ lọc">✕</button>
+    </div>
+
+    <details open class="vq-filter-group">
+      <summary class="vq-filter-summary">Chọn mức giá</summary>
+      <ul class="vq-filter-checklist">
+        <li><label><input type="checkbox" value="0-1000000" data-vq-cat-price> Giá dưới 1.000.000đ</label></li>
+        <li><label><input type="checkbox" value="1000000-3000000" data-vq-cat-price> 1.000.000đ - 3.000.000đ</label></li>
+        <li><label><input type="checkbox" value="3000000-6000000" data-vq-cat-price> 3.000.000đ - 6.000.000đ</label></li>
+        <li><label><input type="checkbox" value="6000000-8000000" data-vq-cat-price> 6.000.000đ - 8.000.000đ</label></li>
+        <li><label><input type="checkbox" value="8000000-999999999" data-vq-cat-price> Giá trên 8.000.000đ</label></li>
+      </ul>
+    </details>
+
+    <details open class="vq-filter-group">
+      <summary class="vq-filter-summary">Loại sản phẩm</summary>
+      <ul class="vq-filter-checklist">
+        <li><label><input type="checkbox" value="may lanh|máy lạnh|dieu hoa|điều hòa" data-vq-cat-type> Điều hòa / Máy lạnh</label></li>
+        <li><label><input type="checkbox" value="tu lanh|tủ lạnh" data-vq-cat-type> Tủ lạnh Inverter</label></li>
+        <li><label><input type="checkbox" value="may giat|máy giặt" data-vq-cat-type> Máy giặt</label></li>
+        <li><label><input type="checkbox" value="may say|máy sấy" data-vq-cat-type> Máy sấy</label></li>
+      </ul>
+    </details>
+
+    <details open class="vq-filter-group">
+      <summary class="vq-filter-summary">Hãng sản xuất</summary>
+      <ul class="vq-filter-checklist">
+        <li><label><input type="checkbox" value="comfee" data-vq-cat-brand> Comfee</label></li>
+        <li><label><input type="checkbox" value="lg" data-vq-cat-brand> LG</label></li>
+        <li><label><input type="checkbox" value="aqua" data-vq-cat-brand> Aqua</label></li>
+        <li><label><input type="checkbox" value="hisense" data-vq-cat-brand> Hisense</label></li>
+        <li><label><input type="checkbox" value="toshiba" data-vq-cat-brand> Toshiba</label></li>
+        <li><label><input type="checkbox" value="samsung" data-vq-cat-brand> Samsung</label></li>
+        <li><label><input type="checkbox" value="sharp" data-vq-cat-brand> Sharp</label></li>
+        <li><label><input type="checkbox" value="panasonic" data-vq-cat-brand> Panasonic</label></li>
+      </ul>
+    </details>
+  </aside>
+</div>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tc-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="tc-main tc-main--flush tc-sub-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tc-search-hero-sec","props":{"tag":"section","content_width":"full","padding":{"top":52,"bottom":64,"left":16,"right":16}},"meta":{"class_name":"tc-sub-hero"}} -->
+<!-- od:core/row {"id":"tc-search-hero-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"tc-search-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tc-search-hero-stack","props":{"direction":"column","gap":8,"align":"center"}} -->
+<!-- od:core/heading {"id":"tc-search-hd","props":{"level":"h1","text":"Tìm kiếm sản phẩm & bài viết","size":"3xl","align":"center","weight":"bold"}} /-->
+<!-- od:core/breadcrumbs {"id":"tc-search-crumbs","props":{"separator":"slash","show_home_icon":true,"hide_on_home":true,"align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"tc-search-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":28,"bottom":48}},"meta":{"class_name":"tc-search-section"}} -->
+<!-- od:core/row {"id":"tc-search-row","props":{"columns":1,"layout_mode":"equal","gap":20}} -->
+<!-- od:core/column {"id":"tc-search-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tc-search-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/search-form {"id":"tc-search-form","props":{}} /-->
+<!-- od:core/search-results {"id":"tc-search-results","props":{"show_facets":true,"show_excerpt":true,"empty_message":"Không tìm thấy kết quả phù hợp. Vui lòng thử từ khóa khác.","empty_message_source":"custom"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

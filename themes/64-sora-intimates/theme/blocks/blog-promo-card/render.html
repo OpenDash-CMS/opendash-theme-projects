@@ -1,0 +1,34 @@
+{% if badge_text == "COLLECTIONS" %}
+{% set cats = [
+  { "slug": "ao-nguc", "name": "Áo ngực", "desc": "Mềm mại, nâng đỡ tự nhiên mỗi ngày" },
+  { "slug": "quan-lot", "name": "Quần lót", "desc": "Thoáng khí, êm nhẹ không lộ viền" },
+  { "slug": "do-mac-nha", "name": "Đồ mặc nhà", "desc": "Phom dáng tinh tế, thoải mái ở nhà" },
+  { "slug": "do-ngu", "name": "Đồ ngủ", "desc": "Chất lụa dịu êm nâng niu giấc ngủ" }
+] %}
+<div class="si-blog-col-grid">
+  {% for c in cats %}
+    {% set sample = od_products(category=c.slug, sort="best_selling", limit=1) %}
+    {% set thumb = sample[0].thumbnail_url if (sample and sample | length > 0 and sample[0].thumbnail_url) else "" %}
+    <a class="si-blog-col-tile" href="/product-category/{{ c.slug }}">
+      <div class="si-blog-col-media">
+        {% if thumb %}
+          <img src="{{ thumb }}" alt="{{ c.name }}" loading="lazy" decoding="async">
+        {% else %}
+          <div class="si-prod-img-empty" aria-hidden="true"><span>Sora</span></div>
+        {% endif %}
+      </div>
+      <div class="si-blog-col-body">
+        <h3 class="si-blog-col-title">{{ c.name }}</h3>
+        <p class="si-blog-col-desc">{{ c.desc }}</p>
+        <span class="si-blog-col-cta">{{ cta_label | default("Xem bộ sưu tập →") }}</span>
+      </div>
+    </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="si-blog-promo-card" role="complementary" aria-label="Ưu đãi đặc quyền">
+  <a href="{{ cta_url | default('/san-pham-khuyen-mai') }}" class="si-blog-promo-banner-link">
+    <img src="/themes/sora-intimates/assets/images/banner-san-deal.jpg" alt="{{ heading | default('Ưu đãi đặc quyền Sora Intimates') }}" loading="eager">
+  </a>
+</div>
+{% endif %}

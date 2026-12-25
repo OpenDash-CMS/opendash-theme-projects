@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bt-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="bt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bt-idx-hero-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":16}},"meta":{"class_name":"bt-idx-hero","name":"Giới thiệu Bếp Tiện"}} -->
+<!-- od:core/row {"id":"bt-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bt-idx-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"bt-idx-hero-stack","props":{"direction":"column","gap":12,"align":"start"}} -->
+<!-- od:core/heading {"id":"bt-idx-hero-h1","props":{"level":"h1","text":"Siêu thị điện gia dụng & nhà bếp Bếp Tiện","size":"3xl"}} /-->
+<!-- od:core/text {"id":"bt-idx-hero-lead","props":{"content":"<p>Thiết bị nhà bếp, điện gia dụng và giải pháp tiện nghi chính hãng cho gia đình Việt.</p>","font_size":"base"}} /-->
+<!-- od:core/button {"id":"bt-idx-hero-cta","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Khám phá cửa hàng","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"bt-idx-products-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":28}},"meta":{"class_name":"bt-idx-products","name":"Sản phẩm nổi bật"}} -->
+<!-- od:core/row {"id":"bt-idx-products-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"bt-idx-products-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"bt-idx-products-h2","props":{"level":"h2","text":"Sản phẩm nổi bật","size":"2xl"}} /-->
+<!-- od:core/product-list {"id":"bt-idx-products","props":{"query_mode":"dynamic","layout":"grid","sort":"newest","limit":10,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":10,"mobile":8},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":true,"show_category":false}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

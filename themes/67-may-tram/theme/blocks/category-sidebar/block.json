@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "id": "may-tram/category-sidebar",
+  "title": "Thanh danh mục dọc Hero",
+  "category": "marketing",
+  "icon": "list",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "footer_hint",
+      "label": "Dòng gợi ý cuối danh sách",
+      "type": "text",
+      "default": "Lăn chuột để khám phá"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách danh mục dọc",
+      "type": "repeater",
+      "default": [
+        {"label": "Laptop - Máy tính xách tay", "url": "/product-category/laptop-may-tinh-xach-tay", "sub1_label": "Ultrabook Văn phòng", "sub1_url": "/product-category/laptop-may-tinh-xach-tay", "sub2_label": "Laptop Gaming - Đồ họa", "sub2_url": "/product-category/laptop-gaming-do-hoa"},
+        {"label": "PC Gaming", "url": "/product-category/pc-gaming", "sub1_label": "PC Gaming RTX 50 Series", "sub1_url": "/product-category/pc-gaming", "sub2_label": "PC Đồ họa & AI", "sub2_url": "/product-category/pc-do-hoa-thiet-ke-ai"},
+        {"label": "Laptop Gaming - Đồ họa", "url": "/product-category/laptop-gaming-do-hoa", "sub1_label": "MSI Titan Series", "sub1_url": "/product-category/laptop-gaming-do-hoa"},
+        {"label": "Phụ kiện Laptop, PC, Khác", "url": "/product-category/phu-kien-laptop-pc-khac", "sub1_label": "RAM DDR5", "sub1_url": "/product-category/ram", "sub2_label": "SSD NVMe Gen4", "sub2_url": "/product-category/thiet-bi-luu-tru-usb-the-nho"},
+        {"label": "PC Đồ họa, Thiết kế, AI", "url": "/product-category/pc-do-hoa-thiet-ke-ai"},
+        {"label": "PC Văn phòng - Làm việc", "url": "/product-category/pc-van-phong-lam-viec"},
+        {"label": "Bàn phím, Chuột - Gaming Gear", "url": "/product-category/ban-phim-chuot-gaming-gear", "sub1_label": "Chuột chơi game", "sub1_url": "/product-category/chuot-choi-game", "sub2_label": "Bàn phím cơ", "sub2_url": "/product-category/ban-phim"},
+        {"label": "Linh kiện máy tính", "url": "/product-category/linh-kien-may-tinh", "sub1_label": "Mainboard", "sub1_url": "/product-category/mainboard", "sub2_label": "Card đồ họa VGA", "sub2_url": "/product-category/card-do-hoa"},
+        {"label": "Màn hình máy tính", "url": "/product-category/man-hinh-may-tinh"},
+        {"label": "Máy tính đồng bộ - Máy chủ", "url": "/product-category/may-tinh-dong-bo-may-chu"}
+      ],
+      "fields": [
+        {
+          "key": "label",
+          "label": "Tên danh mục",
+          "type": "text",
+          "default": "Danh mục sản phẩm"
+        },
+        {
+          "key": "url",
+          "label": "Đường dẫn danh mục",
+          "type": "url",
+          "default": "/shop"
+        },
+        {
+          "key": "icon_image",
+          "label": "Ảnh icon 30x30",
+          "type": "media"
+        },
+        {
+          "key": "sub1_label",
+          "label": "Mục con 1 (nhãn)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "sub1_url",
+          "label": "Mục con 1 (link)",
+          "type": "url",
+          "default": ""
+        },
+        {
+          "key": "sub2_label",
+          "label": "Mục con 2 (nhãn)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "sub2_url",
+          "label": "Mục con 2 (link)",
+          "type": "url",
+          "default": ""
+        },
+        {
+          "key": "sub3_label",
+          "label": "Mục con 3 (nhãn)",
+          "type": "text",
+          "default": ""
+        },
+        {
+          "key": "sub3_url",
+          "label": "Mục con 3 (link)",
+          "type": "url",
+          "default": ""
+        }
+      ]
+    }
+  ]
+}

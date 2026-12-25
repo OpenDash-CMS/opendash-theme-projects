@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "viet-quang-electro/product-shelf-carousel",
+  "title": "Dải sản phẩm liên quan / đã xem có mũi tên trượt",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": ["single:product", "single_custom", "singular", "*"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề mục",
+      "type": "text",
+      "default": "Sản phẩm liên quan",
+      "required": true
+    },
+    {
+      "key": "category_slug",
+      "label": "Danh mục sản phẩm",
+      "type": "text",
+      "default": "may-giat"
+    },
+    {
+      "key": "limit",
+      "label": "Số sản phẩm hiển thị",
+      "type": "number",
+      "default": 6,
+      "min": 1,
+      "max": 12
+    },
+    {
+      "key": "offset",
+      "label": "Bỏ qua sản phẩm đầu",
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 20
+    }
+  ]
+}

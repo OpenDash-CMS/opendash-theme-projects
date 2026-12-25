@@ -1,0 +1,77 @@
+<div class="vq-video-grid">
+  {% for item in items | default([]) %}
+  {% set prod = none %}
+  {% if item.product and item.product.id %}
+    {% set prod_list = od_products(query_mode="manual", include_ids=[item.product.id]) %}
+    {% if prod_list %}{% set prod = prod_list[0] %}{% endif %}
+  {% elif item.fallback_product_slug %}
+    {% set prod = od_product(slug=item.fallback_product_slug) | default(none) %}
+  {% endif %}
+  {% set dlg_id = 'vq-video-dlg-' ~ loop.index %}
+  <div class="vq-video-col{% if item.is_wide %} is-wide{% endif %}">
+    <div class="vq-video-card">
+      <div class="vq-video-thumb">
+        {% if item.poster %}
+        {{ od_image(item.poster, alt=item.title, class="vq-video-poster", loading="eager") }}
+        {% else %}
+        <img src="/themes/viet-quang-electro/assets/images/icon-policy-1.png" alt="{{ item.title }}" class="vq-video-poster" loading="eager">
+        {% endif %}
+        <button
+          type="button"
+          class="vq-video-play"
+          data-vq-video-open="{{ dlg_id }}"
+          aria-haspopup="dialog"
+          aria-controls="{{ dlg_id }}"
+          aria-label="Xem video {{ item.title }}"
+        >
+          <svg width="56" height="56" viewBox="0 0 68 68" fill="none" aria-hidden="true">
+            <circle cx="34" cy="34" r="32" fill="rgba(0,0,0,0.28)" stroke="#ffffff" stroke-width="2"/>
+            <path d="M27 45V23L46 34L27 45Z" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      {% if prod %}
+      <a href="{{ prod.url or '#' }}" class="vq-video-product">
+        <span class="vq-vp-thumb">
+          <img src="{{ prod.thumbnail_url or '/themes/viet-quang-electro/assets/images/icon-policy-1.png' }}" alt="{{ prod.title }}" loading="eager">
+        </span>
+        <span class="vq-vp-info">
+          <span class="vq-vp-title">{{ prod.title }}</span>
+          <span class="vq-vp-price-row">
+            <strong class="vq-vp-price">{{ prod.price_formatted }}</strong>
+            {% if prod.compare_at_formatted %}
+            <del class="vq-vp-old">{{ prod.compare_at_formatted }}</del>
+            {% endif %}
+            {% if prod.discount_percent %}
+            <span class="vq-vp-disc">(-{{ prod.discount_percent }}%)</span>
+            {% endif %}
+          </span>
+        </span>
+      </a>
+      {% else %}
+      <div class="vq-video-product is-caption">
+        <span class="vq-vp-title">{{ item.title }}</span>
+      </div>
+      {% endif %}
+    </div>
+    <dialog id="{{ dlg_id }}" class="vq-video-dialog" data-vq-video-dialog>
+      <div class="vq-vd-surface">
+        <div class="vq-vd-head">
+          <h3 class="vq-vd-title">{{ item.title }}</h3>
+          <button type="button" class="vq-vd-close" data-vq-vd-close aria-label="Đóng">✕</button>
+        </div>
+        <div class="vq-vd-media">
+          {% if item.poster %}
+          {{ od_image(item.poster, alt=item.title, class="vq-vd-img", loading="eager") }}
+          {% else %}
+          <img src="/themes/viet-quang-electro/assets/images/icon-policy-1.png" alt="{{ item.title }}" class="vq-vd-img" loading="eager">
+          {% endif %}
+        </div>
+        <div class="vq-vd-foot">
+          <a class="vq-vd-link" href="{{ prod.url if prod and prod.url else '/shop' }}">Xem {{ prod.title if prod and prod.title else 'sản phẩm' }} →</a>
+        </div>
+      </div>
+    </dialog>
+  </div>
+  {% endfor %}
+</div>

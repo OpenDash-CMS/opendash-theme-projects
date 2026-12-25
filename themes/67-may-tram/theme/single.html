@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mt-body">
+{{ od_part("header") }}
+<main id="main-content" class="mt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mt-single-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":14,"bottom":32}},"meta":{"class_name":"mt-single-sec"}} -->
+<!-- od:core/row {"id":"mt-single-row","props":{"columns":1,"layout_mode":"equal","gap":14}} -->
+<!-- od:core/column {"id":"mt-single-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-single-stack","props":{"direction":"column","wrap":false,"gap":14}} -->
+<!-- od:core/breadcrumbs {"id":"mt-single-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:may-tram/responsive-poster {"id":"mt-single-banner","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-blog-monitor.jpg","mobile_image_path":"/themes/may-tram/assets/images/banner-blog-monitor.jpg","alt":"Khuyến mãi màn hình Gaming OLED nhận quà tại Máy Trạm","href":"/shop"}} /-->
+<!-- od:core/entry-title {"id":"mt-single-title","props":{"tag":"h1","size":"3xl"}} /-->
+<!-- od:core/entry-meta {"id":"mt-single-meta","props":{"items":["author","published_date","reading_time"],"show_icons":true,"align":"left"}} /-->
+<!-- od:core/entry-content {"id":"mt-single-content","props":{"prose_style":"default","fallback_to_fields":true}} /-->
+<!-- od:core/entry-terms {"id":"mt-single-terms","props":{"taxonomy_key":"category","style":"pill","prefix_label":"Chuyên mục:","link_to_term":true,"hide_if_empty":true}} /-->
+<!-- od:core/social-share {"id":"mt-single-share","props":{"heading":"Chia sẻ bài viết:","show_facebook":true,"show_x":true,"show_linkedin":true,"show_telegram":true,"show_email":true,"show_copy_link":false,"display_style":"icon_only","align":"left"}} /-->
+<!-- od:core/heading {"id":"mt-single-comment-h","props":{"level":"h2","text":"Viết bình luận của bạn","size":"xl"}} /-->
+<!-- od:core/row {"id":"mt-single-comment-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"mobile":14},"v_align":"start"},"meta":{"class_name":"mt-single-comment-row"}} -->
+<!-- od:core/column {"id":"mt-single-comment-form-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/stack {"id":"mt-single-comment-form-stack","props":{"direction":"column","wrap":false,"gap":12}} -->
+<!-- od:core/contact-form {"id":"mt-single-comment-form","props":{"form_slug":"article-comment","submit_label":"GỬI BÌNH LUẬN","style":"default"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"mt-single-comment-note-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/stack {"id":"mt-single-comment-note-stack","props":{"direction":"column","wrap":false,"gap":10}} -->
+<!-- od:core/text {"id":"mt-single-comment-note","props":{"content":"<div class=\"mt-article-comment-empty\"><p>Bài viết này hiện chưa có bình luận nào. Hãy để lại câu hỏi hoặc chia sẻ cảm nhận của bạn ở biểu mẫu bên cạnh để đội ngũ kỹ thuật Máy Trạm hỗ trợ nhanh nhất.</p></div>"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/entry-related {"id":"mt-single-related","props":{"heading":"Tin tức liên quan","limit":8,"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":16,"tablet":12,"mobile":10},"hide_if_empty":true}} -->
+<!-- od:core/loop-item {"id":"mt-single-rel-item","props":{"surface":"none","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"mt-single-rel-img","props":{"aspect_ratio":"3_2","link_to_entry":true,"hide_if_empty":true,"radius":"md"}} /-->
+<!-- od:core/entry-title {"id":"mt-single-rel-title","props":{"tag":"h3","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"mt-single-rel-excerpt","props":{"max_chars":120,"max_lines":"3","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/entry-related -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

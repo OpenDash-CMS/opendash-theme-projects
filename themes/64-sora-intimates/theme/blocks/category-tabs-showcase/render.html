@@ -1,0 +1,135 @@
+{% set tabs = [
+  { "id": "tab-1", "panel": "panel-1", "label": tab1_label | default("Đồ mặc nhà"), "slug": tab1_slug | default("do-mac-nha") },
+  { "id": "tab-2", "panel": "panel-2", "label": tab2_label | default("Đồ lót"), "slug": tab2_slug | default("ao-nguc") },
+  { "id": "tab-3", "panel": "panel-3", "label": tab3_label | default("Đồ ngủ"), "slug": tab3_slug | default("do-ngu") }
+] %}
+{% set t_limit = limit | default(3) | int %}
+
+<div class="si-cat-tabs" data-si-tabs>
+  <aside class="si-cat-tabs-side">
+    {% if (heading | default("Sản phẩm mới")) == "Sản phẩm mới" %}
+      <h2 class="si-cat-tabs-heading"><span class="si-floral-text"><span class="si-pink-txt">Sản phẩm</span> <span>mới</span></span></h2>
+    {% else %}
+      <h2 class="si-cat-tabs-heading">{{ heading }}</h2>
+    {% endif %}
+
+    <div class="si-cat-tabs-nav" role="tablist" aria-label="{{ heading | default('Sản phẩm mới') }}">
+      {% for t in tabs %}
+        <button
+          type="button"
+          id="si-{{ t.id }}"
+          role="tab"
+          aria-selected="{{ 'true' if loop.first else 'false' }}"
+          aria-controls="si-{{ t.panel }}"
+          class="si-cat-tab-btn{% if loop.first %} is-active{% endif %}"
+          data-si-tab-btn="{{ t.panel }}"
+        >
+          <span>{{ t.label }}</span>
+        </button>
+      {% endfor %}
+    </div>
+
+    <div class="si-cat-tabs-cta-wrap">
+      <a href="{{ cta_url | default('/shop') }}" class="si-pill-btn si-pill-btn--pink">
+        <span>{{ cta_label | default("Xem tất cả") }}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </aside>
+
+  <div class="si-cat-tabs-panels">
+    {% for t in tabs %}
+      {% set items = od_products(category=t.slug, sort="newest", limit=t_limit) %}
+      {% if not items or (items | length) == 0 %}
+        {% set items = od_products(sort="newest", limit=t_limit) %}
+      {% endif %}
+      <div
+        id="si-{{ t.panel }}"
+        role="tabpanel"
+        aria-labelledby="si-{{ t.id }}"
+        class="si-cat-panel{% if loop.first %} is-active{% endif %}"
+        data-si-tab-panel="{{ t.panel }}"
+        {% if not loop.first %}hidden{% endif %}
+      >
+        <div class="si-prod-grid si-prod-grid--overlay" style="--si-cols: 3;">
+          {% if items and items | length > 0 %}
+            {% for item in items %}
+              {% set detail = od_product(item.slug) %}
+              {% set href = item.url | default("/shop") %}
+              <article class="si-prod-card si-prod-card--overlay">
+                <div class="si-prod-media">
+                  <a href="{{ href }}" class="si-prod-thumb-link" aria-label="{{ item.title }}">
+                    {% if item.thumbnail_url %}
+                      <img src="{{ item.thumbnail_url }}" alt="{{ item.title }}" class="si-prod-img" loading="eager">
+                    {% else %}
+                      <div class="si-prod-img-empty" aria-hidden="true"><span>Sora</span></div>
+                    {% endif %}
+                  </a>
+                </div>
+                <div class="si-prod-body">
+                  {% if detail and detail["options"] %}
+                    {% for opt in detail["options"] %}
+                      {% set opt_lower = opt.name | lower %}
+                      {% if "màu" in opt_lower or "color" in opt_lower %}
+                        {% if opt.values and opt.values | length > 0 %}
+                          <ul class="si-swatches" aria-label="{{ opt.name }}">
+                            {% for val in opt.values[:4] %}
+                              {% set val_key = val | trim | lower %}
+                              {% set hex = "#f7819b" %}
+                              {% if val_key == "đỏ" %}{% set hex = "#b91c2c" %}
+                              {% elif val_key == "đỏ đô" %}{% set hex = "#8f1d2c" %}
+                              {% elif val_key == "hồng pastel" %}{% set hex = "#f9b4c4" %}
+                              {% elif val_key == "hồng đất" %}{% set hex = "#c97b84" %}
+                              {% elif val_key == "kem" %}{% set hex = "#efe4d4" %}
+                              {% elif val_key == "be" %}{% set hex = "#e6d2bc" %}
+                              {% elif val_key == "trắng" %}{% set hex = "#ffffff" %}
+                              {% elif val_key == "đen" %}{% set hex = "#222222" %}
+                              {% elif val_key == "nâu" %}{% set hex = "#7c533c" %}
+                              {% elif val_key == "ghi" or val_key == "xám" %}{% set hex = "#9ea3ab" %}
+                              {% elif val_key == "xanh navy" %}{% set hex = "#23395d" %}
+                              {% elif val_key == "xanh mint" %}{% set hex = "#9bd3c8" %}
+                              {% elif val_key == "xanh" %}{% set hex = "#4b7bec" %}
+                              {% elif val_key == "tím" %}{% set hex = "#9c7bb5" %}{% endif %}
+                              {% set ns = namespace(vimg="") %}
+                              {% if detail.variants %}
+                                {% for v in detail.variants %}
+                                  {% if (v.option1 == val or v.option2 == val) and v.image_url and ns.vimg == "" %}
+                                    {% set ns.vimg = v.image_url %}
+                                  {% endif %}
+                                {% endfor %}
+                              {% endif %}
+                              <li>
+                                <button
+                                  type="button"
+                                  class="si-swatch{% if loop.first %} is-active{% endif %}{% if hex == '#ffffff' %} is-light{% endif %}"
+                                  style="--si-swatch-bg: {{ hex }};"
+                                  title="{{ val }}"
+                                  aria-label="{{ val }}"
+                                  aria-pressed="{{ 'true' if loop.first else 'false' }}"
+                                  {% if ns.vimg != "" %}data-variant-img="{{ ns.vimg }}"{% endif %}
+                                ></button>
+                              </li>
+                            {% endfor %}
+                          </ul>
+                        {% endif %}
+                      {% endif %}
+                    {% endfor %}
+                  {% endif %}
+                  <h3 class="si-prod-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+                  <div class="si-prod-price-row">
+                    <span class="si-prod-price">{{ item.price_formatted }}</span>
+                    {% if item.compare_at_formatted and item.compare_at_min_minor and item.compare_at_min_minor > item.price_min_minor %}
+                      <del class="si-prod-compare">{{ item.compare_at_formatted }}</del>
+                    {% endif %}
+                  </div>
+                </div>
+              </article>
+            {% endfor %}
+          {% else %}
+            <div class="si-prod-empty"><p>Sản phẩm đang được cập nhật.</p></div>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

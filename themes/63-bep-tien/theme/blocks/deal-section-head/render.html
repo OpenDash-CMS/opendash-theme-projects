@@ -1,0 +1,16 @@
+{% set t_cls = tone | default('blue', true) %}
+{% set img_a = image_asset | default('', true) %}
+{% if img_a %}
+<div{% if anchor_id %} id="{{ anchor_id }}"{% endif %} class="bt-deal-head-art bt-deal-head--{{ t_cls }}">
+  <img src="/themes/bep-tien/{{ img_a }}" alt="{{ title | default('TOP DEAL SỐC', true) }}" loading="eager" decoding="async">
+</div>
+{% else %}
+<div{% if anchor_id %} id="{{ anchor_id }}"{% endif %} class="bt-deal-head bt-deal-head--{{ t_cls }}">
+  <span class="bt-deal-head-badge" aria-hidden="true">★</span>
+  <h2 class="bt-deal-head-title">{{ title | default('TOP DEAL SỐC', true) }}</h2>
+  <span class="bt-deal-head-badge" aria-hidden="true">★</span>
+  {% if subtitle %}
+    <p class="bt-deal-head-sub">{{ subtitle }}</p>
+  {% endif %}
+</div>
+{% endif %}

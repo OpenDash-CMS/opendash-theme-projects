@@ -1,0 +1,42 @@
+<nav class="mt-cat-sidebar" aria-label="Danh mục sản phẩm">
+  <ul class="mt-cat-sidebar-list">
+    {% for item in items %}
+    {% set has_subs = (item.sub1_label | default("", true) | trim) or (item.sub2_label | default("", true) | trim) or (item.sub3_label | default("", true) | trim) %}
+    <li class="mt-cat-sidebar-item{% if has_subs %} has-sub{% endif %}">
+      <a class="mt-cat-sidebar-link" href="{{ item.url | default('/shop', true) }}">
+        <span class="mt-cat-sidebar-thumb" aria-hidden="true">
+          {% if item.icon_image and item.icon_image.url %}
+          {{ od_image(item.icon_image, sizes="30px", class="mt-cat-thumb-img", alt=item.label | default("", true), loading="eager") }}
+          {% else %}
+          {{ od_icon("layers", class="mt-cat-thumb-svg") }}
+          {% endif %}
+        </span>
+        <span class="mt-cat-sidebar-label">{{ item.label }}</span>
+        <span class="mt-cat-sidebar-chevron" aria-hidden="true">&#8250;</span>
+      </a>
+      {% if has_subs %}
+      <div class="mt-cat-flyout" role="region" aria-label="{{ item.label }}">
+        <div class="mt-cat-flyout-title">{{ item.label }}</div>
+        <ul class="mt-cat-flyout-links">
+          {% if item.sub1_label and (item.sub1_label | trim) %}
+          <li><a href="{{ item.sub1_url | default(item.url | default('/shop', true), true) }}">{{ item.sub1_label | trim }}</a></li>
+          {% endif %}
+          {% if item.sub2_label and (item.sub2_label | trim) %}
+          <li><a href="{{ item.sub2_url | default(item.url | default('/shop', true), true) }}">{{ item.sub2_label | trim }}</a></li>
+          {% endif %}
+          {% if item.sub3_label and (item.sub3_label | trim) %}
+          <li><a href="{{ item.sub3_url | default(item.url | default('/shop', true), true) }}">{{ item.sub3_label | trim }}</a></li>
+          {% endif %}
+        </ul>
+      </div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% if footer_hint %}
+  <div class="mt-cat-sidebar-foot">
+    <span>{{ footer_hint }}</span>
+    <span aria-hidden="true">&#9662;</span>
+  </div>
+  {% endif %}
+</nav>

@@ -1,0 +1,15 @@
+{% set hero_prods = od_products(sort="best_selling", limit=1) %}
+{% set hero_img = hero_prods[0].thumbnail_url if hero_prods and hero_prods | length > 0 and hero_prods[0].thumbnail_url else "" %}
+<div class="si-blog-hero">
+  <div class="si-blog-hero-copy">
+    <h2 class="si-blog-hero-title">{{ title | default("Sora Intimates & Phong cách sống:") }}</h2>
+    <p class="si-blog-hero-sub">{{ subtitle | default("Mặc đẹp như ý — Sống khỏe mỗi ngày") }}</p>
+    <p class="si-blog-hero-desc">{{ description | default("Sora Intimates đồng hành cùng phái đẹp tìm kiếm sự êm ái, tinh tế và tự tin trong từng khoảnh khắc sinh hoạt thường nhật.") }}</p>
+    <a class="si-blog-hero-btn" href="{{ cta_url | default('/shop') }}">{{ cta_label | default("Xem tất cả →") }}</a>
+  </div>
+  <div class="si-blog-hero-media">
+    {% if hero_img %}
+      <img src="{{ hero_img }}" alt="Sora Intimates Lifestyle" loading="eager">
+    {% endif %}
+  </div>
+</div>

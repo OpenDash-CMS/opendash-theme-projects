@@ -1,0 +1,182 @@
+{
+  "manifest_version": 1,
+  "theme_id": "viet-quang-electro",
+  "name": "Việt Quang Electro",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "viet-quang-electro",
+  "description": "Giao diện thương mại điện tử Điện máy & Điện lạnh Việt Quang Electro với Flash Sale, tab hãng bán chạy, video review và OpenDash Commerce.",
+  "author": "OpenDash Studio",
+  "license": "MIT",
+  "tags": ["commerce", "electronics", "storefront", "vietnamese"],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "recent_posts_limit": 8,
+  "design_tokens": {
+    "colors": {
+      "primary": "#1c55da",
+      "primary-text": "#ffffff",
+      "surface": "#ffffff",
+      "surface-alt": "#f5f5f7",
+      "text": "#111827",
+      "muted": "#6b7280",
+      "border": "#e5e7eb",
+      "contrast": "#0f2d7a",
+      "contrast-text": "#ffffff",
+      "accent": "#ea580c"
+    },
+    "fonts": {
+      "heading": "\"Inter\", system-ui, -apple-system, sans-serif",
+      "body": "\"Inter\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "8px",
+      "button": "8px"
+    },
+    "spacing": {
+      "container-narrow": "860px",
+      "container-boxed": "1320px",
+      "container-wide": "1320px",
+      "container-gutter": "20px"
+    }
+  },
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/inter-latin-vietnamese.woff2",
+    "assets/images/article-sensor-1.jpg",
+    "assets/images/article-sensor-2.jpg",
+    "assets/images/article-sensor-3.jpg",
+    "assets/images/article-sensor-4.jpg",
+    "assets/images/article-sensor-5.jpg",
+    "assets/images/banner-promo-wide.jpg",
+    "assets/images/bg-title-flashsale.png",
+    "assets/images/brand-aqua.png",
+    "assets/images/brand-lg.png",
+    "assets/images/brand-samsung.png",
+    "assets/images/brand-sony.png",
+    "assets/images/brand-tcl.png",
+    "assets/images/brand-toshiba.png",
+    "assets/images/cat-14-xem-tat-ca.jpg",
+    "assets/images/cat-pill-1.png",
+    "assets/images/cat-pill-2.png",
+    "assets/images/cat-pill-3.png",
+    "assets/images/cat-pill-4.png",
+    "assets/images/cat-pill-5.png",
+    "assets/images/cat-pill-6.png",
+    "assets/images/check-on.svg",
+    "assets/images/ico-select-1.png",
+    "assets/images/ico-select-2.png",
+    "assets/images/ico-select-alt.png",
+    "assets/images/icon-facebook.png",
+    "assets/images/icon-filter-bg.png",
+    "assets/images/icon-fire.png",
+    "assets/images/icon-hethong-1.png",
+    "assets/images/icon-hethong-2.png",
+    "assets/images/icon-hethong-3.png",
+    "assets/images/icon-policy-1.png",
+    "assets/images/icon-policy-2.png",
+    "assets/images/icon-policy-3.png",
+    "assets/images/icon-policy-4.png",
+    "assets/images/icon-prod-policy-1.png",
+    "assets/images/icon-prod-policy-2.png",
+    "assets/images/icon-prod-policy-3.png",
+    "assets/images/icon-prod-policy-4.png",
+    "assets/images/icon-tab-discount.png",
+    "assets/images/icon-tab-installment.png",
+    "assets/images/icon-tab-new.png",
+    "assets/images/icon-tiktok.png",
+    "assets/images/icon-youtube.png",
+    "assets/images/icon-zalo.png",
+    "assets/images/logo-bct.png",
+    "assets/images/prod-samsung-ecobubble.jpg",
+    "assets/images/prod-samsung-fabric-sensor.jpg",
+    "assets/images/review-avatar-01.png",
+    "assets/images/review-avatar-02.png",
+    "assets/images/review-avatar-03.png",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ],
+  "styles": [
+    {
+      "handle": "vq-style",
+      "src": "assets/style.css",
+      "conditions": ["all"]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "vq-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": ["all"]
+    }
+  ],
+  "menus": [
+    "primary",
+    "catalog",
+    "footer_about",
+    "footer_support"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang Việt Quang Electro",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang & Cam kết dịch vụ",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "landing",
+      "label": "Trang chủ & Landing toàn màn hình",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "default",
+      "label": "Trang nội dung tiêu chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Trang rộng toàn khung",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "editorial",
+      "label": "Trang dịch vụ & chính sách nền trắng",
+      "file": "page-layouts/editorial.html",
+      "chrome": "default"
+    }
+  ],
+  "templates": [
+    { "kind": "index", "file": "index.html" },
+    { "kind": "page", "file": "page.html" },
+    { "kind": "single", "file": "single.html" },
+    { "kind": "single", "content_type": "product", "file": "single-product.html" },
+    { "kind": "archive", "content_type": "product", "file": "archive-product.html" },
+    { "kind": "archive", "file": "archive.html" },
+    { "kind": "taxonomy", "file": "taxonomy.html" },
+    { "kind": "search", "file": "search.html" },
+    { "kind": "not_found", "file": "404.html" }
+  ]
+}

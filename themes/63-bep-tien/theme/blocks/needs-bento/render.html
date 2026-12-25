@@ -1,0 +1,49 @@
+<div class="bt-needs-section">
+  {% if heading %}
+    <h2 class="bt-section-title">{{ heading }}</h2>
+  {% endif %}
+  <div class="bt-needs-grid">
+    <a href="{{ poster_url | default('/shop', true) }}" class="bt-needs-poster-card">
+      {% if poster_desktop and poster_desktop.url %}
+        <picture class="bt-needs-poster-pic">
+          {% if poster_mobile and poster_mobile.url %}
+            <source media="(max-width: 767px)" srcset="{{ poster_mobile.url }}">
+          {% endif %}
+          <img src="{{ poster_desktop.url }}" alt="{{ poster_alt | default('Khuyến mãi gia dụng Bếp Tiện', true) }}" loading="eager" decoding="async">
+        </picture>
+      {% else %}
+        <div class="bt-needs-poster-fallback">
+          <strong>{{ poster_alt | default('Ưu đãi gia dụng theo nhu cầu', true) }}</strong>
+        </div>
+      {% endif %}
+    </a>
+
+    <div class="bt-needs-cards-row">
+    {% for grp in groups %}
+      <div class="bt-needs-card">
+        <h3 class="bt-needs-card-title">{{ grp.title }}</h3>
+        <div class="bt-needs-mini-grid">
+          {% set tiles = [
+            {'label': grp.item_1_label, 'url': grp.item_1_url, 'image': grp.item_1_image},
+            {'label': grp.item_2_label, 'url': grp.item_2_url, 'image': grp.item_2_image},
+            {'label': grp.item_3_label, 'url': grp.item_3_url, 'image': grp.item_3_image},
+            {'label': grp.item_4_label, 'url': grp.item_4_url, 'image': grp.item_4_image}
+          ] %}
+          {% for tile in tiles %}
+            <a href="{{ tile.url | default('/shop', true) }}" class="bt-needs-tile">
+              <span class="bt-needs-tile-img">
+                {% if tile.image and tile.image.url %}
+                  <img src="{{ tile.image.url }}" alt="{{ tile.label }}" loading="eager" decoding="async">
+                {% else %}
+                  <span class="bt-needs-tile-ph" aria-hidden="true">{{ tile.label | first }}</span>
+                {% endif %}
+              </span>
+              <span class="bt-needs-tile-name">{{ tile.label }}</span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+  </div>
+</div>

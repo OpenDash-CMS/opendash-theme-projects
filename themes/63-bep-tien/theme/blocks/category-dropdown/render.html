@@ -1,0 +1,28 @@
+{% set cat_items = od_menu(menu_slot | default('categories', true)) %}
+<div class="bt-cat-dropdown" data-bt-cat-dropdown>
+  <button type="button" class="bt-cat-trigger" data-bt-cat-toggle aria-expanded="false" aria-controls="bt-cat-flyout">
+    <svg class="bt-cat-grid-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <rect x="2.5" y="2.5" width="6" height="6" rx="1.2"/>
+      <rect x="11.5" y="2.5" width="6" height="6" rx="1.2"/>
+      <rect x="2.5" y="11.5" width="6" height="6" rx="1.2"/>
+      <rect x="11.5" y="11.5" width="6" height="6" rx="1.2"/>
+    </svg>
+    <span>{{ label | default('Danh mục sản phẩm', true) }}</span>
+    <svg class="bt-cat-chev" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m5.5 7.5 4.5 4.5 4.5-4.5"/>
+    </svg>
+  </button>
+  <div id="bt-cat-flyout" class="bt-cat-flyout" data-bt-cat-panel hidden>
+    <ul class="bt-cat-flyout-list">
+      {% if cat_items and cat_items | length > 0 %}
+        {% for item in cat_items %}
+          <li class="bt-cat-flyout-item">
+            <a href="{{ item.url }}">{{ item.label }}</a>
+          </li>
+        {% endfor %}
+      {% else %}
+        <li class="bt-cat-flyout-item"><a href="/shop">Tất cả sản phẩm</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</div>

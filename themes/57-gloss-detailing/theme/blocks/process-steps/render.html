@@ -1,0 +1,26 @@
+<div class="gd-process-wrap">
+  <div class="gd-process-grid">
+    {% for step in steps %}
+      {% set icon_key = step.icon_asset | default("assets/images/proce-1.png", true) %}
+      {% set icon_url = "/themes/gloss-detailing/" ~ icon_key %}
+      <div class="gd-process-step">
+        <div class="gd-process-top">
+          <div class="gd-process-icon">
+            <img src="{{ icon_url }}" alt="{{ step.title }}" loading="eager">
+          </div>
+          {% if not loop.last %}
+            <span class="gd-process-connector" aria-hidden="true">
+              <span class="gd-process-arrow">&#8250;</span>
+            </span>
+          {% endif %}
+        </div>
+        <div class="gd-process-card">
+          <div class="gd-process-num">{{ step.step_number or ("0" ~ loop.index) }}</div>
+          <h3 class="gd-process-title">{{ step.title }}</h3>
+          <span class="gd-process-bar" aria-hidden="true"></span>
+          <p class="gd-process-desc">{{ step.description }}</p>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

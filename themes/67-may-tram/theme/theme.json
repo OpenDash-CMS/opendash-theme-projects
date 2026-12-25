@@ -1,0 +1,256 @@
+{
+  "manifest_version": 1,
+  "theme_id": "may-tram",
+  "name": "Máy Trạm",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "may-tram",
+  "description": "Giao diện thương mại điện tử chuyên dụng cho PC Gaming, Laptop Workstation và Linh kiện máy tính với cấu trúc nhận diện đỏ/xanh lá/xanh Flash Sale.",
+  "author": "OpenDash Studio",
+  "license": "MIT",
+  "tags": [
+    "commerce",
+    "electronics",
+    "pc-gaming",
+    "workstation",
+    "storefront"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "design_tokens": {
+    "colors": {
+      "primary": "#db011c",
+      "primary-text": "#ffffff",
+      "accent": "#76b900",
+      "surface": "#ffffff",
+      "surface-alt": "#f5f5f7",
+      "text": "#333333",
+      "muted": "#6b7280",
+      "border": "#e5e7eb",
+      "contrast": "#090d19",
+      "contrast-text": "#ffffff"
+    },
+    "fonts": {
+      "heading": "\"Nunito Sans\", system-ui, -apple-system, sans-serif",
+      "body": "\"Nunito Sans\", system-ui, -apple-system, sans-serif",
+      "sans": "\"Nunito Sans\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "card": "8px",
+      "button": "6px",
+      "input": "6px",
+      "sm": "6px",
+      "md": "8px",
+      "lg": "12px"
+    },
+    "spacing": {
+      "container-narrow": "840px",
+      "container-boxed": "1320px",
+      "container-wide": "1320px",
+      "container-gutter": "12px"
+    }
+  },
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/nunito-sans-italic-latin-ext.woff2",
+    "assets/fonts/nunito-sans-italic-latin.woff2",
+    "assets/fonts/nunito-sans-italic-vietnamese.woff2",
+    "assets/fonts/nunito-sans-normal-latin-ext.woff2",
+    "assets/fonts/nunito-sans-normal-latin.woff2",
+    "assets/fonts/nunito-sans-normal-vietnamese.woff2",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css",
+    "assets/images/banner-about-hero.jpg",
+    "assets/images/banner-blog-monitor.jpg",
+    "assets/images/banner-cat-asus.jpg",
+    "assets/images/banner-cat-msi.jpg",
+    "assets/images/banner-deal-hero-mb.jpg",
+    "assets/images/banner-deal-hero.jpg",
+    "assets/images/banner-dual-01.jpg",
+    "assets/images/banner-dual-02.jpg",
+    "assets/images/banner-gear-mb.jpg",
+    "assets/images/banner-mouse-mb.jpg",
+    "assets/images/banner-pc-mb.jpg",
+    "assets/images/banner-product-build.jpg",
+    "assets/images/banner-shop-bottom.webp",
+    "assets/images/banner-vga-mb.jpg",
+    "assets/images/deal-card-01.jpg",
+    "assets/images/deal-card-02.jpg",
+    "assets/images/deal-card-03.jpg",
+    "assets/images/deal-card-04.jpg",
+    "assets/images/deal-card-05.jpg",
+    "assets/images/deal-card-06.jpg",
+    "assets/images/deal-title-gear.jpg",
+    "assets/images/deal-title-headset.jpg",
+    "assets/images/deal-title-kb.jpg",
+    "assets/images/deal-title-mouse.jpg",
+    "assets/images/deal-title-weekly.jpg",
+    "assets/images/flash-sale-flame.png",
+    "assets/images/footer-mail.svg",
+    "assets/images/footer-phone.svg",
+    "assets/images/footer-pin.svg",
+    "assets/images/logo-may-tram.svg",
+    "assets/images/payment-01.svg",
+    "assets/images/payment-02.svg",
+    "assets/images/payment-03.svg",
+    "assets/images/payment-04.svg",
+    "assets/images/payment-05.svg",
+    "assets/images/payment-06.svg",
+    "assets/images/payment-07.svg",
+    "assets/images/payment-08.svg",
+    "assets/images/payment-09.svg",
+    "assets/images/payment-10.svg",
+    "assets/images/qr-store.jpg",
+    "assets/images/slider-mb-01.jpg",
+    "assets/images/social-fb.svg",
+    "assets/images/social-insta.svg",
+    "assets/images/social-lazada.svg",
+    "assets/images/social-shopee.svg",
+    "assets/images/social-tiktok.svg",
+    "assets/images/top-banner-mb.jpg",
+    "assets/images/top-banner.jpg"
+  ],
+  "styles": [
+    {
+      "handle": "may-tram-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "may-tram-script",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer_care",
+    "footer_policy",
+    "footer_info"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "taxonomy-top": "template-part/taxonomy-top.html",
+    "taxonomy-bottom": "template-part/taxonomy-bottom.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "taxonomy-top": "blocks",
+    "taxonomy-bottom": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang Máy Trạm",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang Máy Trạm",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "taxonomy-top": {
+      "label": "Khối đầu Danh mục sản phẩm",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "taxonomy-bottom": {
+      "label": "Khối bổ trợ Danh mục sản phẩm",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang chuẩn có khung",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Trang toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "boxed_breadcrumbs",
+      "label": "Trang con kèm đường dẫn",
+      "file": "page-layouts/boxed-breadcrumbs.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ / Landing",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Trang trống (Canvas)",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "taxonomy",
+      "taxonomy": "product_cat",
+      "file": "taxonomy-product_cat.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

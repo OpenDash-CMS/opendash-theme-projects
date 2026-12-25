@@ -1,0 +1,63 @@
+{% set posts = od_query(type="post", sort="published_at_desc", limit=(limit or 6)) %}
+<div class="gd-news-split-wrap">
+  {% if posts and posts | length > 0 %}
+    {% set featured = posts[:3] %}
+    {% set side_posts = posts[3:6] if (posts | length > 3) else posts[1:4] %}
+    <div class="gd-news-split">
+      <div class="gd-news-featured" data-gd-news-slider>
+        {% for post in featured %}
+          <article class="gd-news-slide" data-gd-news-slide {% if not loop.first %}hidden{% endif %}>
+            {% if post.cover_media %}
+              {{ od_image(post.cover_media, class="gd-news-slide-img", alt=post.title, loading="eager") }}
+            {% elif post.cover_url %}
+              <img src="{{ post.cover_url }}" alt="{{ post.title }}" loading="eager">
+            {% else %}
+              <img src="/themes/gloss-detailing/assets/images/bg-services-header.jpg" alt="{{ post.title }}" loading="eager">
+            {% endif %}
+            <div class="gd-news-slide-content">
+              <h3><a href="{{ post.url }}">{{ post.title }}</a></h3>
+              {% if post.excerpt %}
+                <p>{{ post.excerpt }}</p>
+              {% endif %}
+              <div class="gd-news-meta">
+                {% if post.published_at %}{{ post.published_at | date_format("%d/%m/%Y") }} · {% endif %}Gloss Detailing
+              </div>
+              <a class="gd-news-readmore" href="{{ post.url }}">{{ readmore_label or "ĐỌC TIẾP" }} →</a>
+            </div>
+          </article>
+        {% endfor %}
+        {% if featured | length > 1 %}
+          <div class="gd-news-controls">
+            <button type="button" class="gd-news-ctrl-btn" data-gd-news-prev aria-label="Bài trước">‹</button>
+            <button type="button" class="gd-news-ctrl-btn" data-gd-news-next aria-label="Bài tiếp">›</button>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="gd-news-side-list">
+        {% for post in side_posts %}
+          <article class="gd-news-side-item">
+            <a class="gd-news-side-thumb" href="{{ post.url }}" aria-label="{{ post.title }}">
+              {% if post.cover_media %}
+                {{ od_image(post.cover_media, class="gd-news-side-img", alt=post.title, loading="eager") }}
+              {% elif post.cover_url %}
+                <img src="{{ post.cover_url }}" alt="{{ post.title }}" loading="eager">
+              {% else %}
+                <img src="/themes/gloss-detailing/assets/images/bg-service-detail.jpg" alt="{{ post.title }}" loading="eager">
+              {% endif %}
+            </a>
+            <div class="gd-news-side-body">
+              <h4><a href="{{ post.url }}">{{ post.title }}</a></h4>
+              <div class="gd-news-side-date">
+                {% if post.published_at %}{{ post.published_at | date_format("%d/%m/%Y") }} · {% endif %}Gloss Detailing
+              </div>
+            </div>
+            <a class="gd-circle-arrow" href="{{ post.url }}" aria-label="Đọc bài {{ post.title }}">→</a>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  {% else %}
+    <p class="text-od-muted text-center">{{ empty_message or "Chưa có bài viết kiến thức nào được xuất bản." }}</p>
+  {% endif %}
+</div>

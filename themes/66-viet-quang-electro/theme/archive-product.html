@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="vq-body vq-layout-shop">
+{{ od_part("header") }}
+<main id="main-content" class="vq-main vq-page-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"vq-shop-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":14,"bottom":6}}} -->
+<!-- od:core/row {"id":"vq-shop-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"vq-shop-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"vq-shop-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"vq-shop-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":6,"bottom":32}}} -->
+<!-- od:core/row {"id":"vq-shop-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"vq-shop-body-col","props":{"span":12}} -->
+<!-- od:viet-quang-electro/shop-catalog {"id":"vq-shop-catalog-block","props":{"heading":"Tất cả sản phẩm","per_page":12}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

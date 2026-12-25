@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ams-body">
+{{ od_part("header") }}
+<main id="main-content" class="ams-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ams-idx-hero","props":{"tag":"section","content_width":"boxed","surface":"alt","spacing_y":"md","padding":{"top":40,"right":24,"bottom":40,"left":24}},"meta":{"class_name":"ams-empty-hero"}} -->
+<!-- od:core/row {"id":"ams-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ams-idx-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ams-idx-hero-stack","props":{"direction":"column","gap":16,"align":"start"}} -->
+<!-- od:core/heading {"id":"ams-idx-h1","props":{"level":"h1","text":"Âm Sắc — Loa & Thiết Bị Âm Thanh Chính Hãng","size":"4xl","weight":"bold"}} /-->
+<!-- od:core/text {"id":"ams-idx-lead","props":{"content":"<p>Khám phá bộ sưu tập tai nghe không dây, tai nghe chụp tai chống ồn và loa di động cao cấp.</p>","font_size":"lg"}} /-->
+<!-- od:core/button {"id":"ams-idx-cta","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Khám phá cửa hàng","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ams-idx-products-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"}} -->
+<!-- od:core/row {"id":"ams-idx-products-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ams-idx-products-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ams-idx-products-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/heading {"id":"ams-idx-prod-h","props":{"level":"h2","text":"Sản phẩm nổi bật","size":"2xl"}} /-->
+<!-- od:core/product-list {"id":"ams-idx-prod-list","props":{"query_mode":"dynamic","sort":"newest","limit":8,"columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"1_1","show_quick_add":true,"show_badges":true,"show_rating":false,"empty_message":"Chưa có sản phẩm nào được xuất bản."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+{{ od_part("policy-strip") }}
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

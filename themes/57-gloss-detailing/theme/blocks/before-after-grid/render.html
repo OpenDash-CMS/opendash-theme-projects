@@ -1,0 +1,35 @@
+<div class="gd-ba-grid">
+  {% for item in items %}
+    {% set icon_key = item.icon_asset | default("assets/images/ba-icon-paint.svg", true) %}
+    {% set icon_url = "/themes/gloss-detailing/" ~ icon_key %}
+    <article class="gd-ba-card">
+      <div class="gd-ba-stage" data-gd-ba-stage>
+        {% if item.after_image and item.after_image.url is defined and item.after_image.url %}
+          {{ od_image(item.after_image, class="gd-ba-after-img", alt=(after_label or "AFTER") ~ " - " ~ item.title, loading="eager") }}
+        {% else %}
+          <img src="/themes/gloss-detailing/assets/images/bg-service-detail.jpg" alt="{{ after_label or 'AFTER' }} - {{ item.title }}" loading="eager">
+        {% endif %}
+        <div class="gd-ba-before-layer">
+          {% if item.before_image and item.before_image.url is defined and item.before_image.url %}
+            {{ od_image(item.before_image, class="gd-ba-before-img", alt=(before_label or "BEFORE") ~ " - " ~ item.title, loading="eager") }}
+          {% else %}
+            <img src="/themes/gloss-detailing/assets/images/bg-services-header.jpg" alt="{{ before_label or 'BEFORE' }} - {{ item.title }}" loading="eager">
+          {% endif %}
+        </div>
+        <span class="gd-ba-pill gd-ba-pill-before">{{ before_label or "BEFORE" }}</span>
+        <span class="gd-ba-pill gd-ba-pill-after">{{ after_label or "AFTER" }}</span>
+        <div class="gd-ba-divider" aria-hidden="true"></div>
+        <button type="button" class="gd-ba-handle" data-gd-ba-handle role="slider" aria-label="So sánh trước và sau {{ item.title }}" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">↔</button>
+      </div>
+      <div class="gd-ba-cap">
+        <span class="gd-ba-cap-icon" aria-hidden="true">
+          <img src="{{ icon_url }}" alt="" loading="eager">
+        </span>
+        <div>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+      </div>
+    </article>
+  {% endfor %}
+</div>

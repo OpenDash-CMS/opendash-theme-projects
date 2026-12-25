@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "id": "gloss-detailing/product-showcase",
+  "title": "Kệ trưng bày sản phẩm 5 cột (Commerce OFF)",
+  "category": "content",
+  "icon": "grid-2x2",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Kiểu khung hiển thị",
+      "type": "select",
+      "options": [
+        { "label": "Nền cam nổi bật (Deal Hot)", "value": "deal_orange" },
+        { "label": "Nền trắng viền tinh gọn (Thương hiệu)", "value": "brand_white" }
+      ],
+      "default": "brand_white"
+    },
+    {
+      "key": "title",
+      "label": "Tiêu đề khối",
+      "type": "text",
+      "default": "SẢN PHẨM NỔI BẬT"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả ngắn",
+      "type": "text",
+      "default": "Sản phẩm chăm sóc xe chính hãng, tư vấn trực tiếp tại xưởng."
+    },
+    {
+      "key": "taxonomy_key",
+      "label": "Lọc theo taxonomy",
+      "type": "select",
+      "options": [
+        { "label": "Không lọc (Mới nhất)", "value": "none" },
+        { "label": "Danh mục sản phẩm", "value": "product_category" },
+        { "label": "Thương hiệu sản phẩm", "value": "product_brand" }
+      ],
+      "default": "none"
+    },
+    {
+      "key": "term_slug",
+      "label": "Slug nhóm lọc (vd: thuong-hieu-3m)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "limit",
+      "label": "Số sản phẩm hiển thị",
+      "type": "number",
+      "min": 2,
+      "max": 10,
+      "default": 5
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút xem chi tiết (Commerce OFF)",
+      "type": "text",
+      "default": "Xem chi tiết"
+    },
+    {
+      "key": "view_all_label",
+      "label": "Nhãn nút xem tất cả",
+      "type": "text",
+      "default": "XEM TẤT CẢ →"
+    },
+    {
+      "key": "view_all_url",
+      "label": "Đường dẫn xem tất cả",
+      "type": "url",
+      "default": "/san-pham"
+    },
+    {
+      "key": "show_countdown",
+      "label": "Hiển thị nhãn thời gian ưu đãi",
+      "type": "boolean",
+      "default": false
+    }
+  ]
+}

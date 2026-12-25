@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "gloss-detailing/news-split",
+  "title": "Tin tức nổi bật chia cột (Split)",
+  "category": "content",
+  "icon": "newspaper",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "limit",
+      "label": "Số bài viết truy vấn",
+      "type": "number",
+      "min": 4,
+      "max": 12,
+      "default": 6
+    },
+    {
+      "key": "readmore_label",
+      "label": "Nhãn nút đọc tiếp",
+      "type": "text",
+      "default": "ĐỌC TIẾP"
+    },
+    {
+      "key": "empty_message",
+      "label": "Thông báo khi chưa có bài viết",
+      "type": "text",
+      "default": "Chưa có bài viết kiến thức nào được xuất bản."
+    }
+  ]
+}

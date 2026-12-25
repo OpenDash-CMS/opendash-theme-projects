@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "viet-quang-electro/trending-collections",
+  "title": "Top trending (4 thẻ bộ sưu tập)",
+  "category": "marketing",
+  "icon": "trending-up",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "key": "heading", "label": "Tiêu đề mục", "type": "text", "default": "Top trending", "required": true },
+    {
+      "key": "items",
+      "label": "Danh sách bộ sưu tập",
+      "type": "repeater",
+      "item_label_field": "title",
+      "button_label": "Thêm bộ sưu tập",
+      "min_items": 1,
+      "max_items": 8,
+      "fields": [
+        { "key": "title", "label": "Tên bộ sưu tập", "type": "text", "default": "Combo làm sạch", "required": true },
+        { "key": "subtitle", "label": "Nhãn phụ", "type": "text", "default": "+100 sản phẩm" },
+        { "key": "category_slug", "label": "Slug danh mục sản phẩm", "type": "text", "default": "may-hut-bui" },
+        { "key": "url", "label": "Đường dẫn đích", "type": "text", "default": "/shop" },
+        {
+          "key": "layout_variant",
+          "label": "Bố cục ảnh",
+          "type": "select",
+          "default": "grid_2x2",
+          "options": [
+            { "label": "Lưới 2×2 kèm tên", "value": "grid_2x2" },
+            { "label": "1 ảnh lớn + 3 ảnh nhỏ", "value": "lead_3" }
+          ]
+        }
+      ],
+      "default": [
+        { "title": "Combo làm sạch", "subtitle": "+100 sản phẩm", "category_slug": "may-hut-bui", "url": "/product-category/gia-dung", "layout_variant": "grid_2x2" },
+        { "title": "Tủ lạnh bán chạy nhất", "subtitle": "+100 sản phẩm", "category_slug": "tu-lanh", "url": "/product-category/dien-lanh", "layout_variant": "lead_3" },
+        { "title": "Sống khỏe mỗi ngày", "subtitle": "+100 sản phẩm", "category_slug": "may-loc-khong-khi", "url": "/product-category/gia-dung", "layout_variant": "lead_3" },
+        { "title": "Loa hay cho mọi nhà", "subtitle": "+100 sản phẩm", "category_slug": "loa-am-thanh", "url": "/product-category/dien-tu", "layout_variant": "lead_3" }
+      ]
+    }
+  ]
+}

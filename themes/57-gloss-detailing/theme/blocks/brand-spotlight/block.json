@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "id": "gloss-detailing/brand-spotlight",
+  "title": "Khối thương hiệu đối tác (Spotlight)",
+  "category": "marketing",
+  "icon": "award",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "brand_badge",
+      "label": "Logo chữ thương hiệu",
+      "type": "text",
+      "default": "3M"
+    },
+    {
+      "key": "heading_line1",
+      "label": "Tiêu đề dòng 1",
+      "type": "text",
+      "default": "CHĂM SÓC XE TOÀN DIỆN"
+    },
+    {
+      "key": "heading_line2",
+      "label": "Tiêu đề dòng 2 (nhấn cam)",
+      "type": "text",
+      "default": "BẢO VỆ VƯỢT TRỘI"
+    },
+    {
+      "key": "pill_text",
+      "label": "Nhãn phụ",
+      "type": "text",
+      "default": "SẢN PHẨM CHÍNH HÃNG TỪ 3M"
+    },
+    {
+      "key": "bg_image",
+      "label": "Ảnh nền sản phẩm thương hiệu",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "benefits",
+      "label": "4 điểm nổi bật",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 4,
+      "item_label_field": "title",
+      "default": [
+        { "title": "BẢO VỆ TỐI ƯU", "icon": "shield-check" },
+        { "title": "HIỆU QUẢ VƯỢT TRỘI", "icon": "sparkles" },
+        { "title": "KÉO DÀI TUỔI THỌ", "icon": "award" },
+        { "title": "XE LUÔN SÁNG BÓNG NHƯ MỚI", "icon": "car" }
+      ],
+      "fields": [
+        { "key": "title", "label": "Nội dung", "type": "text", "default": "BẢO VỆ TỐI ƯU" },
+        { "key": "icon", "label": "Icon", "type": "icon", "default": "shield-check" }
+      ]
+    },
+    {
+      "key": "bottle_captions",
+      "label": "Chú thích 4 dòng sản phẩm",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 4,
+      "item_label_field": "name",
+      "default": [
+        { "name": "3M CAR WASH WITH WAX", "desc": "Nước rửa xe bóng & bảo vệ" },
+        { "name": "3M PERFECT-IT EX", "desc": "Đánh bóng bước hoàn thiện siêu mịn" },
+        { "name": "3M TIRE DRESSING", "desc": "Dưỡng bóng & bảo vệ lốp xe" },
+        { "name": "3M TIRE DRESSING 3.8L", "desc": "Dung dịch dưỡng lốp chuyên nghiệp" }
+      ],
+      "fields": [
+        { "key": "name", "label": "Tên dòng sản phẩm", "type": "text", "default": "3M CAR WASH" },
+        { "key": "desc", "label": "Mô tả ngắn", "type": "text", "default": "Nước rửa xe bóng & bảo vệ" }
+      ]
+    }
+  ]
+}

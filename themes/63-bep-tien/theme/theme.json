@@ -1,0 +1,245 @@
+{
+  "manifest_version": 1,
+  "theme_id": "bep-tien",
+  "name": "Bếp Tiện",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "bep-tien",
+  "description": "Giao diện bán lẻ thiết bị nhà bếp và điện gia dụng chính hãng Bếp Tiện chuẩn OpenDash Core Commerce.",
+  "author": "OpenDash Studio",
+  "license": "GPL-2.0-or-later",
+  "tags": [
+    "commerce",
+    "storefront",
+    "kitchen",
+    "appliances"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "design_tokens": {
+    "colors": {
+      "primary": "#2a83e9",
+      "primary_text": "#ffffff",
+      "accent": "#ffd400",
+      "surface": "#f2f4f7",
+      "surface_alt": "#ffffff",
+      "border": "#e5e7eb",
+      "text": "#111827",
+      "muted": "#4b5563",
+      "contrast": "#000000",
+      "contrast_text": "#ffffff"
+    },
+    "fonts": {
+      "sans": "\"Montserrat\", system-ui, -apple-system, sans-serif",
+      "display": "\"Montserrat\", system-ui, -apple-system, sans-serif",
+      "body": "\"Montserrat\", system-ui, -apple-system, sans-serif",
+      "heading": "\"Montserrat\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "sm": "6px",
+      "md": "10px",
+      "lg": "14px",
+      "button": "8px",
+      "card": "10px"
+    },
+    "spacing": {
+      "section_y": "16px",
+      "container_narrow": "840px",
+      "container_boxed": "1296px",
+      "container_wide": "1320px",
+      "container_gutter": "12px"
+    }
+  },
+  "assets": [
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/montserrat-latin-ext.woff2",
+    "assets/fonts/montserrat-latin.woff2",
+    "assets/fonts/montserrat-vietnamese.woff2",
+    "assets/images/banner-col-electrolux.jpg",
+    "assets/images/banner-col-tcl.jpg",
+    "assets/images/banner-collage-small-01.jpg",
+    "assets/images/banner-collage-small-02.jpg",
+    "assets/images/banner-cua-hang-flash-mb.jpg",
+    "assets/images/banner-cua-hang-flash.jpg",
+    "assets/images/banner-dual-01.jpg",
+    "assets/images/banner-dual-02.jpg",
+    "assets/images/banner-mid-wide.jpg",
+    "assets/images/banner-top-bar-mb.jpg",
+    "assets/images/banner-top-bar.jpg",
+    "assets/images/banner-warranty-care.jpg",
+    "assets/images/banner-xa-kho-hero-mb.jpg",
+    "assets/images/banner-xa-kho-hero.jpg",
+    "assets/images/banner-xk-dien-tu.png",
+    "assets/images/banner-xk-may-giat.png",
+    "assets/images/banner-xk-top-deal.png",
+    "assets/images/banner-xk-tu-lanh.png",
+    "assets/images/brands/brand-aqua.svg",
+    "assets/images/brands/brand-ariston.svg",
+    "assets/images/brands/brand-beko.svg",
+    "assets/images/brands/brand-bosch.svg",
+    "assets/images/brands/brand-daikin.svg",
+    "assets/images/brands/brand-electrolux.svg",
+    "assets/images/brands/brand-hafele.svg",
+    "assets/images/brands/brand-hisense.svg",
+    "assets/images/brands/brand-kangaroo.svg",
+    "assets/images/brands/brand-lg.svg",
+    "assets/images/brands/brand-locknlock.svg",
+    "assets/images/brands/brand-panasonic.svg",
+    "assets/images/brands/brand-samsung.svg",
+    "assets/images/brands/brand-sharp.svg",
+    "assets/images/brands/brand-sony.svg",
+    "assets/images/brands/brand-sunhouse.svg",
+    "assets/images/brands/brand-tefal.svg",
+    "assets/images/brands/brand-toshiba.svg",
+    "assets/images/categories/cat-dien-gia-dung.png",
+    "assets/images/categories/cat-dien-thoai-laptop-tablet.png",
+    "assets/images/categories/cat-dien-tu-dien-may.png",
+    "assets/images/categories/cat-dien-tu-vien-thong.png",
+    "assets/images/categories/cat-do-dung-bep.png",
+    "assets/images/categories/cat-do-gia-dung.png",
+    "assets/images/categories/cat-phu-kien.png",
+    "assets/images/categories/cat-san-pham-khac.png",
+    "assets/images/categories/cat-tivi-loa-am-thanh.png",
+    "assets/images/flag-vn.svg",
+    "assets/images/ico-mail.svg",
+    "assets/images/ico-phone.svg",
+    "assets/images/ico-pin.svg",
+    "assets/images/icon-search.svg",
+    "assets/images/logo-bep-tien.svg",
+    "assets/images/payment-01.svg",
+    "assets/images/payment-02.svg",
+    "assets/images/payment-03.svg",
+    "assets/images/payment-04.svg",
+    "assets/images/payment-05.svg",
+    "assets/images/payment-06.svg",
+    "assets/images/payment-07.svg",
+    "assets/images/payment-08.svg",
+    "assets/images/payment-09.svg",
+    "assets/images/payment-10.svg",
+    "assets/images/qr-bep-tien.jpg",
+    "assets/images/social-fb.svg",
+    "assets/images/social-insta.svg",
+    "assets/images/social-lazada.svg",
+    "assets/images/social-shopee.svg",
+    "assets/images/social-tiktok.svg",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ],
+  "styles": [
+    {
+      "handle": "bep-tien-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "bep-tien-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "categories",
+    "footer_about",
+    "footer_policy",
+    "footer_service"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang Bếp Tiện",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang Bếp Tiện",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang tiêu chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Khung rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ / Landing",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Khung trống",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

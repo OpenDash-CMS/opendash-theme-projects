@@ -1,0 +1,70 @@
+{% set cols = columns | default(4, true) | int %}
+{% set src_mode = source | default("manual", true) %}
+<div class="ams-cat-grid ams-cat-grid--cols-{{ cols }}" style="--ams-cat-cols: {{ cols }};">
+  {% if src_mode == "product_cat" %}
+    {% set first_prod = od_products(limit=1) %}
+    {% set fallback_img = (first_prod[0].thumbnail_url if first_prod and (first_prod | length) > 0 and first_prod[0].thumbnail_url else '/themes/am-sac/assets/images/bg-breadcrumb.jpg') %}
+    <a class="ams-cat-card ams-cat-card--dark" href="/shop">
+      <div class="ams-cat-media">
+        <img class="ams-cat-img" src="/themes/am-sac/assets/images/bg-breadcrumb.jpg" alt="Tất cả sản phẩm" loading="eager">
+      </div>
+      <div class="ams-cat-body">
+        <div class="ams-cat-copy">
+          <span class="ams-cat-title">Tất cả sản phẩm</span>
+          <span class="ams-cat-sub">Xem ngay tất cả sản phẩm</span>
+        </div>
+        <span class="ams-cat-arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+    {% set terms = od_terms("product_cat", limit=12) %}
+    {% set desired = [
+      {"slug": "headphones", "sub": "Đắm mình trong âm thanh"},
+      {"slug": "earphones", "sub": "Thiết kế nhỏ gọn, âm thanh tuyệt vời"},
+      {"slug": "speakers", "sub": "Âm thanh sống động mọi không gian"}
+    ] %}
+    {% for d in desired %}
+      {% set ns = namespace(found=none) %}
+      {% for t in terms %}
+        {% if t.slug == d.slug %}
+          {% set ns.found = t %}
+        {% endif %}
+      {% endfor %}
+      {% set cat_img = '/themes/am-sac/assets/images/cat-' ~ d.slug ~ '.webp' %}
+      {% set cat_title = (ns.found.name if ns.found and ns.found.name else d.slug | title) %}
+      {% set cat_url = (ns.found.url if ns.found and ns.found.url else '/product-category/' ~ d.slug) %}
+      <a class="ams-cat-card ams-cat-card--light" href="{{ cat_url }}">
+        <div class="ams-cat-media">
+          <img class="ams-cat-img" src="{{ cat_img }}" alt="{{ cat_title }}" loading="eager">
+        </div>
+        <div class="ams-cat-body">
+          <div class="ams-cat-copy">
+            <span class="ams-cat-title">{{ cat_title }}</span>
+            <span class="ams-cat-sub">{{ d.sub }}</span>
+          </div>
+          <span class="ams-cat-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+    {% endfor %}
+  {% else %}
+    {% for item in items | default([], true) %}
+    <a class="ams-cat-card {% if item.dark_card %}ams-cat-card--dark{% else %}ams-cat-card--light{% endif %}" href="{{ item.url | default('/shop', true) }}">
+      <div class="ams-cat-media">
+        {% if item.image and item.image.url %}
+          {{ od_image(item.image, class="ams-cat-img", alt=item.title | default("Danh mục", true)) }}
+        {% else %}
+          <img class="ams-cat-img" src="/themes/am-sac/assets/images/bg-breadcrumb.jpg" alt="{{ item.title | default('Danh mục', true) }}">
+        {% endif %}
+      </div>
+      <div class="ams-cat-body">
+        <div class="ams-cat-copy">
+          <span class="ams-cat-title">{{ item.title }}</span>
+          {% if item.subtitle %}
+          <span class="ams-cat-sub">{{ item.subtitle }}</span>
+          {% endif %}
+        </div>
+        <span class="ams-cat-arrow" aria-hidden="true">→</span>
+      </div>
+    </a>
+    {% endfor %}
+  {% endif %}
+</div>

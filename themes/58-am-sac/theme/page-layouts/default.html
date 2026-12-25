@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ams-body">
+{{ od_part("header") }}
+<main id="main-content" class="ams-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ams-def-head-sec","props":{"tag":"section","content_width":"full","spacing_y":"none"},"meta":{"class_name":"ams-subpage-hero"}} -->
+<!-- od:core/row {"id":"ams-def-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ams-def-head-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ams-def-head-stack","props":{"direction":"column","gap":12,"align":"center"}} -->
+<!-- od:core/breadcrumbs {"id":"ams-def-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"center"}} /-->
+<!-- od:core/entry-title {"id":"ams-def-title","props":{"tag":"h1","size":"5xl","align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ams-def-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":36,"bottom":48}},"meta":{"class_name":"ams-page-body"}} -->
+<!-- od:core/row {"id":"ams-def-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ams-def-body-col","props":{"span":12}} -->
+<!-- od:core/entry-content {"id":"ams-def-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+{{ od_part("policy-strip") }}
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

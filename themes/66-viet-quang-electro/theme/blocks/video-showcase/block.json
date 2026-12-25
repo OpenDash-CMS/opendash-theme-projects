@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "id": "viet-quang-electro/video-showcase",
+  "title": "Video Review sản phẩm (16:9 + 2 dọc)",
+  "category": "media",
+  "icon": "play-circle",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh sách Video Review",
+      "type": "repeater",
+      "item_label_field": "title",
+      "button_label": "Thêm video",
+      "min_items": 1,
+      "max_items": 4,
+      "fields": [
+        { "key": "title", "label": "Tiêu đề video", "type": "text", "default": "Đánh giá thực tế sản phẩm", "required": true },
+        { "key": "poster", "label": "Ảnh đại diện video", "type": "media", "default": null },
+        { "key": "is_wide", "label": "Khung rộng 16:9 bên trái", "type": "boolean", "default": false },
+        { "key": "product", "label": "Sản phẩm đính kèm", "type": "entry_ref", "target_types": ["product"], "default": null },
+        { "key": "fallback_product_slug", "label": "Slug SP dự phòng", "type": "text", "default": "" }
+      ],
+      "default": [
+        { "title": "Trải nghiệm Robot hút bụi lau nhà thông minh", "poster": null, "is_wide": true, "product": null, "fallback_product_slug": "" },
+        { "title": "Khả năng lọc khí sạch 360 độ phòng khách", "poster": null, "is_wide": false, "product": null, "fallback_product_slug": "" },
+        { "title": "Quạt lọc không khí không cánh điều khiển từ xa", "poster": null, "is_wide": false, "product": null, "fallback_product_slug": "" }
+      ]
+    }
+  ]
+}

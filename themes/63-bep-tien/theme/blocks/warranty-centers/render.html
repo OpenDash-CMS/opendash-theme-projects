@@ -1,0 +1,47 @@
+{% set brands = [
+  {"slug":"samsung","name":"Samsung","hotline":"1800 588 889","addr":"226 Nguyễn Văn Cừ, Q.1, TP.HCM & 18 Trần Thái Tông, Hà Nội","note":"Bảo hành tận nhà cho Tivi, Tủ lạnh, Máy giặt từ 24 tháng."},
+  {"slug":"lg","name":"LG","hotline":"1800 1503","addr":"159 Xa lộ Hà Nội, TP. Thủ Đức & Tòa nhà Keangnam, Hà Nội","note":"Tiếp nhận bảo hành điện tử qua số serial trên tem máy."},
+  {"slug":"sony","name":"Sony","hotline":"1800 588 885","addr":"248A Nơ Trang Long, Bình Thạnh, TP.HCM & 17 Chùa Bộc, Hà Nội","note":"Hỗ trợ kiểm tra miễn phí tại hệ thống showroom Bếp Tiện."},
+  {"slug":"toshiba","name":"Toshiba","hotline":"1800 1529","addr":"128 Lý Thường Kiệt, Q.10, TP.HCM & 265 Đội Cấn, Hà Nội","note":"Kỹ thuật viên hỗ trợ tận nơi trong 24–48 giờ làm việc."},
+  {"slug":"tefal","name":"Tefal","hotline":"1800 555 521","addr":"65 Lê Lợi, Q.1, TP.HCM & 45 Thái Hà, Đống Đa, Hà Nội","note":"Bảo hành 24 tháng chính hãng cho nồi chiên, bàn ủi, máy xay."},
+  {"slug":"aqua","name":"Aqua","hotline":"1800 585 832","addr":"Số 8 Đường 17A, Bình Tân, TP.HCM & 88 Láng Hạ, Hà Nội","note":"Áp dụng bảo hành máy nén Inverter lên tới 10 năm."},
+  {"slug":"ariston","name":"Ariston","hotline":"1800 1517","addr":"128 Lý Thường Kiệt, Q.10, TP.HCM & 265 Đội Cấn, Hà Nội","note":"Kiểm tra và bảo trì bình nước nóng định kỳ tận nhà."},
+  {"slug":"beko","name":"Beko","hotline":"1800 6373","addr":"342 Cách Mạng Tháng 8, Q.3, TP.HCM & 105 Láng Hạ, Hà Nội","note":"Bảo hành toàn quốc 24 tháng cho máy giặt, máy rửa bát, tủ lạnh."},
+  {"slug":"bosch","name":"Bosch","hotline":"1800 8167","addr":"197 Nguyễn Thị Minh Khai, Q.1, TP.HCM & 12 Trần Phú, Hà Nội","note":"Linh kiện chính hãng nhập khẩu châu Âu, xử lý nhanh tại nhà."},
+  {"slug":"daikin","name":"Daikin","hotline":"1800 6777","addr":"149 Phan Xích Long, Phú Nhuận, TP.HCM & 39 Xuân Thủy, Hà Nội","note":"Bảo hành máy nén điều hòa & máy lọc không khí chính hãng."},
+  {"slug":"electrolux","name":"Electrolux","hotline":"1800 588 899","addr":"180B Hai Bà Trưng, Q.1, TP.HCM & 267 Đội Cấn, Hà Nội","note":"Bảo hành tại nhà đối với máy giặt, máy sấy và máy rửa chén."},
+  {"slug":"hafele","name":"Hafele","hotline":"1800 1797","addr":"46A Nguyễn Văn Trỗi, Phú Nhuận, TP.HCM & 128 Thụy Khuê, Hà Nội","note":"Tiếp nhận bảo hành phụ kiện và thiết bị bếp lắp âm."},
+  {"slug":"hisense","name":"Hisense","hotline":"1800 888 877","addr":"128 Lý Thường Kiệt, Q.10, TP.HCM & 83 Nguyễn Văn Linh, Đà Nẵng","note":"1 đổi 1 trong 30 ngày đầu tại Bếp Tiện với lỗi phần cứng."},
+  {"slug":"kangaroo","name":"Kangaroo","hotline":"1900 555 566","addr":"296 Nguyễn Ái Quốc, Biên Hòa & 231 Trần Đại Nghĩa, Hà Nội","note":"Bảo hành 12 tháng chính hãng cho nồi chiên, máy lọc nước."},
+  {"slug":"locknlock","name":"LocknLock","hotline":"1800 6073","addr":"77 Hoàng Văn Thái, Q.7, TP.HCM & 72 Nguyễn Trãi, Hà Nội","note":"Tiếp nhận đổi trả gia dụng tại quầy CSKH Bếp Tiện."},
+  {"slug":"panasonic","name":"Panasonic","hotline":"1800 1593","addr":"514 Nguyễn Thị Minh Khai, Q.3, TP.HCM & 120 Hàng Bông, Hà Nội","note":"Hỗ trợ sửa chữa lưu động cho tủ lạnh, máy giặt và điều hòa."},
+  {"slug":"sharp","name":"Sharp","hotline":"1800 1599","addr":"24B Phan Đăng Lưu, Bình Thạnh, TP.HCM & 155 Cầu Giấy, Hà Nội","note":"Bảo hành chính hãng toàn quốc tại các trạm ủy quyền."},
+  {"slug":"sunhouse","name":"Sunhouse","hotline":"1800 6680","addr":"128 Lý Thường Kiệt, Q.10, TP.HCM & KCN Ngọc Hồi, Hà Nội","note":"Tiếp nhận bảo hành nhanh trong ngày đối với đồ gia dụng bếp."}
+] %}
+<div class="bt-warranty" data-bt-warranty>
+  <h2 class="bt-warranty-sub">{{ subtitle | default('Chọn hãng cần tìm điểm bảo hành:', true) }}</h2>
+  <div class="bt-warranty-grid">
+    {% for b in brands %}
+      <button type="button"
+              class="bt-brand-tile {% if loop.first %}is-active{% endif %}"
+              data-bt-brand-btn="{{ loop.index0 }}"
+              aria-pressed="{{ 'true' if loop.first else 'false' }}">
+        <span class="bt-brand-logo-wrap">
+          <img src="/themes/bep-tien/assets/images/brands/brand-{{ b.slug }}.svg" alt="Logo {{ b.name }}" width="150" height="50" loading="eager">
+        </span>
+        <span class="bt-brand-name">{{ b.name }}</span>
+      </button>
+    {% endfor %}
+  </div>
+  {% for b in brands %}
+    <div class="bt-warranty-detail" data-bt-warranty-panel="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+      <div class="bt-warranty-detail-head">
+        <h3>Trung tâm bảo hành {{ b.name }}</h3>
+        <span class="bt-warranty-hotline">Tổng đài hãng: <strong>{{ b.hotline }}</strong></span>
+      </div>
+      <p><strong>Điểm tiếp nhận ủy quyền:</strong> {{ b.addr }}</p>
+      <p><strong>Chính sách hỗ trợ:</strong> {{ b.note }}</p>
+      <p><strong>Hỗ trợ qua Bếp Tiện:</strong> Hotline <strong>1900 6868</strong> hoặc mang sản phẩm kèm số điện thoại mua hàng đến showroom gần nhất để được tiếp nhận gửi bảo hành miễn phí.</p>
+    </div>
+  {% endfor %}
+</div>

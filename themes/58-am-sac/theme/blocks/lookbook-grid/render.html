@@ -1,0 +1,24 @@
+{% set cols = columns | default(4, true) | int %}
+<div class="ams-lookbook-grid ams-lookbook-grid--cols-{{ cols }}" style="--ams-lb-cols: {{ cols }};">
+  {% for item in items | default([], true) %}
+  <div class="ams-lookbook-card">
+    <a class="ams-lookbook-link" href="{{ item.url | default('/shop', true) }}" aria-label="{{ item.caption | default('Xem sản phẩm trong ảnh', true) }}">
+      {% if item.image and item.image.url %}
+        {{ od_image(item.image, class="ams-lookbook-img", alt=item.caption | default("Lookbook Âm Sắc", true)) }}
+      {% else %}
+        <img class="ams-lookbook-img" src="/themes/am-sac/assets/images/bg-breadcrumb.jpg" alt="{{ item.caption | default('Lookbook Âm Sắc', true) }}">
+      {% endif %}
+      <span class="ams-lookbook-badge" aria-hidden="true">{{ od_icon("camera", "w-4 h-4") }}</span>
+    </a>
+    {% if item.thumb_gallery and (item.thumb_gallery | length) > 0 %}
+    <div class="ams-lookbook-thumbs">
+      {% for thumb in item.thumb_gallery[:5] %}
+      <a class="ams-lookbook-thumb" href="{{ item.url | default('/shop', true) }}" aria-label="{{ item.caption | default('Xem sản phẩm', true) }}">
+        {{ od_image(thumb, class="ams-lookbook-thumb-img", alt=thumb.alt | default(item.caption | default("Sản phẩm", true), true)) }}
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>

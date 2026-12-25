@@ -1,0 +1,75 @@
+{% set cur = od_product(slug=(entry.slug | default('may-giat-cua-truoc-samsung-inverter-10-kg'))) | default(none) %}
+{% if not cur %}
+  {% set cur_list = od_products(limit=1) %}
+  {% if cur_list %}{% set cur = cur_list[0] %}{% endif %}
+{% endif %}
+{% set p_fridge_list = od_products(category='tu-lanh', limit=1) %}
+{% set p_tv_list = od_products(category='tivi', limit=1) %}
+{% set p2 = p_fridge_list[0] if p_fridge_list else none %}
+{% set p3 = p_tv_list[0] if p_tv_list else none %}
+{% set m1 = cur.price_minor | default(9390000) | int %}
+{% set m2 = p2.price_minor | default(13190000) | int if p2 else 0 %}
+{% set m3 = p3.price_minor | default(8690000) | int if p3 else 0 %}
+<div class="vq-combo-box" data-vq-combo-box>
+  <h2 class="vq-combo-title">{{ heading | default('Thường được mua cùng') }}</h2>
+  <div class="vq-combo-layout">
+    <div class="vq-combo-items">
+      {% if cur %}
+      <article class="vq-combo-item is-current">
+        <a href="{{ cur.url or '#' }}" class="vq-combo-thumb">
+          <img src="{{ cur.thumbnail_url or '/themes/viet-quang-electro/assets/images/icon-policy-1.png' }}" alt="{{ cur.title }}" loading="eager">
+        </a>
+        <div class="vq-combo-info">
+          <div class="vq-combo-name"><strong>Bạn đang xem:</strong> {{ cur.title }}</div>
+          <div class="vq-combo-price">{{ cur.price_formatted }}</div>
+        </div>
+      </article>
+      {% endif %}
+      {% if p2 %}
+      <article class="vq-combo-item">
+        <label class="vq-combo-check-wrap" aria-label="Chọn {{ p2.title }}">
+          <input type="checkbox" checked data-vq-combo-item="a">
+        </label>
+        <a href="{{ p2.url or '#' }}" class="vq-combo-thumb">
+          <img src="{{ p2.thumbnail_url or '/themes/viet-quang-electro/assets/images/icon-policy-1.png' }}" alt="{{ p2.title }}" loading="eager">
+        </a>
+        <div class="vq-combo-info">
+          <a href="{{ p2.url or '#' }}" class="vq-combo-name">{{ p2.title }}</a>
+          <div class="vq-combo-price">{{ p2.price_formatted }}</div>
+        </div>
+      </article>
+      {% endif %}
+      {% if p3 %}
+      <article class="vq-combo-item">
+        <label class="vq-combo-check-wrap" aria-label="Chọn {{ p3.title }}">
+          <input type="checkbox" checked data-vq-combo-item="b">
+        </label>
+        <a href="{{ p3.url or '#' }}" class="vq-combo-thumb">
+          <img src="{{ p3.thumbnail_url or '/themes/viet-quang-electro/assets/images/icon-policy-1.png' }}" alt="{{ p3.title }}" loading="eager">
+        </a>
+        <div class="vq-combo-info">
+          <a href="{{ p3.url or '#' }}" class="vq-combo-name">{{ p3.title }}</a>
+          <div class="vq-combo-price">{{ p3.price_formatted }}</div>
+        </div>
+      </article>
+      {% endif %}
+    </div>
+
+    <div class="vq-combo-summary">
+      <div class="vq-combo-total-label">Tổng cộng:</div>
+      <div class="vq-combo-total-val">
+        {% set t_both = m1 + m2 + m3 %}
+        {% set t_a = m1 + m2 %}
+        {% set t_b = m1 + m3 %}
+        {% set t_none = m1 %}
+        {% for key, val in [('ab', t_both), ('a', t_a), ('b', t_b), ('none', t_none)] %}
+        {% set mil = val // 1000000 %}
+        {% set tho = (val % 1000000) // 1000 %}
+        {% set tho_s = ('00' ~ tho) if tho < 10 else (('0' ~ tho) if tho < 100 else ('' ~ tho)) %}
+        <span data-vq-combo-sum="{{ key }}"{% if key != 'ab' %} hidden{% endif %}>{{ mil }}.{{ tho_s }}.000₫</span>
+        {% endfor %}
+      </div>
+      <a href="/cart" class="vq-combo-cta">{{ cta_label | default('Đặt combo ngay') }}</a>
+    </div>
+  </div>
+</div>

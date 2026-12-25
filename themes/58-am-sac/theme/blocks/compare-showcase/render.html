@@ -1,0 +1,30 @@
+<div class="ams-compare-wrap" data-ams-compare style="--ams-split: 50%;">
+  <div class="ams-compare-stage">
+    <div class="ams-compare-layer ams-compare-after">
+      {% if after_image and after_image.url %}
+        {{ od_image(after_image, class="ams-compare-img", alt=after_title | default("Chất âm cao cấp", true)) }}
+      {% else %}
+        <img class="ams-compare-img" src="/themes/am-sac/assets/images/bg-breadcrumb.jpg" alt="{{ after_title | default('Chất âm cao cấp', true) }}">
+      {% endif %}
+    </div>
+    <div class="ams-compare-layer ams-compare-before">
+      {% if before_image and before_image.url %}
+        {{ od_image(before_image, class="ams-compare-img", alt=before_title | default("Chất âm tinh tế", true)) }}
+      {% else %}
+        <img class="ams-compare-img" src="/themes/am-sac/assets/images/bg-collection-dark.jpg" alt="{{ before_title | default('Chất âm tinh tế', true) }}">
+      {% endif %}
+    </div>
+    <div class="ams-compare-divider" aria-hidden="true">
+      <span class="ams-compare-handle">‹ ›</span>
+    </div>
+    <input class="ams-compare-range" type="range" min="15" max="85" value="50" aria-label="Kéo để so sánh hai phiên bản âm thanh">
+    <div class="ams-compare-caption ams-compare-caption--left">
+      {% if before_eyebrow %}<span class="ams-compare-eyebrow">{{ before_eyebrow }}</span>{% endif %}
+      <strong class="ams-compare-title">{{ before_title | default("Chất âm tinh tế", true) }}</strong>
+    </div>
+    <div class="ams-compare-caption ams-compare-caption--right">
+      {% if after_eyebrow %}<span class="ams-compare-eyebrow">{{ after_eyebrow }}</span>{% endif %}
+      <strong class="ams-compare-title">{{ after_title | default("Chất âm cao cấp", true) }}</strong>
+    </div>
+  </div>
+</div>

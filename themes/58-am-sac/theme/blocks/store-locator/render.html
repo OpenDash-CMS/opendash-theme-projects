@@ -1,0 +1,103 @@
+{% set stat_items = stats | default([], true) %}
+{% set store_items = stores | default([], true) %}
+<div class="ams-stores-wrap" data-ams-stores>
+  {% if (stat_items | length) > 0 %}
+  <div class="ams-stores-stats">
+    {% for st in stat_items[:4] %}
+    <div class="ams-store-stat">
+      <div class="ams-store-stat-icon">
+        <img src="/themes/am-sac/assets/images/store-stat-{{ loop.index }}.png" alt="{{ st.label }}" width="54" height="54">
+      </div>
+      <div class="ams-store-stat-meta">
+        <span class="ams-store-stat-label">{{ st.label }}</span>
+        <strong class="ams-store-stat-value">{{ st.value }}</strong>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if (store_items | length) > 0 %}
+  <div class="ams-stores-layout">
+    <div class="ams-stores-side">
+      <div class="ams-stores-filter-box">
+        <label class="ams-stores-field">
+          <span>Tỉnh / Thành</span>
+          <select class="ams-stores-select" data-ams-store-city aria-label="Chọn tỉnh thành">
+            <option value="">Chọn tỉnh thành</option>
+            {% set ns = namespace(cities=[]) %}
+            {% for s in store_items %}
+              {% if s.city and (s.city not in ns.cities) %}
+                {% set ns.cities = ns.cities + [s.city] %}
+                <option value="{{ s.city }}">{{ s.city }}</option>
+              {% endif %}
+            {% endfor %}
+          </select>
+        </label>
+        <label class="ams-stores-field">
+          <span>Nhập tên cửa hàng</span>
+          <input type="search" class="ams-stores-input" data-ams-store-query placeholder="Nhập tên cửa hàng" aria-label="Nhập tên cửa hàng">
+        </label>
+      </div>
+
+      <div class="ams-stores-list" data-ams-store-list>
+        {% for s in store_items %}
+        <article class="ams-store-card{% if loop.first %} is-active{% endif %}"
+          data-ams-store-card
+          data-store-idx="{{ loop.index0 }}"
+          data-city="{{ s.city | default('', true) }}"
+          data-name="{{ s.name | default('', true) }}"
+          data-address="{{ s.address | default('', true) }}">
+          <h2 class="ams-store-name">{{ s.name }}</h2>
+          <p class="ams-store-line">
+            <span class="ams-store-line-ico" aria-hidden="true">{{ od_icon("map-pin", "w-4 h-4") }}</span>
+            <span>{{ s.address }}</span>
+          </p>
+          <p class="ams-store-line">
+            <span class="ams-store-line-ico" aria-hidden="true">{{ od_icon("phone", "w-4 h-4") }}</span>
+            <span>{{ s.phone | default("1900 0058", true) }}</span>
+          </p>
+          <button type="button" class="ams-store-btn" data-ams-store-select>
+            {{ od_icon("navigation", "w-3.5 h-3.5") }}
+            <span>Xem không gian showroom</span>
+          </button>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="ams-stores-stage">
+      {% for s in store_items %}
+      <div class="ams-stores-stage-panel" data-ams-stage-panel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+        <div class="ams-stores-stage-media">
+          {% if s.image and s.image.url %}
+            {{ od_image(s.image, class="ams-stores-stage-img", alt=s.name, loading="eager") }}
+          {% else %}
+            <img class="ams-stores-stage-img" src="/themes/am-sac/assets/images/bg-breadcrumb.jpg" alt="{{ s.name }}">
+          {% endif %}
+        </div>
+        <div class="ams-stores-stage-body">
+          <span class="ams-stores-stage-badge">{{ s.city | default("TP. Hồ Chí Minh", true) }}</span>
+          <h2 class="ams-stores-stage-title">{{ s.name }}</h2>
+          <p class="ams-stores-stage-meta">{{ s.address }}</p>
+          <div class="ams-stores-stage-grid">
+            <div class="ams-stores-stage-box">
+              <span class="ams-stores-stage-lbl">Hotline showroom</span>
+              <strong>{{ s.phone | default("1900 0058", true) }}</strong>
+            </div>
+            <div class="ams-stores-stage-box">
+              <span class="ams-stores-stage-lbl">Giờ phục vụ</span>
+              <strong>{{ s.hours | default("08:00 – 21:30", true) }}</strong>
+            </div>
+          </div>
+          <p class="ams-stores-stage-services">{{ s.services | default("Phòng nghe thử Hi-Fi · Bảo hành chính hãng", true) }}</p>
+          <div class="ams-stores-stage-cta">
+            <a class="ams-pcard-detail" href="/lien-he">Đặt lịch nghe thử tại showroom</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>

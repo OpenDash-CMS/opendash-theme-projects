@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "id": "sora-intimates/product-showcase",
+  "title": "Lưới sản phẩm Sora",
+  "category": "content",
+  "icon": "shopping-bag",
+  "render": "render.html",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "card_style",
+      "label": "Kiểu thẻ sản phẩm",
+      "type": "select",
+      "default": "flash",
+      "options": [
+        { "label": "Thẻ Flash Sale (nền sáng, nhãn giảm giá)", "value": "flash" },
+        { "label": "Thẻ Overlay (chữ trắng phủ đáy ảnh)", "value": "overlay" }
+      ]
+    },
+    {
+      "key": "columns_desktop",
+      "label": "Số cột trên màn hình lớn",
+      "type": "range",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "key": "on_sale_only",
+      "label": "Chỉ hiển thị sản phẩm khuyến mãi",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "sort_mode",
+      "label": "Thứ tự sắp xếp",
+      "type": "select",
+      "default": "newest",
+      "options": [
+        { "label": "Mới nhất", "value": "newest" },
+        { "label": "Bán chạy", "value": "best_selling" },
+        { "label": "Giá thấp đến cao", "value": "price_asc" },
+        { "label": "Giá cao đến thấp", "value": "price_desc" }
+      ]
+    },
+    {
+      "key": "category_slug",
+      "label": "Lọc theo slug danh mục",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "limit",
+      "label": "Số sản phẩm hiển thị",
+      "type": "number",
+      "min": 1,
+      "max": 24,
+      "default": 4
+    },
+    {
+      "key": "show_sort_bar",
+      "label": "Hiển thị thanh sắp xếp nhanh",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "empty_text",
+      "label": "Thông báo khi chưa có sản phẩm",
+      "type": "text",
+      "default": "Sản phẩm đang được cập nhật."
+    }
+  ]
+}

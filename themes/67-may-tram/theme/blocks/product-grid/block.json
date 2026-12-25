@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "id": "may-tram/product-grid",
+  "title": "Lưới thẻ sản phẩm Máy Trạm",
+  "category": "marketing",
+  "icon": "shopping-bag",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "category_slug",
+      "label": "Slug danh mục sản phẩm",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "tag_slug",
+      "label": "Slug thẻ (tag) sản phẩm",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "limit",
+      "label": "Số lượng sản phẩm",
+      "type": "number",
+      "default": 5
+    },
+    {
+      "key": "columns_desktop",
+      "label": "Số cột trên Desktop (3, 4 hoặc 5)",
+      "type": "number",
+      "default": 5
+    },
+    {
+      "key": "show_sold_bar",
+      "label": "Hiện thanh Vừa mở bán (Flash Sale)",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "show_scroll_track",
+      "label": "Hiện thanh trượt ngang dưới lưới Desktop",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "key": "show_actions",
+      "label": "Hiện nút Thêm vào giỏ và Yêu thích trên Desktop",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "empty_message",
+      "label": "Thông báo khi chưa có sản phẩm",
+      "type": "text",
+      "default": "Đang cập nhật sản phẩm mới."
+    }
+  ]
+}

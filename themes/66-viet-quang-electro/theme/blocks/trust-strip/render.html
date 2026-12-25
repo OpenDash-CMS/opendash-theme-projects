@@ -1,0 +1,16 @@
+<div class="vq-trust-grid">
+  {% for item in items | default([]) %}
+  {% set icon_file = (item.icon_asset | default("icon-policy-1.png")) | replace("/", "") | replace("..", "") %}
+  <div class="vq-trust-item">
+    <div class="vq-trust-icon">
+      <img src="/themes/viet-quang-electro/assets/images/{{ icon_file or 'icon-policy-1.png' }}" alt="{{ item.title }}" width="48" height="48" loading="eager">
+    </div>
+    <div class="vq-trust-copy">
+      <div class="vq-trust-title">{{ item.title }}</div>
+      {% if item.subtitle %}
+      <p class="vq-trust-sub">{{ item.subtitle }}</p>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

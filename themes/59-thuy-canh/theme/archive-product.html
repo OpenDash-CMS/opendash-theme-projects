@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tc-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="tc-main tc-main--flush tc-sub-main tc-shop-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tc-shop-hero-sec","props":{"tag":"section","content_width":"full","padding":{"top":56,"bottom":68,"left":16,"right":16}},"meta":{"class_name":"tc-sub-hero"}} -->
+<!-- od:core/row {"id":"tc-shop-hero-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"tc-shop-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tc-shop-hero-stack","props":{"direction":"column","gap":8,"align":"center"}} -->
+<!-- od:core/archive-title {"id":"tc-shop-title","props":{"tag":"h1","size":"4xl","weight":"bold","align":"center"}} /-->
+<!-- od:core/breadcrumbs {"id":"tc-shop-crumbs","props":{"separator":"slash","show_home_icon":true,"hide_on_home":true,"align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"tc-shop-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":28,"bottom":48}},"meta":{"class_name":"tc-shop-section"}} -->
+<!-- od:core/row {"id":"tc-shop-body-row","props":{"columns":2,"layout_mode":"grid_12","gap":28,"v_align":"start"},"meta":{"class_name":"tc-shop-body-row"}} -->
+<!-- od:core/column {"id":"tc-shop-filter-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"tc-shop-filter-col"}} -->
+<!-- od:core/stack {"id":"tc-shop-filter-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/card {"id":"tc-shop-cats-card","props":{"media_position":"none","surface":"subtle","radius":"xl","padding":{"top":16,"bottom":16,"left":16,"right":16}},"meta":{"class_name":"tc-sidebar-card tc-shop-cats-card"}} -->
+<!-- od:core/heading {"id":"tc-shop-cats-hd","props":{"level":"h3","text":"DANH MỤC SẢN PHẨM","size":"sm","weight":"bold","uppercase":true}} /-->
+<!-- od:core/term-list {"id":"tc-shop-cats-list","props":{"query_mode":"dynamic","taxonomy_key":"product_cat","parent_only":true,"limit":10,"show_count":true}} /-->
+<!-- /od:core/card -->
+<!-- od:core/product-filters {"id":"tc-shop-filters","props":{"label":"Áp dụng"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tc-shop-grid-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"tc-shop-grid-col"}} -->
+<!-- od:core/stack {"id":"tc-shop-grid-stack","props":{"direction":"column","gap":16}} -->
+<!-- od:core/row {"id":"tc-shop-toolbar-row","props":{"columns":2,"layout_mode":"equal","gap":12,"v_align":"center"},"meta":{"class_name":"tc-shop-toolbar-row"}} -->
+<!-- od:core/column {"id":"tc-shop-active-col","props":{"span":6,"v_align":"center"}} -->
+<!-- od:core/product-active-filters {"id":"tc-shop-active-filters","props":{"label":"Xóa bộ lọc"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"tc-shop-sort-col","props":{"span":6,"v_align":"center"}} -->
+<!-- od:core/product-sort {"id":"tc-shop-sort","props":{"label":"Sắp xếp"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/product-list {"id":"tc-shop-main-list","props":{"query_mode":"main_catalog","layout":"grid","columns":{"desktop":3,"tablet":2,"mobile":2},"gap":{"desktop":18,"tablet":14,"mobile":10},"limit":12,"show_pagination":true,"show_category":false,"show_rating":false,"show_badges":true,"show_quick_add":true,"aspect_ratio":"1_1","card_surface":"flat"}} /-->
+<!-- od:core/text {"id":"tc-shop-closing-note","props":{"content":"<p>Với niềm đam mê và kinh nghiệm trong lĩnh vực thủy sinh, Thủy Cảnh cam kết mang đến sản phẩm chất lượng, dịch vụ tận tâm và tư vấn chuyên nghiệp, đồng hành cùng bạn trên hành trình nuôi dưỡng thế giới dưới nước đầy sắc màu.</p>","font_size":"sm","tone":"muted"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

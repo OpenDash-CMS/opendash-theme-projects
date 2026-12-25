@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="tc-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="tc-main tc-main--boxed py-8">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"tc-index-hero-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":40,"bottom":40,"left":24,"right":24}},"meta":{"class_name":"tc-index-hero"}} -->
+<!-- od:core/row {"id":"tc-index-hero-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"tc-index-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tc-index-hero-stack","props":{"direction":"column","gap":12,"align":"center"}} -->
+<!-- od:core/heading {"id":"tc-index-title","props":{"level":"h1","text":"Thủy Cảnh — Hệ Sinh Thái Cá Cảnh & Thủy Sinh","size":"3xl","align":"center"}} /-->
+<!-- od:core/text {"id":"tc-index-sub","props":{"content":"<p>Khám phá bộ sưu tập cá cảnh, cây thủy sinh, hồ kính siêu trong và phụ kiện setup trọn gói.</p>","align":"center","tone":"muted"}} /-->
+<!-- od:core/button {"id":"tc-index-cta","props":{"cta":{"label":"Xem cửa hàng","url":"/shop","new_tab":false,"nofollow":false},"variant":"primary","radius":"full","align":"center"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"tc-index-cats-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":32,"bottom":24}},"meta":{"class_name":"tc-cat-band"}} -->
+<!-- od:core/row {"id":"tc-index-cats-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"tc-index-cats-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tc-index-cats-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/heading {"id":"tc-index-cats-hd","props":{"level":"h2","text":"KHÁM PHÁ THỦY CẢNH","size":"2xl","align":"center","uppercase":true}} /-->
+<!-- od:core/product-categories {"id":"tc-index-cats","props":{"query_mode":"dynamic","limit":6,"layout":"grid","columns":6,"thumbnail_aspect":"circle","card_surface":"flat","card_align":"center","show_thumbnail":true,"show_count":true,"show_description":false,"hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"tc-index-prods-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":32}},"meta":{"class_name":"tc-products-tab-band"}} -->
+<!-- od:core/row {"id":"tc-index-prods-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"tc-index-prods-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tc-index-prods-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/heading {"id":"tc-index-prods-hd","props":{"level":"h2","text":"SẢN PHẨM NỔI BẬT","size":"2xl","align":"center","uppercase":true}} /-->
+<!-- od:core/product-list {"id":"tc-index-prods","props":{"query_mode":"dynamic","limit":8,"layout":"grid","columns":4,"gap":20,"show_pagination":false,"show_rating":false,"show_category":false,"show_badges":true,"show_quick_add":true,"card_surface":"flat","hide_if_empty":false}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"tc-index-posts-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":32,"bottom":40}},"meta":{"class_name":"tc-blog-band"}} -->
+<!-- od:core/row {"id":"tc-index-posts-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"tc-index-posts-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"tc-index-posts-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/heading {"id":"tc-index-posts-hd","props":{"level":"h2","text":"TIN TỨC MỚI NHẤT","size":"2xl","align":"center","uppercase":true}} /-->
+<!-- od:core/archive-loop {"id":"tc-index-loop","props":{"columns":3,"gap":20,"hide_if_empty":false}} -->
+<!-- od:core/loop-item {"id":"tc-index-loop-item","props":{"surface":"bordered","radius":"lg"}} -->
+<!-- od:core/entry-featured-image {"id":"tc-index-item-img","props":{"aspect_ratio":"16_9","link_to_entry":true}} /-->
+<!-- od:core/entry-title {"id":"tc-index-item-title","props":{"tag":"h3","link_to_entry":true,"size":"lg"}} /-->
+<!-- od:core/entry-excerpt {"id":"tc-index-item-excerpt","props":{"max_lines":"2"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"tc-index-pg","props":{}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

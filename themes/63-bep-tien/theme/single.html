@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bt-body bt-body-white bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="bt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bt-single-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":10}},"meta":{"class_name":"bt-page-head","name":"Đường dẫn & Banner bài viết"}} -->
+<!-- od:core/row {"id":"bt-single-head-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"bt-single-head-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"bt-single-head-stack","props":{"direction":"column","gap":12,"align":"stretch"}} -->
+<!-- od:core/breadcrumbs {"id":"bt-single-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:bep-tien/promo-banner {"id":"bt-single-top-banner","props":{"desktop_asset":"assets/images/banner-mid-wide.jpg","alt_text":"Ưu đãi thiết bị bếp & điện máy Bếp Tiện","link_url":"/shop","variant":"rounded"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bt-single-hero-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":18}},"meta":{"class_name":"bt-single-hero","name":"Phần đầu bài viết"}} -->
+<!-- od:core/row {"id":"bt-single-hero-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":16,"mobile":12},"v_align":"center"}} -->
+<!-- od:core/column {"id":"bt-single-hero-img-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/entry-featured-image {"id":"bt-single-cover","props":{"aspect_ratio":"16_9","hide_if_empty":true}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"bt-single-hero-info-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/stack {"id":"bt-single-hero-stack","props":{"direction":"column","gap":10,"align":"start"}} -->
+<!-- od:core/entry-title {"id":"bt-single-title","props":{"tag":"h1","size":"2xl"}} /-->
+<!-- od:core/entry-meta {"id":"bt-single-meta","props":{"items":["author","published_date"]}} /-->
+<!-- od:core/entry-excerpt {"id":"bt-single-excerpt","props":{"max_chars":260,"font_size":"sm"}} /-->
+<!-- od:core/text {"id":"bt-single-share","props":{"content":"<div class=\"bt-share-row\"><span class=\"bt-share-lbl\">Chia sẻ bài viết:</span><a href=\"#bt-single-comment-sec\" class=\"bt-share-chip is-fb\">f</a><a href=\"#bt-single-comment-sec\" class=\"bt-share-chip is-zalo\">Z</a><a href=\"#bt-single-comment-sec\" class=\"bt-share-chip is-x\">X</a><a href=\"#bt-single-comment-sec\" class=\"bt-share-chip is-mail\">@</a><a href=\"#bt-single-comment-sec\" class=\"bt-share-chip is-copy\">#</a></div>","font_size":"sm"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bt-single-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":6,"bottom":20}},"meta":{"class_name":"bt-single-body","name":"Nội dung bài viết"}} -->
+<!-- od:core/row {"id":"bt-single-body-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"bt-single-body-col","props":{"span":12},"meta":{"class_name":"bt-article-wrap"}} -->
+<!-- od:core/stack {"id":"bt-single-body-stack","props":{"direction":"column","gap":16,"align":"stretch"}} -->
+<!-- od:core/toc {"id":"bt-single-toc","props":{"title":"Nội dung bài viết","max_level":"h3","style":"bordered","collapsible_mobile":true}} /-->
+<!-- od:core/entry-content {"id":"bt-single-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"bt-article-prose"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bt-single-comment-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":20}},"meta":{"class_name":"bt-single-comment","name":"Bình luận & Tư vấn"}} -->
+<!-- od:core/row {"id":"bt-single-comment-row","props":{"layout_mode":"grid_12","gap":{"desktop":20,"tablet":16,"mobile":14}}} -->
+<!-- od:core/column {"id":"bt-single-comment-form-col","props":{"span":{"desktop":8,"mobile":12}}} -->
+<!-- od:core/stack {"id":"bt-single-comment-stack","props":{"direction":"column","gap":10,"align":"stretch"}} -->
+<!-- od:core/heading {"id":"bt-single-comment-h","props":{"level":"h2","text":"Viết bình luận của bạn","size":"lg"}} /-->
+<!-- od:core/contact-form {"id":"bt-single-comment-form","props":{"form_slug":"lien-he-tu-van","submit_label":"GỬI BÌNH LUẬN","style":"compact"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"bt-single-comment-note-col","props":{"span":{"desktop":4,"mobile":12}}} -->
+<!-- od:core/text {"id":"bt-single-comment-note","props":{"content":"<div class=\"bt-article-note-box\"><p>Bạn cần tư vấn chọn công suất, dung tích hoặc lắp đặt thiết bị phù hợp không gian nhà mình? Để lại thông tin tại biểu mẫu hoặc gọi <strong>1900 6868</strong> để kỹ thuật viên Bếp Tiện hỗ trợ ngay.</p></div>","font_size":"sm"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bt-single-related-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":32}},"meta":{"class_name":"bt-single-related","name":"Bài viết liên quan"}} -->
+<!-- od:core/row {"id":"bt-single-related-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"bt-single-related-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"bt-single-related-stack","props":{"direction":"column","gap":14,"align":"stretch"}} -->
+<!-- od:core/heading {"id":"bt-single-related-h","props":{"level":"h2","text":"Bài viết liên quan","size":"2xl"}} /-->
+<!-- od:core/list {"id":"bt-single-related-list","props":{"query_mode":"dynamic","type_key":"post","exclude_current":true,"sort":"published_at_desc","limit":8,"pagination_mode":"none","layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":16,"tablet":12,"mobile":10}}} -->
+<!-- od:core/loop-item {"id":"bt-single-related-item","props":{"layout":"vertical","surface":"flat","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"bt-single-rel-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"bt-single-rel-t","props":{"tag":"h3","size":"sm","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"bt-single-rel-ex","props":{"max_chars":95,"font_size":"sm"}} /-->
+<!-- od:core/entry-meta {"id":"bt-single-rel-m","props":{"items":["published_date"]}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

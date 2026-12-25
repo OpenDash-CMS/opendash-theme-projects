@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body>
+{{ od_part("header") }}
+<main id="main-content" class="gd-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"sec-tax-head","props":{"tag":"section","content_width":"boxed","surface":"default","spacing_y":"sm"},"meta":{"class_name":"gd-page-light-bar","name":"Taxonomy Header"}} -->
+<!-- od:core/row {"id":"row-tax-head","props":{"columns":1,"gap":0}} -->
+<!-- od:core/column {"id":"col-tax-head","props":{"span":12}} -->
+<!-- od:core/stack {"id":"stk-tax-head","props":{"direction":"column","gap":6,"align":"start"}} -->
+<!-- od:core/breadcrumbs {"id":"el-tax-bc","props":{"separator":"slash","hide_on_home":true}} /-->
+<!-- od:core/archive-title {"id":"el-tax-title","props":{"tag":"h1","size":"3xl","weight":"extrabold"}} /-->
+<!-- od:core/archive-description {"id":"el-tax-desc","props":{"hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"sec-tax-body","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"gd-archive-main","name":"Taxonomy Main"}} -->
+<!-- od:core/row {"id":"row-tax-body","props":{"columns":1,"gap":24}} -->
+<!-- od:core/column {"id":"col-tax-body","props":{"span":12}} -->
+<!-- od:core/stack {"id":"stk-tax-body","props":{"direction":"column","gap":20}} -->
+<!-- od:core/archive-loop {"id":"el-tax-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":18,"tablet":16,"mobile":12},"hide_if_empty":false,"empty_message":"Chưa có mục nào trong danh mục này."}} -->
+<!-- od:core/loop-item {"id":"el-tax-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":12,"right":12,"bottom":14,"left":12},"card_link_to_entry":true},"meta":{"class_name":"gd-archive-card gd-prod-archive-card"}} -->
+<!-- od:core/entry-featured-image {"id":"el-tax-img","props":{"aspect_ratio":"1_1","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"el-tax-item-title","props":{"tag":"h2","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"el-tax-item-ex","props":{"max_chars":100,"font_size":"sm","max_lines":"3","hide_if_empty":true}} /-->
+<!-- od:core/text {"id":"el-tax-more","props":{"content":"<p class=\"gd-card-more\">Xem chi tiết →</p>"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"el-tax-pag","props":{"pagination_mode":"numbers","align":"center","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

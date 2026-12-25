@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/hero-split",
+  "title": "Khối Hero danh mục và Slider",
+  "category": "marketing",
+  "icon": "image",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "type": "tab",
+      "key": "tab_content",
+      "label": "Nội dung"
+    },
+    {
+      "type": "repeater",
+      "key": "categories",
+      "label": "Danh mục cột trái",
+      "min_items": 1,
+      "max_items": 12,
+      "button_label": "Thêm danh mục",
+      "item_label_field": "label",
+      "default": [
+        {
+          "label": "Tivi, Loa, Âm thanh",
+          "url": "/product-category/tivi-loa-am-thanh",
+          "image": "",
+          "has_sub": false
+        },
+        {
+          "label": "Điện tử, Điện máy",
+          "url": "/product-category/dien-tu-dien-may",
+          "image": "",
+          "has_sub": true
+        },
+        {
+          "label": "Điện gia dụng",
+          "url": "/product-category/dien-gia-dung",
+          "image": "",
+          "has_sub": true
+        },
+        {
+          "label": "Điện tử, Viễn thông",
+          "url": "/product-category/dien-tu-vien-thong",
+          "image": "",
+          "has_sub": true
+        },
+        {
+          "label": "Đồ gia dụng",
+          "url": "/product-category/do-gia-dung",
+          "image": "",
+          "has_sub": true
+        },
+        {
+          "label": "Phụ kiện",
+          "url": "/product-category/phu-kien",
+          "image": "",
+          "has_sub": true
+        },
+        {
+          "label": "Điện thoại, Laptop, Tablet",
+          "url": "/product-category/dien-thoai-laptop-tablet",
+          "image": "",
+          "has_sub": false
+        },
+        {
+          "label": "Đồ dùng bếp",
+          "url": "/product-category/do-dung-bep",
+          "image": "",
+          "has_sub": false
+        },
+        {
+          "label": "Sản phẩm khác",
+          "url": "/shop",
+          "image": "",
+          "has_sub": true
+        }
+      ],
+      "fields": [
+        {
+          "type": "text",
+          "key": "label",
+          "label": "Tên danh mục",
+          "required": true,
+          "max_chars": 80,
+          "default": "Danh mục"
+        },
+        {
+          "type": "url",
+          "key": "url",
+          "label": "Liên kết",
+          "default": "/shop"
+        },
+        {
+          "type": "media",
+          "key": "image",
+          "label": "Ảnh biểu tượng",
+          "media_kind": "image"
+        },
+        {
+          "type": "boolean",
+          "key": "has_sub",
+          "label": "Hiện mũi tên phải",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "repeater",
+      "key": "slides",
+      "label": "Ảnh trình chiếu Hero",
+      "min_items": 1,
+      "max_items": 6,
+      "button_label": "Thêm slide",
+      "item_label_field": "alt_text",
+      "default": [
+        {
+          "alt_text": "Dụng cụ nhà bếp Bếp Tiện trọn vị yêu thương",
+          "url": "/shop",
+          "desktop_image": "",
+          "mobile_image": ""
+        },
+        {
+          "alt_text": "Tủ lạnh chính hãng ưu đãi vượt trội tại Bếp Tiện",
+          "url": "/xa-kho-gia-soc",
+          "desktop_image": "",
+          "mobile_image": ""
+        }
+      ],
+      "fields": [
+        {
+          "type": "media",
+          "key": "desktop_image",
+          "label": "Ảnh Desktop",
+          "media_kind": "image"
+        },
+        {
+          "type": "media",
+          "key": "mobile_image",
+          "label": "Ảnh Mobile",
+          "media_kind": "image"
+        },
+        {
+          "type": "text",
+          "key": "alt_text",
+          "label": "Mô tả ảnh",
+          "max_chars": 160,
+          "default": "Ưu đãi gia dụng Bếp Tiện"
+        },
+        {
+          "type": "url",
+          "key": "url",
+          "label": "Liên kết khi bấm",
+          "default": "/shop"
+        }
+      ]
+    }
+  ]
+}

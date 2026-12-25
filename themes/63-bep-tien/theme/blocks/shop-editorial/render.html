@@ -1,0 +1,27 @@
+{% set uid = block.id | default('se', true) %}
+{% set img_asset = image_asset | default('assets/images/banner-mid-wide.jpg', true) %}
+{% set img_url = '/themes/bep-tien/' ~ img_asset if img_asset else '' %}
+<article class="bt-panel bt-shop-editorial" data-bt-collapse-root>
+  <h2 class="bt-shop-editorial-h">{{ heading | default('Sơ lược về thiết bị nhà bếp & điện gia dụng Bếp Tiện', true) }}</h2>
+  <div class="bt-shop-editorial-body" data-bt-collapse-body>
+    <p>{{ summary | default('Thiết bị nhà bếp và điện gia dụng chính hãng giúp tối ưu thời gian nấu nướng, giặt sấy và chăm sóc không gian sống cho gia đình Việt.', true) }}</p>
+    <p>Lựa chọn đúng dung tích, công suất và công nghệ Inverter tiết kiệm điện giúp gia đình vận hành thiết bị bền bỉ qua nhiều năm sử dụng.</p>
+    <div class="bt-shop-editorial-more" id="bt-ed-more-{{ uid }}" hidden>
+      <p>{{ details | default('Toàn bộ sản phẩm tại Bếp Tiện đều được bảo hành chính hãng 12–24 tháng, giao lắp tận nơi miễn phí nội thành cho đơn từ 1.500.000₫ và hỗ trợ trả góp 0% lãi suất.', true) }}</p>
+      {% if img_url %}
+        <figure class="bt-shop-editorial-fig">
+          <img src="{{ img_url }}" alt="{{ heading | default('Bếp Tiện', true) }}" loading="eager" decoding="async">
+          {% if caption %}
+            <figcaption>{{ caption }}</figcaption>
+          {% endif %}
+        </figure>
+      {% endif %}
+    </div>
+  </div>
+  <div class="bt-shop-editorial-actions">
+    <button type="button" class="bt-btn-primary bt-collapse-btn" data-bt-collapse-btn aria-expanded="false" aria-controls="bt-ed-more-{{ uid }}">
+      <span data-bt-label-more>Xem thêm</span>
+      <span data-bt-label-less hidden>Thu gọn</span>
+    </button>
+  </div>
+</article>

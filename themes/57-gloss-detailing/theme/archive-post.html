@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body>
+{{ od_part("header") }}
+<main id="main-content" class="gd-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"sec-blog-head","props":{"tag":"section","content_width":"boxed","surface":"default","spacing_y":"sm"},"meta":{"class_name":"gd-page-light-bar gd-blog-head","name":"Blog Header"}} -->
+<!-- od:core/row {"id":"row-blog-head","props":{"columns":1,"gap":0}} -->
+<!-- od:core/column {"id":"col-blog-head","props":{"span":12}} -->
+<!-- od:core/stack {"id":"stk-blog-head","props":{"direction":"column","gap":8,"align":"start"}} -->
+<!-- od:core/breadcrumbs {"id":"el-blog-bc","props":{"separator":"slash","hide_on_home":true}} /-->
+<!-- od:core/archive-title {"id":"el-blog-title","props":{"tag":"h1","size":"3xl","weight":"extrabold"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"sec-blog-body","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"class_name":"gd-archive-main gd-sub-blog","name":"Blog Main"}} -->
+<!-- od:core/row {"id":"row-blog-grid","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":24,"mobile":20},"v_align":"start"}} -->
+<!-- od:core/column {"id":"col-blog-loop","props":{"span":{"desktop":9,"tablet":8,"mobile":12}}} -->
+<!-- od:core/stack {"id":"stk-blog-loop","props":{"direction":"column","gap":20}} -->
+<!-- od:core/archive-loop {"id":"el-blog-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":16},"hide_if_empty":false,"empty_message":"Chưa có bài viết nào được xuất bản."}} -->
+<!-- od:core/loop-item {"id":"el-blog-item","props":{"layout":"vertical","surface":"bordered","radius":"lg","padding":{"top":12,"right":12,"bottom":14,"left":12},"card_link_to_entry":true},"meta":{"class_name":"gd-archive-card gd-blog-card"}} -->
+<!-- od:core/entry-featured-image {"id":"el-blog-img","props":{"aspect_ratio":"4_3","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-meta {"id":"el-blog-meta","props":{"items":["published_date"],"date_format":"dmy_slash","separator":"dot","show_icons":true}} /-->
+<!-- od:core/entry-title {"id":"el-blog-item-title","props":{"tag":"h2","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"el-blog-item-ex","props":{"max_chars":110,"font_size":"sm","max_lines":"3","hide_if_empty":true}} /-->
+<!-- od:core/text {"id":"el-blog-more","props":{"content":"<p class=\"gd-card-more\">Đọc thêm →</p>"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"el-blog-pag","props":{"pagination_mode":"numbers","align":"center","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+
+<!-- od:core/column {"id":"col-blog-sidebar","props":{"span":{"desktop":3,"tablet":4,"mobile":12}}} -->
+<!-- od:core/stack {"id":"stk-blog-sidebars","props":{"direction":"column","gap":20}} -->
+<!-- od:gloss-detailing/taxonomy-sidebar {"id":"el-blog-sidebar","props":{"title":"DANH MỤC TIN TỨC","taxonomy_key":"category","all_label":"Tất cả tin tức","all_url":"/tin-tuc","limit":10}} /-->
+<!-- od:core/stack {"id":"stk-blog-featured","props":{"direction":"column","gap":0},"meta":{"class_name":"gd-side-featured-box"}} -->
+<!-- od:core/heading {"id":"hd-blog-featured","props":{"level":"h3","text":"BÀI VIẾT NỔI BẬT","size":"sm","weight":"extrabold","uppercase":true},"meta":{"class_name":"gd-side-featured-head"}} /-->
+<!-- od:core/list {"id":"el-blog-featured-list","props":{"query_mode":"dynamic","type_key":"post","sort":"published_at_desc","limit":4,"pagination_mode":"none","layout":"list","columns":1,"gap":12,"show_image":true,"aspect_ratio":"1_1","show_taxonomy":false,"show_date":true,"show_author":false,"show_excerpt":false,"readmore_label":""}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

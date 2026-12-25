@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "viet-quang-electro/category-tiles",
+  "title": "Lưới danh mục có ảnh (7×2)",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "columns_desktop",
+      "label": "Số cột Desktop",
+      "type": "number",
+      "default": 7,
+      "min": 3,
+      "max": 8
+    },
+    {
+      "key": "items",
+      "label": "Danh sách danh mục",
+      "type": "repeater",
+      "item_label_field": "title",
+      "button_label": "Thêm danh mục",
+      "min_items": 1,
+      "max_items": 21,
+      "fields": [
+        { "key": "title", "label": "Tên danh mục", "type": "text", "default": "Tủ lạnh", "required": true },
+        { "key": "image", "label": "Ảnh danh mục", "type": "media", "default": null },
+        { "key": "fallback_asset", "label": "Ảnh dự phòng (assets)", "type": "text", "default": "" },
+        { "key": "url", "label": "Đường dẫn đích", "type": "text", "default": "/shop" }
+      ],
+      "default": [
+        { "title": "Tủ lạnh", "image": null, "url": "/product-category/dien-lanh" },
+        { "title": "Máy lạnh", "image": null, "url": "/product-category/dien-lanh" },
+        { "title": "Quạt điều hòa", "image": null, "url": "/shop" },
+        { "title": "Máy giặt", "image": null, "url": "/product-category/dien-lanh" },
+        { "title": "Máy sấy", "image": null, "url": "/product-category/dien-lanh" },
+        { "title": "Tivi", "image": null, "url": "/product-category/dien-tu" },
+        { "title": "Xem tất cả", "image": null, "url": "/shop" }
+      ]
+    }
+  ]
+}

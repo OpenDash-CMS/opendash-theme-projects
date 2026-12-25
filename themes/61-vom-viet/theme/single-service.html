@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="vv-body vv-body-single-service">
+  {{ od_part("header") }}
+  <main id="main-content" class="vv-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"vv-ssvc-hero-sec","props":{"tag":"section","content_width":"full","surface":"contrast","text_scheme":"light","spacing_y":"none"},"meta":{"class_name":"vv-subpage-hero","name":"Đầu trang dịch vụ"}} -->
+    <!-- od:core/row {"id":"vv-ssvc-hero-row","props":{"columns":1,"gap":0}} -->
+    <!-- od:core/column {"id":"vv-ssvc-hero-col","props":{"span":12,"text_align":"center"}} -->
+    <!-- od:core/stack {"id":"vv-ssvc-hero-stack","props":{"direction":"column","align":"center","gap":10}} -->
+    <!-- od:core/entry-title {"id":"vv-ssvc-hero-title","props":{"tag":"h1","size":"4xl","weight":"extrabold","align":"center","color":"#ffffff"}} /-->
+    <!-- od:core/breadcrumbs {"id":"vv-ssvc-hero-bc","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"center","color":"#ffffff"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"vv-ssvc-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"},"meta":{"class_name":"vv-single-service-body","name":"Chi tiết dịch vụ"}} -->
+    <!-- od:core/row {"id":"vv-ssvc-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":20},"v_align":"start"}} -->
+    <!-- od:core/column {"id":"vv-ssvc-left-col","props":{"span":{"desktop":8,"tablet":12,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"vv-ssvc-left-stack","props":{"direction":"column","gap":20}} -->
+    <!-- od:core/entry-featured-image {"id":"vv-ssvc-cover","props":{"aspect_ratio":"16_9","radius":"xl","hide_if_empty":true}} /-->
+    <!-- od:core/entry-content {"id":"vv-ssvc-content","props":{"prose_style":"default","fallback_to_fields":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"vv-ssvc-right-col","props":{"span":{"desktop":4,"tablet":12,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"vv-ssvc-side-stack","props":{"direction":"column","gap":16,"surface":"subtle","radius":"xl","padding":{"top":24,"right":24,"bottom":24,"left":24}}} -->
+    <!-- od:core/heading {"id":"vv-ssvc-side-title","props":{"level":"h2","text":"Thông số triển khai","size":"xl","weight":"bold"}} /-->
+    <!-- od:core/entry-field {"id":"vv-ssvc-f-dur","props":{"field_key":"duration","label_mode":"inline","hide_if_empty":true}} /-->
+    <!-- od:core/entry-field {"id":"vv-ssvc-f-scope","props":{"field_key":"scope","label_mode":"inline","hide_if_empty":true}} /-->
+    <!-- od:core/entry-field {"id":"vv-ssvc-f-deliv","props":{"field_key":"deliverables","label_mode":"inline","hide_if_empty":true}} /-->
+    <!-- od:core/button {"id":"vv-ssvc-cta","props":{"link_source":"custom","cta":{"url":"/lien-he","label":"Đặt lịch tư vấn dịch vụ","new_tab":false,"nofollow":false},"variant":"primary","size":"md","icon":"arrow-right","icon_pos":"right","full_width":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,59 @@
+<div class="vq-trending-section">
+  <div class="vq-sec-header">
+    <h2 class="vq-sec-title">{{ heading | default('Top trending') }}</h2>
+  </div>
+
+  <div class="vq-trending-grid">
+    {% for item in items | default([]) %}
+    {% set prods = od_products(category=item.category_slug, limit=4) %}
+    {% if not prods %}
+      {% set prods = od_products(limit=4, offset=((loop.index0 * 4) % 12)) %}
+    {% endif %}
+    <div class="vq-trend-card">
+      <div class="vq-trend-head">
+        <a href="{{ item.url | default('/shop') }}" class="vq-trend-title">
+          <span>{{ item.title }}</span>
+          <svg width="8" height="14" viewBox="0 0 9 17" fill="none" aria-hidden="true"><path d="M1 1.6L8 8.6L1 15.6" stroke="#1C55DA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        {% if item.subtitle %}
+        <div class="vq-trend-sub">{{ item.subtitle }}</div>
+        {% endif %}
+      </div>
+
+      {% if item.layout_variant == 'lead_3' and prods %}
+      {% set lead = prods | first %}
+      <div class="vq-trend-lead-wrap">
+        <a href="{{ lead.url or item.url | default('/shop') }}" class="vq-trend-lead-img">
+          <img src="{{ lead.thumbnail_url or '/themes/viet-quang-electro/assets/images/icon-policy-1.png' }}" alt="{{ lead.title }}" loading="eager">
+        </a>
+        <div class="vq-trend-thumbs">
+          {% for p in prods[:3] %}
+          <a href="{{ p.url or item.url | default('/shop') }}" class="vq-trend-mini">
+            <img src="{{ p.thumbnail_url or '/themes/viet-quang-electro/assets/images/icon-policy-1.png' }}" alt="{{ p.title }}" loading="eager">
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      {% else %}
+      <div class="vq-trend-2x2">
+        {% for p in prods[:4] %}
+        <a href="{{ p.url or item.url | default('/shop') }}" class="vq-trend-cell">
+          <span class="vq-trend-cell-img">
+            <img src="{{ p.thumbnail_url or '/themes/viet-quang-electro/assets/images/icon-policy-1.png' }}" alt="{{ p.title }}" loading="eager">
+          </span>
+          <span class="vq-trend-cell-title">{{ p.title }}</span>
+        </a>
+        {% else %}
+        <a href="{{ item.url | default('/shop') }}" class="vq-trend-cell">
+          <span class="vq-trend-cell-img">
+            <img src="/themes/viet-quang-electro/assets/images/icon-policy-1.png" alt="{{ item.title }}" loading="eager">
+          </span>
+          <span class="vq-trend-cell-title">{{ item.title }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>

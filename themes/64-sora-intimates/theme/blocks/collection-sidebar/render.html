@@ -1,0 +1,79 @@
+<aside class="si-shop-sidebar si-collection-sidebar" data-si-collection-sidebar>
+  <details class="si-sidebar-acc" data-si-sidebar-acc open>
+    <summary class="si-sidebar-acc-toggle">
+      <span>{{ filter_heading | default("Bộ lọc & Danh mục") }}</span>
+      <span class="si-sidebar-acc-caret" aria-hidden="true">▾</span>
+    </summary>
+    <div class="si-sidebar-acc-body">
+      {% if show_categories | default(true) %}
+      <div class="si-sidebar-group si-sidebar-group--cats">
+        <h2 class="si-sidebar-title">{{ cat_heading | default("Danh mục sản phẩm") }}</h2>
+        <ul class="si-sidebar-cat-list">
+          <li><a href="/product-category/ao-nguc"><span>Áo ngực</span><span class="si-sidebar-dash" aria-hidden="true">-</span></a></li>
+          <li><a href="/product-category/quan-lot"><span>Quần lót</span><span class="si-sidebar-dash" aria-hidden="true">-</span></a></li>
+          <li><a href="/product-category/do-mac-nha"><span>Đồ mặc nhà</span><span class="si-sidebar-dash" aria-hidden="true">-</span></a></li>
+          <li><a href="/product-category/do-ngu"><span>Đồ ngủ</span><span class="si-sidebar-dash" aria-hidden="true">-</span></a></li>
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="si-sidebar-group si-sidebar-group--filters">
+        <div class="si-sidebar-head-row">
+          <h2 class="si-sidebar-title">{{ filter_heading | default("Bộ lọc") }}</h2>
+          <button type="button" class="si-filter-reset" data-si-filter-reset hidden>Đặt lại</button>
+        </div>
+
+        <div class="si-filter-block">
+          <p class="si-filter-label">Chọn khoảng giá</p>
+          <label class="si-filter-check"><input type="checkbox" name="si_price" value="0-250000" data-si-filter="price"><span>Dưới 250.000₫</span></label>
+          <label class="si-filter-check"><input type="checkbox" name="si_price" value="250000-400000" data-si-filter="price"><span>250.000₫ – 400.000₫</span></label>
+          <label class="si-filter-check"><input type="checkbox" name="si_price" value="400000-600000" data-si-filter="price"><span>400.000₫ – 600.000₫</span></label>
+          <label class="si-filter-check"><input type="checkbox" name="si_price" value="600000-9999999" data-si-filter="price"><span>Trên 600.000₫</span></label>
+        </div>
+
+        <div class="si-filter-block">
+          <p class="si-filter-label">Loại sản phẩm</p>
+          <label class="si-filter-check"><input type="checkbox" name="si_cat" value="ao-nguc" data-si-filter="cat"><span>Áo ngực</span></label>
+          <label class="si-filter-check"><input type="checkbox" name="si_cat" value="quan-lot" data-si-filter="cat"><span>Quần lót</span></label>
+          <label class="si-filter-check"><input type="checkbox" name="si_cat" value="do-mac-nha" data-si-filter="cat"><span>Đồ mặc nhà</span></label>
+          <label class="si-filter-check"><input type="checkbox" name="si_cat" value="do-ngu" data-si-filter="cat"><span>Đồ ngủ</span></label>
+        </div>
+
+        {% if show_color_swatches | default(true) %}
+        <div class="si-filter-block">
+          <p class="si-filter-label">Màu sắc</p>
+          <div class="si-filter-colors">
+            <button type="button" class="si-filter-color" data-si-color="đen" style="--si-fc: #111111;" title="Đen" aria-label="Lọc màu Đen" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="trắng" style="--si-fc: #ffffff;" title="Trắng" aria-label="Lọc màu Trắng" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="hồng pastel" style="--si-fc: #f9b4c4;" title="Hồng pastel" aria-label="Lọc màu Hồng pastel" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="kem" style="--si-fc: #f3e4d2;" title="Kem" aria-label="Lọc màu Kem" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="be" style="--si-fc: #f4cb9c;" title="Be" aria-label="Lọc màu Be" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="nâu" style="--si-fc: #7c533c;" title="Nâu" aria-label="Lọc màu Nâu" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="cam" style="--si-fc: #e67e22;" title="Cam" aria-label="Lọc màu Cam" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="tím" style="--si-fc: #a855f7;" title="Tím" aria-label="Lọc màu Tím" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="hồng đất" style="--si-fc: #d93860;" title="Hồng đất" aria-label="Lọc màu Hồng đất" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="vàng" style="--si-fc: #eab308;" title="Vàng" aria-label="Lọc màu Vàng" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="xanh mint" style="--si-fc: #7dd3fc;" title="Xanh mint" aria-label="Lọc màu Xanh mint" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="vàng nhạt" style="--si-fc: #fde047;" title="Vàng nhạt" aria-label="Lọc màu Vàng nhạt" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="đỏ" style="--si-fc: #dc2626;" title="Đỏ" aria-label="Lọc màu Đỏ" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="đỏ đô" style="--si-fc: #8f1d2c;" title="Đỏ đô" aria-label="Lọc màu Đỏ đô" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="xanh" style="--si-fc: #2563eb;" title="Xanh" aria-label="Lọc màu Xanh" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="ghi" style="--si-fc: #d1d5db;" title="Ghi" aria-label="Lọc màu Ghi" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="xám" style="--si-fc: #9ca3af;" title="Xám" aria-label="Lọc màu Xám" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="xanh rêu" style="--si-fc: #64748b;" title="Xanh rêu" aria-label="Lọc màu Xanh rêu" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="xanh navy" style="--si-fc: #1e3a5f;" title="Xanh navy" aria-label="Lọc màu Xanh navy" aria-pressed="false"></button>
+            <button type="button" class="si-filter-color" data-si-color="bạc" style="--si-fc: #e5e7eb;" title="Bạc" aria-label="Lọc màu Bạc" aria-pressed="false"></button>
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="si-filter-block">
+          <p class="si-filter-label">Chất liệu</p>
+          <label class="si-filter-check"><input type="checkbox" name="si_mat" value="cotton" data-si-filter="material"><span>Cotton</span></label>
+          <label class="si-filter-check"><input type="checkbox" name="si_mat" value="su" data-si-filter="material"><span>Su đúc</span></label>
+          <label class="si-filter-check"><input type="checkbox" name="si_mat" value="ren" data-si-filter="material"><span>Ren</span></label>
+        </div>
+      </div>
+    </div>
+  </details>
+</aside>

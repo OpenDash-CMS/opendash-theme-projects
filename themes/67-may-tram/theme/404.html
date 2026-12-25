@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mt-body">
+{{ od_part("header") }}
+<main id="main-content" class="mt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mt-404-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md","padding":{"top":40,"bottom":48}},"meta":{"name":"Trang không tồn tại"}} -->
+<!-- od:core/row {"id":"mt-404-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"mt-404-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"mt-404-stack","props":{"direction":"column","gap":14,"align":"start"}} -->
+<!-- od:core/heading {"id":"mt-404-h1","props":{"level":"h1","text":"Không tìm thấy trang yêu cầu (404)","size":"3xl"}} /-->
+<!-- od:core/text {"id":"mt-404-text","props":{"content":"<p>Đường dẫn bạn truy cập không tồn tại hoặc sản phẩm đã ngừng kinh doanh. Vui lòng quay lại Trang chủ hoặc Cửa hàng để tiếp tục chọn mua.</p>","font_size":"base"}} /-->
+<!-- od:core/stack {"id":"mt-404-actions","props":{"direction":"row","gap":12,"wrap":true}} -->
+<!-- od:core/button {"id":"mt-404-shop","props":{"link_source":"custom","variant":"primary","cta":{"url":"/shop","label":"Xem tất cả sản phẩm","new_tab":false,"nofollow":false}}} /-->
+<!-- od:core/button {"id":"mt-404-home","props":{"link_source":"custom","variant":"outline","cta":{"url":"/","label":"Về Trang chủ","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

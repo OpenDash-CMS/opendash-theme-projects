@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mt-body">
+{{ od_part("header") }}
+<main id="main-content" class="mt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"mt-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":14,"bottom":8}}} -->
+<!-- od:core/row {"id":"mt-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mt-prod-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"mt-prod-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-prod-main-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":8,"bottom":20}},"meta":{"class_name":"mt-prod-detail-sec"}} -->
+<!-- od:core/row {"id":"mt-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":20,"mobile":16}},"meta":{"class_name":"mt-prod-hero-card"}} -->
+<!-- od:core/column {"id":"mt-prod-gallery-col","props":{"span":{"desktop":5,"mobile":12}}} -->
+<!-- od:core/stack {"id":"mt-prod-gallery-stack","props":{"direction":"column","wrap":false,"gap":12}} -->
+<!-- od:core/product-gallery {"id":"mt-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"md"}} /-->
+<!-- od:core/text {"id":"mt-prod-coupons","props":{"content":"<div class=\"mt-prod-coupon-bar\"><span class=\"mt-coupon-lbl\">Mã giảm giá:</span><span class=\"mt-coupon-chip\">MAYTRAM10K</span><span class=\"mt-coupon-chip\">MAYTRAM30K</span><span class=\"mt-coupon-chip\">MAYTRAM50K</span><span class=\"mt-coupon-chip\">ZALOPAY25K</span></div>"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"mt-prod-buy-col","props":{"span":{"desktop":7,"mobile":12}}} -->
+<!-- od:core/stack {"id":"mt-prod-buy-stack","props":{"direction":"column","wrap":false,"gap":12}} -->
+<!-- od:core/entry-title {"id":"mt-prod-title","props":{"tag":"h1","size":"2xl"}} /-->
+<!-- od:core/product-buy-box {"id":"mt-prod-buy-box","props":{"source_mode":"current","button_label":"Thêm vào giỏ","show_sku":true,"show_stock":true,"show_buy_now":true,"buy_now_label":"Mua ngay","sticky_mobile":false}} /-->
+<!-- od:core/text {"id":"mt-prod-gifts","props":{"content":"<div class=\"mt-gifts-wrap\"><div class=\"mt-gift-box mt-gift-red\"><div class=\"mt-gift-head\">Quà tặng và ưu đãi</div><ul class=\"mt-gift-list\"><li><strong>1</strong> Giảm thêm đến 300.000₫ khi mua kèm CPU hoặc VGA trong cấu hình.</li><li><strong>2</strong> Miễn phí giao hàng toàn quốc cho đơn hàng từ 2.000.000₫.</li><li><strong>3</strong> Tặng ngay voucher 50.000₫ cho khách hàng đặt đơn lần đầu tại Máy Trạm.</li></ul></div><p class=\"mt-prod-store-link\"><a href=\"/he-thong-cua-hang\">Tìm cửa hàng gần nhất</a></p><div class=\"mt-gift-box mt-gift-green\"><div class=\"mt-gift-head\">Ưu đãi đặc biệt!</div><ul class=\"mt-gift-list\"><li>Đơn hàng từ 1.000.000₫ tặng ngay Lót chuột Gaming size XL cao cấp.</li><li>Đơn hàng từ 4.000.000₫ tặng kèm Chuột Gaming không dây hoặc Bộ vệ sinh PC.</li></ul></div></div>"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-prod-banner-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":18}},"meta":{"class_name":"mt-prod-banner-sec"}} -->
+<!-- od:core/row {"id":"mt-prod-banner-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"mt-prod-banner-col","props":{"span":12}} -->
+<!-- od:may-tram/responsive-poster {"id":"mt-prod-build-ban","props":{"desktop_image_path":"/themes/may-tram/assets/images/banner-product-build.jpg","mobile_image_path":"/themes/may-tram/assets/images/banner-product-build.jpg","alt":"Build PC RTX 50 Series ưu đãi tặng màn OLED 240Hz tại Máy Trạm","href":"/xay-dung-cau-hinh"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-prod-related-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":20}},"meta":{"class_name":"mt-prod-related-sec"}} -->
+<!-- od:core/stack {"id":"mt-prod-related-stack","props":{"direction":"column","wrap":false,"gap":12}} -->
+<!-- od:core/heading {"id":"mt-prod-related-h","props":{"level":"h2","text":"Sản phẩm tương tự","size":"xl"}} /-->
+<!-- od:core/related-products {"id":"mt-prod-related","props":{"source_mode":"current","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":12,"tablet":12,"mobile":10},"aspect_ratio":"1_1","show_rating":true,"show_badges":true,"show_quick_add":true,"card_surface":"bordered"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-prod-desc-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":20}},"meta":{"class_name":"mt-prod-desc-sec"}} -->
+<!-- od:core/row {"id":"mt-prod-desc-row","props":{"layout_mode":"grid_12","gap":{"desktop":20,"mobile":16},"v_align":"start"}} -->
+<!-- od:core/column {"id":"mt-prod-desc-col","props":{"span":{"desktop":7,"mobile":12}}} -->
+<!-- od:core/stack {"id":"mt-prod-desc-stack","props":{"direction":"column","wrap":false,"gap":14}} -->
+<!-- od:core/heading {"id":"mt-prod-info-h","props":{"level":"h2","text":"Thông tin sản phẩm","size":"xl"}} /-->
+<!-- od:core/entry-content {"id":"mt-prod-content","props":{"prose_style":"default","fallback_to_fields":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"mt-prod-aside-col","props":{"span":{"desktop":5,"mobile":12}}} -->
+<!-- od:core/stack {"id":"mt-prod-aside-stack","props":{"direction":"column","wrap":false,"gap":14}} -->
+<!-- od:core/heading {"id":"mt-prod-aside-h","props":{"level":"h2","text":"Cam kết dịch vụ Máy Trạm","size":"lg"}} /-->
+<!-- od:core/text {"id":"mt-prod-aside-txt","props":{"content":"<div class=\"mt-prod-trust-box\"><ul><li><strong>100% Chính hãng:</strong> Đầy đủ tem nhà phân phối và xuất hóa đơn điện tử VAT.</li><li><strong>Đổi mới 30 ngày:</strong> Hỗ trợ đổi mới ngay tại showroom nếu phát sinh lỗi phần cứng từ NSX.</li><li><strong>Giao lắp tận nơi:</strong> Hỗ trợ lắp đặt, đi dây gọn và cài đặt phần mềm miễn phí.</li><li><strong>Hỗ trợ kỹ thuật:</strong> Hotline <strong>1900 6750</strong> phục vụ từ 8h00 – 22h00 mỗi ngày.</li></ul></div>"}} /-->
+<!-- od:core/product-reviews {"id":"mt-prod-reviews","props":{"source_mode":"current","heading":"Đánh giá sản phẩm","limit":10,"show_form":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"mt-prod-blog-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"none","padding":{"top":4,"bottom":28}},"meta":{"class_name":"mt-blog-home-sec"}} -->
+<!-- od:core/stack {"id":"mt-prod-blog-stack","props":{"direction":"column","wrap":false,"gap":14}} -->
+<!-- od:core/heading {"id":"mt-prod-blog-h","props":{"level":"h2","text":"Tin khuyến mãi","size":"xl"}} /-->
+<!-- od:core/list {"id":"mt-prod-blog-list","props":{"query_mode":"dynamic","type_key":"post","limit":8,"pagination_mode":"none","layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":14,"tablet":12,"mobile":10},"show_image":true,"aspect_ratio":"3_2","show_taxonomy":false,"show_date":true,"show_excerpt":true,"excerpt_lines":"3"}} -->
+<!-- od:core/loop-item {"id":"mt-prod-blog-item","props":{"surface":"none","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"mt-prod-blog-img","props":{"aspect_ratio":"3_2","link_to_entry":true,"hide_if_empty":true,"radius":"md"}} /-->
+<!-- od:core/entry-title {"id":"mt-prod-blog-t","props":{"tag":"h3","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-excerpt {"id":"mt-prod-blog-ex","props":{"max_chars":120,"max_lines":"3","font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

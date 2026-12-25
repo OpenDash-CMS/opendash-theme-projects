@@ -1,0 +1,43 @@
+{% set lim = (limit | default(4) | int) %}
+{% set posts = od_query(type="post", limit=lim + 1, sort="published_at_desc") %}
+<div class="vq-relposts-box" data-vq-shelf-carousel>
+  <h2 class="vq-relposts-title">{{ heading | default('Bài viết liên quan') }}</h2>
+  <div class="vq-shelf-wrap">
+    <button type="button" class="vq-shelf-arrow is-prev" data-vq-shelf-prev aria-label="Bài viết trước">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="vq-relposts-track" data-vq-shelf-track>
+      {% set ns = namespace(shown=0) %}
+      {% for post in posts %}
+      {% if (not entry or post.id != entry.id) and ns.shown < lim %}
+      {% set ns.shown = ns.shown + 1 %}
+      <article class="vq-relpost-card">
+        <a href="{{ post.url or ('/' ~ post.slug) }}" class="vq-relpost-thumb" aria-label="{{ post.title }}">
+          {% if post.cover_url %}
+          <img src="{{ post.cover_url }}" alt="{{ post.title }}" loading="eager">
+          {% else %}
+          <img src="/themes/viet-quang-electro/assets/images/banner-promo-wide.jpg" alt="{{ post.title }}" loading="eager">
+          {% endif %}
+        </a>
+        <div class="vq-relpost-body">
+          <h3 class="vq-relpost-h3">
+            <a href="{{ post.url or ('/' ~ post.slug) }}">{{ post.title }}</a>
+          </h3>
+          <div class="vq-relpost-meta">
+            <span>{{ (post.published_at | date_format("%d/%m/%Y")) if post.published_at else '18/12/2026' }}</span>
+            <span>·</span>
+            <span>Kỹ sư Minh Quang</span>
+          </div>
+          {% if post.excerpt %}
+          <p class="vq-relpost-excerpt">{{ post.excerpt }}</p>
+          {% endif %}
+        </div>
+      </article>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <button type="button" class="vq-shelf-arrow is-next" data-vq-shelf-next aria-label="Bài viết tiếp theo">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 18l6-6-6-6"/></svg>
+    </button>
+  </div>
+</div>

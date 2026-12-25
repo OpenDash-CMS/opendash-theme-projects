@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "id": "bep-tien/needs-bento",
+  "title": "Lựa chọn theo nhu cầu (Bento)",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "supports_children": false,
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "type": "tab",
+      "key": "tab_content",
+      "label": "Nội dung"
+    },
+    {
+      "type": "text",
+      "key": "heading",
+      "label": "Tiêu đề khối",
+      "max_chars": 120,
+      "default": "Lựa chọn phù hợp với mọi nhu cầu"
+    },
+    {
+      "type": "media",
+      "key": "poster_desktop",
+      "label": "Poster dọc cột trái (Desktop)",
+      "media_kind": "image"
+    },
+    {
+      "type": "media",
+      "key": "poster_mobile",
+      "label": "Poster ngang (Mobile)",
+      "media_kind": "image"
+    },
+    {
+      "type": "text",
+      "key": "poster_alt",
+      "label": "Mô tả poster",
+      "max_chars": 140,
+      "default": "Máy giặt, Tủ lạnh, Máy lạnh giảm đến 3,1 triệu"
+    },
+    {
+      "type": "url",
+      "key": "poster_url",
+      "label": "Liên kết poster",
+      "default": "/shop"
+    },
+    {
+      "type": "repeater",
+      "key": "groups",
+      "label": "3 nhóm thẻ nhu cầu",
+      "min_items": 1,
+      "max_items": 4,
+      "button_label": "Thêm nhóm",
+      "item_label_field": "title",
+      "default": [
+        {
+          "title": "Nồi cơm sang, mịn",
+          "item_1_label": "Nồi cơm điện tử",
+          "item_1_url": "/product-category/noi-com-dien",
+          "item_1_image": "",
+          "item_2_label": "Nồi cơm cao tần",
+          "item_2_url": "/product-category/noi-com-dien",
+          "item_2_image": "",
+          "item_3_label": "Nồi cơm cơ",
+          "item_3_url": "/product-category/noi-com-dien",
+          "item_3_image": "",
+          "item_4_label": "Nồi cơm nắp rời",
+          "item_4_url": "/product-category/noi-com-dien",
+          "item_4_image": ""
+        },
+        {
+          "title": "Sống khoẻ mỗi ngày",
+          "item_1_label": "Robot hút bụi",
+          "item_1_url": "/product-category/robot-hut-bui",
+          "item_1_image": "",
+          "item_2_label": "Máy hút bụi",
+          "item_2_url": "/product-category/robot-hut-bui",
+          "item_2_image": "",
+          "item_3_label": "Robot lau kính",
+          "item_3_url": "/product-category/robot-hut-bui",
+          "item_3_image": "",
+          "item_4_label": "Máy hút bụi cầm tay",
+          "item_4_url": "/product-category/robot-hut-bui",
+          "item_4_image": ""
+        },
+        {
+          "title": "Nhà nhỏ sắm đồ gọn",
+          "item_1_label": "Điều hoà 1HP",
+          "item_1_url": "/product-category/may-lanh",
+          "item_1_image": "",
+          "item_2_label": "Tủ lạnh 2 cửa",
+          "item_2_url": "/product-category/tu-lanh",
+          "item_2_image": "",
+          "item_3_label": "Máy giặt < 10kg",
+          "item_3_url": "/product-category/may-giat",
+          "item_3_image": "",
+          "item_4_label": "Tivi phòng < 15m2",
+          "item_4_url": "/product-category/tivi",
+          "item_4_image": ""
+        }
+      ],
+      "fields": [
+        {
+          "type": "text",
+          "key": "title",
+          "label": "Tiêu đề nhóm",
+          "required": true,
+          "max_chars": 80,
+          "default": "Nhóm nhu cầu"
+        },
+        {
+          "type": "text",
+          "key": "item_1_label",
+          "label": "Ô 1 - Tên",
+          "max_chars": 60,
+          "default": "Sản phẩm 1"
+        },
+        {
+          "type": "url",
+          "key": "item_1_url",
+          "label": "Ô 1 - Liên kết",
+          "default": "/shop"
+        },
+        {
+          "type": "media",
+          "key": "item_1_image",
+          "label": "Ô 1 - Ảnh",
+          "media_kind": "image"
+        },
+        {
+          "type": "text",
+          "key": "item_2_label",
+          "label": "Ô 2 - Tên",
+          "max_chars": 60,
+          "default": "Sản phẩm 2"
+        },
+        {
+          "type": "url",
+          "key": "item_2_url",
+          "label": "Ô 2 - Liên kết",
+          "default": "/shop"
+        },
+        {
+          "type": "media",
+          "key": "item_2_image",
+          "label": "Ô 2 - Ảnh",
+          "media_kind": "image"
+        },
+        {
+          "type": "text",
+          "key": "item_3_label",
+          "label": "Ô 3 - Tên",
+          "max_chars": 60,
+          "default": "Sản phẩm 3"
+        },
+        {
+          "type": "url",
+          "key": "item_3_url",
+          "label": "Ô 3 - Liên kết",
+          "default": "/shop"
+        },
+        {
+          "type": "media",
+          "key": "item_3_image",
+          "label": "Ô 3 - Ảnh",
+          "media_kind": "image"
+        },
+        {
+          "type": "text",
+          "key": "item_4_label",
+          "label": "Ô 4 - Tên",
+          "max_chars": 60,
+          "default": "Sản phẩm 4"
+        },
+        {
+          "type": "url",
+          "key": "item_4_url",
+          "label": "Ô 4 - Liên kết",
+          "default": "/shop"
+        },
+        {
+          "type": "media",
+          "key": "item_4_image",
+          "label": "Ô 4 - Ảnh",
+          "media_kind": "image"
+        }
+      ]
+    }
+  ]
+}

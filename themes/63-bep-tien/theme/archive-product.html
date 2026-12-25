@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bt-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="bt-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"bt-shop-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":8}},"meta":{"class_name":"bt-shop-head","name":"Tiêu đề cửa hàng"}} -->
+<!-- od:core/row {"id":"bt-shop-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"bt-shop-head-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"bt-shop-head-stack","props":{"direction":"column","gap":6,"align":"stretch"}} -->
+<!-- od:core/breadcrumbs {"id":"bt-shop-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/archive-title {"id":"bt-shop-title","props":{"size":"2xl"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bt-shop-deal-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":6,"bottom":12}},"meta":{"class_name":"bt-shop-deal-sec","name":"Ưu đãi nổi bật đầu trang cửa hàng"}} -->
+<!-- od:core/row {"id":"bt-shop-deal-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bt-shop-deal-col","props":{"span":12}} -->
+<!-- od:bep-tien/deal-showcase {"id":"bt-shop-deal-showcase","props":{"banner_desktop":"assets/images/banner-cua-hang-flash.jpg","banner_mobile":"assets/images/banner-cua-hang-flash-mb.jpg","banner_alt":"Thứ Tư Sale Sập Sàn — Giảm đến 50%","banner_link":"/xa-kho-gia-soc","limit":5,"cta_label":"Xem tất cả ›","cta_url":"/xa-kho-gia-soc","show_dual_banners":true,"dual_left_asset":"assets/images/banner-col-tcl.jpg","dual_left_url":"/product-category/tivi-loa-am-thanh","dual_right_asset":"assets/images/banner-col-electrolux.jpg","dual_right_url":"/product-category/dien-tu-dien-may"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bt-shop-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":6,"bottom":20}},"meta":{"class_name":"bt-shop-body","name":"Danh mục sản phẩm"}} -->
+<!-- od:core/row {"id":"bt-shop-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":18,"tablet":14,"mobile":12}}} -->
+<!-- od:core/column {"id":"bt-shop-sidebar-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"bt-shop-sidebar"}} -->
+<!-- od:core/stack {"id":"bt-shop-sidebar-stack","props":{"direction":"column","gap":12,"align":"stretch"}} -->
+<!-- od:core/heading {"id":"bt-shop-filter-h","props":{"level":"h2","text":"BỘ LỌC TÌM KIẾM","size":"md"}} /-->
+<!-- od:core/product-search {"id":"bt-shop-search","props":{"placeholder":"Tìm trong cửa hàng...","show_live_suggestions":true,"show_button":true,"button_label":"Tìm"}} /-->
+<!-- od:core/product-filters {"id":"bt-shop-filters","props":{"label":"Bộ lọc"}} /-->
+<!-- od:core/stack {"id":"bt-shop-sidebar-promos","props":{"direction":"column","gap":12,"align":"stretch"},"meta":{"class_name":"bt-shop-sidebar-promos"}} -->
+<!-- od:bep-tien/promo-banner {"id":"bt-shop-side-b1","props":{"desktop_asset":"assets/images/banner-collage-small-01.jpg","alt_text":"Ưu đãi máy giặt Inverter cửa trước chính hãng","link_url":"/product-category/may-giat","variant":"rounded"}} /-->
+<!-- od:bep-tien/promo-banner {"id":"bt-shop-side-b2","props":{"desktop_asset":"assets/images/banner-collage-small-02.jpg","alt_text":"Khuyến mãi gia dụng nhà bếp tiết kiệm điện","link_url":"/xa-kho-gia-soc","variant":"rounded"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"bt-shop-main-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"bt-shop-catalog"}} -->
+<!-- od:core/stack {"id":"bt-shop-main-stack","props":{"direction":"column","gap":12,"align":"stretch"}} -->
+<!-- od:core/row {"id":"bt-shop-toolbar-row","props":{"layout_mode":"grid_12","gap":{"desktop":12,"tablet":10,"mobile":8},"v_align":"center","h_align":"between"},"meta":{"class_name":"bt-shop-toolbar"}} -->
+<!-- od:core/column {"id":"bt-shop-toolbar-left","props":{"span":{"desktop":7,"mobile":12}}} -->
+<!-- od:core/product-active-filters {"id":"bt-shop-active-filters","props":{}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"bt-shop-toolbar-right","props":{"span":{"desktop":5,"mobile":12}}} -->
+<!-- od:core/product-sort {"id":"bt-shop-sort","props":{"label":"Sắp xếp"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/product-list {"id":"bt-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":24,"show_pagination":true,"layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":12,"tablet":10,"mobile":8},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":false,"show_badges":true,"show_rating":true,"show_category":false}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+
+<!-- od:core/section {"id":"bt-shop-ed-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":28}},"meta":{"class_name":"bt-shop-ed-sec","name":"Sơ lược cửa hàng"}} -->
+<!-- od:core/row {"id":"bt-shop-ed-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"bt-shop-ed-col","props":{"span":12}} -->
+<!-- od:bep-tien/shop-editorial {"id":"bt-shop-editorial","props":{"heading":"Sơ lược về thiết bị nhà bếp & điện gia dụng Bếp Tiện","summary":"Bếp Tiện cung cấp đầy đủ các dòng máy giặt, tủ lạnh Inverter, tivi thông minh, nồi chiên không dầu, máy lọc không khí và dụng cụ nhà bếp chính hãng phù hợp nhu cầu gia đình Việt.","details":"Quý khách có thể lọc nhanh sản phẩm theo danh mục, mức giá hoặc trạng thái giảm giá ngay ở cột bên trái. Mọi đơn hàng từ 1.500.000₫ được miễn phí giao lắp nội thành và bảo hành chính hãng 12–24 tháng.","image_asset":"assets/images/banner-mid-wide.jpg","caption":"Không gian trải nghiệm thiết bị điện gia dụng chính hãng tại Bếp Tiện"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

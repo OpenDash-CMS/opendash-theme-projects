@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "id": "viet-quang-electro/demand-product-tabs",
+  "title": "Gợi ý theo nhu cầu (Tab icon & danh mục)",
+  "category": "marketing",
+  "icon": "sparkles",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "key": "heading", "label": "Tiêu đề mục", "type": "text", "default": "Gợi ý cho bạn", "required": true },
+    {
+      "key": "tabs",
+      "label": "Danh sách tab gợi ý",
+      "type": "repeater",
+      "item_label_field": "label",
+      "button_label": "Thêm tab",
+      "min_items": 1,
+      "max_items": 10,
+      "fields": [
+        { "key": "label", "label": "Nhãn tab", "type": "text", "default": "Đang giảm giá", "required": true },
+        {
+          "key": "icon_asset",
+          "label": "Icon màu tab (tùy chọn)",
+          "type": "select",
+          "default": "none",
+          "options": [
+            { "label": "Chỉ dùng chữ", "value": "none" },
+            { "label": "Đang giảm giá", "value": "icon-tab-discount.png" },
+            { "label": "Hàng mới về", "value": "icon-tab-new.png" },
+            { "label": "Trả góp 0%", "value": "icon-tab-installment.png" }
+          ]
+        },
+        {
+          "key": "filter_mode",
+          "label": "Kiểu lọc sản phẩm",
+          "type": "select",
+          "default": "on_sale",
+          "options": [
+            { "label": "Đang giảm giá", "value": "on_sale" },
+            { "label": "Mới nhất", "value": "newest" },
+            { "label": "Theo danh mục", "value": "category" },
+            { "label": "Theo thẻ", "value": "tag" }
+          ]
+        },
+        { "key": "filter_slug", "label": "Slug danh mục hoặc thẻ", "type": "text", "default": "" },
+        { "key": "offset", "label": "Vị trí bắt đầu", "type": "number", "default": 0, "min": 0, "max": 50 },
+        { "key": "limit", "label": "Số sản phẩm", "type": "number", "default": 10, "min": 1, "max": 20 }
+      ],
+      "default": [
+        { "label": "Đang giảm giá", "icon_asset": "icon-tab-discount.png", "filter_mode": "on_sale", "filter_slug": "", "offset": 0, "limit": 10 },
+        { "label": "Hàng mới về", "icon_asset": "icon-tab-new.png", "filter_mode": "newest", "filter_slug": "", "offset": 2, "limit": 10 },
+        { "label": "Trả góp 0%", "icon_asset": "icon-tab-installment.png", "filter_mode": "on_sale", "filter_slug": "", "offset": 5, "limit": 10 },
+        { "label": "Điều hòa", "icon_asset": "none", "filter_mode": "category", "filter_slug": "dien-lanh", "offset": 0, "limit": 10 },
+        { "label": "Máy hút bụi", "icon_asset": "none", "filter_mode": "category", "filter_slug": "may-hut-bui", "offset": 0, "limit": 10 },
+        { "label": "Tủ lạnh", "icon_asset": "none", "filter_mode": "category", "filter_slug": "tu-lanh", "offset": 0, "limit": 10 },
+        { "label": "Tivi", "icon_asset": "none", "filter_mode": "category", "filter_slug": "tivi", "offset": 0, "limit": 10 }
+      ]
+    },
+    { "key": "cta_label", "label": "Nhãn nút xem tất cả", "type": "text", "default": "Xem tất cả" },
+    { "key": "cta_url", "label": "Liên kết xem tất cả", "type": "text", "default": "/shop" }
+  ]
+}

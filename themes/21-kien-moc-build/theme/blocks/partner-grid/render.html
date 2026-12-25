@@ -1,9 +1,0 @@
-{% set max_n = count | default(12, true) | int %}
-<div class="kmb-partners-logo-strip kmb-partners-grid-4">
-  {% for idx in range(1, max_n + 1) %}
-  {% set num = '0' ~ idx if idx < 10 else idx | string %}
-  <div class="od-logo-strip-item">
-    <span class="kmb-partner-logo-bg is-brand-{{ num }}" role="img" aria-label="Đối tác chiến lược {{ num }} của Kiến Mộc Build"></span>
-  </div>
-  {% endfor %}
-</div>

@@ -1,0 +1,19 @@
+<div class="ab-ftr-contact">
+  <h3 class="ab-ftr-col-title">{{ heading | default("LIÊN HỆ VỚI CHÚNG TÔI") }}</h3>
+  <ul class="ab-ftr-contact-list">
+    <li><span class="ab-fc-ic" aria-hidden="true">{{ od_icon("phone", class="w-4 h-4") }}</span><a href="tel:{{ phone | default('19006750') | replace(' ', '') }}">{{ phone | default("1900 6750") }}</a></li>
+    <li><span class="ab-fc-ic" aria-hidden="true">{{ od_icon("mail", class="w-4 h-4") }}</span><a href="mailto:{{ email | default('support@aquabath.example.com') }}">{{ email | default("support@aquabath.example.com") }}</a></li>
+    <li><span class="ab-fc-ic" aria-hidden="true">{{ od_icon("map-pin", class="w-4 h-4") }}</span><span>{{ address }}</span></li>
+    <li><span class="ab-fc-ic" aria-hidden="true">{{ od_icon("clock", class="w-4 h-4") }}</span><span>{{ hours }}</span></li>
+  </ul>
+  <p class="ab-ftr-legal">{{ legal_note }}</p>
+  <div class="ab-ftr-bct">
+    <svg width="136" height="48" viewBox="0 0 144 52" fill="none" aria-label="Đã thông báo Bộ Công Thương">
+      <rect x="1" y="1" width="142" height="50" rx="8" fill="#0c66c2" stroke="#ffffff" stroke-opacity="0.35"/>
+      <circle cx="26" cy="26" r="14" fill="#ef4444"/>
+      <path d="m20 26 4 4 8-8" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="48" y="22" font-family="'Work Sans', Arial, sans-serif" font-size="9" font-weight="700" fill="#ffffff">ĐÃ THÔNG BÁO</text>
+      <text x="48" y="36" font-family="'Work Sans', Arial, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff">BỘ CÔNG THƯƠNG</text>
+    </svg>
+  </div>
+</div>

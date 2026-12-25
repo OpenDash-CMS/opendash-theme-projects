@@ -1,0 +1,20 @@
+<div class="ab-flash-box">
+  <div class="ab-flash-top">
+    <h2 class="ab-flash-heading">{{ heading | default("FLASH SALE") }} <span class="ab-flash-bolt" aria-hidden="true">{{ od_icon("zap", class="w-7 h-7") }}</span></h2>
+    <p class="ab-flash-eyebrow">{{ eyebrow | default("ƯU ĐÃI GIỜ VÀNG") }}</p>
+    <p class="ab-flash-sub">{{ subtitle | default("Thiết bị phòng tắm cao cấp cho cuộc sống đẹp hơn") }}</p>
+  </div>
+  <div class="ab-flash-timer-wrap">
+    <p class="ab-flash-timer-label">{{ countdown_label | default("KẾT THÚC SAU") }}</p>
+    <div class="ab-flash-countdown" data-ab-countdown>
+      <div class="ab-cd-cell"><span class="ab-cd-num" data-unit="days" data-val="{{ days | default('13') }}"></span><span class="ab-cd-lbl">Ngày</span></div>
+      <div class="ab-cd-cell"><span class="ab-cd-num" data-unit="hours" data-val="{{ hours | default('11') }}"></span><span class="ab-cd-lbl">Giờ</span></div>
+      <div class="ab-cd-cell"><span class="ab-cd-num" data-unit="minutes" data-val="{{ minutes | default('10') }}"></span><span class="ab-cd-lbl">Phút</span></div>
+      <div class="ab-cd-cell"><span class="ab-cd-num" data-unit="seconds" data-val="{{ seconds | default('46') }}"></span><span class="ab-cd-lbl">Giây</span></div>
+    </div>
+  </div>
+  <a href="{{ cta_url | default('/san-pham-khuyen-mai') }}" class="ab-flash-cta">
+    <span>{{ cta_label | default("Xem tất cả ưu đãi") }}</span>
+    <span aria-hidden="true">{{ od_icon("arrow-right", class="w-4 h-4") }}</span>
+  </a>
+</div>

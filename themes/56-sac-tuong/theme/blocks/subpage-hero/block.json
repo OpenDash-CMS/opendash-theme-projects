@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "id": "sac-tuong/subpage-hero",
+  "title": "Banner đầu trang con Sắc Tường",
+  "category": "layout",
+  "icon": "image",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Kiểu hiển thị",
+      "type": "select",
+      "default": "soft",
+      "options": [
+        {
+          "label": "Nền kem chuyển ảnh (Mềm)",
+          "value": "soft"
+        },
+        {
+          "label": "Flash Sale nổi bật",
+          "value": "flash"
+        }
+      ]
+    },
+    {
+      "key": "bg_image",
+      "label": "Ảnh nền banner",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "fallback_asset",
+      "label": "Đường dẫn ảnh mặc định trong theme",
+      "type": "text",
+      "default": "assets/images/banner-shop.jpg"
+    },
+    {
+      "key": "eyebrow",
+      "label": "Nhãn trên (tùy chọn)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "heading",
+      "label": "Tiêu đề H1",
+      "type": "textarea",
+      "default": "TẤT CẢ SẢN PHẨM"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả ngắn",
+      "type": "textarea",
+      "default": "Khám phá toàn bộ dòng sơn Sắc Tường với công nghệ tiên tiến, màu sắc bền đẹp và thân thiện môi trường."
+    },
+    {
+      "key": "cta_primary_label",
+      "label": "Nhãn nút chính (tùy chọn)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "cta_primary_url",
+      "label": "Đường dẫn nút chính",
+      "type": "url",
+      "default": "/tu-van-mau"
+    },
+    {
+      "key": "cta_secondary_label",
+      "label": "Nhãn nút phụ (tùy chọn)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "cta_secondary_url",
+      "label": "Đường dẫn nút phụ",
+      "type": "url",
+      "default": "/bang-mau"
+    },
+    {
+      "key": "promo_badge",
+      "label": "Nhãn khuyến mãi (chế độ Flash)",
+      "type": "text",
+      "default": "DUY NHẤT HÔM NAY • GIẢM ĐẾN 45%"
+    },
+    {
+      "key": "highlight_word",
+      "label": "Từ nhấn màu xanh (tùy chọn)",
+      "type": "text",
+      "default": ""
+    }
+  ]
+}

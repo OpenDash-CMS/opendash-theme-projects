@@ -1,0 +1,20 @@
+{% if enabled | default(true) %}
+<div class="gl-topbar-wrap">
+  <a class="gl-topbar-link" href="{{ link_url | default('/shop', true) }}" aria-label="{{ alt_text | default('Ưu đãi hè Gió Lộng', true) }}">
+    <span class="gl-topbar-desktop">
+      {% if desktop_image %}
+        {{ od_image(desktop_image, alt=alt_text | default('Ưu đãi hè Gió Lộng', true), class="gl-topbar-img", sizes="100vw", loading="eager") }}
+      {% else %}
+        <img class="gl-topbar-img" src="/themes/gio-long/assets/images/banner-top-desktop.jpg" alt="{{ alt_text | default('Ưu đãi hè Gió Lộng', true) }}" loading="eager">
+      {% endif %}
+    </span>
+    <span class="gl-topbar-mobile">
+      {% if mobile_image %}
+        {{ od_image(mobile_image, alt=alt_text | default('Ưu đãi hè Gió Lộng', true), class="gl-topbar-img", sizes="100vw", loading="eager") }}
+      {% else %}
+        <img class="gl-topbar-img" src="/themes/gio-long/assets/images/banner-top-mobile.jpg" alt="{{ alt_text | default('Ưu đãi hè Gió Lộng', true) }}" loading="eager">
+      {% endif %}
+    </span>
+  </a>
+</div>
+{% endif %}

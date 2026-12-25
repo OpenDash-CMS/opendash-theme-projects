@@ -1,0 +1,21 @@
+<section class="ak-cat-strip-sec">
+  <div class="ak-inner">
+    <h2 class="ak-sec-heading ak-sec-heading-center">{{ heading | default("DANH MỤC SẢN PHẨM", true) }}</h2>
+    <div class="ak-cat-grid">
+      {% for item in items | default([], true) %}
+      <a class="ak-cat-item" href="{{ item.url | default('/shop', true) }}">
+        <div class="ak-cat-thumb">
+          {% if item.image is mapping and item.image.url %}
+          {{ od_image(item.image, class="ak-cat-img", alt=item.title, loading="eager") }}
+          {% else %}
+          <span class="ak-cat-placeholder" aria-hidden="true"></span>
+          {% endif %}
+        </div>
+        <h3 class="ak-cat-name">{{ item.title }}</h3>
+        <span class="ak-cat-count">{{ item.count_label }}</span>
+        <span class="ak-cat-more">{{ item.cta_label | default("Xem chi tiết", true) }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>

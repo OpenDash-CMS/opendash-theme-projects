@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "anh-kim/ak-about-split",
+  "title": "Giới thiệu thương hiệu Ánh Kim",
+  "category": "content",
+  "icon": "sparkles",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "badge_label",
+      "label": "Nhãn phía trên tiêu đề",
+      "type": "text",
+      "default": "VỀ CHÚNG TÔI"
+    },
+    {
+      "key": "heading_tag",
+      "label": "Thẻ tiêu đề HTML",
+      "type": "select",
+      "default": "h2",
+      "options": [
+        { "value": "h1", "label": "H1" },
+        { "value": "h2", "label": "H2" }
+      ]
+    },
+    {
+      "key": "heading",
+      "label": "Tiêu đề chính",
+      "type": "text",
+      "default": "ÁNH KIM JEWELRY"
+    },
+    {
+      "key": "script_subtitle",
+      "label": "Câu slogan chữ viết tay",
+      "type": "text",
+      "default": "Quà tặng trang sức - Kết nối yêu thương"
+    },
+    {
+      "key": "description",
+      "label": "Đoạn giới thiệu thương hiệu",
+      "type": "textarea",
+      "default": "Ánh Kim là thương hiệu chế tác trang sức thủ công với ước muốn mỗi món trang sức không đơn thuần chỉ là phụ kiện, mà còn là tặng phẩm kết nối những tâm hồn đồng điệu, là tuyên ngôn cá tính riêng của chủ sở hữu."
+    },
+    {
+      "key": "image_left",
+      "label": "Ảnh chân dung bên trái",
+      "type": "media"
+    },
+    {
+      "key": "image_right",
+      "label": "Ảnh chân dung bên phải",
+      "type": "media"
+    },
+    {
+      "key": "links",
+      "label": "Các nút danh mục nhanh",
+      "type": "repeater",
+      "default": [
+        { "label": "Bông tai", "url": "/product-category/bong-tai" },
+        { "label": "Dây chuyền", "url": "/product-category/day-chuyen" },
+        { "label": "Vòng tay", "url": "/product-category/vong-tay" },
+        { "label": "Nhẫn", "url": "/product-category/nhan" }
+      ],
+      "fields": [
+        { "key": "label", "label": "Tên danh mục", "type": "text", "default": "Bông tai" },
+        { "key": "url", "label": "Đường dẫn", "type": "url", "default": "/shop" }
+      ]
+    },
+    {
+      "key": "cta",
+      "label": "Nút hành động chính",
+      "type": "link",
+      "default": { "label": "DỊCH VỤ GIA CÔNG", "url": "/bao-hanh-sua-chua", "new_tab": false, "nofollow": false }
+    }
+  ]
+}

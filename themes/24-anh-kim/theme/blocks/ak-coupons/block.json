@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "anh-kim/ak-coupons",
+  "title": "Mã khuyến mãi & Thành viên mới",
+  "category": "marketing",
+  "icon": "ticket",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "promo_heading",
+      "label": "Tiêu đề cột mã khuyến mãi",
+      "type": "text",
+      "default": "MÃ KHUYẾN MÃI"
+    },
+    {
+      "key": "promo_subtitle",
+      "label": "Phụ đề mã khuyến mãi",
+      "type": "text",
+      "default": "Mã khuyến mãi ưu đãi dành cho bạn"
+    },
+    {
+      "key": "coupons",
+      "label": "Danh sách mã giảm giá",
+      "type": "repeater",
+      "default": [
+        { "code": "AKALL20", "title": "Cho tất cả sản phẩm", "btn_label": "Lưu", "icon_file": "coupon-01.jpg" },
+        { "code": "AKVIP5TR", "title": "Áp dụng đơn trên 5tr", "btn_label": "Lưu", "icon_file": "coupon-02.jpg" },
+        { "code": "AKGIAM50K", "title": "Giảm 50k giá trị đơn hàng", "btn_label": "Lưu", "icon_file": "coupon-03.jpg" },
+        { "code": "AKFREESHIP", "title": "Miễn phí giao hàng", "btn_label": "Lưu", "icon_file": "coupon-04.jpg" }
+      ],
+      "fields": [
+        { "key": "code", "label": "Mã ưu đãi", "type": "text", "default": "AKALL20" },
+        { "key": "title", "label": "Nội dung điều kiện", "type": "text", "default": "Cho tất cả sản phẩm" },
+        { "key": "btn_label", "label": "Nhãn nút", "type": "text", "default": "Lưu" },
+        { "key": "icon_file", "label": "Tệp icon (assets/images)", "type": "text", "default": "coupon-01.jpg" }
+      ]
+    },
+    {
+      "key": "member_heading",
+      "label": "Tiêu đề cột thành viên mới",
+      "type": "text",
+      "default": "THÀNH VIÊN MỚI"
+    },
+    {
+      "key": "member_subtitle",
+      "label": "Phụ đề thành viên mới",
+      "type": "text",
+      "default": "Dành cho KH mua lần đầu"
+    },
+    {
+      "key": "member_badge",
+      "label": "Nhãn giảm giá thành viên",
+      "type": "text",
+      "default": "GIẢM 200K"
+    },
+    {
+      "key": "member_desc",
+      "label": "Điều kiện áp dụng",
+      "type": "text",
+      "default": "Đơn hàng trên 2tr"
+    },
+    {
+      "key": "member_code",
+      "label": "Mã thành viên mới",
+      "type": "text",
+      "default": "ANHKIM200"
+    },
+    {
+      "key": "member_btn",
+      "label": "Nhãn nút thành viên",
+      "type": "text",
+      "default": "Lưu"
+    }
+  ]
+}

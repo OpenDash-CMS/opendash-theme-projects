@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ak-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ak-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ak-idx-hero","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":48,"bottom":48,"left":0,"right":0}},"meta":{"class_name":"ak-idx-hero","name":"Trang chủ mặc định"}} -->
+<!-- od:core/row {"id":"ak-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ak-idx-hero-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ak-idx-hero-stack","props":{"direction":"column","align":"center","gap":16}} -->
+<!-- od:core/heading {"id":"ak-idx-h1","props":{"level":"h1","text":"Ánh Kim — Trang Sức Thủ Công Cao Cấp","size":"4xl","weight":"bold","align":"center"}} /-->
+<!-- od:core/text {"id":"ak-idx-lead","props":{"content":"<p>Tuyển chọn nhẫn cưới, dây chuyền, bông tai và lắc tay chế tác tinh xảo từ vàng 10K, 14K, 18K cùng đá quý tự nhiên.</p>","font_size":"lg","align":"center","max_width":"2xl"}} /-->
+<!-- od:core/button {"id":"ak-idx-cta","props":{"link_source":"custom","variant":"primary","size":"md","radius":"full","align":"center","cta":{"url":"/shop","label":"Khám phá bộ sưu tập","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ak-idx-products-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":36,"bottom":36,"left":0,"right":0}},"meta":{"name":"Sản phẩm nổi bật"}} -->
+<!-- od:core/row {"id":"ak-idx-products-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ak-idx-products-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ak-idx-products-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/heading {"id":"ak-idx-products-h","props":{"level":"h2","text":"SẢN PHẨM NỔI BẬT","size":"2xl","weight":"bold","align":"center"}} /-->
+<!-- od:core/product-list {"id":"ak-idx-products","props":{"query_mode":"dynamic","sort":"newest","limit":8,"columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":false,"show_badges":true,"show_rating":false,"show_category":false,"empty_message":"Chưa có sản phẩm nào được xuất bản."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ak-idx-posts-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":36,"bottom":48,"left":0,"right":0}},"meta":{"name":"Tin mới nhất"}} -->
+<!-- od:core/row {"id":"ak-idx-posts-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ak-idx-posts-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ak-idx-posts-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/heading {"id":"ak-idx-posts-h","props":{"level":"h2","text":"TIN MỚI NHẤT","size":"2xl","weight":"bold","align":"center"}} /-->
+<!-- od:core/list {"id":"ak-idx-posts","props":{"query_mode":"dynamic","type_key":"post","sort":"published_at_desc","limit":4,"columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":16},"pagination_mode":"none","show_image":true,"aspect_ratio":"16_9","show_excerpt":true,"excerpt_lines":"2","readmore_label":"Đọc thêm","empty_state":{"hide_if_empty":false,"empty_message":"Chưa có bài viết nào."}}} -->
+<!-- od:core/loop-item {"id":"ak-idx-post-item","props":{"surface":"bordered","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"ak-idx-post-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ak-idx-post-title","props":{"tag":"h3","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"ak-idx-post-exc","props":{"max_chars":120,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

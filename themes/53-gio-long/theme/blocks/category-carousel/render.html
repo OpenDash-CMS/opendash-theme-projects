@@ -1,0 +1,43 @@
+<div class="gl-panel gl-cat-panel" data-gl-cat-carousel>
+  <div class="gl-panel-head">
+    <div class="gl-panel-head-left">
+      {% if eyebrow %}<span class="gl-eyebrow-pill">{{ eyebrow }}</span>{% endif %}
+      <h2 class="gl-sec-title gl-sec-heading-block">
+        <span>{{ heading_line_1 | default("Lựa chọn sản phẩm phù hợp", true) }}</span>
+        {% if heading_line_2 %}<br><span class="gl-sec-title-accent">{{ heading_line_2 }}</span>{% endif %}
+      </h2>
+      {% if subtitle %}<p class="gl-sec-desc">{{ subtitle }}</p>{% endif %}
+    </div>
+    {% if cta_label %}
+    <div class="gl-panel-head-right">
+      <a class="gl-btn-outline-pill" href="{{ cta_url | default('/shop', true) }}">{{ cta_label }} <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    {% endif %}
+  </div>
+
+  {% set cat_items = items | default([], true) %}
+  {% set feat_idx = featured_index | default(2) | int %}
+  {% if cat_items %}
+  <div class="gl-cat-grid" data-gl-cat-track>
+    {% for cat in cat_items %}
+    <a class="gl-cat-card{% if loop.index0 == feat_idx %} is-featured{% endif %}" href="{{ cat.url | default('/shop', true) }}" data-gl-cat-card>
+      <div class="gl-cat-thumb">
+        {% if cat.image %}
+          {{ od_image(cat.image, alt=cat.title, class="gl-cat-img", sizes="(max-width: 767px) 60vw, 240px", loading="eager") }}
+        {% else %}
+          <img class="gl-cat-img" src="/themes/gio-long/assets/images/fan-01.svg" alt="{{ cat.title }}" loading="eager">
+        {% endif %}
+      </div>
+      <h3 class="gl-cat-name">{{ cat.title }}</h3>
+      {% if cat.count_label %}<p class="gl-cat-count">{{ cat.count_label }}</p>{% endif %}
+      <span class="gl-cat-more">Xem thêm <span aria-hidden="true">&rarr;</span></span>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="gl-cat-dots" aria-label="Chọn danh mục nổi bật">
+    {% for cat in cat_items %}
+    <button type="button" class="gl-dot-btn" data-gl-cat-dot aria-label="{{ cat.title }}" aria-current="{{ 'true' if loop.index0 == feat_idx else 'false' }}"></button>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

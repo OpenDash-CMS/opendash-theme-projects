@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="st-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="st-main st-page-wrap">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"st-page-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":8}},"meta":{"class_name":"st-page-head","name":"Tiêu đề trang"}} -->
+    <!-- od:core/row {"id":"st-page-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"st-page-head-col","props":{"span":12}} -->
+    <!-- od:core/entry-title {"id":"st-page-title","props":{"tag":"h1","size":"4xl"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"st-page-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":48}},"meta":{"class_name":"st-page-body","name":"Nội dung trang"}} -->
+    <!-- od:core/row {"id":"st-page-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"st-page-body-col","props":{"span":12}} -->
+    <!-- od:core/entry-content {"id":"st-page-content","props":{"prose_style":"none"}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

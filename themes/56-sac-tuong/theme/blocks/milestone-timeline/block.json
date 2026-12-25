@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "sac-tuong/milestone-timeline",
+  "title": "Dòng thời gian Hành trình phát triển",
+  "category": "content",
+  "icon": "clock",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "eyebrow",
+      "label": "Dòng trên",
+      "type": "text",
+      "default": "HÀNH TRÌNH PHÁT TRIỂN"
+    },
+    {
+      "key": "heading",
+      "label": "Tiêu đề chính",
+      "type": "text",
+      "default": "Vững bước trên hành trình kiến tạo giá trị bền vững"
+    },
+    {
+      "key": "description",
+      "label": "Mô tả",
+      "type": "textarea",
+      "default": "Từ những ngày đầu tiên, Sắc Tường luôn kiên định với mục tiêu mang đến những sản phẩm sơn chất lượng cao, góp phần xây dựng không gian sống tốt đẹp hơn cho cộng đồng."
+    },
+    {
+      "key": "milestones",
+      "label": "Các cột mốc (5 mốc)",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 6,
+      "item_label_field": "year",
+      "default": [
+        {
+          "year": "2008",
+          "title": "KHỞI ĐẦU",
+          "desc": "Thành lập công ty với khát vọng mang đến giải pháp sơn chất lượng cao cho thị trường Việt Nam.",
+          "icon_name": "st-icon-building"
+        },
+        {
+          "year": "2012",
+          "title": "ĐỔI MỚI CÔNG NGHỆ",
+          "desc": "Đầu tư nghiên cứu và ứng dụng công nghệ tiên tiến, cho ra đời các dòng sản phẩm cao cấp.",
+          "icon_name": "st-icon-flask"
+        },
+        {
+          "year": "2016",
+          "title": "MỞ RỘNG THỊ TRƯỜNG",
+          "desc": "Phát triển hệ thống phân phối trên toàn quốc, khẳng định uy tín thương hiệu Sắc Tường.",
+          "icon_name": "st-icon-global"
+        },
+        {
+          "year": "2020",
+          "title": "PHÁT TRIỂN BỀN VỮNG",
+          "desc": "Tập trung vào các sản phẩm thân thiện môi trường, hàm lượng VOC thấp chuẩn xanh.",
+          "icon_name": "st-icon-earth"
+        },
+        {
+          "year": "2024+",
+          "title": "VƯƠN TẦM CAO MỚI",
+          "desc": "Không ngừng đổi mới và nâng cao chất lượng, hướng tới vị thế thương hiệu sơn hàng đầu Việt Nam.",
+          "icon_name": "st-icon-medal"
+        }
+      ],
+      "fields": [
+        {
+          "key": "year",
+          "label": "Năm mốc",
+          "type": "text",
+          "default": "2008"
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề mốc",
+          "type": "text",
+          "default": "KHỞI ĐẦU"
+        },
+        {
+          "key": "desc",
+          "label": "Mô tả mốc",
+          "type": "textarea",
+          "default": "Thành lập công ty..."
+        },
+        {
+          "key": "icon_name",
+          "label": "Tên icon SVG",
+          "type": "text",
+          "default": "st-icon-building"
+        }
+      ]
+    }
+  ]
+}

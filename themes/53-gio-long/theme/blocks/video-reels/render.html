@@ -1,0 +1,66 @@
+<div class="gl-video-wrap" data-gl-video-reels>
+  <div class="gl-video-head">
+    <div class="gl-panel-head-left">
+      {% if eyebrow %}<span class="gl-eyebrow-pill">{{ eyebrow }}</span>{% endif %}
+      <h2 class="gl-sec-title gl-sec-heading-block">
+        <span>{{ heading_line_1 | default("Gió mát tự nhiên", true) }}</span>
+        {% if heading_line_2 %}<br><span class="gl-sec-title-accent">{{ heading_line_2 }}</span>{% endif %}
+      </h2>
+      {% if subtitle %}<p class="gl-sec-desc">{{ subtitle }}</p>{% endif %}
+    </div>
+    <div class="gl-video-nav">
+      <button type="button" class="gl-circle-nav-btn" data-gl-video-prev aria-label="Video trước">&lsaquo;</button>
+      <button type="button" class="gl-circle-nav-btn" data-gl-video-next aria-label="Video tiếp theo">&rsaquo;</button>
+    </div>
+  </div>
+
+  {% set reels = items | default([], true) %}
+  {% if reels %}
+  <div class="gl-video-grid" data-gl-video-track>
+    {% for item in reels %}
+    <article class="gl-video-card" data-gl-video-card>
+      <div class="gl-video-poster" data-gl-video-open>
+        {% if item.image %}
+          {{ od_image(item.image, alt=item.title, class="gl-video-img", sizes="(max-width: 767px) 58vw, 240px", loading="eager") }}
+        {% else %}
+          <img class="gl-video-img" src="/themes/gio-long/assets/screenshot.png" alt="{{ item.title }}" loading="eager">
+        {% endif %}
+        <button type="button" class="gl-video-play" data-gl-video-open aria-label="Xem video: {{ item.title }}">&#9654;</button>
+        {% if item.duration %}<span class="gl-video-duration">{{ item.duration }}</span>{% endif %}
+      </div>
+      <div class="gl-video-body">
+        <h3 class="gl-video-title">
+          <a href="{{ item.url | default('/shop', true) }}">{{ item.title }}</a>
+        </h3>
+        <div class="gl-video-meta">
+          {% if item.channel %}
+          <span class="gl-video-channel">{{ item.channel }} <span class="gl-verified-dot" aria-hidden="true">&#10003;</span></span>
+          {% endif %}
+          {% if item.views %}<span class="gl-video-views">{{ item.views }}</span>{% endif %}
+        </div>
+      </div>
+      <dialog class="gl-video-dialog" data-gl-video-dialog aria-label="{{ item.title }}">
+        <div class="gl-vdlg-inner">
+          <div class="gl-vdlg-head">
+            <span class="gl-vdlg-channel">{{ item.channel | default('Gió Lộng Review', true) }}{% if item.duration %} · {{ item.duration }}{% endif %}</span>
+            <button type="button" class="gl-vdlg-close" data-gl-vdlg-close aria-label="Đóng">&times;</button>
+          </div>
+          <div class="gl-vdlg-media">
+            {% if item.image %}
+              {{ od_image(item.image, alt=item.title, sizes="560px", loading="eager") }}
+            {% else %}
+              <img src="/themes/gio-long/assets/screenshot.png" alt="{{ item.title }}" loading="eager">
+            {% endif %}
+          </div>
+          <div class="gl-vdlg-body">
+            <h3 class="gl-vdlg-title">{{ item.title }}</h3>
+            {% if item.summary %}<p class="gl-vdlg-desc">{{ item.summary }}</p>{% endif %}
+            <a class="gl-btn-primary-pill" href="{{ item.url | default('/shop', true) }}">Xem sản phẩm liên quan &rarr;</a>
+          </div>
+        </div>
+      </dialog>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

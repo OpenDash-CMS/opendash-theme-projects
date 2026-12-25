@@ -1,0 +1,80 @@
+{% set posts = od_query(query) | default([], true) %}
+<div class="gl-panel gl-news-panel" data-gl-news-mosaic>
+  <div class="gl-panel-head-left gl-news-head-left">
+    {% if eyebrow %}<span class="gl-eyebrow-pill">{{ eyebrow }}</span>{% endif %}
+    <h2 class="gl-sec-title gl-sec-heading-block">
+      <span>{{ heading_line_1 | default("Cập nhật tin tức", true) }}</span>
+      {% if heading_line_2 %}<br><span class="gl-sec-title-accent">{{ heading_line_2 }}</span>{% endif %}
+    </h2>
+    {% if subtitle %}<p class="gl-sec-desc">{{ subtitle }}</p>{% endif %}
+  </div>
+  {% if cta_label %}
+  <div class="gl-news-cta">
+    <a class="gl-btn-outline-pill" href="{{ cta_url | default('/tin-tuc', true) }}">{{ cta_label }} <span aria-hidden="true">&rarr;</span></a>
+  </div>
+  {% endif %}
+
+  {% if posts %}
+  {% set lead_posts = posts[:3] %}
+  {% set side_posts = posts[1:5] if (posts | length) > 4 else posts[:4] %}
+  <div class="gl-news-grid">
+    <div class="gl-news-lead-col">
+      {% for post in lead_posts %}
+      <article class="gl-news-lead-card" data-gl-news-slide{% if not loop.first %} hidden{% endif %}>
+        {% if post.featured_image %}
+          {{ od_image(post.featured_image, alt=post.title, class="gl-news-lead-img", sizes="(max-width: 767px) 94vw, 620px", loading="eager") }}
+        {% else %}
+          <img class="gl-news-lead-img" src="/themes/gio-long/assets/screenshot.png" alt="{{ post.title }}" loading="eager">
+        {% endif %}
+        <div class="gl-news-lead-scrim" aria-hidden="true"></div>
+        <div class="gl-news-lead-body">
+          {% if post.published_at %}
+          <span class="gl-news-date-pill"><svg class="gl-cal-ico" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>{{ post.published_at | date_format("%d/%m/%Y") }}</span>
+          {% endif %}
+          <h3 class="gl-news-lead-title">
+            <a href="{{ post.url }}">{{ post.title }}</a>
+          </h3>
+          {% if post.excerpt %}<p class="gl-news-lead-excerpt">{{ post.excerpt }}</p>{% endif %}
+          <div class="gl-news-lead-foot">
+            <a class="gl-btn-white-pill" href="{{ post.url }}">Đọc ngay <span aria-hidden="true">&rarr;</span></a>
+            {% set lead_len = lead_posts | length %}
+            {% if lead_len > 1 %}
+            <div class="gl-news-pager">
+              <button type="button" class="gl-pager-arrow-light" data-gl-news-prev aria-label="Bài trước">&lsaquo;</button>
+              <span class="gl-pager-num-light">{% if loop.index < 10 %}0{% endif %}{{ loop.index }} / {% if lead_len < 10 %}0{% endif %}{{ lead_len }}</span>
+              <button type="button" class="gl-pager-arrow-light" data-gl-news-next aria-label="Bài tiếp theo">&rsaquo;</button>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <div class="gl-news-side-grid">
+      {% for post in side_posts %}
+      <article class="gl-news-small-card">
+        <a class="gl-news-small-thumb" href="{{ post.url }}">
+          {% if post.featured_image %}
+            {{ od_image(post.featured_image, alt=post.title, class="gl-news-small-img", sizes="(max-width: 767px) 92vw, 300px", loading="eager") }}
+          {% else %}
+            <img class="gl-news-small-img" src="/themes/gio-long/assets/screenshot.png" alt="{{ post.title }}" loading="eager">
+          {% endif %}
+          {% if post.published_at %}
+          <span class="gl-news-small-date-pill"><svg class="gl-cal-ico" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>{{ post.published_at | date_format("%d/%m/%Y") }}</span>
+          {% endif %}
+        </a>
+        <div class="gl-news-small-body">
+          <h3 class="gl-news-small-title">
+            <a href="{{ post.url }}">{{ post.title }}</a>
+          </h3>
+          <a class="gl-news-small-more" href="{{ post.url }}">Đọc thêm <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  {% else %}
+  <p class="gl-sec-desc">Chưa có bài viết tin tức nào.</p>
+  {% endif %}
+</div>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ab-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="ab-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ab-single-head-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"}} -->
+    <!-- od:core/row {"id":"ab-single-head-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"ab-single-head-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ab-single-head-stack","props":{"direction":"column","gap":14}} -->
+    <!-- od:core/breadcrumbs {"id":"ab-single-crumbs","props":{"separator":"chevron","show_home_icon":true,"hide_on_home":true,"align":"left"}} /-->
+    <!-- od:core/entry-terms {"id":"ab-single-terms","props":{"taxonomy_key":"category","style":"pill","max_items":3,"link_to_term":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"ab-single-title","props":{"tag":"h1","size":"4xl"}} /-->
+    <!-- od:core/entry-meta {"id":"ab-single-meta","props":{"items":["published_date","author","reading_time"],"show_icons":true}} /-->
+    <!-- od:core/entry-featured-image {"id":"ab-single-cover","props":{"aspect_ratio":"16_9","radius":"xl","hide_if_empty":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"ab-single-body-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"}} -->
+    <!-- od:core/row {"id":"ab-single-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":16}}} -->
+    <!-- od:core/column {"id":"ab-single-body-col","props":{"span":{"desktop":8,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"ab-single-body-stack","props":{"direction":"column","gap":20}} -->
+    <!-- od:core/entry-content {"id":"ab-single-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+    <!-- od:core/social-share {"id":"ab-single-share","props":{"heading":"Chia sẻ bài viết","display_style":"pill"}} /-->
+    <!-- od:core/entry-nav {"id":"ab-single-nav","props":{"same_taxonomy":true,"show_thumbnail":false,"prev_label":"Bài trước","next_label":"Bài tiếp theo"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"ab-single-side-col","props":{"span":{"desktop":4,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"ab-single-side-stack","props":{"direction":"column","gap":20}} -->
+    <!-- od:core/toc {"id":"ab-single-toc","props":{"title":"Mục lục bài viết","collapsible_mobile":true}} /-->
+    <!-- od:core/heading {"id":"ab-single-rel-side-h","props":{"level":"h2","text":"Bài viết liên quan","size":"xl"}} /-->
+    <!-- od:core/list {"id":"ab-single-side-list","props":{"type_key":"post","query_mode":"dynamic","limit":4,"exclude_current":true,"pagination_mode":"none","layout":"list","show_image":true,"aspect_ratio":"4_3","show_taxonomy":false,"show_date":true,"show_excerpt":false,"readmore_label":"Đọc tiếp"}} -->
+    <!-- od:core/loop-item {"id":"ab-single-side-item","props":{"layout":"horizontal","surface":"flat"}} -->
+    <!-- od:core/stack {"id":"ab-single-side-item-stack","props":{"direction":"column","gap":6}} -->
+    <!-- od:core/entry-featured-image {"id":"ab-single-side-img","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"ab-single-side-title","props":{"tag":"h3","size":"md","link_to_entry":true}} /-->
+    <!-- od:core/entry-meta {"id":"ab-single-side-meta","props":{"items":["published_date"],"show_icons":false}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,70 @@
+{% set posts = od_query(type="post", sort="id_asc", limit=6) %}
+{% set terms = od_terms("du_an_category", limit=12) %}
+<div class="mn-search-featured">
+  <div class="mn-search-col">
+    <div class="mn-search-box">
+      <div class="mn-search-badge">{{ search_badge | default("TÌM KIẾM NÂNG CAO", true) }}</div>
+      <p class="mn-search-desc">{{ search_desc | default("Tính năng tìm kiếm nâng cao hỗ trợ bạn tìm kiếm nhanh chóng và chính xác hơn", true) }}</p>
+      <form class="mn-adv-form" action="/" method="get">
+        <select class="mn-adv-select" name="type" aria-label="Chọn loại bất động sản">
+          <option value="">Chọn loại</option>
+          {% for t in terms %}
+          <option value="{{ t.slug }}">{{ t.name }}</option>
+          {% endfor %}
+          <option value="du_an">Tất cả dự án</option>
+        </select>
+        <input class="mn-adv-input" type="search" name="s" placeholder="Từ khóa tìm kiếm..." aria-label="Từ khóa tìm kiếm">
+        <div class="mn-adv-actions">
+          <a class="mn-adv-all" href="{{ all_projects_url | default('/du_an', true) }}">{{ all_projects_label | default("Xem tất cả dự án", true) }}</a>
+          <button class="mn-adv-submit" type="submit">TÌM KIẾM</button>
+        </div>
+      </form>
+    </div>
+    <div class="mn-support-box">
+      <div class="mn-support-row">
+        <span class="mn-support-label">{{ hotline_label | default("Hỗ trợ 24/7:", true) }}</span>
+        <a class="mn-support-phone" href="tel:{{ (hotline_phone | default('0983876985', true)) | replace('.', '') }}">{{ hotline_phone | default("0983.876.985", true) }}</a>
+        <img class="mn-support-skype" src="/themes/mien-nha/assets/images/icon-skype.png" alt="Skype" width="60" height="22" loading="eager">
+      </div>
+      <p class="mn-support-note">{{ hotline_note | default("Hãy gọi để được tư vấn và nhận được sự hỗ trợ nhanh nhất từ chúng tôi. Chúng tôi luôn sẵn sàng hỗ trợ bạn 24/7.", true) }}</p>
+    </div>
+  </div>
+  <div class="mn-featured-col">
+    {% if posts | length > 0 %}
+      {% set first_post = posts[0] %}
+      {% set first_href = first_post.url | default("/tin-tuc/" ~ first_post.slug, true) %}
+      {% set first_img = first_post.cover_media | default((first_post.fields | default({}, true)).featured_image, true) %}
+      <article class="mn-lead-post">
+        <a class="mn-lead-thumb" href="{{ first_href }}">
+          {% if first_img %}
+            {{ od_image(first_img, class="mn-lead-img", alt=first_post.title, loading="eager") }}
+          {% elif first_post.cover_url %}
+            <img class="mn-lead-img" src="{{ first_post.cover_url }}" alt="{{ first_post.title }}" loading="eager">
+          {% endif %}
+        </a>
+        <div class="mn-lead-body">
+          <h3 class="mn-lead-title"><a href="{{ first_href }}">{{ first_post.title }}</a></h3>
+          <div class="mn-post-meta">
+            <span>{{ (first_post.published_at | default("22/02/2017", true))[:10] }}</span>
+            <span>Miền Nhà</span>
+            <span>Tin tức</span>
+          </div>
+          {% if first_post.excerpt %}
+          <p class="mn-lead-excerpt">{{ first_post.excerpt }}</p>
+          {% endif %}
+        </div>
+      </article>
+      <ul class="mn-news-list">
+        {% for item in posts[1:6] %}
+        {% set href = item.url | default("/tin-tuc/" ~ item.slug, true) %}
+        <li class="mn-news-list-item">
+          <a class="mn-news-list-link" href="{{ href }}">{{ item.title }}</a>
+          <span class="mn-news-list-meta">{{ (item.published_at | default("22/02/2017", true))[:10] }} | <em>Miền Nhà</em></span>
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="mn-empty">Chưa có bài viết nổi bật.</p>
+    {% endif %}
+  </div>
+</div>

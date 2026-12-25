@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "gio-long/category-carousel",
+  "title": "Dải danh mục quạt có ảnh",
+  "category": "marketing",
+  "icon": "layout-grid",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "eyebrow",
+      "label": "Nhãn đầu mục",
+      "type": "text",
+      "default": "DANH MỤC SẢN PHẨM"
+    },
+    {
+      "key": "heading_line_1",
+      "label": "Tiêu đề dòng 1",
+      "type": "text",
+      "default": "Lựa chọn sản phẩm phù hợp"
+    },
+    {
+      "key": "heading_line_2",
+      "label": "Tiêu đề dòng 2",
+      "type": "text",
+      "default": "Cho không gian của bạn"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả ngắn",
+      "type": "textarea",
+      "default": "Đa dạng danh mục quạt với thiết kế hiện đại, hiệu suất mạnh mẽ và tiết kiệm điện năng."
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút xem tất cả",
+      "type": "text",
+      "default": "Xem tất cả danh mục"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn xem tất cả",
+      "type": "url",
+      "default": "/shop"
+    },
+    {
+      "key": "featured_index",
+      "label": "Vị trí thẻ nổi bật giữa (0–4)",
+      "type": "number",
+      "default": 2
+    },
+    {
+      "key": "items",
+      "label": "Danh sách thẻ danh mục",
+      "type": "repeater",
+      "button_label": "Thêm danh mục",
+      "item_label_field": "title",
+      "min_items": 1,
+      "max_items": 12,
+      "default": [
+        { "title": "Quạt thông gió / Hút mùi", "count_label": "6 sản phẩm", "url": "/product-category/quat-thong-gio", "image": null },
+        { "title": "Quạt công nghiệp", "count_label": "5 sản phẩm", "url": "/product-category/quat-cong-nghiep", "image": null },
+        { "title": "Quạt cây", "count_label": "12 sản phẩm", "url": "/product-category/quat-cay", "image": null },
+        { "title": "Quạt đứng", "count_label": "8 sản phẩm", "url": "/product-category/quat-dung", "image": null },
+        { "title": "Quạt trần", "count_label": "10 sản phẩm", "url": "/product-category/quat-tran", "image": null }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tên danh mục", "type": "text", "default": "Quạt cây", "required": true },
+        { "key": "count_label", "label": "Số lượng sản phẩm", "type": "text", "default": "12 sản phẩm" },
+        { "key": "url", "label": "Đường dẫn danh mục", "type": "url", "default": "/product-category/quat-cay" },
+        { "key": "image", "label": "Ảnh đại diện danh mục", "type": "media", "default": null }
+      ]
+    }
+  ]
+}

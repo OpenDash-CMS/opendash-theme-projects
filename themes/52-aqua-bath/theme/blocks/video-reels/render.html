@@ -1,0 +1,75 @@
+<div class="ab-video-wrap" data-ab-video-root>
+  <div class="ab-sec-head ab-video-head-row">
+    <div>
+      <p class="ab-eyebrow-line"><span>{{ eyebrow | default("VIDEO SHOPPING") }}</span></p>
+      <h2 class="ab-sec-title">{{ heading | default("BST Video Mua sắm") }}</h2>
+      <p class="ab-sec-desc">{{ subtitle }}</p>
+    </div>
+    <div class="ab-video-nav">
+      <button type="button" class="ab-circle-nav" data-ab-video-prev aria-label="Video trước">{{ od_icon("chevron-left", class="w-4 h-4") }}</button>
+      <button type="button" class="ab-circle-nav" data-ab-video-next aria-label="Video tiếp">{{ od_icon("chevron-right", class="w-4 h-4") }}</button>
+    </div>
+  </div>
+  <div class="ab-video-layout">
+    <div class="ab-video-aside">
+      <div class="ab-video-features">
+        {% for feat in features %}
+        <div class="ab-video-feat-item">
+          <span class="ab-video-feat-icon" aria-hidden="true">{{ od_icon(feat.icon | default("sparkles"), class="w-4 h-4") }}</span>
+          <span class="ab-video-feat-text">{{ feat.text | replace('\n', '<br>') | safe }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="ab-video-quote">
+        <p class="ab-quote-script">{{ quote_text | default("A more beautiful Everyday") }}</p>
+        <p class="ab-quote-brand"><span></span>{{ quote_brand | default("AQUA BATH") }}</p>
+      </div>
+    </div>
+    <div class="ab-video-grid">
+      {% for reel in reels %}
+      <article class="ab-video-card">
+        {% if reel.poster and reel.poster.url %}
+          {{ od_image(reel.poster, sizes="(max-width:767px) 50vw, 25vw", class="ab-video-poster", alt=reel.title, loading="eager") }}
+        {% else %}
+          <img class="ab-video-poster" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 640'%3E%3Crect width='360' height='640' fill='%23162b42'/%3E%3C/svg%3E" alt="{{ reel.title }}">
+        {% endif %}
+        <div class="ab-video-overlay">
+          {% if reel.badge %}<span class="ab-video-badge">{{ reel.badge }}</span>{% endif %}
+          <button type="button" class="ab-video-play" data-ab-video-btn="{{ loop.index }}" aria-label="Xem {{ reel.title }}">
+            {{ od_icon("play", class="w-5 h-5") }}
+          </button>
+          <div class="ab-video-meta">
+            <p class="ab-video-views"><span aria-hidden="true">{{ od_icon("eye", class="w-3.5 h-3.5") }}</span><span>{{ reel.views | default("12.4K lượt xem") }}</span></p>
+            <div class="ab-video-title-row">
+              <h3 class="ab-video-title">{{ reel.title }}</h3>
+              <span class="ab-video-more" aria-hidden="true">⋮</span>
+            </div>
+          </div>
+        </div>
+        <dialog class="ab-video-dialog" data-ab-video-dialog="{{ loop.index }}" aria-label="{{ reel.title }}">
+          <div class="ab-vd-box">
+            <button type="button" class="ab-vd-close" data-ab-vd-close aria-label="Đóng">&times;</button>
+            {% if reel.poster and reel.poster.url %}
+              {{ od_image(reel.poster, sizes="420px", class="ab-vd-poster", alt=reel.title, loading="eager") }}
+            {% endif %}
+            <div class="ab-vd-body">
+              <h3 class="ab-vd-title">{{ reel.title }}</h3>
+              <p class="ab-vd-desc">{{ reel.desc }}</p>
+              <a href="{{ reel.url | default('/video-mua-sam') }}" class="ab-pill-dark">
+                <span>Xem bộ sưu tập video</span>
+                <span class="ab-pill-circle-light" aria-hidden="true">{{ od_icon("arrow-right", class="w-3.5 h-3.5") }}</span>
+              </a>
+            </div>
+          </div>
+        </dialog>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="ab-center-cta">
+    <a href="{{ cta_url | default('/video-mua-sam') }}" class="ab-pill-dark">
+      <span>{{ cta_label | default("XEM TẤT CẢ VIDEO") }}</span>
+      <span class="ab-pill-circle-light" aria-hidden="true">{{ od_icon("arrow-right", class="w-3.5 h-3.5") }}</span>
+    </a>
+  </div>
+</div>

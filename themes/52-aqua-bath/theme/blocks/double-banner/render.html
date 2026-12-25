@@ -1,0 +1,21 @@
+<div class="ab-dbl-grid">
+  {% for item in items %}
+  <article class="ab-dbl-card">
+    {% if item.image and item.image.url %}
+      {{ od_image(item.image, sizes="(max-width:767px) 100vw, 50vw", class="ab-dbl-img", alt=item.title | replace('\n', ' '), loading="eager") }}
+    {% else %}
+      <img class="ab-dbl-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540'%3E%3Crect width='800' height='540' fill='%230b2239'/%3E%3C/svg%3E" alt="{{ item.title | replace('\n', ' ') }}">
+    {% endif %}
+    <div class="ab-dbl-overlay"></div>
+    <div class="ab-dbl-body">
+      <p class="ab-dbl-eyebrow">{{ item.eyebrow }}</p>
+      <h2 class="ab-dbl-title">{{ item.title | replace('\n', '<br>') | safe }}</h2>
+      <p class="ab-dbl-sub">{{ item.subtitle | replace('\n', '<br>') | safe }}</p>
+      <a href="{{ item.url | default('/bo-suu-tap') }}" class="ab-dbl-btn">
+        <span>{{ item.cta_label | default("KHÁM PHÁ NGAY") }}</span>
+        <span aria-hidden="true">{{ od_icon("arrow-right", class="w-3.5 h-3.5") }}</span>
+      </a>
+    </div>
+  </article>
+  {% endfor %}
+</div>

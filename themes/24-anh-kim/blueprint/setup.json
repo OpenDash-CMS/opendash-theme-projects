@@ -1,0 +1,39 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Ánh Kim",
+    "tagline": "Tinh hoa chế tác trang sức thủ công",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "commerce": {
+    "enabled": true,
+    "settings": {
+      "currency": {
+        "code": "VND",
+        "symbol": "₫",
+        "symbol_position": "after",
+        "decimal_digits": 0,
+        "thousand_sep": ".",
+        "decimal_sep": ","
+      },
+      "checkout": {
+        "allow_guest_checkout": true,
+        "order_prefix": "AK-",
+        "require_email": false,
+        "require_phone": true,
+        "reservation_ttl_secs": 900
+      },
+      "payments": {
+        "cod_enabled": true,
+        "cod_label": "Thanh toán khi nhận hàng (COD)",
+        "bank_transfer_enabled": true,
+        "bank_transfer_label": "Chuyển khoản ngân hàng (VietQR)"
+      }
+    }
+  },
+  "theme": {
+    "activate": "folder:anh-kim"
+  }
+}

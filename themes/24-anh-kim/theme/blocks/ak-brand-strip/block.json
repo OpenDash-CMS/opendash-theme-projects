@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "anh-kim/ak-brand-strip",
+  "title": "Dải thương hiệu đối tác",
+  "category": "marketing",
+  "icon": "award",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh sách logo đối tác (assets/images)",
+      "type": "repeater",
+      "default": [
+        { "name": "Pandora", "file": "brand-01.png" },
+        { "name": "Tiffany & Co", "file": "brand-02.png" },
+        { "name": "Mejuri", "file": "brand-03.png" },
+        { "name": "Bvlgari", "file": "brand-04.png" },
+        { "name": "BaubleBar", "file": "brand-05.png" },
+        { "name": "Swarovski", "file": "brand-06.png" },
+        { "name": "Almasika", "file": "brand-07.png" }
+      ],
+      "fields": [
+        { "key": "name", "label": "Tên thương hiệu", "type": "text", "default": "Đối tác" },
+        { "key": "file", "label": "Tệp ảnh logo", "type": "text", "default": "brand-01.png" }
+      ]
+    }
+  ]
+}

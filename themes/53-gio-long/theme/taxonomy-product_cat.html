@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="gl-body bg-od-canvas text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="gl-main-shop py-6">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"gl-pcat-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":10}},"meta":{"class_name":"gl-pcat-crumbs-sec","name":"Đường dẫn cửa hàng"}} -->
+<!-- od:core/row {"id":"gl-pcat-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"gl-pcat-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"gl-pcat-crumbs","props":{"separator":"chevron","show_home_icon":true,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"gl-pcat-top-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":16}},"meta":{"class_name":"gl-pcat-top-sec","name":"Đầu trang cửa hàng"}} -->
+<!-- od:core/row {"id":"gl-pcat-hero-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":16},"v_align":"center"}} -->
+<!-- od:core/column {"id":"gl-pcat-hero-left","props":{"span":{"desktop":5,"mobile":12}}} -->
+<!-- od:core/stack {"id":"gl-pcat-hero-copy","props":{"direction":"column","gap":10}} -->
+<!-- od:core/archive-title {"id":"gl-pcat-title","props":{"size":"3xl"}} /-->
+<!-- od:core/text {"id":"gl-pcat-desc","props":{"content":"<p>Tuyển chọn các mẫu quạt chính hãng vận hành êm ái, tiết kiệm điện và bảo hành 24 tháng từ Gió Lộng.</p>","font_size":"sm"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"gl-pcat-hero-right","props":{"span":{"desktop":7,"mobile":12}}} -->
+<!-- od:core/banner {"id":"gl-pcat-promo-banner","props":{"bg_color":"#eef6f0","text_scheme":"dark","min_height":210,"content_layout":"stacked","v_align":"center","h_align":"start","radius":"xl","padding":{"top":24,"right":28,"bottom":24,"left":28}},"meta":{"class_name":"gl-promo-banner gl-pcat-promo-banner"}} -->
+<!-- od:core/stack {"id":"gl-pcat-banner-stack","props":{"direction":"column","gap":10,"max_width":"md"}} -->
+<!-- od:core/heading {"id":"gl-pcat-banner-h2","props":{"level":"h2","text":"Không gian mát lành. Cho cuộc sống an nhiên","size":"2xl","weight":"bold"}} /-->
+<!-- od:core/text {"id":"gl-pcat-banner-txt","props":{"content":"<p>Thiết kế tinh tế, công nghệ tiết kiệm điện, bảo hành chính hãng 24 tháng.</p>","font_size":"sm"}} /-->
+<!-- od:core/button {"id":"gl-pcat-banner-btn","props":{"link_source":"custom","variant":"primary","size":"sm","radius":"full","cta":{"url":"/bo-suu-tap","label":"Khám phá ngay","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/banner -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/row {"id":"gl-pcat-cats-row","props":{"columns":1,"layout_mode":"equal","gap":0,"margin":{"top":18}}} -->
+<!-- od:core/column {"id":"gl-pcat-cats-col","props":{"span":12}} -->
+<!-- od:core/product-categories {"id":"gl-pcat-cats","props":{"layout":"slider","columns":{"desktop":6,"tablet":3,"mobile":2},"gap":14,"limit":10,"hide_empty":false,"show_thumbnail":true,"show_description":false,"show_count":true,"show_dots":true,"show_arrows":false,"thumbnail_aspect":"1_1","card_surface":"bordered","card_align":"center"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"gl-pcat-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":32}},"meta":{"class_name":"gl-pcat-body-sec","name":"Danh mục sản phẩm"}} -->
+<!-- od:core/row {"id":"gl-pcat-body-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"gl-pcat-main-col","props":{"span":12},"meta":{"class_name":"gl-pcat-main"}} -->
+<!-- od:core/stack {"id":"gl-pcat-main-stack","props":{"direction":"column","gap":14,"surface":"flat","radius":"xl","padding":{"top":4,"right":0,"bottom":8,"left":0}},"meta":{"class_name":"gl-panel gl-pcat-catalog-panel od-commerce-taxonomy-archive"}} -->
+<!-- od:core/row {"id":"gl-pcat-toolbar-row","props":{"layout_mode":"grid_12","gap":{"desktop":12,"mobile":10},"v_align":"center"},"meta":{"class_name":"gl-catalog-toolbar-row"}} -->
+<!-- od:core/column {"id":"gl-pcat-toolbar-left","props":{"span":{"desktop":9,"mobile":12}}} -->
+<!-- od:core/product-filters {"id":"gl-pcat-filters","props":{"label":"Bộ lọc"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"gl-pcat-toolbar-right","props":{"span":{"desktop":3,"mobile":12}}} -->
+<!-- od:core/product-sort {"id":"gl-pcat-sort","props":{"label":"Sắp xếp"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/product-active-filters {"id":"gl-pcat-active-filters","props":{}} /-->
+<!-- od:core/text {"id":"gl-pcat-count-txt","props":{"content":"<p>Danh sách sản phẩm chính hãng theo danh mục đang chọn</p>","font_size":"sm"},"meta":{"class_name":"gl-catalog-count-bar"}} /-->
+<!-- od:core/product-list {"id":"gl-pcat-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":15,"show_pagination":true,"layout":"grid","columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":12},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":true,"show_category":false,"empty_message":"Không tìm thấy sản phẩm phù hợp với bộ lọc."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

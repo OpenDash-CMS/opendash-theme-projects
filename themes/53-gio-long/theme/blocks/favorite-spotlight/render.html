@@ -1,0 +1,81 @@
+{% set prods = od_products(query) | default([], true) %}
+{% set bg_slides = slides | default([], true) %}
+<div class="gl-fav-wrap" data-gl-spotlight>
+  <div class="gl-fav-left">
+    {% if prods %}
+      {% for prod in prods %}
+      {% set bg_item = bg_slides[loop.index0 % (bg_slides | length)] if bg_slides else none %}
+      <div class="gl-fav-slide" data-gl-spotlight-slide{% if not loop.first %} hidden{% endif %}>
+        <div class="gl-fav-bg-box">
+          {% if bg_item and bg_item.image %}
+            {{ od_image(bg_item.image, alt=bg_item.alt | default(prod.title, true), class="gl-fav-bg-img", sizes="(max-width: 767px) 92vw, 560px", loading="eager") }}
+          {% else %}
+            <img class="gl-fav-bg-img" src="/themes/gio-long/assets/screenshot.png" alt="{{ prod.title }}" loading="eager">
+          {% endif %}
+        </div>
+        <article class="gl-fav-card od-product-card">
+          <a class="gl-fav-card-thumb" href="{{ prod.url | default('/shop', true) }}">
+            {% if prod.discount_percent %}
+            <span class="gl-fav-badge">-{{ prod.discount_percent }}%</span>
+            {% endif %}
+            {% if prod.thumbnail_url %}
+              <img src="{{ prod.thumbnail_url }}" alt="{{ prod.title }}" loading="eager">
+            {% else %}
+              <img src="/themes/gio-long/assets/images/fan-01.svg" alt="{{ prod.title }}" loading="eager">
+            {% endif %}
+          </a>
+          <div class="gl-fav-card-body">
+            <h3 class="gl-fav-card-title">
+              <a href="{{ prod.url | default('/shop', true) }}">{{ prod.title }}</a>
+            </h3>
+            <div class="gl-fav-rating">
+              <span class="gl-stars" aria-hidden="true">★</span>
+              <strong>{{ prod.rating_avg | default(5, true) | round(1) }}</strong>
+              <span>({{ prod.review_count | default(1, true) }} đánh giá)</span>
+            </div>
+            <div class="gl-fav-prices">
+              <span class="gl-price-now">{{ prod.price_formatted }}</span>
+              {% if prod.compare_at_formatted %}
+              <del class="gl-price-old">{{ prod.compare_at_formatted }}</del>
+              {% endif %}
+            </div>
+            {% if prod.product_kind == 'simple' and prod.default_variant_id %}
+              <button type="button" class="gl-fav-cta" data-od-quick-add="{{ prod.default_variant_id }}">Mua hàng</button>
+            {% else %}
+              <a class="gl-fav-cta" href="{{ prod.url | default('/shop', true) }}">Tuỳ chọn</a>
+            {% endif %}
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    {% else %}
+      <div class="gl-fav-bg-box">
+        <img class="gl-fav-bg-img" src="/themes/gio-long/assets/screenshot.png" alt="Sản phẩm nổi bật Gió Lộng" loading="eager">
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="gl-fav-right">
+    {% if eyebrow %}<span class="gl-eyebrow-pill">{{ eyebrow }}</span>{% endif %}
+    <h2 class="gl-sec-title gl-sec-heading-block">
+      <span>{{ heading_line_1 | default("Lựa chọn hoàn hảo", true) }}</span>
+      {% if heading_line_2 %}<br><span class="gl-sec-title-accent">{{ heading_line_2 }}</span>{% endif %}
+    </h2>
+    {% if subtitle %}<p class="gl-sec-desc">{{ subtitle }}</p>{% endif %}
+    {% if cta_label %}
+    <div class="gl-fav-actions">
+      <a class="gl-btn-primary-pill" href="{{ cta_url | default('/shop', true) }}">{{ cta_label }} <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    {% endif %}
+    {% set total_p = prods | length %}
+    {% if total_p > 1 %}
+    <div class="gl-fav-pager">
+      <button type="button" class="gl-pager-arrow" data-gl-spotlight-prev aria-label="Sản phẩm trước">&lsaquo;</button>
+      {% for prod in prods %}
+      <span class="gl-pager-num" data-gl-spotlight-counter{% if not loop.first %} hidden{% endif %}>{% if loop.index < 10 %}0{% endif %}{{ loop.index }} / {% if total_p < 10 %}0{% endif %}{{ total_p }}</span>
+      {% endfor %}
+      <button type="button" class="gl-pager-arrow" data-gl-spotlight-next aria-label="Sản phẩm tiếp theo">&rsaquo;</button>
+    </div>
+    {% endif %}
+  </div>
+</div>

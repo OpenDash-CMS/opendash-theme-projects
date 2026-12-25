@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ak-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ak-main ak-404-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ak-404-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":64,"bottom":72,"left":0,"right":0}},"meta":{"class_name":"ak-404-sec","name":"Trang 404"}} -->
+<!-- od:core/row {"id":"ak-404-row","props":{"columns":1,"layout_mode":"equal","gap":20}} -->
+<!-- od:core/column {"id":"ak-404-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ak-404-stack","props":{"direction":"column","align":"center","gap":16}} -->
+<!-- od:core/badge {"id":"ak-404-badge","props":{"text":"404","variant":"outline","tone":"primary","size":"md"}} /-->
+<!-- od:core/heading {"id":"ak-404-h1","props":{"level":"h1","text":"Không tìm thấy trang yêu cầu","size":"3xl","weight":"bold","align":"center"}} /-->
+<!-- od:core/text {"id":"ak-404-txt","props":{"content":"<p>Đường dẫn bạn truy cập có thể đã thay đổi hoặc không còn tồn tại. Vui lòng tìm kiếm sản phẩm hoặc quay về trang chủ Ánh Kim.</p>","font_size":"base","align":"center","max_width":"2xl"}} /-->
+<!-- od:core/search-form {"id":"ak-404-search","props":{"placeholder":"Tìm kiếm sản phẩm, bài viết...","submit_label":"Tìm kiếm","label":"Tìm kiếm","label_source":"custom"}} /-->
+<!-- od:core/button {"id":"ak-404-home-btn","props":{"link_source":"custom","variant":"primary","size":"md","radius":"full","align":"center","cta":{"url":"/","label":"Quay về trang chủ","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

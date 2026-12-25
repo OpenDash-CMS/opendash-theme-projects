@@ -1,0 +1,238 @@
+{
+  "manifest_version": 1,
+  "theme_id": "gio-long",
+  "name": "Gió Lộng",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "gio-long",
+  "description": "Giao diện thương mại điện tử quạt điện và thiết bị làm mát Gió Lộng.",
+  "author": "OpenDash Studio",
+  "license": "GPL-2.0-or-later",
+  "tags": [
+    "commerce",
+    "storefront",
+    "appliances",
+    "fans"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "runtime",
+  "design_tokens": {
+    "colors": {
+      "primary": "#0a4732",
+      "primary_text": "#ffffff",
+      "contrast": "#063a27",
+      "contrast_text": "#ffffff",
+      "accent": "#34d399",
+      "surface": "#ffffff",
+      "surface_alt": "#f7f6f2",
+      "canvas": "#f2f4f7",
+      "border": "#eef2f6",
+      "text": "#1b1b1b",
+      "muted": "#5c6470"
+    },
+    "fonts": {
+      "sans": "\"Lexend\", system-ui, -apple-system, sans-serif",
+      "display": "\"Lexend\", system-ui, -apple-system, sans-serif",
+      "body": "\"Lexend\", system-ui, -apple-system, sans-serif",
+      "heading": "\"Lexend\", system-ui, -apple-system, sans-serif"
+    },
+    "radii": {
+      "sm": "6px",
+      "md": "8px",
+      "lg": "16px",
+      "card": "8px",
+      "button": "800px"
+    },
+    "spacing": {
+      "section_y": "24px",
+      "container_narrow": "840px",
+      "container_boxed": "1296px",
+      "container_wide": "1320px",
+      "container_gutter": "12px"
+    },
+    "shadows": {
+      "card": "0 2px 4px rgba(0, 0, 0, 0.075)",
+      "floating": "0 8px 16px rgba(0, 0, 0, 0.15)"
+    }
+  },
+  "assets": [
+    "assets/screenshot.png",
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/lexend-vietnamese.woff2",
+    "assets/fonts/lexend-latin-ext.woff2",
+    "assets/fonts/lexend-latin.woff2",
+    "assets/images/banner-top-desktop.jpg",
+    "assets/images/banner-top-mobile.jpg",
+    "assets/images/banner-promo-clean.jpg",
+    "assets/images/banner-mid-fans.jpg",
+    "assets/images/guide-dieu-hoa-01.jpg",
+    "assets/images/guide-dieu-hoa-02.jpg",
+    "assets/images/guide-dieu-hoa-03.jpg",
+    "assets/images/guide-dieu-hoa-04.jpg",
+    "assets/images/guide-dieu-hoa-06.jpg",
+    "assets/images/cat-quat-hoi-nuoc.jpg",
+    "assets/images/post-quat-khong-canh.png",
+    "assets/images/post-so-sanh-quat-4-5-canh.png",
+    "assets/images/logo-giolong.svg",
+    "assets/images/logo-giolong-inverse.svg",
+    "assets/images/qr-demo.svg",
+    "assets/images/policy-1.svg",
+    "assets/images/policy-2.svg",
+    "assets/images/policy-3.svg",
+    "assets/images/policy-4.svg",
+    "assets/images/policy-5.svg",
+    "assets/images/payment-1.svg",
+    "assets/images/payment-2.svg",
+    "assets/images/payment-4.svg",
+    "assets/images/payment-9.svg",
+    "assets/images/payment-10.svg",
+    "assets/images/contact-1.svg",
+    "assets/images/contact-2.svg",
+    "assets/images/contact-3.svg",
+    "assets/images/trust-1.svg",
+    "assets/images/trust-2.svg",
+    "assets/images/trust-3.svg",
+    "assets/images/trust-4.svg",
+    "assets/images/fan-01.svg",
+    "assets/images/fan-02.svg",
+    "assets/images/medal.svg",
+    "assets/images/flash.svg",
+    "assets/images/leaf.svg",
+    "assets/images/shield.svg",
+    "assets/images/icon-cart.svg",
+    "assets/images/icon-phone.svg",
+    "assets/images/icon-mail.svg",
+    "assets/images/icon-map-pin.svg",
+    "assets/images/icon-clock.svg",
+    "assets/images/icon-sliders.svg",
+    "assets/images/icon-ban.svg",
+    "assets/images/icon-emblem.svg"
+  ],
+  "styles": [
+    {
+      "handle": "gio-long-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "gio-long-script",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true,
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer_about",
+    "footer_policy"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang Gió Lộng",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang Gió Lộng",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "subpage",
+      "label": "Trang con có đường dẫn",
+      "file": "page-layouts/subpage.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ Landing",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Khung trống",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    },
+    {
+      "kind": "taxonomy",
+      "taxonomy": "product_cat",
+      "file": "taxonomy-product_cat.html"
+    }
+  ]
+}

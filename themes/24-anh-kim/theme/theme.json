@@ -1,0 +1,217 @@
+{
+  "manifest_version": 1,
+  "theme_id": "anh-kim",
+  "name": "Ánh Kim",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "anh-kim",
+  "description": "Theme thương mại điện tử trang sức thủ công Ánh Kim với thiết kế tinh tế, màu kem ấm - vàng đồng và hỗ trợ đầy đủ OpenDash Commerce.",
+  "author": "OpenDash Theme Studio",
+  "license": "Open Source",
+  "tags": [
+    "commerce",
+    "jewelry",
+    "storefront",
+    "luxury"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "core",
+  "design_tokens": {
+    "colors": {
+      "primary": "#9b7c54",
+      "primary-text": "#ffffff",
+      "accent": "#b80f0f",
+      "surface": "#fffbf6",
+      "surface-alt": "#fff5e8",
+      "text": "#585043",
+      "muted": "#8b7f6e",
+      "border": "#ece3d6",
+      "contrast": "#000000",
+      "contrast-text": "#ffffff"
+    },
+    "fonts": {
+      "heading": "'Inter Tight', sans-serif",
+      "body": "'Inter Tight', sans-serif",
+      "script": "'Playball', cursive"
+    },
+    "radii": {
+      "card": "12px",
+      "button": "999px",
+      "sm": "6px",
+      "md": "10px",
+      "lg": "12px"
+    },
+    "spacing": {
+      "container-narrow": "48rem",
+      "container-boxed": "1390px",
+      "container-wide": "1440px",
+      "container-gutter": "15px"
+    }
+  },
+  "assets": [
+    "assets/screenshot.png",
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/inter-tight-400-latin-ext.woff2",
+    "assets/fonts/inter-tight-400-latin.woff2",
+    "assets/fonts/inter-tight-400-vietnamese.woff2",
+    "assets/fonts/inter-tight-500-latin-ext.woff2",
+    "assets/fonts/inter-tight-500-latin.woff2",
+    "assets/fonts/inter-tight-500-vietnamese.woff2",
+    "assets/fonts/inter-tight-600-latin-ext.woff2",
+    "assets/fonts/inter-tight-600-latin.woff2",
+    "assets/fonts/inter-tight-600-vietnamese.woff2",
+    "assets/fonts/inter-tight-700-latin-ext.woff2",
+    "assets/fonts/inter-tight-700-latin.woff2",
+    "assets/fonts/inter-tight-700-vietnamese.woff2",
+    "assets/fonts/playball-400-latin-ext.woff2",
+    "assets/fonts/playball-400-latin.woff2",
+    "assets/fonts/playball-400-vietnamese.woff2",
+    "assets/images/about-sub-icon.png",
+    "assets/images/about-tag-bg.png",
+    "assets/images/banner-shop-collection.jpg",
+    "assets/images/brand-01.png",
+    "assets/images/brand-02.png",
+    "assets/images/brand-03.png",
+    "assets/images/brand-04.png",
+    "assets/images/brand-05.png",
+    "assets/images/brand-06.png",
+    "assets/images/brand-07.png",
+    "assets/images/channel-lazada.svg",
+    "assets/images/channel-sendo.svg",
+    "assets/images/channel-shopee.svg",
+    "assets/images/channel-tiki.svg",
+    "assets/images/coupon-01.jpg",
+    "assets/images/coupon-02.jpg",
+    "assets/images/coupon-03.jpg",
+    "assets/images/coupon-04.jpg",
+    "assets/images/flash-sold-flame.png",
+    "assets/images/flash-title-icon.svg",
+    "assets/images/line-about-1.png",
+    "assets/images/line-about-2.png",
+    "assets/images/logo-anh-kim-light.svg",
+    "assets/images/logo-anh-kim.svg",
+    "assets/images/logo-crest-light.svg",
+    "assets/images/logo-crest.svg",
+    "assets/images/payment-01.png",
+    "assets/images/payment-02.png",
+    "assets/images/payment-03.png",
+    "assets/images/payment-04.png",
+    "assets/images/payment-05.png",
+    "assets/images/payment-06.png",
+    "assets/images/voucher-frame-alt.svg",
+    "assets/images/voucher-frame.svg"
+  ],
+  "styles": [
+    {
+      "handle": "anh-kim-main",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "anh-kim-site",
+      "src": "assets/site.mjs",
+      "location": "footer",
+      "strategy": "defer",
+      "module": true
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer_policy",
+    "footer_guide"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang Ánh Kim",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang Ánh Kim",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Trang chuẩn",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "landing",
+      "label": "Trang chủ Landing",
+      "file": "page-layouts/landing.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Khung trống",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

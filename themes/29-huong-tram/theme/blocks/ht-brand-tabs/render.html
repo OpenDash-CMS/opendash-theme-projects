@@ -1,0 +1,13 @@
+<div data-ht-brand-tabs="1">
+  <div class="ht-brand-banner" data-ht-brand-banner="1">
+    {% if bg1 %}<img class="ht-brand-banner-bg" data-ht-brand-bg="1" src="{{ bg1.url | default('') }}" alt="Thương hiệu nước hoa">{% endif %}
+    <div class="ht-brand-banner-title" data-ht-brand-label="1">GUCCI</div>
+    <div class="ht-brand-tabs">
+      {% if logo1 %}<button type="button" class="ht-brand-tab-btn is-active" data-ht-brand-btn="1" data-name="GUCCI" data-bg="{{ bg1.url | default('') }}"><img src="{{ logo1.url | default('') }}" alt="Gucci"></button>{% endif %}
+      {% if logo2 %}<button type="button" class="ht-brand-tab-btn" data-ht-brand-btn="2" data-name="CHANEL" data-bg="{{ bg2.url | default('') }}"><img src="{{ logo2.url | default('') }}" alt="Chanel"></button>{% endif %}
+      {% if logo3 %}<button type="button" class="ht-brand-tab-btn" data-ht-brand-btn="3" data-name="DIOR" data-bg="{{ bg3.url | default('') }}"><img src="{{ logo3.url | default('') }}" alt="Dior"></button>{% endif %}
+      {% if logo4 %}<button type="button" class="ht-brand-tab-btn" data-ht-brand-btn="4" data-name="TOM FORD" data-bg="{{ bg4.url | default('') }}"><img src="{{ logo4.url | default('') }}" alt="Tom Ford"></button>{% endif %}
+      {% if logo5 %}<button type="button" class="ht-brand-tab-btn" data-ht-brand-btn="5" data-name="DIPTYQUE" data-bg="{{ bg1.url | default('') }}"><img src="{{ logo5.url | default('') }}" alt="Diptyque"></button>{% endif %}
+    </div>
+  </div>
+</div>

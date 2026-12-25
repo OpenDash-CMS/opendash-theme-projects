@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ht-taxonomy-page">
+{{ od_part("header") }}
+<main id="main-content" class="pb-10">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ht-tax-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":28}},"meta":{"class_name":"ht-page-banner"}} -->
+<!-- od:core/row {"id":"ht-tax-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"ht-tax-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ht-tax-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/archive-title {"id":"ht-tax-title","props":{"size":"4xl"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-tax-loop-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":16}}} -->
+<!-- od:core/row {"id":"ht-tax-loop-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ht-tax-loop-col","props":{"span":12}} -->
+<!-- od:core/archive-loop {"id":"ht-tax-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":14}}} -->
+<!-- od:core/loop-item {"id":"ht-tax-item","props":{"surface":"bordered"},"meta":{"class_name":"ht-blog-card"}} -->
+<!-- od:core/entry-featured-image {"id":"ht-tax-img","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ht-tax-item-title","props":{"tag":"h2","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"ht-tax-item-excerpt","props":{"max_chars":110,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-tax-pag-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":24}}} -->
+<!-- od:core/row {"id":"ht-tax-pag-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ht-tax-pag-col","props":{"span":12}} -->
+<!-- od:core/archive-pagination {"id":"ht-tax-pag","props":{"pagination_mode":"numbers","appearance":"plain"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

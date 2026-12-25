@@ -1,0 +1,32 @@
+<section class="ak-coupons-band">
+  <div class="ak-inner ak-coupons-grid">
+    <div class="ak-coupons-left">
+      <div class="ak-coupons-head">
+        <h2>{{ promo_heading | default("MÃ KHUYẾN MÃI", true) }}</h2>
+        <p>{{ promo_subtitle | default("Mã khuyến mãi ưu đãi dành cho bạn", true) }}</p>
+      </div>
+      <div class="ak-coupons-track" data-ak-coupon-track>
+        {% for c in coupons | default([], true) %}
+        <div class="ak-coupon-ticket">
+          <div class="ak-coupon-icon ak-coupon-icon--{{ loop.index }}" aria-hidden="true"></div>
+          <span class="ak-coupon-title">{{ c.title }}</span>
+          <button type="button" class="ak-coupon-btn" data-ak-copy="{{ c.code | default('ANHKIM', true) }}" data-ak-copied-label="Đã lưu">{{ c.btn_label | default("Lưu", true) }}</button>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="ak-coupons-right">
+      <div class="ak-coupons-head">
+        <h2>{{ member_heading | default("THÀNH VIÊN MỚI", true) }}</h2>
+        <p>{{ member_subtitle | default("Dành cho KH mua lần đầu", true) }}</p>
+      </div>
+      <div class="ak-coupon-member">
+        <div class="ak-coupon-member-info">
+          <strong>{{ member_badge | default("GIẢM 200K", true) }}</strong>
+          <span>{{ member_desc | default("Đơn hàng trên 2tr", true) }}</span>
+        </div>
+        <button type="button" class="ak-coupon-btn" data-ak-copy="{{ member_code | default('ANHKIM200', true) }}" data-ak-copied-label="Đã lưu">{{ member_btn | default("Lưu", true) }}</button>
+      </div>
+    </div>
+  </div>
+</section>

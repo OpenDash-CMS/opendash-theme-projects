@@ -1,0 +1,35 @@
+<section class="ak-feedback-sec">
+  <div class="ak-inner">
+    <{{ heading_tag | default("h2", true) }} class="ak-sec-heading ak-sec-heading-center">
+      <a href="{{ heading_url | default('/feedback', true) }}">{{ heading | default("FEEDBACK", true) }}</a>
+    </{{ heading_tag | default("h2", true) }}>
+    <div class="ak-feedback-grid{% if columns == 4 %} ak-feedback-grid--4{% endif %}">
+      {% for fb in items | default([], true) %}
+      <article class="ak-feedback-card">
+        <div class="ak-feedback-photo">
+          {% if fb.photo is mapping and fb.photo.url %}
+          {{ od_image(fb.photo, alt="Khách hàng " ~ fb.name, loading="eager") }}
+          {% else %}
+          <div class="ak-feedback-empty" aria-hidden="true"></div>
+          {% endif %}
+        </div>
+        <div class="ak-feedback-author">
+          <div class="ak-feedback-avatar">
+            {% if fb.photo is mapping and fb.photo.url %}
+            {{ od_image(fb.photo, alt="", loading="eager") }}
+            {% else %}
+            <span aria-hidden="true">{{ fb.name[:1] | upper }}</span>
+            {% endif %}
+          </div>
+          <span class="ak-feedback-name">{{ fb.name }}</span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% if cta_label %}
+    <div class="ak-center-cta">
+      <a href="{{ cta_url | default('/feedback', true) }}" class="ak-btn-outline-pill">{{ cta_label }}</a>
+    </div>
+    {% endif %}
+  </div>
+</section>

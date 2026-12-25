@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "aqua-bath/top-bar",
+  "title": "Thanh thông báo ưu đãi đầu trang",
+  "category": "template",
+  "icon": "sparkles",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh sách thông điệp ưu đãi",
+      "type": "repeater",
+      "default": [
+        { "icon": "zap", "text": "Ưu đãi hôm nay" },
+        { "icon": "truck", "text": "Miễn phí vận chuyển cho đơn từ 3.000.000đ" },
+        { "icon": "shield-check", "text": "Bảo hành chính hãng đến 5 năm" },
+        { "icon": "badge-check", "text": "Cam kết 100% sản phẩm chính hãng" },
+        { "icon": "sparkles", "text": "Ưu đãi đến 30%" }
+      ],
+      "fields": [
+        { "key": "icon", "label": "Icon", "type": "text", "default": "badge-check" },
+        { "key": "text", "label": "Nội dung", "type": "text", "default": "Ưu đãi hôm nay" }
+      ]
+    }
+  ]
+}

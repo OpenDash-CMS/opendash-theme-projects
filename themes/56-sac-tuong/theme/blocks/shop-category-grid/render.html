@@ -1,0 +1,34 @@
+<section class="st-sec st-shop-catgrid-sec">
+  <div class="st-container">
+    <div class="st-shop-catgrid">
+      {% for cat in categories %}
+      <a href="{{ cat.url | default('/shop', true) }}" class="st-shop-catcard" style="--cat-accent: {{ cat.accent_color | default('#1f4b3f', true) }};">
+        <div class="st-shop-catcard-media">
+          {% if cat.image and cat.image.url %}
+            {{ od_image(cat.image, sizes="(min-width: 1024px) 20vw, 45vw", class="st-shop-catcard-img", alt=cat.title, loading="eager") }}
+          {% elif cat.fallback_asset %}
+            <img src="/themes/sac-tuong/{{ cat.fallback_asset | safe }}" class="st-shop-catcard-img" alt="{{ cat.title }}" loading="eager">
+          {% else %}
+            <div class="st-img-placeholder st-shop-catcard-img" aria-hidden="true"></div>
+          {% endif %}
+          <span class="st-shop-catcard-ico" aria-hidden="true">{{ od_icon(cat.icon_name | default('st-icon-paint-can', true), "st-shop-catcard-svg") }}</span>
+        </div>
+        <div class="st-shop-catcard-foot">
+          <div class="st-shop-catcard-txt">
+            <h3 class="st-shop-catcard-title">{{ cat.title }}</h3>
+            {% if cat.subtitle %}<p class="st-shop-catcard-sub">{{ cat.subtitle }}</p>{% endif %}
+          </div>
+          <span class="st-shop-catcard-arrow" aria-hidden="true">→</span>
+        </div>
+      </a>
+      {% endfor %}
+      <a href="{{ more_url | default('/shop#catalog', true) }}" class="st-shop-catcard st-shop-catcard--more">
+        <div class="st-shop-catcard-more-inner">
+          <span class="st-shop-more-plus" aria-hidden="true">+</span>
+          <strong class="st-shop-more-title">{{ more_title | default('Xem thêm', true) }}</strong>
+          <span class="st-shop-more-sub">{{ more_sub | default('+3 danh mục', true) }}</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

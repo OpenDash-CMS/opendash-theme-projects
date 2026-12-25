@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "id": "sac-tuong/space-picker",
+  "title": "Bộ chọn 9 Không gian Tư vấn màu",
+  "category": "interactive",
+  "icon": "home",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề bên trái",
+      "type": "text",
+      "default": "BẮT ĐẦU TƯ VẤN MÀU CHO KHÔNG GIAN CỦA BẠN"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả",
+      "type": "textarea",
+      "default": "Chỉ cần để lại thông tin, chuyên gia Sắc Tường sẽ liên hệ và tư vấn phối màu 3D miễn phí cho bạn."
+    },
+    {
+      "key": "rooms",
+      "label": "Danh sách không gian",
+      "type": "repeater",
+      "min_items": 3,
+      "max_items": 12,
+      "item_label_field": "label",
+      "default": [
+        {
+          "label": "Phòng khách",
+          "icon_name": "st-icon-room-living"
+        },
+        {
+          "label": "Phòng ngủ",
+          "icon_name": "st-icon-room-bed"
+        },
+        {
+          "label": "Phòng bếp",
+          "icon_name": "st-icon-room-kitchen"
+        },
+        {
+          "label": "Phòng làm việc",
+          "icon_name": "st-icon-room-office"
+        },
+        {
+          "label": "Phòng trẻ em",
+          "icon_name": "st-icon-room-kids"
+        },
+        {
+          "label": "Ngoại thất",
+          "icon_name": "st-icon-room-exterior"
+        },
+        {
+          "label": "Nội thất",
+          "icon_name": "st-icon-room-interior"
+        },
+        {
+          "label": "Quán cafe",
+          "icon_name": "st-icon-room-cafe"
+        },
+        {
+          "label": "Khác",
+          "icon_name": "st-icon-store"
+        }
+      ],
+      "fields": [
+        {
+          "key": "label",
+          "label": "Tên không gian",
+          "type": "text",
+          "default": "Phòng khách"
+        },
+        {
+          "key": "icon_name",
+          "label": "Tên icon SVG",
+          "type": "text",
+          "default": "st-icon-room-living"
+        }
+      ]
+    }
+  ]
+}

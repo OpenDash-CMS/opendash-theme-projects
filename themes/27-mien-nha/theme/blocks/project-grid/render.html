@@ -1,0 +1,81 @@
+{% set v = variant | default("featured", true) %}
+{% set max_items = limit | default(4, true) %}
+{% set slug = term_slug | default("", true) %}
+{% if slug != "" %}
+  {% set projects = od_query(type="du_an", taxonomy="du_an_category", term=slug, sort="id_asc", limit=max_items) %}
+{% else %}
+  {% set projects = od_query(type="du_an", sort="id_asc", limit=max_items) %}
+{% endif %}
+
+{% if v == "recommended" %}
+<div class="mn-rec-grid">
+  {% for item in projects %}
+  {% set href = item.url | default("/du_an/" ~ item.slug, true) %}
+  {% set f = item.fields if (item.fields is defined and item.fields.district is defined) else (item.values | default({}, true)) %}
+  {% set district = f.district | default("Đang cập nhật", true) %}
+  {% set price_txt = f.price_label | default("Liên hệ", true) %}
+  {% set compare_txt = f.compare_price | default("", true) %}
+  {% set area_txt = f.area | default("50m2", true) %}
+  {% set badge_txt = f.badge | default("", true) %}
+  {% set img_id = item.cover_media | default(f.featured_image, true) %}
+  <article class="mn-rec-card">
+    <a class="mn-rec-thumb" href="{{ href }}">
+      {% if badge_txt != "" %}
+      <span class="mn-sale-badge">{{ badge_txt }}</span>
+      {% endif %}
+      {% if img_id %}
+        {{ od_image(img_id, class="mn-rec-img", alt=item.title, loading="lazy") }}
+      {% elif item.cover_url %}
+        <img class="mn-rec-img" src="{{ item.cover_url }}" alt="{{ item.title }}" loading="lazy">
+      {% endif %}
+    </a>
+    <div class="mn-rec-body">
+      <h3 class="mn-card-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+      <p class="mn-card-line">Quận/Huyện: {{ district }}</p>
+      <p class="mn-card-line">Giá: <span class="mn-price-red">{{ price_txt }}</span>{% if compare_txt != "" %} <span class="mn-price-old">Giá gốc: <s>{{ compare_txt }}</s></span>{% endif %}</p>
+      <p class="mn-card-line">Diện tích: {{ area_txt }}</p>
+    </div>
+  </article>
+  {% else %}
+  <p class="mn-empty">Chưa có dự án nào.</p>
+  {% endfor %}
+</div>
+{% else %}
+<div class="mn-feat-grid">
+  {% for item in projects %}
+  {% set href = item.url | default("/du_an/" ~ item.slug, true) %}
+  {% set f = item.fields if (item.fields is defined and item.fields.district is defined) else (item.values | default({}, true)) %}
+  {% set district = f.district | default("Đang cập nhật", true) %}
+  {% set price_txt = f.price_label | default("Liên hệ", true) %}
+  {% set compare_txt = f.compare_price | default("", true) %}
+  {% set area_txt = f.area | default("50m2", true) %}
+  {% set badge_txt = f.badge | default("", true) %}
+  {% set cat_txt = f.category_label | default("Dự án tiêu điểm", true) %}
+  {% set img_id = item.cover_media | default(f.featured_image, true) %}
+  <article class="mn-feat-card">
+    <a class="mn-feat-thumb" href="{{ href }}">
+      {% if badge_txt != "" %}
+      <span class="mn-sale-badge">{{ badge_txt }}</span>
+      {% endif %}
+      {% if img_id %}
+        {{ od_image(img_id, class="mn-feat-img", alt=item.title, loading="lazy") }}
+      {% elif item.cover_url %}
+        <img class="mn-feat-img" src="{{ item.cover_url }}" alt="{{ item.title }}" loading="lazy">
+      {% endif %}
+    </a>
+    <div class="mn-feat-body">
+      <h3 class="mn-card-title"><a href="{{ href }}">{{ item.title }}</a></h3>
+      <p class="mn-card-line">Quận/Huyện: {{ district }}</p>
+      <p class="mn-card-line">Giá: <span class="mn-price-red">{{ price_txt }}</span>{% if compare_txt != "" %} <span class="mn-price-old">Giá gốc: <s>{{ compare_txt }}</s></span>{% endif %}</p>
+      <p class="mn-card-line">Diện tích: {{ area_txt }}</p>
+    </div>
+    <div class="mn-feat-footer">
+      <a class="mn-feat-cat" href="/du_an">{{ cat_txt }}</a>
+      <a class="mn-feat-btn" href="{{ href }}">{{ cta_label | default("Xem ngay", true) }}</a>
+    </div>
+  </article>
+  {% else %}
+  <p class="mn-empty">Chưa có dự án tiêu biểu.</p>
+  {% endfor %}
+</div>
+{% endif %}

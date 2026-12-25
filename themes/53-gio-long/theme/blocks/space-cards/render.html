@@ -1,0 +1,28 @@
+{% set space_items = items | default([], true) %}
+{% set card_variant = variant | default('compact', true) %}
+{% if space_items %}
+<div class="gl-space-grid{% if card_variant == 'detailed' %} gl-space-grid-detailed{% endif %}">
+  {% for item in space_items %}
+  <a class="gl-space-card{% if card_variant == 'detailed' %} gl-space-card-detailed{% endif %}" href="{{ item.url | default('/bo-suu-tap', true) }}">
+    {% if item.image %}
+      {{ od_image(item.image, alt=item.title, class="gl-space-img", sizes="(max-width: 767px) 92vw, 400px", loading="eager") }}
+    {% else %}
+      <img class="gl-space-img" src="/themes/gio-long/assets/screenshot.png" alt="{{ item.title }}" loading="eager">
+    {% endif %}
+    <div class="gl-space-scrim" aria-hidden="true"></div>
+    <div class="gl-space-content">
+      <div class="gl-space-meta">
+        {% if item.eyebrow %}<span class="gl-space-eyebrow">{% if card_variant == 'detailed' %}&mdash; {% endif %}{{ item.eyebrow }}</span>{% endif %}
+        <h3 class="gl-space-title">{{ item.title }}</h3>
+        {% if item.description %}<p class="gl-space-desc">{{ item.description }}</p>{% endif %}
+      </div>
+      {% if item.cta_label %}
+      <span class="gl-space-pill-cta">{{ item.cta_label }} <span aria-hidden="true">&rarr;</span></span>
+      {% else %}
+      <span class="gl-space-arrow" aria-hidden="true">&rarr;</span>
+      {% endif %}
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}

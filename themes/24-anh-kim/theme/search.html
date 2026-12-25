@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ak-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ak-main ak-search-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ak-search-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":8,"left":0,"right":0}},"meta":{"class_name":"ak-crumbs-sec"}} -->
+<!-- od:core/row {"id":"ak-search-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ak-search-crumbs-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ak-search-crumbs-stack","props":{"direction":"column","gap":8}} -->
+<!-- od:core/breadcrumbs {"id":"ak-search-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/heading {"id":"ak-search-h1","props":{"level":"h1","text":"Tìm kiếm","size":"3xl","weight":"bold"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ak-search-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":48,"left":0,"right":0}},"meta":{"class_name":"ak-search-body-sec"}} -->
+<!-- od:core/row {"id":"ak-search-body-row","props":{"columns":1,"layout_mode":"equal","gap":24}} -->
+<!-- od:core/column {"id":"ak-search-body-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ak-search-body-stack","props":{"direction":"column","gap":24}} -->
+<!-- od:core/search-form {"id":"ak-search-form","props":{"placeholder":"Nhập tên trang sức hoặc bài viết...","submit_label":"Tìm kiếm","label":"Từ khóa tìm kiếm","label_source":"custom","show_type_filter":true,"preserve_type_filter":true}} /-->
+<!-- od:core/search-results {"id":"ak-search-results","props":{"show_facets":true,"show_excerpt":true,"empty_message":"Không tìm thấy kết quả phù hợp. Vui lòng thử lại với từ khóa khác.","empty_message_source":"custom","pagination_style":"numbers"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

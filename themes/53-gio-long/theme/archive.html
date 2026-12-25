@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="gl-body bg-od-canvas text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="gl-main-archive py-6">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"gl-arch-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":16}}} -->
+<!-- od:core/row {"id":"gl-arch-head-row","props":{"columns":1,"layout_mode":"equal","gap":10}} -->
+<!-- od:core/column {"id":"gl-arch-head-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"gl-arch-head-stack","props":{"direction":"column","gap":10}} -->
+<!-- od:core/breadcrumbs {"id":"gl-arch-crumbs","props":{"separator":"chevron","show_home_icon":true,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/archive-title {"id":"gl-arch-title","props":{"size":"3xl"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"gl-arch-loop-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":28}}} -->
+<!-- od:core/row {"id":"gl-arch-loop-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"gl-arch-loop-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"gl-arch-loop-stack","props":{"direction":"column","gap":24,"surface":"flat","radius":"xl","padding":{"top":24,"right":24,"bottom":28,"left":24}},"meta":{"class_name":"gl-panel gl-blog-panel"}} -->
+<!-- od:core/archive-loop {"id":"gl-arch-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":16},"show_taxonomy_filter":true,"filter_taxonomy":"category","filter_all_label":"Tất cả","empty_message":"Chưa có bài viết nào trong chuyên mục này."}} -->
+<!-- od:core/loop-item {"id":"gl-arch-item","props":{"surface":"none","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"gl-arch-img","props":{"aspect_ratio":"4_3","radius":"lg","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-meta {"id":"gl-arch-meta","props":{"items":["published_date"],"show_icons":false}} /-->
+<!-- od:core/entry-title {"id":"gl-arch-item-title","props":{"tag":"h2","size":"md","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"gl-arch-item-excerpt","props":{"max_chars":115,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/banner {"id":"gl-arch-promo-banner","props":{"bg_color":"#eef6f0","text_scheme":"dark","min_height":230,"content_layout":"stacked","v_align":"center","h_align":"start","radius":"xl","padding":{"top":28,"right":32,"bottom":28,"left":32}},"meta":{"class_name":"gl-promo-banner gl-blog-promo-banner"}} -->
+<!-- od:core/stack {"id":"gl-arch-banner-stack","props":{"direction":"column","gap":10,"max_width":"lg"}} -->
+<!-- od:core/heading {"id":"gl-arch-banner-h2","props":{"level":"h2","text":"Không gian mát lành. Sống an nhiên mỗi ngày","size":"2xl","weight":"bold"}} /-->
+<!-- od:core/text {"id":"gl-arch-banner-txt","props":{"content":"<p>Khám phá các dòng quạt chất lượng từ Gió Lộng</p>","font_size":"sm"}} /-->
+<!-- od:core/button {"id":"gl-arch-banner-btn","props":{"link_source":"custom","variant":"primary","size":"sm","radius":"full","cta":{"url":"/shop","label":"Xem ngay","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/banner -->
+<!-- od:core/archive-pagination {"id":"gl-arch-pag","props":{"pagination_mode":"numbers","prev_label":"‹","next_label":"›","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

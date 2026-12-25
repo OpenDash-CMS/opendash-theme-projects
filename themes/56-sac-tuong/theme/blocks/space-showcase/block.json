@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "sac-tuong/space-showcase",
+  "title": "Chọn màu theo Không gian sống",
+  "category": "content",
+  "icon": "layout",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "key": "eyebrow", "label": "Nhãn phụ", "type": "text", "default": "CHỌN MÀU SƠN THEO" },
+    { "key": "heading", "label": "Tiêu đề chính", "type": "text", "default": "Không gian sống" },
+    { "key": "description", "label": "Mô tả", "type": "textarea", "default": "Khám phá các bảng màu được chuyên gia phối sẵn cho từng không gian trong nhà." },
+    { "key": "cta_label", "label": "Nhãn nút", "type": "text", "default": "Xem tất cả không gian" },
+    { "key": "cta_url", "label": "Đường dẫn nút", "type": "url", "default": "/bang-mau" },
+    {
+      "key": "items",
+      "label": "Danh sách 5 không gian",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 6,
+      "item_label_field": "title",
+      "default": [
+        { "title": "Phòng khách", "count_label": "126+ bảng màu", "icon_file": "icon-space-living.svg", "url": "/bang-mau" },
+        { "title": "Phòng ngủ", "count_label": "96+ bảng màu", "icon_file": "icon-space-bed.svg", "url": "/bang-mau" },
+        { "title": "Nhà bếp", "count_label": "72+ bảng màu", "icon_file": "icon-space-kitchen.svg", "url": "/bang-mau" },
+        { "title": "Mặt tiền", "count_label": "110+ bảng màu", "icon_file": "icon-space-facade.svg", "url": "/bang-mau" },
+        { "title": "Văn phòng", "count_label": "80+ bảng màu", "icon_file": "icon-space-office.svg", "url": "/bang-mau" }
+      ],
+      "fields": [
+        { "key": "image", "label": "Ảnh không gian", "type": "media", "media_kind": "image" },
+        { "key": "icon_file", "label": "Icon SVG", "type": "text", "default": "icon-space-living.svg" },
+        { "key": "title", "label": "Tên không gian", "type": "text", "default": "Phòng khách" },
+        { "key": "count_label", "label": "Số bảng màu", "type": "text", "default": "126+ bảng màu" },
+        { "key": "url", "label": "Đường dẫn", "type": "url", "default": "/bang-mau" }
+      ]
+    }
+  ]
+}

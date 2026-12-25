@@ -1,0 +1,32 @@
+<section class="st-sec st-space-sec">
+  <div class="st-container">
+    <div class="st-split-rail">
+      <div class="st-rail-head">
+        {% if eyebrow %}<p class="st-eyebrow">{{ eyebrow }}</p>{% endif %}
+        <h2 class="st-h2">{{ heading }}</h2>
+        {% if description %}<p class="st-lead">{{ description }}</p>{% endif %}
+        {% if cta_label %}<a href="{{ cta_url | default('/bang-mau', true) }}" class="st-btn-pill-outline">{{ cta_label }}</a>{% endif %}
+      </div>
+      <div class="st-space-grid">
+        {% for item in items %}
+        <a href="{{ item.url | default('/bang-mau', true) }}" class="st-space-card">
+          <div class="st-space-thumb">
+            {% if item.image and item.image.url %}
+              {{ od_image(item.image, sizes="200px", class="st-space-img", alt=item.title, loading="eager") }}
+            {% else %}
+              <div class="st-img-placeholder st-space-img" aria-hidden="true"></div>
+            {% endif %}
+            {% set raw_ico = item.icon_file | default('icon-space-living.svg', true) | replace('.svg', '') %}
+            {% set ico_name = raw_ico if raw_ico[:3] == 'st-' else ('st-' ~ raw_ico) %}
+            <span class="st-space-badge" aria-hidden="true">
+              {{ od_icon(ico_name, "st-space-badge-svg") }}
+            </span>
+          </div>
+          <h3 class="st-space-title">{{ item.title }}</h3>
+          <p class="st-space-count">{{ item.count_label }}</p>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

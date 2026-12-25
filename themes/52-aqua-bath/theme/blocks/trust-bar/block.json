@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "aqua-bath/trust-bar",
+  "title": "Dải cam kết 4 tiêu chuẩn chân trang",
+  "category": "template",
+  "icon": "shield-check",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "items",
+      "label": "4 cam kết dịch vụ",
+      "type": "repeater",
+      "default": [
+        { "icon": "badge-check", "title": "Hàng chính hãng", "desc": "Cam kết 100% chính hãng" },
+        { "icon": "shield-check", "title": "Bảo hành đến 5 năm", "desc": "An tâm sử dụng dài lâu" },
+        { "icon": "truck", "title": "Miễn phí vận chuyển", "desc": "Cho đơn hàng từ 3.000.000đ" },
+        { "icon": "refresh-cw", "title": "Đổi trả dễ dàng", "desc": "Trong vòng 30 ngày" }
+      ],
+      "fields": [
+        { "key": "icon", "label": "Icon", "type": "text", "default": "shield-check" },
+        { "key": "title", "label": "Tiêu đề", "type": "text", "default": "Cam kết" },
+        { "key": "desc", "label": "Mô tả", "type": "text", "default": "Chính hãng 100%" }
+      ]
+    }
+  ]
+}

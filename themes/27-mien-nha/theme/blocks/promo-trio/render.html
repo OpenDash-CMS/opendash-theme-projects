@@ -1,0 +1,17 @@
+<div class="mn-promo-trio">
+  {% if img_1 %}
+  <a class="mn-promo-trio-card" href="{{ url_1 | default('/du_an', true) }}">
+    {{ od_image(img_1, alt=title_1 | default("Celadon City", true), class="mn-promo-trio-img", loading="eager") }}
+  </a>
+  {% endif %}
+  {% if img_2 %}
+  <a class="mn-promo-trio-card" href="{{ url_2 | default('/du_an', true) }}">
+    {{ od_image(img_2, alt=title_2 | default("Kho công nghiệp Minh Việt Ngọc Hồi", true), class="mn-promo-trio-img", loading="eager") }}
+  </a>
+  {% endif %}
+  {% if img_3 %}
+  <a class="mn-promo-trio-card" href="{{ url_3 | default('/du_an', true) }}">
+    {{ od_image(img_3, alt=title_3 | default("Skyway Residence", true), class="mn-promo-trio-img", loading="eager") }}
+  </a>
+  {% endif %}
+</div>

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "mien-nha/news-showcase",
+  "title": "Khối Hỏi đáp & Tin tức nhà đất",
+  "category": "content",
+  "icon": "newspaper",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Chế độ hiển thị",
+      "type": "select",
+      "default": "qa_boxes",
+      "options": [
+        { "label": "2 hộp Hỏi đáp & Tư vấn", "value": "qa_boxes" },
+        { "label": "Tin tức nhà đất (2x2)", "value": "news_grid" },
+        { "label": "Dải liên kết nhanh 4 cột", "value": "links_strip" },
+        { "label": "Danh sách tin cũ hơn", "value": "older_list" }
+      ]
+    },
+    {
+      "key": "box1_title",
+      "label": "Tiêu đề hộp 1",
+      "type": "text",
+      "default": "Hỏi Đáp BĐS"
+    },
+    {
+      "key": "box2_title",
+      "label": "Tiêu đề hộp 2",
+      "type": "text",
+      "default": "Tư Vấn Nội - Ngoại Thất"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "id": "sac-tuong/shop-category-grid",
+  "title": "Lưới 10 thẻ Danh mục Cửa hàng",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "categories",
+      "label": "Danh mục hiển thị (9 thẻ + Xem thêm)",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 9,
+      "item_label_field": "title",
+      "default": [
+        {
+          "title": "Sơn nội thất",
+          "subtitle": "6 sản phẩm",
+          "icon_name": "st-icon-room-living",
+          "url": "/product-category/son-noi-that",
+          "accent_color": "#5b3b8c"
+        },
+        {
+          "title": "Sơn ngoại thất",
+          "subtitle": "10 sản phẩm",
+          "icon_name": "st-icon-building",
+          "url": "/product-category/son-ngoai-that",
+          "accent_color": "#1d5fa7"
+        },
+        {
+          "title": "Sơn chống thấm",
+          "subtitle": "4 sản phẩm",
+          "icon_name": "st-icon-water",
+          "url": "/product-category/son-chong-tham",
+          "accent_color": "#c98416"
+        },
+        {
+          "title": "Sơn lót & Chất phủ",
+          "subtitle": "2 sản phẩm",
+          "icon_name": "st-icon-brush",
+          "url": "/product-category/son-lot-chat-phu",
+          "accent_color": "#1f6f4a"
+        },
+        {
+          "title": "Sơn đặc biệt",
+          "subtitle": "2 sản phẩm",
+          "icon_name": "st-icon-palette",
+          "url": "/product-category/son-dac-biet",
+          "accent_color": "#13294b"
+        },
+        {
+          "title": "Bột trét tường",
+          "subtitle": "2 sản phẩm",
+          "icon_name": "st-icon-brickwall",
+          "url": "/product-category/bot-tret-tuong",
+          "accent_color": "#d1621d"
+        },
+        {
+          "title": "Dụng cụ thi công",
+          "subtitle": "2 sản phẩm",
+          "icon_name": "st-icon-paint-can",
+          "url": "/product-category/dung-cu-thi-cong",
+          "accent_color": "#173c57"
+        },
+        {
+          "title": "Sơn lót chống kiềm",
+          "subtitle": "2 sản phẩm",
+          "icon_name": "st-icon-shield-check",
+          "url": "/product-category/son-lot-chong-kiem",
+          "accent_color": "#283655"
+        },
+        {
+          "title": "Sơn chống cháy",
+          "subtitle": "1 sản phẩm",
+          "icon_name": "st-icon-fire",
+          "url": "/product-category/son-dac-biet",
+          "accent_color": "#9b1c1c"
+        }
+      ],
+      "fields": [
+        {
+          "key": "image",
+          "label": "Ảnh danh mục",
+          "type": "media",
+          "media_kind": "image"
+        },
+        {
+          "key": "fallback_asset",
+          "label": "Ảnh mặc định trong theme",
+          "type": "text",
+          "default": "assets/images/cat-son-noi-that.jpg"
+        },
+        {
+          "key": "title",
+          "label": "Tên danh mục",
+          "type": "text",
+          "default": "Sơn nội thất"
+        },
+        {
+          "key": "subtitle",
+          "label": "Số sản phẩm",
+          "type": "text",
+          "default": "6 sản phẩm"
+        },
+        {
+          "key": "icon_name",
+          "label": "Tên icon SVG",
+          "type": "text",
+          "default": "st-icon-room-living"
+        },
+        {
+          "key": "accent_color",
+          "label": "Màu nhấn",
+          "type": "color",
+          "default": "#1f4b3f"
+        },
+        {
+          "key": "url",
+          "label": "Đường dẫn",
+          "type": "url",
+          "default": "/shop"
+        }
+      ]
+    },
+    {
+      "key": "more_title",
+      "label": "Tiêu đề thẻ cuối",
+      "type": "text",
+      "default": "Xem thêm"
+    },
+    {
+      "key": "more_sub",
+      "label": "Phụ đề thẻ cuối",
+      "type": "text",
+      "default": "+3 danh mục"
+    },
+    {
+      "key": "more_url",
+      "label": "Đường dẫn thẻ cuối",
+      "type": "url",
+      "default": "/shop#catalog"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ht-single-article-page">
+{{ od_part("header") }}
+<main id="main-content" class="py-6">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ht-single-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":12}}} -->
+<!-- od:core/row {"id":"ht-single-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ht-single-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ht-single-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-single-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":28}}} -->
+<!-- od:core/row {"id":"ht-single-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":16}}} -->
+<!-- od:core/column {"id":"ht-single-body-col","props":{"span":{"desktop":8,"mobile":12}},"meta":{"class_name":"ht-article-main"}} -->
+<!-- od:core/entry-title {"id":"ht-single-title","props":{"tag":"h1","size":"3xl"}} /-->
+<!-- od:core/entry-featured-image {"id":"ht-single-img","props":{"aspect_ratio":"16_9","hide_if_empty":true}} /-->
+<!-- od:core/entry-content {"id":"ht-single-content","props":{"prose_style":"default","fallback_to_fields":true}} /-->
+<!-- od:core/heading {"id":"ht-single-prod-h","props":{"level":"h2","text":"Một số sản phẩm bán chạy","size":"2xl"},"meta":{"class_name":"ht-section-heading"}} /-->
+<!-- od:core/product-list {"id":"ht-single-prods","props":{"query_mode":"dynamic","limit":4,"show_pagination":false,"layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":10},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":true}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ht-single-side-col","props":{"span":{"desktop":4,"mobile":12}},"meta":{"class_name":"ht-article-sidebar"}} -->
+<!-- od:core/stack {"id":"ht-single-side-stack","props":{"gap":16}} -->
+<!-- od:core/heading {"id":"ht-single-cats-h","props":{"level":"h2","text":"Danh mục sản phẩm","size":"lg"},"meta":{"class_name":"ht-filter-box-head"}} /-->
+<!-- od:core/product-categories {"id":"ht-single-cats","props":{"limit":6,"hide_empty":true}} /-->
+<!-- od:core/text {"id":"ht-single-promo","props":{"content":"<div class=\"ht-sidebar-promo\"><p class=\"ht-sidebar-promo-title\">Khám phá bộ sưu tập Hương Trầm</p><p>Tuyển chọn tinh dầu trầm hương và nước hoa chính hãng lưu hương bền lâu.</p><a class=\"ht-btn-crimson\" href=\"/shop\">Xem cửa hàng</a></div>"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-single-rel-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":20,"bottom":32}}} -->
+<!-- od:core/row {"id":"ht-single-rel-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ht-single-rel-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"ht-single-rel-h","props":{"level":"h2","text":"TIN TỨC LIÊN QUAN","size":"2xl"},"meta":{"class_name":"ht-section-heading ht-heading-center"}} /-->
+<!-- od:core/entry-related {"id":"ht-single-rel","props":{"limit":4,"columns":4}} -->
+<!-- od:core/loop-item {"id":"ht-single-rel-item","props":{"surface":"bordered"},"meta":{"class_name":"ht-blog-card"}} -->
+<!-- od:core/entry-featured-image {"id":"ht-single-rel-img","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ht-single-rel-title","props":{"tag":"h3","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"ht-single-rel-excerpt","props":{"max_chars":90,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/entry-related -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

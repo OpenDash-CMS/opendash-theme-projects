@@ -1,0 +1,55 @@
+<div class="st-promo-composite">
+  <section class="st-promo-hero">
+    <div class="st-promo-bg">
+      {% if bg_image and bg_image.url %}
+        {{ od_image(bg_image, sizes="100vw", class="st-promo-bg-img", alt="Ưu đãi Sắc Tường") }}
+      {% else %}
+        <div class="st-img-placeholder st-promo-bg-img" aria-hidden="true"></div>
+      {% endif %}
+    </div>
+    <div class="st-container st-promo-inner">
+      <div class="st-promo-copy">
+        {% if eyebrow %}<p class="st-promo-eyebrow">{{ eyebrow }}</p>{% endif %}
+        <h2 class="st-promo-h2">{{ heading | nl2br }}</h2>
+        {% if description %}<p class="st-promo-desc">{{ description }}</p>{% endif %}
+        <div class="st-promo-perks">
+          <div class="st-promo-perk">
+            <span class="st-perk-ico">{{ od_icon("st-icon-promo-sale", "st-perk-svg") }}</span>
+            <span>GIẢM ĐẾN<br>35%</span>
+          </div>
+          <div class="st-promo-perk">
+            <span class="st-perk-ico">{{ od_icon("st-icon-promo-ship", "st-perk-svg") }}</span>
+            <span>MIỄN PHÍ<br>VẬN CHUYỂN</span>
+          </div>
+          <div class="st-promo-perk">
+            <span class="st-perk-ico">{{ od_icon("st-icon-promo-gift", "st-perk-svg") }}</span>
+            <span>QUÀ TẶNG<br>HẤP DẪN</span>
+          </div>
+        </div>
+        {% if cta_label %}
+        <a href="{{ cta_url | default('/uu-dai', true) }}" class="st-btn st-btn-primary">{{ cta_label }} <span aria-hidden="true">→</span></a>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+  {% if categories and categories|length > 0 %}
+  <div class="st-floating-cats-wrap">
+    <div class="st-container">
+      <div class="st-floating-cats-card">
+        {% for cat in categories %}
+        <a href="{{ cat.url | default('/shop', true) }}" class="st-float-cat-item">
+          <span class="st-float-cat-thumb">
+            {% if cat.image and cat.image.url %}
+              {{ od_image(cat.image, sizes="90px", class="st-float-cat-img", alt=cat.title, loading="eager") }}
+            {% else %}
+              <div class="st-img-placeholder st-float-cat-img" aria-hidden="true"></div>
+            {% endif %}
+          </span>
+          <span class="st-float-cat-title">{{ cat.title }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</div>

@@ -1,0 +1,15 @@
+<div class="ht-routine-list">
+  <a href="{{ item1_url }}" class="ht-routine-item">
+    <span class="ht-routine-left"><strong class="ht-routine-num">01</strong>{% if item1_img %}<img src="{{ item1_img.url | default('') }}" alt="{{ item1_title }}">{% endif %}<strong class="ht-routine-name">{{ item1_title }}</strong></span>
+    <span class="ht-routine-price"><strong>{{ item1_price }}</strong></span>
+  </a>
+  <a href="{{ item2_url }}" class="ht-routine-item">
+    <span class="ht-routine-left"><strong class="ht-routine-num">02</strong>{% if item2_img %}<img src="{{ item2_img.url | default('') }}" alt="{{ item2_title }}">{% endif %}<strong class="ht-routine-name">{{ item2_title }}</strong></span>
+    <span class="ht-routine-price"><del>{{ item2_old }}</del><strong>{{ item2_price }}</strong></span>
+  </a>
+  <a href="{{ item3_url }}" class="ht-routine-item">
+    <span class="ht-routine-left"><strong class="ht-routine-num">03</strong>{% if item3_img %}<img src="{{ item3_img.url | default('') }}" alt="{{ item3_title }}">{% endif %}<strong class="ht-routine-name">{{ item3_title }}</strong></span>
+    <span class="ht-routine-price"><del>{{ item3_old }}</del><strong>{{ item3_price }}</strong></span>
+  </a>
+</div>
+<p style="text-align:right;margin-top:18px;"><a href="{{ cta_url | default('/shop') }}" style="display:inline-flex;align-items:center;gap:8px;background:#ac2027;color:#ffffff;padding:10px 22px;border-radius:999px;font-weight:600;text-decoration:none;white-space:nowrap;">{{ cta_label | default('Mua ngay deal hời') }} →</a></p>

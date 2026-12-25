@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="st-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="st-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"st-idx-hero-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","spacing_y":"lg"},"meta":{"class_name":"st-empty-hero","name":"Hero mặc định"}} -->
+    <!-- od:core/row {"id":"st-idx-hero-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"st-idx-hero-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"st-idx-hero-stack","props":{"direction":"column","gap":16,"align":"start"}} -->
+    <!-- od:core/badge {"id":"st-idx-badge","props":{"text":"BST MÀU SẮC MỚI 2026","variant":"outline","tone":"primary"}} /-->
+    <!-- od:core/heading {"id":"st-idx-h1","props":{"level":"h1","text":"Sơn nhà đẹp bắt đầu từ một màu sắc đúng","size":"4xl"}} /-->
+    <!-- od:core/text {"id":"st-idx-lead","props":{"content":"<p>Bảng màu thời thượng, bền đẹp vượt trội và thân thiện với môi trường cho mọi công trình dân dụng và kiến trúc.</p>","font_size":"lg","tone":"muted"}} /-->
+    <!-- od:core/button {"id":"st-idx-cta","props":{"link_source":"custom","variant":"primary","size":"md","cta":{"url":"/shop","label":"Khám phá sản phẩm","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"st-idx-prod-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"},"meta":{"name":"Sản phẩm nổi bật"}} -->
+    <!-- od:core/row {"id":"st-idx-prod-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+    <!-- od:core/column {"id":"st-idx-prod-col","props":{"span":12}} -->
+    <!-- od:core/heading {"id":"st-idx-prod-h2","props":{"level":"h2","text":"Sản phẩm khuyến mãi","size":"2xl"}} /-->
+    <!-- od:core/product-list {"id":"st-idx-products","props":{"query_mode":"dynamic","layout":"grid","sort":"newest","limit":10,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":12},"aspect_ratio":"1_1","show_quick_add":true,"show_badges":true,"show_rating":true,"show_wishlist":false,"hide_if_empty":true}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

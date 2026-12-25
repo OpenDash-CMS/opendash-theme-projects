@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "id": "huong-tram/ht-photo-stat-card",
+  "title": "Thẻ Ảnh & Chỉ Số Nổi Bật",
+  "category": "marketing",
+  "supports_children": false,
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Kiểu thẻ",
+      "type": "select",
+      "default": "stat",
+      "options": [
+        {
+          "label": "Thẻ câu chuyện lớn",
+          "value": "story"
+        },
+        {
+          "label": "Thẻ chỉ số",
+          "value": "stat"
+        }
+      ]
+    },
+    {
+      "key": "bg_url",
+      "label": "Ảnh nền",
+      "type": "media",
+      "media_kind": "image"
+    },
+    {
+      "key": "heading",
+      "label": "Tiêu đề / Số liệu",
+      "type": "text",
+      "default": "+3000"
+    },
+    {
+      "key": "subheading",
+      "label": "Nhãn phụ",
+      "type": "text",
+      "default": "Khách hàng toàn quốc"
+    },
+    {
+      "key": "description",
+      "label": "Mô tả ngắn",
+      "type": "textarea",
+      "default": "Hương Trầm tự hào mang đến những mùi hương chính hãng tinh tế."
+    },
+    {
+      "key": "footer_stat",
+      "label": "Chỉ số cuối thẻ (tùy chọn)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút",
+      "type": "text",
+      "default": "Tìm hiểu thêm"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn nút",
+      "type": "text",
+      "default": "/gioi-thieu"
+    }
+  ],
+  "render": "render.html"
+}

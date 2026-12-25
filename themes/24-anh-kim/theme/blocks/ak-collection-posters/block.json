@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "anh-kim/ak-collection-posters",
+  "title": "Dải poster bộ sưu tập mới",
+  "category": "marketing",
+  "icon": "layers",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề bộ sưu tập",
+      "type": "text",
+      "default": "BỘ SƯU TẬP MỚI"
+    },
+    {
+      "key": "posters",
+      "label": "Danh sách 5 poster bộ sưu tập",
+      "type": "repeater",
+      "default": [
+        { "title": "Trân trọng sẻ chia", "url": "/product-category/nhan-cuoi" },
+        { "title": "Trọn vẹn lời hứa trăm năm", "url": "/product-category/nhan-cuoi" },
+        { "title": "Tháng của nàng đẹp sang", "url": "/product-category/trang-suc-cuoi" },
+        { "title": "Quà tặng phái đẹp", "url": "/product-category/day-chuyen" },
+        { "title": "Gần tim thêm yêu thương", "url": "/product-category/vong-tay" }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tên bộ sưu tập", "type": "text", "default": "Bộ sưu tập mới" },
+        { "key": "url", "label": "Đường dẫn", "type": "url", "default": "/shop" },
+        { "key": "image", "label": "Ảnh poster", "type": "media" }
+      ]
+    }
+  ]
+}

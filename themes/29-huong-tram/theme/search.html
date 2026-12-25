@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ht-search-page">
+{{ od_part("header") }}
+<main id="main-content" class="py-8">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ht-search-form-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":16}}} -->
+<!-- od:core/row {"id":"ht-search-form-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"ht-search-form-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"ht-search-h1","props":{"level":"h1","text":"Tìm kiếm sản phẩm & bài viết","size":"3xl"}} /-->
+<!-- od:core/search-form {"id":"ht-search-form","props":{"preserve_type_filter":true,"label":"Nhập từ khóa tìm kiếm"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-search-res-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":28}}} -->
+<!-- od:core/row {"id":"ht-search-res-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ht-search-res-col","props":{"span":12}} -->
+<!-- od:core/search-results {"id":"ht-search-results","props":{"pagination_style":"numbers"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

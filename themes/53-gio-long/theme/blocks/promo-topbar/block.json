@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "gio-long/promo-topbar",
+  "title": "Thanh banner ưu đãi đầu trang",
+  "category": "marketing",
+  "icon": "sparkles",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "enabled",
+      "label": "Hiển thị thanh khuyến mãi",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "link_url",
+      "label": "Đường dẫn khi bấm",
+      "type": "url",
+      "default": "/shop"
+    },
+    {
+      "key": "alt_text",
+      "label": "Mô tả hình ảnh",
+      "type": "text",
+      "default": "Ưu đãi hè mát lạnh — Giảm ngay 10%, Voucher đến 200K, miễn phí giao hàng toàn quốc"
+    },
+    {
+      "key": "desktop_image",
+      "label": "Ảnh banner Desktop (tuỳ chọn, mặc định ảnh gói theme)",
+      "type": "media",
+      "default": null
+    },
+    {
+      "key": "mobile_image",
+      "label": "Ảnh banner Mobile (tuỳ chọn, mặc định ảnh gói theme)",
+      "type": "media",
+      "default": null
+    }
+  ]
+}

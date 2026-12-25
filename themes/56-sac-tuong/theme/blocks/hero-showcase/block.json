@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "sac-tuong/hero-showcase",
+  "title": "Hero Sắc Tường + 4 Cam kết",
+  "category": "marketing",
+  "icon": "sparkles",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "key": "bg_image", "label": "Ảnh nền Hero", "type": "media", "media_kind": "image" },
+    { "key": "eyebrow", "label": "Nhãn bộ sưu tập", "type": "text", "default": "BST MÀU SẮC MỚI 2026" },
+    { "key": "heading", "label": "Tiêu đề chính (H1)", "type": "textarea", "default": "SƠN NHÀ ĐẸP\nBẮT ĐẦU TỪ\nMỘT MÀU SẮC ĐÚNG" },
+    { "key": "subtitle", "label": "Mô tả ngắn", "type": "textarea", "default": "Bảng màu thời thượng, bền đẹp vượt trội và thân thiện với môi trường cho không gian sống hoàn hảo." },
+    { "key": "cta_primary_label", "label": "Nút chính", "type": "text", "default": "KHÁM PHÁ BỘ SƯU TẬP" },
+    { "key": "cta_primary_url", "label": "Đường dẫn nút chính", "type": "url", "default": "/bang-mau" },
+    { "key": "cta_secondary_label", "label": "Nút phụ", "type": "text", "default": "XEM TƯ VẤN" },
+    { "key": "cta_secondary_url", "label": "Đường dẫn nút phụ", "type": "url", "default": "/tu-van-mau" },
+    {
+      "key": "trust_items",
+      "label": "4 Cam kết chân Hero",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 4,
+      "item_label_field": "title",
+      "default": [
+        { "icon_file": "icon-hero-warranty.svg", "title": "BẢO HÀNH", "subtitle": "24 THÁNG" },
+        { "icon_file": "icon-hero-exchange.svg", "title": "1 ĐỔI 1", "subtitle": "TRONG 30 NGÀY" },
+        { "icon_file": "icon-hero-shipping.svg", "title": "MIỄN PHÍ", "subtitle": "GIAO HÀNG" },
+        { "icon_file": "icon-hero-eco.svg", "title": "THÂN THIỆN", "subtitle": "MÔI TRƯỜNG" }
+      ],
+      "fields": [
+        { "key": "icon_file", "label": "Tên file icon SVG", "type": "text", "default": "icon-hero-warranty.svg" },
+        { "key": "title", "label": "Dòng trên", "type": "text", "default": "BẢO HÀNH" },
+        { "key": "subtitle", "label": "Dòng dưới", "type": "text", "default": "24 THÁNG" }
+      ]
+    }
+  ]
+}

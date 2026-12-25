@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "sac-tuong/process-steps",
+  "title": "Quy trình 4 bước & Lợi ích dịch vụ",
+  "category": "content",
+  "icon": "layers",
+  "render": "render.html",
+  "allowed_contexts": [
+    "*",
+    "!loop_item"
+  ],
+  "fields": [
+    {
+      "key": "layout_variant",
+      "label": "Kiểu hiển thị",
+      "type": "select",
+      "default": "steps",
+      "options": [
+        {
+          "label": "Quy trình 4 bước có số & mũi tên",
+          "value": "steps"
+        },
+        {
+          "label": "Dải 5 lý do chọn Sắc Tường",
+          "value": "reasons"
+        }
+      ]
+    },
+    {
+      "key": "heading",
+      "label": "Tiêu đề mục",
+      "type": "text",
+      "default": "QUY TRÌNH TƯ VẤN MÀU"
+    },
+    {
+      "key": "subtitle",
+      "label": "Phụ đề",
+      "type": "text",
+      "default": "4 bước đơn giản để tìm ra bảng màu phù hợp nhất cho không gian của bạn"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách bước / lý do",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 6,
+      "item_label_field": "title",
+      "default": [
+        {
+          "step_num": "01",
+          "icon_name": "st-icon-house",
+          "title": "Chọn không gian",
+          "desc": "Chọn khu vực cần sơn hoặc phong cách yêu thích"
+        },
+        {
+          "step_num": "02",
+          "icon_name": "st-icon-brush",
+          "title": "Xác định phong cách",
+          "desc": "Chọn phong cách phù hợp với sở thích"
+        },
+        {
+          "step_num": "03",
+          "icon_name": "st-icon-palette",
+          "title": "Chọn bộ màu",
+          "desc": "Chuyên gia đề xuất bảng màu phù hợp"
+        },
+        {
+          "step_num": "04",
+          "icon_name": "st-icon-decision",
+          "title": "Nhận gợi ý & tư vấn",
+          "desc": "Nhận phối màu 3D và tư vấn chi tiết"
+        }
+      ],
+      "fields": [
+        {
+          "key": "step_num",
+          "label": "Số thứ tự (01-04)",
+          "type": "text",
+          "default": "01"
+        },
+        {
+          "key": "icon_name",
+          "label": "Tên icon SVG",
+          "type": "text",
+          "default": "st-icon-house"
+        },
+        {
+          "key": "title",
+          "label": "Tiêu đề",
+          "type": "text",
+          "default": "Chọn không gian"
+        },
+        {
+          "key": "desc",
+          "label": "Mô tả",
+          "type": "textarea",
+          "default": "Chọn khu vực cần sơn hoặc phong cách yêu thích"
+        }
+      ]
+    }
+  ]
+}

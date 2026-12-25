@@ -1,0 +1,11 @@
+<div class="ak-brands-wrap">
+  <div class="ak-inner">
+    <div class="ak-brands-row">
+      {% for it in items | default([], true) %}
+      <div class="ak-brand-item">
+        <span class="ak-brand-logo ak-brand-logo--{{ loop.index }}" role="img" aria-label="{{ it.name }}"></span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "id": "aqua-bath/video-reels",
+  "title": "Bộ sưu tập Video Mua sắm 9:16",
+  "category": "media",
+  "icon": "video",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "eyebrow",
+      "label": "Nhãn đầu mục",
+      "type": "text",
+      "default": "VIDEO SHOPPING"
+    },
+    {
+      "key": "heading",
+      "label": "Tiêu đề mục",
+      "type": "text",
+      "default": "BST Video Mua sắm"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả ngắn",
+      "type": "textarea",
+      "default": "Khám phá những sản phẩm phòng tắm cao cấp qua những thước phim truyền cảm hứng về không gian sống tinh tế và tiện nghi hơn mỗi ngày."
+    },
+    {
+      "key": "features",
+      "label": "3 điểm nhấn giá trị bên trái",
+      "type": "repeater",
+      "default": [
+        { "icon": "sparkles", "text": "Không gian\ntruyền cảm hứng" },
+        { "icon": "award", "text": "Sản phẩm chính hãng\ncao cấp" },
+        { "icon": "heart", "text": "Nâng tầm phong cách\nsống hiện đại" }
+      ],
+      "fields": [
+        { "key": "icon", "label": "Icon", "type": "text", "default": "sparkles" },
+        { "key": "text", "label": "Nội dung", "type": "textarea", "default": "Không gian truyền cảm hứng" }
+      ]
+    },
+    {
+      "key": "quote_text",
+      "label": "Câu chữ ký thương hiệu",
+      "type": "text",
+      "default": "A more beautiful Everyday"
+    },
+    {
+      "key": "quote_brand",
+      "label": "Tên thương hiệu chữ ký",
+      "type": "text",
+      "default": "AQUA BATH"
+    },
+    {
+      "key": "reels",
+      "label": "Danh sách Video Reel 9:16",
+      "type": "repeater",
+      "default": [
+        {
+          "badge": "Bồn cầu thông minh",
+          "views": "12.4K lượt xem",
+          "title": "Trải nghiệm bồn cầu thông minh - Nâng tầm tiện nghi",
+          "desc": "Công nghệ tự động đóng mở, sưởi ấm bệ ngồi và xả xoáy tiết kiệm nước cho phòng tắm hiện đại.",
+          "url": "/video-mua-sam",
+          "poster": null
+        },
+        {
+          "badge": "Lavabo đặt bàn",
+          "views": "8.7K lượt xem",
+          "title": "Vẻ đẹp tinh tế từ những chi tiết nhỏ",
+          "desc": "Gốm sứ tráng men Nano chống bám bẩn kết hợp vòi đồng mạ PVD sang trọng.",
+          "url": "/video-mua-sam",
+          "poster": null
+        },
+        {
+          "badge": "Sen tắm âm tường",
+          "views": "15.2K lượt xem",
+          "title": "Tắm là một trải nghiệm thư giãn",
+          "desc": "Bát sen trần thác nước kết hợp van điều nhiệt ổn định cho từng khoảnh khắc thư thái.",
+          "url": "/video-mua-sam",
+          "poster": null
+        },
+        {
+          "badge": "Gương LED",
+          "views": "9.4K lượt xem",
+          "title": "Ánh sáng tạo nên không gian khác biệt",
+          "desc": "Gương thông minh sấy sương chống mờ tích hợp ánh sáng dịu mắt ba chế độ màu.",
+          "url": "/video-mua-sam",
+          "poster": null
+        }
+      ],
+      "fields": [
+        { "key": "badge", "label": "Nhãn danh mục", "type": "text", "default": "Nổi bật" },
+        { "key": "views", "label": "Lượt xem hiển thị", "type": "text", "default": "12.4K lượt xem" },
+        { "key": "title", "label": "Tiêu đề video", "type": "text", "default": "Trải nghiệm thiết bị phòng tắm" },
+        { "key": "desc", "label": "Mô tả chi tiết", "type": "textarea", "default": "Giới thiệu bộ sưu tập phòng tắm Aqua Bath." },
+        { "key": "url", "label": "Đường dẫn chi tiết", "type": "text", "default": "/video-mua-sam" },
+        { "key": "poster", "label": "Ảnh bìa dọc 9:16", "type": "media", "default": null }
+      ]
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút xem tất cả",
+      "type": "text",
+      "default": "XEM TẤT CẢ VIDEO"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn xem tất cả",
+      "type": "text",
+      "default": "/video-mua-sam"
+    }
+  ]
+}

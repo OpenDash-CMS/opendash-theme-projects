@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mn-body">
+{{ od_part("header") }}
+<main id="main-content" class="mn-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"section-404-main","props":{"tag":"section","content_width":"boxed"},"meta":{"class_name":"mn-subpage-section mn-404-section","name":"Không tìm thấy trang"}} -->
+<!-- od:core/row {"id":"row-404-main","props":{"columns":1,"gap":0}} -->
+<!-- od:core/column {"id":"col-404-main","props":{"span":12}} -->
+<!-- od:core/heading {"id":"el-404-title","props":{"level":"h1","text":"404 — Không tìm thấy trang","size":"2xl"},"meta":{"class_name":"mn-page-title"}} /-->
+<!-- od:core/text {"id":"el-404-desc","props":{"font_size":"base"},"meta":{"class_name":"mn-404-desc"}} -->
+<p>Trang bạn tìm kiếm không tồn tại hoặc đã được di chuyển. Vui lòng quay lại trang chủ hoặc xem danh sách dự án mới nhất của Miền Nhà.</p>
+<!-- /od:core/text -->
+<!-- od:core/stack {"id":"stack-404-actions","props":{"direction":"row","align":"center","justify":"start","gap":12,"wrap":true},"meta":{"class_name":"mn-404-actions"}} -->
+<!-- od:core/button {"id":"el-404-home","props":{"link_source":"custom","cta":{"url":"/","label":"Về trang chủ","new_tab":false,"nofollow":false},"variant":"primary","size":"md"},"meta":{"class_name":"mn-btn-primary"}} /-->
+<!-- od:core/button {"id":"el-404-projects","props":{"link_source":"custom","cta":{"url":"/du_an","label":"Xem tất cả dự án","new_tab":false,"nofollow":false},"variant":"outline","size":"md"},"meta":{"class_name":"mn-btn-outline"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

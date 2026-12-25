@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "gio-long/news-mosaic",
+  "title": "Khối tin tức nổi bật 1 lớn + 4 nhỏ",
+  "category": "content",
+  "icon": "newspaper",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "eyebrow",
+      "label": "Nhãn đầu mục",
+      "type": "text",
+      "default": "TIN TỨC"
+    },
+    {
+      "key": "heading_line_1",
+      "label": "Tiêu đề dòng 1",
+      "type": "text",
+      "default": "Cập nhật tin tức"
+    },
+    {
+      "key": "heading_line_2",
+      "label": "Tiêu đề dòng 2",
+      "type": "text",
+      "default": "& xu hướng mới nhất"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả ngắn",
+      "type": "textarea",
+      "default": "Khám phá những thông tin mới nhất về sản phẩm, mẹo sử dụng và xu hướng công nghệ quạt hiện đại."
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút xem tất cả",
+      "type": "text",
+      "default": "Xem tất cả tin tức"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn trang tin tức",
+      "type": "url",
+      "default": "/tin-tuc"
+    },
+    {
+      "key": "query",
+      "label": "Truy vấn bài viết",
+      "use_field_set": "core/entry_query",
+      "defaults": {
+        "query_mode": "dynamic",
+        "type_key": "post",
+        "sort": "published_at_desc",
+        "limit": 7
+      }
+    }
+  ]
+}

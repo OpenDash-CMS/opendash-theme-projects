@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "gio-long/footer-trust-strip",
+  "title": "Dải cam kết dịch vụ & thanh toán chân trang",
+  "category": "template",
+  "icon": "shield-check",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "copyright_text",
+      "label": "Dòng bản quyền",
+      "type": "text",
+      "default": "© Bản quyền thuộc về Gió Lộng Demo · Vận hành trên OpenDash CMS."
+    },
+    {
+      "key": "badges",
+      "label": "Danh sách 5 cam kết dịch vụ",
+      "type": "repeater",
+      "button_label": "Thêm cam kết",
+      "item_label_field": "title",
+      "min_items": 1,
+      "max_items": 6,
+      "default": [
+        { "title": "FREESHIP TOÀN QUỐC", "subtitle": "Đơn từ 300.000đ", "icon_file": "policy-1.svg" },
+        { "title": "BẢO HÀNH CHÍNH HÃNG", "subtitle": "24 tháng tận nơi", "icon_file": "policy-2.svg" },
+        { "title": "ĐỔI TRẢ DỄ DÀNG", "subtitle": "Trong 30 ngày", "icon_file": "policy-3.svg" },
+        { "title": "HỖ TRỢ 24/7", "subtitle": "Hotline 1900 0053", "icon_file": "policy-4.svg" },
+        { "title": "THANH TOÁN AN TOÀN", "subtitle": "Bảo mật tuyệt đối", "icon_file": "policy-5.svg" }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tiêu đề cam kết", "type": "text", "default": "FREESHIP TOÀN QUỐC", "required": true },
+        { "key": "subtitle", "label": "Mô tả ngắn", "type": "text", "default": "Đơn từ 300.000đ" },
+        { "key": "icon_file", "label": "Tệp SVG trong assets/images/", "type": "text", "default": "policy-1.svg" }
+      ]
+    },
+    {
+      "key": "show_payments",
+      "label": "Hiển thị dải biểu tượng thanh toán",
+      "type": "boolean",
+      "default": true
+    }
+  ]
+}

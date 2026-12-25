@@ -1,0 +1,142 @@
+{
+  "manifest_version": 1,
+  "theme_id": "nhip-tho",
+  "name": "Nhịp Thở",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "nhip-tho",
+  "description": "Giao diện trung tâm Yoga & lớp vận động Nhịp Thở (Commerce OFF).",
+  "core_tailwind": true,
+  "recent_posts_limit": 6,
+  "screenshot": "assets/screenshot.webp",
+  "design_tokens": {
+    "colors": {
+      "primary": "#9d68b0",
+      "accent": "#f3815b",
+      "surface": "#ffffff",
+      "surface_alt": "#eeeeee",
+      "ink": "#202020",
+      "muted": "#666666",
+      "border": "#e5e5e5"
+    },
+    "fonts": {
+      "body": "'Inter', Arial, sans-serif",
+      "heading": "'Inter', Arial, sans-serif",
+      "mono": "monospace"
+    },
+    "radii": {
+      "card": "0px",
+      "button": "0px"
+    },
+    "spacing": {
+      "container_boxed": "1200px",
+      "container_wide": "1320px",
+      "container_gutter": "15px"
+    }
+  },
+  "styles": [
+    {
+      "handle": "nhip-tho",
+      "src": "assets/style.css",
+      "conditions": ["all"]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "nhip-tho",
+      "src": "assets/site.mjs",
+      "module": true,
+      "location": "footer",
+      "strategy": "defer",
+      "conditions": ["all"]
+    }
+  ],
+  "assets": [
+    "assets/style.css",
+    "assets/site.mjs",
+    "assets/screenshot.webp",
+    "assets/fonts/inter-latin-vietnamese.woff2",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/images/logo.svg",
+    "assets/images/logo-white.svg",
+    "assets/images/page-banner.jpg"
+  ],
+  "menus": [
+    "primary",
+    "footer_info",
+    "footer_links",
+    "footer_connect"
+  ],
+  "templates": [
+    { "kind": "index", "file": "index.html" },
+    { "kind": "page", "file": "page.html" },
+    { "kind": "single", "file": "single.html" },
+    { "kind": "single", "file": "single-post.html", "content_type": "post" },
+    { "kind": "single", "file": "single-khoa_hoc.html", "content_type": "khoa_hoc" },
+    { "kind": "archive", "file": "archive.html" },
+    { "kind": "archive", "file": "archive-post.html", "content_type": "post" },
+    { "kind": "archive", "file": "archive-khoa_hoc.html", "content_type": "khoa_hoc" },
+    { "kind": "taxonomy", "file": "taxonomy.html" },
+    { "kind": "search", "file": "search.html" },
+    { "kind": "not_found", "file": "404.html" }
+  ],
+  "page_layouts": [
+    { "key": "default", "label": "Mặc định", "file": "page-layouts/default.html" },
+    { "key": "landing", "label": "Trang chủ Landing", "file": "page-layouts/landing.html" },
+    { "key": "full_width", "label": "Toàn chiều rộng", "file": "page-layouts/full-width.html" }
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html",
+    "pre-footer-cta": "template-part/pre-footer-cta.html",
+    "page-heading": "template-part/page-heading.html",
+    "sidebar-courses": "template-part/sidebar-courses.html",
+    "sidebar-blog": "template-part/sidebar-blog.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks",
+    "pre-footer-cta": "blocks",
+    "page-heading": "blocks",
+    "sidebar-courses": "blocks",
+    "sidebar-blog": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Đầu trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "pre-footer-cta": {
+      "label": "Thanh CTA cuối trang",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "page-heading": {
+      "label": "Tiêu đề trang",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "page"
+    },
+    "sidebar-courses": {
+      "label": "Thanh bên Khóa học",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "archive"
+    },
+    "sidebar-blog": {
+      "label": "Thanh bên Tin tức",
+      "group": "advanced",
+      "data_context": "site",
+      "preview_target": "archive"
+    }
+  }
+}

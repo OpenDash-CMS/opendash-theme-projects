@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ht-shop-page">
+{{ od_part("header") }}
+<main id="main-content" class="pb-10">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ht-shop-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":28}},"meta":{"name":"Shop Header","class_name":"ht-page-banner"}} -->
+<!-- od:core/row {"id":"ht-shop-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"ht-shop-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ht-shop-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/archive-title {"id":"ht-shop-title","props":{"size":"4xl"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-shop-cats-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":8}},"meta":{"name":"Shop Categories"}} -->
+<!-- od:core/row {"id":"ht-shop-cats-row","props":{"columns":1,"layout_mode":"equal","gap":12}} -->
+<!-- od:core/column {"id":"ht-shop-cats-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"ht-shop-cats-h","props":{"level":"h2","text":"DANH MỤC SẢN PHẨM","size":"2xl"},"meta":{"class_name":"ht-section-heading"}} /-->
+<!-- od:core/product-categories {"id":"ht-shop-cats","props":{"limit":6,"hide_empty":true}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-shop-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":24}},"meta":{"name":"Shop Catalog"}} -->
+<!-- od:core/row {"id":"ht-shop-body-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":16}}} -->
+<!-- od:core/column {"id":"ht-shop-sidebar-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"ht-shop-sidebar"}} -->
+<!-- od:core/stack {"id":"ht-shop-sidebar-stack","props":{"gap":16}} -->
+<!-- od:core/heading {"id":"ht-shop-filter-h","props":{"level":"h2","text":"Bộ lọc sản phẩm","size":"lg"},"meta":{"class_name":"ht-filter-box-head"}} /-->
+<!-- od:core/product-search {"id":"ht-shop-search","props":{"show_live_suggestions":true,"show_button":true}} /-->
+<!-- od:core/product-filters {"id":"ht-shop-filters","props":{}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ht-shop-main-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"ht-shop-main"}} -->
+<!-- od:core/product-sort {"id":"ht-shop-sort","props":{}} /-->
+<!-- od:core/product-active-filters {"id":"ht-shop-active-filters","props":{}} /-->
+<!-- od:core/product-list {"id":"ht-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":16,"show_pagination":true,"layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":10},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":true,"show_category":true}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-shop-fav-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":20,"bottom":28}},"meta":{"name":"Featured Products"}} -->
+<!-- od:core/row {"id":"ht-shop-fav-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ht-shop-fav-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"ht-shop-fav-h","props":{"level":"h2","text":"SẢN PHẨM YÊU THÍCH","size":"2xl"},"meta":{"class_name":"ht-section-heading ht-heading-center"}} /-->
+<!-- od:core/product-list {"id":"ht-shop-fav-grid","props":{"query_mode":"dynamic","offset":5,"limit":5,"show_pagination":false,"layout":"grid","columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":10},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":true,"show_category":true}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

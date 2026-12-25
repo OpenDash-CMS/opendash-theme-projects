@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ak-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ak-main ak-layout-full">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ak-fw-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":6,"left":0,"right":0}},"meta":{"class_name":"ak-crumbs-sec"}} -->
+<!-- od:core/row {"id":"ak-fw-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ak-fw-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ak-fw-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ak-fw-sec","props":{"tag":"section","content_width":"full","bleed":true,"padding":{"top":0,"bottom":0,"left":0,"right":0}},"meta":{"class_name":"ak-shell-full"}} -->
+<!-- od:core/row {"id":"ak-fw-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ak-fw-col","props":{"span":12}} -->
+<!-- od:core/entry-content {"id":"ak-fw-content","props":{"prose_style":"none"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

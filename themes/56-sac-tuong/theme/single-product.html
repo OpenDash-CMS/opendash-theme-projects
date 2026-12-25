@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="st-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="st-main st-single-product-wrap">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"st-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":8}},"meta":{"class_name":"st-breadcrumbs-sec","name":"Điều hướng sản phẩm"}} -->
+    <!-- od:core/breadcrumbs {"id":"st-prod-crumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"st-prod-main-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":28}},"meta":{"class_name":"st-product-detail-sec","name":"Thông tin sản phẩm"}} -->
+    <!-- od:core/row {"id":"st-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":32,"tablet":24,"mobile":20}}} -->
+    <!-- od:core/column {"id":"st-prod-gallery-col","props":{"span":{"desktop":5,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"st-prod-gallery-stack","props":{"direction":"column","gap":14,"align":"stretch"}} -->
+    <!-- od:core/product-gallery {"id":"st-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"lg"}} /-->
+    <!-- od:core/social-share {"id":"st-prod-share","props":{"heading":"Chia sẻ:","show_facebook":true,"show_x":true,"show_linkedin":true,"show_email":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"st-prod-buy-col","props":{"span":{"desktop":7,"mobile":12}}} -->
+    <!-- od:core/stack {"id":"st-prod-buy-stack","props":{"direction":"column","gap":14,"align":"stretch"}} -->
+    <!-- od:core/entry-title {"id":"st-prod-title","props":{"tag":"h1","size":"3xl"}} /-->
+    <!-- od:core/product-buy-box {"id":"st-prod-buy-box","props":{"show_sku":true,"show_stock":true,"show_buy_now":true,"button_label":"THÊM VÀO GIỎ","buy_now_label":"MUA NGAY","sticky_mobile":false}} /-->
+    <!-- od:sac-tuong/product-perks {"id":"st-prod-perks","props":{"promo_badge":"ƯU ĐÃI ĐẶC BIỆT","promo_title":"Quà tặng dành riêng cho bạn!","promo_desc":"Nhận ngay 1 phiếu mua hàng giảm 10% khi mua đơn hàng nguyên giá từ 3.000.000đ","promo_date":"Áp dụng từ 01.08.2026","gift_title":"QUÀ TẶNG","gift_sub":"Mua sắm ngay để nhận những phần quà hấp dẫn!","gift_item":"(Quà tặng) Bột Trét Tường Nội Thất Sắc Tường 40Kg — Trị giá: 300.000đ","fallback_gift_asset":"assets/images/promo-gift-box.png"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"st-prod-related-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":28}},"meta":{"class_name":"st-product-related-sec","name":"Sản phẩm tương tự"}} -->
+    <!-- od:core/stack {"id":"st-prod-related-stack","props":{"direction":"column","gap":18,"align":"stretch"}} -->
+    <!-- od:core/related-products {"id":"st-prod-related","props":{"source_mode":"current","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":12,"mobile":12},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"st-prod-tabs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":28}},"meta":{"class_name":"st-product-tabs-sec","name":"Mô tả & Bảo quản"}} -->
+    <!-- od:core/tabs {"id":"st-prod-tabs","props":{"style":"underline","default_tab":1,"aria_label":"Chi tiết sản phẩm"}} -->
+    <!-- od:core/tab-panel {"id":"st-tab-desc","props":{"title":"MÔ TẢ SẢN PHẨM"}} -->
+    <!-- od:core/entry-content {"id":"st-prod-content","props":{"prose_style":"wide","fallback_to_fields":true}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"st-tab-guide","props":{"title":"HƯỚNG DẪN BẢO QUẢN"}} -->
+    <!-- od:core/spec-list {"id":"st-prod-storage","props":{"heading":"Khuyến nghị bảo quản & thi công","variant":"specs","columns":1,"items":[{"label":"Điều kiện bảo quản","meta":"Kho thoáng mát","detail":"Đậy kín nắp thùng, đặt nơi khô ráo từ 10°C – 35°C, tránh ánh nắng trực tiếp và nguồn nhiệt."},{"label":"Tỷ lệ pha loãng","meta":"Nước sạch","detail":"Pha tối đa 5% – 10% nước sạch tùy bề mặt tường và dụng cụ lăn/phun sơn."},{"label":"Thời gian khô","meta":"Tiêu chuẩn","detail":"Khô bề mặt sau 30 phút; sơn lớp kế tiếp tối thiểu sau 2 giờ ở điều kiện thông thoáng."}]}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- od:core/tab-panel {"id":"st-tab-warranty","props":{"title":"GIAO HÀNG & ĐỔI TRẢ"}} -->
+    <!-- od:core/feature-list {"id":"st-prod-delivery","props":{"variant":"cards","columns":2,"items":[{"icon":"truck","title":"Giao hàng công trình toàn quốc","description":"Miễn phí vận chuyển nội thành cho đơn hàng từ 1.000.000đ trở lên, giao nhanh trong 24–48 giờ."},{"icon":"shield","title":"Cam kết chính hãng 100%","description":"Bảo hành màng sơn 6–10 năm theo quy trình chuẩn Sắc Tường và đổi trả trong 30 ngày nếu lỗi NSX."}]}} /-->
+    <!-- /od:core/tab-panel -->
+    <!-- /od:core/tabs -->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"st-prod-reviews-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":28}},"meta":{"class_name":"st-product-reviews-sec","name":"Đánh giá sản phẩm"}} -->
+    <!-- od:core/product-reviews {"id":"st-prod-reviews","props":{"heading":"Đánh giá sản phẩm","limit":10,"show_form":true}} /-->
+    <!-- /od:core/section -->
+    <!-- od:core/section {"id":"st-prod-news-sec","props":{"tag":"section","content_width":"boxed","surface":"alt","padding":{"top":36,"bottom":48}},"meta":{"class_name":"st-shop-news-sec","name":"Tin khuyến mãi"}} -->
+    <!-- od:core/row {"id":"st-prod-news-hr","props":{"layout_mode":"grid_12","gap":16,"v_align":"end"}} -->
+    <!-- od:core/column {"id":"st-prod-news-hl","props":{"span":{"desktop":9,"mobile":7}}} -->
+    <!-- od:core/heading {"id":"st-prod-news-h2","props":{"level":"h2","text":"TIN KHUYẾN MÃI","size":"2xl"}} /-->
+    <!-- /od:core/column -->
+    <!-- od:core/column {"id":"st-prod-news-hright","props":{"span":{"desktop":3,"mobile":5},"text_align":"end"}} -->
+    <!-- od:core/button {"id":"st-prod-news-btn","props":{"link_source":"custom","variant":"outline","size":"sm","radius":"full","cta":{"url":"/tin-tuc","label":"Xem thêm →","new_tab":false,"nofollow":false}}} /-->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- od:core/list {"id":"st-prod-news-list","props":{"type_key":"post","query_mode":"dynamic","limit":4,"offset":0,"pagination_mode":"none","layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":18,"tablet":14,"mobile":12}}} -->
+    <!-- od:core/loop-item {"id":"st-prod-news-item","props":{"surface":"bordered","card_link_to_entry":true,"padding":{"top":12,"right":12,"bottom":14,"left":12}}} -->
+    <!-- od:core/entry-featured-image {"id":"st-prod-news-img","props":{"aspect_ratio":"3_2","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-terms {"id":"st-prod-news-cat","props":{"taxonomy_key":"category","style":"pill","max_items":1,"link_to_term":false,"hide_if_empty":true}} /-->
+    <!-- od:core/stack {"id":"st-prod-news-txt","props":{"direction":"column","gap":6,"align":"start"}} -->
+    <!-- od:core/entry-meta {"id":"st-prod-news-m","props":{"items":["published_date"],"show_icons":false}} /-->
+    <!-- od:core/entry-title {"id":"st-prod-news-t","props":{"tag":"h3","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+    <!-- od:core/entry-excerpt {"id":"st-prod-news-ex","props":{"max_chars":96,"max_lines":"2","font_size":"sm"}} /-->
+    <!-- od:core/text {"id":"st-prod-news-more","props":{"content":"<span class=\"st-news-readmore\">Đọc thêm →</span>","font_size":"sm"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/list -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mn-body">
+{{ od_part("header") }}
+<main id="main-content" class="mn-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"section-index-hero","props":{"tag":"section","content_width":"boxed"},"meta":{"class_name":"mn-archive-section","name":"Danh sách mặc định"}} -->
+<!-- od:core/row {"id":"row-index-main","props":{"columns":1,"gap":0}} -->
+<!-- od:core/column {"id":"col-index-main","props":{"span":12}} -->
+<!-- od:core/heading {"id":"el-index-heading","props":{"level":"h1","text":"Dự án &amp; Tin tức mới nhất","size":"2xl"},"meta":{"class_name":"mn-section-title"}} /-->
+<!-- od:core/archive-loop {"id":"el-index-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16}},"meta":{"class_name":"mn-post-grid"}} -->
+<!-- od:core/loop-item {"id":"el-index-loop-item","props":{"layout":"vertical","surface":"bordered","radius":"none","padding":{"top":12,"right":12,"bottom":12,"left":12},"card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"el-index-img","props":{"aspect_ratio":"16_9","radius":"none","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"el-index-title","props":{"tag":"h2","size":"md","link_to_entry":true,"max_lines":"2"}} /-->
+<!-- od:core/entry-meta {"id":"el-index-meta","props":{"items":["published_date"],"date_format":"site_default","separator":"dot","show_icons":false}} /-->
+<!-- od:core/entry-excerpt {"id":"el-index-excerpt","props":{"max_chars":140,"font_size":"sm","max_lines":"3","hide_if_empty":true}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"el-index-pagination","props":{"pagination_mode":"numbers","appearance":"plain"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

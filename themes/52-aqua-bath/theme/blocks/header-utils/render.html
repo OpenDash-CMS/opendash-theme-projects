@@ -1,0 +1,13 @@
+<div class="ab-header-utils">
+  <a href="tel:{{ hotline | default('19006750') | replace(' ', '') }}" class="ab-util-link ab-util-hotline">
+    <span class="ab-util-icon" aria-hidden="true">{{ od_icon("phone", class="w-4 h-4") }}</span>
+    <span class="ab-util-text">
+      <strong>{{ hotline | default("1900 6750") }}</strong>
+      <small>{{ hotline_note | default("Hỗ trợ 24/7") }}</small>
+    </span>
+  </a>
+  <a href="{{ account_url | default('/account') }}" class="ab-util-link ab-util-account">
+    <span class="ab-util-icon" aria-hidden="true">{{ od_icon("user", class="w-4 h-4") }}</span>
+    <span class="ab-util-label">{{ account_label | default("Tài khoản") }}</span>
+  </a>
+</div>

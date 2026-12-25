@@ -1,0 +1,18 @@
+<div class="ht-hero-card">
+  {% if bg_url %}<img class="ht-hero-bg" src="{{ bg_url.url | default('') }}" alt="{{ title }}">{% endif %}
+  <div class="ht-hero-overlay">
+    <h1 class="ht-hero-title">{{ title }}</h1>
+    <p class="ht-hero-sub">{{ subtitle }}</p>
+    {% if card_title %}
+    <div class="ht-hero-mini-card">
+      {% if card_img %}<img src="{{ card_img.url | default('') }}" alt="{{ card_title }}">{% endif %}
+      <div>
+        <div style="font-weight:700;font-size:14px;">{{ card_title }}</div>
+        <div style="font-size:12px;color:#4b5563;margin:2px 0 8px;">{{ card_cat }}</div>
+        <a href="{{ card_url | default('/shop') }}" style="display:inline-block;padding:4px 12px;border:1px solid #d1d5db;border-radius:999px;font-size:12px;color:#111827;text-decoration:none;">Đặt hàng →</a>
+      </div>
+    </div>
+    {% endif %}
+    <a class="ht-pill-cta" href="{{ cta_url | default('/shop') }}">{{ cta_label | default('Tìm hiểu thêm') }} <span class="ht-pill-cta-dot">→</span></a>
+  </div>
+</div>

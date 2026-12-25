@@ -1,0 +1,68 @@
+<div class="ab-look-wrap" data-ab-hotspot-root>
+  <div class="ab-sec-head">
+    <p class="ab-eyebrow-line"><span>{{ eyebrow | default("SHOPPABLE IMAGE") }}</span></p>
+    <h2 class="ab-sec-title">{{ heading | default("Mua sắm qua ảnh") }}</h2>
+    <p class="ab-sec-desc">{{ subtitle | replace('\n', '<br>') | safe }}</p>
+  </div>
+  <div class="ab-look-canvas">
+    {% if room_image and room_image.url %}
+      {{ od_image(room_image, sizes="(max-width:767px) 100vw, 1320px", class="ab-look-img", alt=heading | default("Mua sắm qua ảnh"), loading="eager") }}
+    {% else %}
+      <img class="ab-look-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1320 560'%3E%3Crect width='1320' height='560' fill='%23dcd5ca'/%3E%3C/svg%3E" alt="{{ heading | default('Mua sắm qua ảnh') }}">
+    {% endif %}
+    {% for hs in hotspots %}
+    {% set p = od_product(hs.product_slug) if hs.product_slug else none %}
+    {% set p_title = p.title if p else hs.product_title %}
+    {% set p_price = p.price_formatted if p else hs.product_price %}
+    {% set p_url = (p.url if p and p.url else hs.product_url) | default('/shop') %}
+    {% set p_img = p.thumbnail_url if p and p.thumbnail_url else none %}
+    <div class="ab-hotspot-item" data-ab-hotspot-item style="left:{{ hs.x_desk }}%;top:{{ hs.y_desk }}%;">
+      <button type="button" class="ab-hotspot-pin" data-ab-hotspot-btn aria-expanded="false" aria-label="{{ p_title }}">
+        {{ od_icon("plus", class="w-4 h-4") }}
+      </button>
+      <div class="ab-hotspot-popover {% if hs.x_desk > 65 %}is-left{% endif %}" data-ab-hotspot-card>
+        <div class="ab-hs-pop-row">
+          {% if hs.product_image and hs.product_image.url %}
+            {{ od_image(hs.product_image, sizes="64px", class="ab-hs-pop-img", alt=p_title, loading="eager") }}
+          {% elif p_img %}
+            <img class="ab-hs-pop-img" src="{{ p_img }}" alt="{{ p_title }}" loading="eager">
+          {% endif %}
+          <div class="ab-hs-pop-meta">
+            <a href="{{ p_url }}" class="ab-hs-pop-title">{{ p_title }}</a>
+            <p class="ab-hs-pop-price">{{ p_price }}</p>
+            <a href="{{ p_url }}" class="ab-hs-pop-link">Xem chi tiết &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="ab-look-mobile-strip">
+    {% for hs in hotspots %}
+    {% set p = od_product(hs.product_slug) if hs.product_slug else none %}
+    {% set p_title = p.title if p else hs.product_title %}
+    {% set p_price = p.price_formatted if p else hs.product_price %}
+    {% set p_url = (p.url if p and p.url else hs.product_url) | default('/shop') %}
+    {% set p_img = p.thumbnail_url if p and p.thumbnail_url else none %}
+    <a href="{{ p_url }}" class="ab-look-mini-card">
+      {% if hs.product_image and hs.product_image.url %}
+        {{ od_image(hs.product_image, sizes="60px", class="ab-look-mini-img", alt=p_title, loading="eager") }}
+      {% elif p_img %}
+        <img class="ab-look-mini-img" src="{{ p_img }}" alt="{{ p_title }}" loading="eager">
+      {% else %}
+        <img class="ab-look-mini-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23eef1f4'/%3E%3C/svg%3E" alt="{{ p_title }}">
+      {% endif %}
+      <span class="ab-look-mini-body">
+        <span class="ab-look-mini-title">{{ p_title }}</span>
+        <span class="ab-look-mini-price">{{ p_price }}</span>
+      </span>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="ab-center-cta">
+    <a href="{{ cta_url | default('/bo-suu-tap') }}" class="ab-pill-dark">
+      <span>{{ cta_label | default("KHÁM PHÁ BỘ SƯU TẬP") }}</span>
+      <span class="ab-pill-circle-light" aria-hidden="true">{{ od_icon("arrow-right", class="w-3.5 h-3.5") }}</span>
+    </a>
+  </div>
+</div>

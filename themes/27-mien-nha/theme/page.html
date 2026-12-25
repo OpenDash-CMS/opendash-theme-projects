@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="mn-body">
+{{ od_part("header") }}
+<main id="main-content" class="mn-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"section-page-body","props":{"tag":"section","content_width":"boxed"},"meta":{"class_name":"mn-subpage-section mn-page-section","name":"Nội dung trang"}} -->
+<!-- od:core/breadcrumbs {"id":"el-page-breadcrumbs","props":{"separator":"slash","show_home_icon":false,"hide_on_home":true,"align":"left"},"meta":{"class_name":"mn-breadcrumbs"}} /-->
+<!-- od:core/row {"id":"row-page-body","props":{"columns":1,"gap":0}} -->
+<!-- od:core/column {"id":"col-page-body","props":{"span":12}} -->
+<!-- od:core/entry-title {"id":"el-page-title","props":{"tag":"h1","size":"2xl"},"meta":{"class_name":"mn-page-title"}} /-->
+<!-- od:core/entry-content {"id":"el-page-content","props":{"prose_style":"none","fallback_to_fields":true},"meta":{"class_name":"mn-page-content"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

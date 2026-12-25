@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "sac-tuong/color-trends",
+  "title": "Bộ sưu tập Xu hướng màu sắc",
+  "category": "content",
+  "icon": "palette",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    { "key": "eyebrow", "label": "Nhãn phụ", "type": "text", "default": "BỘ SƯU TẬP MÀU 2026" },
+    { "key": "heading", "label": "Tiêu đề chính", "type": "text", "default": "Xu hướng màu sắc năm 2026" },
+    { "key": "description", "label": "Mô tả", "type": "textarea", "default": "Những gam màu thiên nhiên đang làm mưa làm gió trong năm 2026." },
+    { "key": "cta_label", "label": "Nhãn nút", "type": "text", "default": "Xem tất cả 2000+ màu" },
+    { "key": "cta_url", "label": "Đường dẫn nút", "type": "url", "default": "/bang-mau" },
+    {
+      "key": "swatches",
+      "label": "5 màu xu hướng",
+      "type": "repeater",
+      "min_items": 1,
+      "max_items": 6,
+      "item_label_field": "name",
+      "default": [
+        { "name": "Sage Green", "hex": "#A9B99A", "text_dark": false, "url": "/bang-mau" },
+        { "name": "Warm Brown", "hex": "#B07D5A", "text_dark": false, "url": "/bang-mau" },
+        { "name": "Earth Tone", "hex": "#C49B7A", "text_dark": false, "url": "/bang-mau" },
+        { "name": "Olive Green", "hex": "#60775A", "text_dark": false, "url": "/bang-mau" },
+        { "name": "Terracotta", "hex": "#B9755B", "text_dark": false, "url": "/bang-mau" }
+      ],
+      "fields": [
+        { "key": "image", "label": "Ảnh phối cảnh", "type": "media", "media_kind": "image" },
+        { "key": "name", "label": "Tên màu", "type": "text", "default": "Sage Green" },
+        { "key": "hex", "label": "Mã màu HEX", "type": "color", "default": "#A9B99A" },
+        { "key": "text_dark", "label": "Chữ màu tối trên nền sáng", "type": "boolean", "default": false },
+        { "key": "url", "label": "Đường dẫn", "type": "url", "default": "/bang-mau" }
+      ]
+    }
+  ]
+}

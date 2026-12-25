@@ -1,0 +1,45 @@
+<section class="ak-about-sec">
+  <div class="ak-inner ak-about-grid">
+    <div class="ak-about-media">
+      <span class="ak-about-flourish-top" aria-hidden="true"></span>
+      <div class="ak-about-photos">
+        <div class="ak-about-photo ak-about-photo-left">
+          {% if image_left is mapping and image_left.url %}
+          {{ od_image(image_left, alt="Nghệ thuật chế tác trang sức Ánh Kim", loading="lazy") }}
+          {% else %}
+          <div class="ak-about-photo-empty" aria-hidden="true"></div>
+          {% endif %}
+        </div>
+        <div class="ak-about-photo ak-about-photo-right">
+          {% if image_right is mapping and image_right.url %}
+          {{ od_image(image_right, alt="Trang sức thủ công cao cấp Ánh Kim", loading="lazy") }}
+          {% else %}
+          <div class="ak-about-photo-empty" aria-hidden="true"></div>
+          {% endif %}
+        </div>
+      </div>
+      <span class="ak-about-flourish-bot" aria-hidden="true"></span>
+    </div>
+    <div class="ak-about-content">
+      <div class="ak-about-pill">
+        <span>{{ badge_label | default("VỀ CHÚNG TÔI", true) }}</span>
+      </div>
+      {% set htag = heading_tag | default("h2", true) %}
+      <{{ htag }} class="ak-about-h2">{{ heading | default("ÁNH KIM JEWELRY", true) }}</{{ htag }}>
+      <p class="ak-about-script">{{ script_subtitle | default("Quà tặng trang sức - Kết nối yêu thương", true) }}</p>
+      <p class="ak-about-desc">{{ description }}</p>
+      <div class="ak-about-cats">
+        {% for lk in links | default([], true) %}
+        <a href="{{ lk.url | default('/shop', true) }}" class="ak-about-cat-pill">
+          <span>{{ lk.label }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% if cta and cta.url %}
+      <div class="ak-about-cta-wrap">
+        <a href="{{ cta.url }}" class="ak-btn-solid-gold">{{ cta.label | default("DỊCH VỤ GIA CÔNG", true) }}</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "aqua-bath/double-banner",
+  "title": "Cặp banner bộ sưu tập 2 cột",
+  "category": "marketing",
+  "icon": "columns",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "items",
+      "label": "Danh sách 2 banner",
+      "type": "repeater",
+      "default": [
+        {
+          "eyebrow": "BST BỒN TẮM CAO CẤP",
+          "title": "Thiết kế cho\nnhững khoảnh khắc\nbình yên",
+          "subtitle": "Hơn cả một phòng tắm,\nđó là phong cách sống.",
+          "cta_label": "KHÁM PHÁ NGAY",
+          "url": "/bo-suu-tap",
+          "image": null
+        },
+        {
+          "eyebrow": "BỘ SƯU TẬP PHÒNG TẮM",
+          "title": "Phụ kiện\ntinh tế, hoàn thiện\nkhông gian sống",
+          "subtitle": "Từ những chi tiết nhỏ,\ntạo nên giá trị lớn.",
+          "cta_label": "XEM BỘ SƯU TẬP",
+          "url": "/bo-suu-tap",
+          "image": null
+        }
+      ],
+      "fields": [
+        { "key": "eyebrow", "label": "Nhãn trên", "type": "text", "default": "BỘ SƯU TẬP" },
+        { "key": "title", "label": "Tiêu đề banner", "type": "textarea", "default": "Thiết kế phòng tắm tinh tế" },
+        { "key": "subtitle", "label": "Mô tả", "type": "textarea", "default": "Trải nghiệm không gian sống đẳng cấp." },
+        { "key": "cta_label", "label": "Nhãn nút", "type": "text", "default": "KHÁM PHÁ NGAY" },
+        { "key": "url", "label": "Đường dẫn", "type": "text", "default": "/bo-suu-tap" },
+        { "key": "image", "label": "Ảnh nền banner", "type": "media", "default": null }
+      ]
+    }
+  ]
+}

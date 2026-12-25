@@ -1,0 +1,90 @@
+{
+  "blueprint_version": 1,
+  "site": {
+    "title": "Miền Nhà",
+    "tagline": "Bất động sản & Dự án nhà ở",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "content_language": "vi",
+    "cms_locale": "vi"
+  },
+  "content_types": [
+    {
+      "key": "du_an",
+      "label": "Dự án",
+      "singular_label": "Dự án",
+      "public": true,
+      "has_archive": true,
+      "rewrite_slug": "du-an",
+      "supports": [
+        "title",
+        "editor",
+        "excerpt",
+        "thumbnail"
+      ]
+    }
+  ],
+  "field_groups": [
+    {
+      "key": "du_an_info",
+      "title": "Thông tin bất động sản",
+      "fields": [
+        {
+          "key": "district",
+          "label": "Quận/Huyện",
+          "type": "text"
+        },
+        {
+          "key": "price_label",
+          "label": "Giá",
+          "type": "text"
+        },
+        {
+          "key": "compare_price",
+          "label": "Giá gốc",
+          "type": "text"
+        },
+        {
+          "key": "area",
+          "label": "Diện tích",
+          "type": "text"
+        },
+        {
+          "key": "badge",
+          "label": "Nhãn nổi bật",
+          "type": "text"
+        },
+        {
+          "key": "category_label",
+          "label": "Nhãn danh mục",
+          "type": "text"
+        }
+      ],
+      "location_rules": [
+        [
+          {
+            "param": "content_type",
+            "op": "eq",
+            "value": "du_an"
+          }
+        ]
+      ]
+    }
+  ],
+  "taxonomies": [
+    {
+      "key": "du_an_category",
+      "label": "Danh mục bất động sản",
+      "content_types": [
+        "du_an"
+      ],
+      "hierarchical": true,
+      "rewrite_slug": "danh-muc-du-an"
+    }
+  ],
+  "theme": {
+    "activate": "folder:mien-nha"
+  },
+  "commerce": {
+    "enabled": false
+  }
+}

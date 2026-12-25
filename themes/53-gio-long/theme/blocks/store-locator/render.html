@@ -1,0 +1,59 @@
+{% set store_items = items | default([], true) %}
+<div class="gl-store-locator" data-gl-store-locator>
+  <div class="gl-store-sidebar">
+    <div class="gl-store-controls">
+      <label class="gl-store-label" for="gl-store-city-select">{{ filter_label | default("Chọn tỉnh / thành phố", true) }}</label>
+      <select id="gl-store-city-select" class="gl-store-select" data-gl-store-city>
+        <option value="">{{ all_label | default("Tất cả tỉnh thành", true) }}</option>
+        {% for city in store_items | map(attribute="city") | unique %}
+        <option value="{{ city }}">{{ city }}</option>
+        {% endfor %}
+      </select>
+      <a class="gl-btn-primary-pill gl-store-help-btn" href="/lien-he">Đặt lịch tư vấn tại showroom</a>
+    </div>
+
+    <h2 class="gl-store-list-heading">{{ heading | default("Danh sách cửa hàng trưng bày", true) }}</h2>
+
+    <div class="gl-store-cards">
+      {% for store in store_items %}
+      <article class="gl-store-card" data-gl-store-card data-city="{{ store.city }}">
+        <div class="gl-store-pin" aria-hidden="true">
+          <img src="/themes/gio-long/assets/images/icon-map-pin.svg" alt="" width="20" height="20" loading="eager">
+        </div>
+        <div class="gl-store-info">
+          <h3 class="gl-store-name">{{ store.name }}</h3>
+          <p class="gl-store-line"><strong>Địa chỉ:</strong> {{ store.address }}</p>
+          {% if store.phone %}<p class="gl-store-line"><strong>Số điện thoại:</strong> {{ store.phone }}</p>{% endif %}
+          {% if store.hours %}<p class="gl-store-line"><strong>Giờ mở cửa:</strong> {{ store.hours }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+      <p class="gl-store-empty" data-gl-store-empty hidden>{{ empty_message | default("Hiện chưa có showroom tại khu vực này.", true) }}</p>
+    </div>
+  </div>
+
+  <div class="gl-store-showcase">
+    <div class="gl-store-visual">
+      {% if banner_image %}
+        {{ od_image(banner_image, alt=banner_title | default("Showroom Gió Lộng", true), class="gl-store-visual-img", sizes="(max-width: 767px) 94vw, 720px", loading="eager") }}
+      {% else %}
+        <img class="gl-store-visual-img" src="/themes/gio-long/assets/images/banner-promo-clean.jpg" alt="Showroom trưng bày Gió Lộng" loading="eager">
+      {% endif %}
+    </div>
+    <div class="gl-store-visual-body">
+      <span class="gl-eyebrow-pill">TRẢI NGHIỆM TRỰC TIẾP</span>
+      <h2 class="gl-store-visual-title">{{ banner_title | default("Trải nghiệm sản phẩm thực tế tại showroom", true) }}</h2>
+      <p class="gl-sec-desc">{{ banner_desc | default("Đội ngũ kỹ thuật viên Gió Lộng sẵn sàng tư vấn lắp đặt quạt trần, đo lưu lượng gió và hỗ trợ bảo hành trực tiếp.", true) }}</p>
+      <div class="gl-store-perks">
+        <div class="gl-store-perk-item">
+          <img src="/themes/gio-long/assets/images/policy-2.svg" alt="" width="20" height="20" loading="eager">
+          <span>Kiểm tra thực tế độ ồn và lưu lượng gió</span>
+        </div>
+        <div class="gl-store-perk-item">
+          <img src="/themes/gio-long/assets/images/policy-4.svg" alt="" width="20" height="20" loading="eager">
+          <span>Hỗ trợ đặt lịch khảo sát lắp đặt tận nơi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

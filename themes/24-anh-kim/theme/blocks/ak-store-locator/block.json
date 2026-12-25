@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "anh-kim/ak-store-locator",
+  "title": "Hệ thống showroom Ánh Kim",
+  "category": "content",
+  "icon": "map-pin",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề chính",
+      "type": "text",
+      "default": "HỆ THỐNG CỬA HÀNG"
+    },
+    {
+      "key": "subheading",
+      "label": "Tiêu đề phụ",
+      "type": "text",
+      "default": "TÌM CỬA HÀNG GẦN BẠN"
+    },
+    {
+      "key": "stores",
+      "label": "Danh sách showroom",
+      "type": "repeater",
+      "default": [
+        {
+          "name": "Ánh Kim Sài Gòn — Đồng Khởi",
+          "city": "TP. Hồ Chí Minh",
+          "address": "128 Đồng Khởi, P. Bến Nghé, Quận 1, TP. Hồ Chí Minh",
+          "phone": "1900 6888",
+          "hours": "08:00 – 21:30 (Thứ 2 – Chủ nhật)",
+          "map_url": "https://maps.google.com/?q=128+Dong+Khoi+Quan+1+TPHCM"
+        },
+        {
+          "name": "Ánh Kim Hà Nội — Đội Cấn",
+          "city": "Hà Nội",
+          "address": "266 Đội Cấn, P. Liễu Giai, Quận Ba Đình, Hà Nội",
+          "phone": "1900 6888",
+          "hours": "08:30 – 21:00 (Thứ 2 – Chủ nhật)",
+          "map_url": "https://maps.google.com/?q=266+Doi+Can+Ba+Dinh+Ha+Noi"
+        },
+        {
+          "name": "Ánh Kim Đà Nẵng — Nguyễn Văn Linh",
+          "city": "Đà Nẵng",
+          "address": "181 Nguyễn Văn Linh, P. Nam Dương, Quận Hải Châu, Đà Nẵng",
+          "phone": "1900 6888",
+          "hours": "08:30 – 21:00 (Thứ 2 – Chủ nhật)",
+          "map_url": "https://maps.google.com/?q=181+Nguyen+Van+Linh+Hai+Chau+Da+Nang"
+        }
+      ],
+      "fields": [
+        { "key": "name", "label": "Tên showroom", "type": "text", "default": "Ánh Kim Showroom" },
+        { "key": "city", "label": "Tỉnh / Thành phố", "type": "text", "default": "TP. Hồ Chí Minh" },
+        { "key": "address", "label": "Địa chỉ", "type": "text", "default": "128 Đồng Khởi, Quận 1, TP.HCM" },
+        { "key": "phone", "label": "Số điện thoại", "type": "text", "default": "1900 6888" },
+        { "key": "hours", "label": "Giờ mở cửa", "type": "text", "default": "08:00 – 21:30" },
+        { "key": "map_url", "label": "Liên kết bản đồ", "type": "url", "default": "/lien-he" }
+      ]
+    },
+    {
+      "key": "highlight_title",
+      "label": "Tiêu đề khu vực thông tin showroom",
+      "type": "text",
+      "default": "SHOWROOM TRƯNG BÀY & CHẾ TÁC ÁNH KIM"
+    },
+    {
+      "key": "highlight_desc",
+      "label": "Mô tả khu vực showroom",
+      "type": "textarea",
+      "default": "Hệ thống showroom Ánh Kim được thiết kế sang trọng, có chuyên viên tư vấn kim hoàn, dịch vụ đo ni tay chuẩn xác, vệ sinh làm mới trang sức miễn phí và tiếp nhận chế tác theo yêu cầu."
+    },
+    {
+      "key": "banner_photo",
+      "label": "Ảnh không gian showroom",
+      "type": "media"
+    }
+  ]
+}

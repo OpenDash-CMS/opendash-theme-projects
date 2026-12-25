@@ -1,0 +1,51 @@
+<section class="ak-stores-sec" data-ak-stores-root>
+  <div class="ak-inner">
+    <div class="ak-stores-head" style="text-align:center;margin-bottom:24px;">
+      <h1 style="margin:0 0 6px;font-size:28px;font-weight:700;color:var(--ak-ink);">{{ heading | default("HỆ THỐNG CỬA HÀNG", true) }}</h1>
+      <p style="margin:0;font-size:15px;letter-spacing:0.06em;color:var(--ak-muted);">{{ subheading | default("TÌM CỬA HÀNG GẦN BẠN", true) }}</p>
+    </div>
+    <div class="ak-stores-layout">
+      <div class="ak-stores-sidebar">
+        <div class="ak-stores-controls">
+          <select data-ak-store-city aria-label="Chọn tỉnh thành">
+            <option value="">Tất cả tỉnh/thành</option>
+            <option value="tp. hồ chí minh">TP. Hồ Chí Minh</option>
+            <option value="hà nội">Hà Nội</option>
+            <option value="đà nẵng">Đà Nẵng</option>
+            <option value="bình dương">Bình Dương</option>
+            <option value="cần thơ">Cần Thơ</option>
+          </select>
+          <input type="search" data-ak-store-query placeholder="Nhập tên hoặc quận..." aria-label="Tìm cửa hàng">
+        </div>
+        <div class="ak-stores-list">
+          {% for st in stores | default([], true) %}
+          <article class="ak-store-card" data-ak-store-item data-city="{{ st.city | lower }}">
+            <h3>{{ st.name }}</h3>
+            <p><strong>Địa chỉ:</strong> {{ st.address }}</p>
+            <p><strong>Hotline:</strong> {{ st.phone }} · {{ st.hours }}</p>
+            <a href="{{ st.map_url | default('/lien-he', true) }}" class="ak-store-dir-btn" target="_blank" rel="noopener">Chỉ đường</a>
+          </article>
+          {% endfor %}
+          <p data-ak-store-empty hidden style="margin:8px 0;font-size:13.5px;color:var(--ak-muted);">Không tìm thấy showroom phù hợp với từ khóa.</p>
+        </div>
+      </div>
+      <div class="ak-stores-map-box">
+        {% if banner_photo is mapping and banner_photo.url %}
+        <div class="ak-stores-map-photo">
+          {{ od_image(banner_photo, alt="Không gian showroom Ánh Kim", loading="eager") }}
+        </div>
+        {% endif %}
+        <div style="background:#fffbf6;border:1px solid #eadbc7;border-radius:10px;padding:16px;">
+          <h2 style="margin:0 0 8px;font-size:18px;font-weight:700;color:var(--ak-ink);">{{ highlight_title | default("SHOWROOM TRƯNG BÀY & CHẾ TÁC ÁNH KIM", true) }}</h2>
+          <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--ak-text);">{{ highlight_desc }}</p>
+          <p style="margin:0 0 12px;font-size:13.5px;color:var(--ak-ink);"><strong>Trụ sở chính:</strong> 128 Đồng Khởi, P. Bến Nghé, Quận 1, TP. Hồ Chí Minh · <strong>Hotline:</strong> 1900 6888</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <a href="https://maps.google.com/?q=128+Dong+Khoi+Quan+1+TPHCM" target="_blank" rel="noopener" class="ak-store-dir-btn">Mở bản đồ Google Maps</a>
+            <a href="/lien-he" class="ak-btn-outline-pill">Đặt lịch hẹn showroom</a>
+            <a href="/bao-hanh-sua-chua" class="ak-btn-outline-pill">Dịch vụ bảo hành</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

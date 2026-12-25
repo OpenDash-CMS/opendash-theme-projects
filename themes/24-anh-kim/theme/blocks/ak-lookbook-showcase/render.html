@@ -1,0 +1,47 @@
+{% set lim = limit | default(4, true) %}
+{% if category_slug %}
+{% set lb_products = od_products(limit=lim, category=category_slug, sort="best_selling") %}
+{% else %}
+{% set lb_products = od_products(limit=lim, sort="best_selling") %}
+{% endif %}
+<section class="ak-lookbook-sec">
+  <div class="ak-inner">
+    <h2 class="ak-sec-heading ak-sec-heading-center">{{ heading | default("SỰ KIỆN LỨA ĐÔI", true) }}</h2>
+    <div class="ak-lookbook-stage">
+      <div class="ak-lookbook-poster">
+        {% if poster_image is mapping and poster_image.url %}
+        {{ od_image(poster_image, alt=poster_alt | default("Sự kiện lứa đôi", true), loading="eager") }}
+        {% else %}
+        <div class="ak-lookbook-poster-empty" aria-hidden="true"></div>
+        {% endif %}
+      </div>
+      {% if lb_products | length > 0 %}
+      <div class="ak-lookbook-strip">
+        {% for p in lb_products %}
+        <article class="ak-mini-prod-card">
+          <a href="{{ p.url | default('/shop', true) }}" class="ak-mini-thumb">
+            {% if p.thumbnail_url %}
+            <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" loading="eager">
+            {% else %}
+            <span class="ak-mini-empty" aria-hidden="true"></span>
+            {% endif %}
+          </a>
+          <div class="ak-mini-info">
+            <h3 class="ak-mini-name"><a href="{{ p.url | default('/shop', true) }}">{{ p.title }}</a></h3>
+            <div class="ak-mini-prices">
+              <span class="ak-price-now">{{ p.price_formatted }}</span>
+              {% if p.compare_at_formatted %}<del class="ak-price-old">{{ p.compare_at_formatted }}</del>{% endif %}
+            </div>
+          </div>
+          {% if p.product_kind == "simple" and p.default_variant_id and p.in_stock %}
+          <button type="button" class="ak-quick-circle ak-mini-btn" data-od-quick-add="{{ p.default_variant_id }}" aria-label="Thêm {{ p.title }}" title="Thêm vào giỏ">+</button>
+          {% else %}
+          <a href="{{ p.url | default('/shop', true) }}" class="ak-quick-circle ak-mini-btn" aria-label="Xem {{ p.title }}">→</a>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

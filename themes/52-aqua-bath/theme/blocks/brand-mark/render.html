@@ -1,0 +1,16 @@
+{% set is_light = (variant == "light") %}
+<a href="/" class="ab-brand-link {% if is_light %}is-light{% endif %}" aria-label="{{ brand_name | default('Aqua Bath') }}">
+  {% if logo and logo.url %}
+    {{ od_image(logo, sizes="180px", class="ab-brand-custom-img", alt=brand_name | default("Aqua Bath")) }}
+  {% else %}
+    <svg class="ab-brand-emblem" width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="36" height="36" rx="10" fill="{% if is_light %}rgba(255,255,255,0.12){% else %}#021d39{% endif %}" stroke="{% if is_light %}#c6a96e{% else %}#021d39{% endif %}" stroke-opacity="0.45"/>
+      <path d="M19 8.5c-4.4 5.4-8.5 9.8-8.5 14.2a8.5 8.5 0 0 0 17 0c0-4.4-4.1-8.8-8.5-14.2Z" fill="#c6a96e"/>
+      <path d="M15.5 23a3.8 3.8 0 0 0 3.5 3.6" stroke="#021d39" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span class="ab-brand-wordmark">
+      <span class="ab-brand-title">{{ brand_name | default("AQUA BATH") }}</span>
+      {% if tagline %}<span class="ab-brand-sub">{{ tagline }}</span>{% endif %}
+    </span>
+  {% endif %}
+</a>

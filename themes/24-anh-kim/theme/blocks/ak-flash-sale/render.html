@@ -1,0 +1,90 @@
+{% set lim = limit | default(4, true) %}
+{% if category_slug %}
+{% set fs_products = od_products(limit=lim, on_sale_only=on_sale_only, category=category_slug, sort="newest") %}
+{% else %}
+{% set fs_products = od_products(limit=lim, on_sale_only=on_sale_only, sort="newest") %}
+{% endif %}
+<section class="ak-fs-sec">
+  <div class="ak-inner">
+    <div class="ak-fs-box">
+      <div class="ak-fs-head">
+        <div class="ak-fs-title-wrap">
+          <{{ heading_tag | default("h2", true) }} class="ak-fs-title">
+            <a href="{{ header_url | default('/flash-sale', true) }}">
+              {{ heading | default("ƯU ĐÃI ĐẶC BIỆT", true) }}
+              <span class="ak-fs-bolt" aria-hidden="true"></span>
+            </a>
+          </{{ heading_tag | default("h2", true) }}>
+          <p class="ak-fs-sub">{{ subtitle | default("Chớp thời cơ! giá như mơ - Số lượng có hạn", true) }}</p>
+        </div>
+        <div class="ak-fs-timer" data-ak-countdown="{{ target_datetime | default('2026-12-31T23:59:59', true) }}">
+          <div class="ak-fs-tbox"><strong data-cd-days>11</strong><span>Ngày</span></div>
+          <div class="ak-fs-tbox"><strong data-cd-hours>16</strong><span>Giờ</span></div>
+          <div class="ak-fs-tbox"><strong data-cd-mins>54</strong><span>Phút</span></div>
+          <div class="ak-fs-tbox"><strong data-cd-secs>27</strong><span>Giây</span></div>
+        </div>
+      </div>
+
+      {% if fs_products | length == 0 %}
+      <div class="ak-fs-empty">Hiện chưa có sản phẩm ưu đãi trong đợt này. <a href="/shop">Xem toàn bộ cửa hàng</a>.</div>
+      {% else %}
+      <div class="ak-fs-grid">
+        {% for p in fs_products %}
+        {% set sold = p.sales_count | default(0, true) %}
+        {% set total_cap = sold + (p.total_stock | default(20, true)) %}
+        {% if total_cap < 1 %}{% set total_cap = 100 %}{% endif %}
+        {% set pct = ((sold * 100) // total_cap) if sold > 0 else 65 %}
+        {% if pct > 94 %}{% set pct = 94 %}{% endif %}
+        <article class="ak-fs-card">
+          <div class="ak-fs-media">
+            {% if p.discount_percent %}
+            <span class="ak-badge-pct">- {{ p.discount_percent }}%</span>
+            {% endif %}
+            <a href="{{ p.url | default('/shop', true) }}" class="ak-fs-img-link">
+              {% if p.thumbnail_url %}
+              <img src="{{ p.thumbnail_url }}" alt="{{ p.title }}" loading="eager">
+              {% else %}
+              <span class="ak-fs-img-empty" aria-hidden="true"></span>
+              {% endif %}
+            </a>
+          </div>
+          <div class="ak-fs-body">
+            <div class="ak-ribbon">
+              <span class="ak-ribbon-date">{{ ribbon_date | default("22.12", true) }}</span>
+              <span class="ak-ribbon-tag">{{ ribbon_tag | default("GIÁ SỐC", true) }}</span>
+            </div>
+            <h3 class="ak-fs-name">
+              <a href="{{ p.url | default('/shop', true) }}">{{ p.title }}</a>
+            </h3>
+            <div class="ak-fs-price-row">
+              <div class="ak-fs-prices">
+                <span class="ak-price-now">{{ p.price_formatted }}</span>
+                {% if p.compare_at_formatted %}
+                <del class="ak-price-old">{{ p.compare_at_formatted }}</del>
+                {% endif %}
+              </div>
+              {% if p.product_kind == "simple" and p.default_variant_id and p.in_stock %}
+              <button type="button" class="ak-quick-circle" data-od-quick-add="{{ p.default_variant_id }}" aria-label="Thêm nhanh {{ p.title }}" title="Thêm vào giỏ">+</button>
+              {% else %}
+              <a href="{{ p.url | default('/shop', true) }}" class="ak-quick-circle" aria-label="Chọn {{ p.title }}" title="Xem chi tiết">→</a>
+              {% endif %}
+            </div>
+            <div class="ak-fs-progress-wrap">
+              <span class="ak-fs-flame" aria-hidden="true"></span>
+              <div class="ak-fs-bar">
+                <span class="ak-fs-bar-fill" style="width:{{ pct if sold > 0 else 72 }}%"></span>
+                {% if sold > 0 %}
+                <span class="ak-fs-bar-txt">{{ sold_prefix | default("Đã bán:", true) }} {{ sold }}/{{ total_cap }}</span>
+                {% else %}
+                <span class="ak-fs-bar-txt">Còn {{ p.total_stock | default(20, true) }} sản phẩm</span>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>

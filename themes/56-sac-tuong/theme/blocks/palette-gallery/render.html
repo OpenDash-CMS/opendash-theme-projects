@@ -1,0 +1,23 @@
+<section class="st-sec st-palette-sec" data-st-swatch-pager>
+  <div class="st-container">
+    <div class="st-swatch-grid">
+      {% for sw in swatches %}
+      <article class="st-swatch-card" data-st-swatch-page="{{ sw.page | default('1', true) }}"{% if (sw.page | default('1', true)) != '1' %} hidden{% endif %}>
+        <div class="st-swatch-tile" style="background-color: {{ sw.hex | default('#A9B99A', true) }};">
+          <span class="st-swatch-copy-hint">Sao chép mã</span>
+        </div>
+        <div class="st-swatch-info">
+          <h2 class="st-swatch-name">{{ sw.name }}</h2>
+          <p class="st-swatch-code">{{ sw.code }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <nav class="st-swatch-pagination" aria-label="Phân trang bảng màu">
+      <button type="button" class="st-swatch-pg-btn" data-st-swatch-nav="prev" aria-label="Trang trước" disabled>‹</button>
+      <button type="button" class="st-swatch-pg-btn is-active" data-st-swatch-go="1" aria-current="page">1</button>
+      <button type="button" class="st-swatch-pg-btn" data-st-swatch-go="2">2</button>
+      <button type="button" class="st-swatch-pg-btn" data-st-swatch-nav="next" aria-label="Trang sau">›</button>
+    </nav>
+  </div>
+</section>

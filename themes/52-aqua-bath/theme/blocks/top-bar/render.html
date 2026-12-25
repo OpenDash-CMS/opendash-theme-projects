@@ -1,0 +1,10 @@
+<div class="ab-topbar">
+  <div class="ab-topbar-inner">
+    {% for item in items %}
+    <div class="ab-topbar-item">
+      <span class="ab-topbar-icon" aria-hidden="true">{{ od_icon(item.icon | default("badge-check"), class="w-4 h-4") }}</span>
+      <span class="ab-topbar-text">{{ item.text }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>

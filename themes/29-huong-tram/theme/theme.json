@@ -1,0 +1,190 @@
+{
+  "manifest_version": 1,
+  "theme_id": "huong-tram",
+  "name": "Hương Trầm",
+  "version": "1.0.0",
+  "default_locale": "vi",
+  "text_domain": "huong-tram",
+  "description": "Theme thương mại điện tử nước hoa & trầm hương cao cấp Hương Trầm trên OpenDash CMS.",
+  "author": "OpenDash Theme Studio",
+  "license": "MIT",
+  "tags": [
+    "commerce",
+    "perfume",
+    "luxury",
+    "vietnamese"
+  ],
+  "screenshot": "assets/screenshot.png",
+  "tailwind": "runtime",
+  "design_tokens": {
+    "colors": {
+      "primary": "#ac2027",
+      "accent": "#8c171d",
+      "surface": "#ffffff",
+      "surface_alt": "#f9f7f4",
+      "border": "#e5e7eb",
+      "text": "#111827",
+      "muted": "#4b5563"
+    },
+    "fonts": {
+      "sans": "\"Lexend\", system-ui, -apple-system, sans-serif",
+      "display": "\"Unbounded\", \"Lexend\", sans-serif"
+    },
+    "radii": {
+      "sm": "0.5rem",
+      "md": "1rem",
+      "lg": "1.5rem"
+    },
+    "spacing": {
+      "section_y": "3rem",
+      "container_boxed": "88.75rem",
+      "container_gutter": "1.25rem"
+    }
+  },
+  "assets": [
+    "assets/fonts.css",
+    "assets/fonts/FONT-LICENSES.txt",
+    "assets/fonts/lexend-400-latin.woff2",
+    "assets/fonts/lexend-400-vietnamese.woff2",
+    "assets/fonts/lexend-500-latin.woff2",
+    "assets/fonts/lexend-500-vietnamese.woff2",
+    "assets/fonts/lexend-600-latin.woff2",
+    "assets/fonts/lexend-600-vietnamese.woff2",
+    "assets/fonts/lexend-700-latin.woff2",
+    "assets/fonts/lexend-700-vietnamese.woff2",
+    "assets/fonts/unbounded-400-latin.woff2",
+    "assets/fonts/unbounded-400-vietnamese.woff2",
+    "assets/fonts/unbounded-600-latin.woff2",
+    "assets/fonts/unbounded-600-vietnamese.woff2",
+    "assets/fonts/unbounded-700-latin.woff2",
+    "assets/fonts/unbounded-700-vietnamese.woff2",
+    "assets/images/faq-bg.png",
+    "assets/images/flash-sale-bg.jpg",
+    "assets/images/flash-sale-icon.png",
+    "assets/images/footer-payment.png",
+    "assets/images/header-assistant-icon.png",
+    "assets/images/newsletter-bottles.png",
+    "assets/images/page-banner-bg.jpg",
+    "assets/images/sold-badge-icon.png",
+    "assets/images/usp-icon-01.png",
+    "assets/images/usp-icon-02.png",
+    "assets/images/usp-icon-03.png",
+    "assets/images/usp-icon-04.png",
+    "assets/screenshot.png",
+    "assets/site.mjs",
+    "assets/style.css"
+  ],
+  "styles": [
+    {
+      "handle": "huong-tram-fonts",
+      "src": "assets/fonts.css",
+      "conditions": [
+        "all"
+      ]
+    },
+    {
+      "handle": "huong-tram-style",
+      "src": "assets/style.css",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "handle": "huong-tram-script",
+      "src": "assets/site.mjs",
+      "module": true,
+      "strategy": "defer",
+      "conditions": [
+        "all"
+      ]
+    }
+  ],
+  "menus": [
+    "primary",
+    "footer"
+  ],
+  "parts": {
+    "header": "template-part/header.html",
+    "footer": "template-part/footer.html"
+  },
+  "part_formats": {
+    "header": "blocks",
+    "footer": "blocks"
+  },
+  "part_editor": {
+    "header": {
+      "label": "Header Chính",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    },
+    "footer": {
+      "label": "Chân trang Hương Trầm",
+      "group": "primary",
+      "data_context": "site",
+      "preview_target": "index"
+    }
+  },
+  "page_layouts": [
+    {
+      "key": "default",
+      "label": "Mặc định",
+      "file": "page-layouts/default.html",
+      "chrome": "default"
+    },
+    {
+      "key": "full_width",
+      "label": "Toàn chiều rộng",
+      "file": "page-layouts/full-width.html",
+      "chrome": "default"
+    },
+    {
+      "key": "canvas",
+      "label": "Khung trống",
+      "file": "page-layouts/canvas.html",
+      "chrome": "none"
+    }
+  ],
+  "templates": [
+    {
+      "kind": "index",
+      "file": "index.html"
+    },
+    {
+      "kind": "page",
+      "file": "page.html"
+    },
+    {
+      "kind": "single",
+      "file": "single.html"
+    },
+    {
+      "kind": "single",
+      "content_type": "product",
+      "file": "single-product.html"
+    },
+    {
+      "kind": "archive",
+      "content_type": "product",
+      "file": "archive-product.html"
+    },
+    {
+      "kind": "archive",
+      "file": "archive.html"
+    },
+    {
+      "kind": "taxonomy",
+      "file": "taxonomy.html"
+    },
+    {
+      "kind": "search",
+      "file": "search.html"
+    },
+    {
+      "kind": "not_found",
+      "file": "404.html"
+    }
+  ]
+}

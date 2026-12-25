@@ -1,0 +1,20 @@
+<div class="ak-ftr-badges">
+  <div class="ak-ftr-badge-group">
+    <h3 class="ak-ftr-sub-h">{{ payment_heading | default("HỖ TRỢ THANH TOÁN", true) }}</h3>
+    <div class="ak-ftr-icons-row">
+      {% for idx in ["01", "02", "03", "04", "05", "06"] %}
+      <span class="ak-pay-icon ak-pay-icon--{{ idx }}" role="img" aria-label="Phương thức thanh toán {{ idx }}"></span>
+      {% endfor %}
+    </div>
+  </div>
+  {% if show_channels %}
+  <div class="ak-ftr-badge-group">
+    <h3 class="ak-ftr-sub-h">{{ channel_heading | default("KÊNH BÁN HÀNG", true) }}</h3>
+    <div class="ak-ftr-icons-row">
+      {% for ch in ["shopee", "lazada", "tiki", "sendo"] %}
+      <span class="ak-channel-badge ak-channel-badge--{{ ch }}" role="img" aria-label="{{ ch | capitalize }}"></span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>

@@ -1,0 +1,31 @@
+<div class="gl-footer-trust">
+  {% set badge_list = badges | default([], true) %}
+  {% if badge_list %}
+  <div class="gl-trust-row">
+    {% for item in badge_list %}
+    <div class="gl-trust-item">
+      <div class="gl-trust-icon">
+        <img src="/themes/gio-long/assets/images/{{ item.icon_file | default('policy-1.svg', true) }}" alt="" width="28" height="28" loading="eager">
+      </div>
+      <div class="gl-trust-copy">
+        <p class="gl-trust-title">{{ item.title }}</p>
+        {% if item.subtitle %}<p class="gl-trust-sub">{{ item.subtitle }}</p>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="gl-footer-bottom">
+    <p class="gl-copyright">{{ copyright_text | default("© Bản quyền thuộc về Gió Lộng Demo · Vận hành trên OpenDash CMS.", true) }}</p>
+    {% if show_payments | default(true) %}
+    <div class="gl-payment-row" aria-label="Phương thức thanh toán hỗ trợ">
+      <img src="/themes/gio-long/assets/images/payment-1.svg" alt="Visa" width="42" height="26" loading="eager">
+      <img src="/themes/gio-long/assets/images/payment-2.svg" alt="Mastercard" width="42" height="26" loading="eager">
+      <img src="/themes/gio-long/assets/images/payment-4.svg" alt="Tiền mặt COD" width="42" height="26" loading="eager">
+      <img src="/themes/gio-long/assets/images/payment-9.svg" alt="Chuyển khoản ngân hàng" width="42" height="26" loading="eager">
+      <img src="/themes/gio-long/assets/images/payment-10.svg" alt="Ví điện tử" width="42" height="26" loading="eager">
+    </div>
+    {% endif %}
+  </div>
+</div>

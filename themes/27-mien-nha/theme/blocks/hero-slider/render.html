@@ -1,0 +1,21 @@
+<div class="mn-hero-slider" data-mn-hero-slider>
+  <div class="mn-hero-track">
+    {% if slide_1 %}
+    <a class="mn-hero-slide" href="{{ slide_1_url | default('/du_an', true) }}" data-mn-slide>
+      {{ od_image(slide_1, alt=slide_1_alt | default("Dự án bất động sản Miền Nhà", true), class="mn-hero-img", loading="eager") }}
+    </a>
+    {% endif %}
+    {% if slide_2 %}
+    <a class="mn-hero-slide" href="{{ slide_2_url | default('/du_an', true) }}" data-mn-slide hidden>
+      {{ od_image(slide_2, alt=slide_2_alt | default("Tư vấn bất động sản Miền Nhà", true), class="mn-hero-img", loading="eager") }}
+    </a>
+    {% endif %}
+    {% if slide_3 %}
+    <a class="mn-hero-slide" href="{{ slide_3_url | default('/du_an', true) }}" data-mn-slide hidden>
+      {{ od_image(slide_3, alt=slide_3_alt | default("Không gian sống Miền Nhà", true), class="mn-hero-img", loading="eager") }}
+    </a>
+    {% endif %}
+  </div>
+  <button type="button" class="mn-hero-arrow mn-hero-prev" data-mn-prev aria-label="Slide trước">←</button>
+  <button type="button" class="mn-hero-arrow mn-hero-next" data-mn-next aria-label="Slide tiếp">→</button>
+</div>

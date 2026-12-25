@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "anh-kim/ak-category-strip",
+  "title": "Dải danh mục trang sức",
+  "category": "marketing",
+  "icon": "grid",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề phần danh mục",
+      "type": "text",
+      "default": "DANH MỤC SẢN PHẨM"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách danh mục hiển thị",
+      "type": "repeater",
+      "default": [
+        { "title": "Nhẫn cưới", "count_label": "11 sản phẩm", "cta_label": "Xem chi tiết", "url": "/product-category/nhan-cuoi" },
+        { "title": "Dây chuyền", "count_label": "8 sản phẩm", "cta_label": "Xem chi tiết", "url": "/product-category/day-chuyen" },
+        { "title": "Bông tai", "count_label": "8 sản phẩm", "cta_label": "Xem chi tiết", "url": "/product-category/bong-tai" },
+        { "title": "Vòng tay", "count_label": "5 sản phẩm", "cta_label": "Xem chi tiết", "url": "/product-category/vong-tay" },
+        { "title": "Trang sức cưới", "count_label": "8 sản phẩm", "cta_label": "Xem chi tiết", "url": "/product-category/trang-suc-cuoi" },
+        { "title": "Trang sức nam", "count_label": "3 sản phẩm", "cta_label": "Xem chi tiết", "url": "/product-category/trang-suc-nam" }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tên danh mục", "type": "text", "default": "Nhẫn cưới" },
+        { "key": "count_label", "label": "Số lượng hiển thị", "type": "text", "default": "8 sản phẩm" },
+        { "key": "cta_label", "label": "Nhãn xem tiếp", "type": "text", "default": "Xem chi tiết" },
+        { "key": "url", "label": "Đường dẫn danh mục", "type": "url", "default": "/shop" },
+        { "key": "image", "label": "Ảnh đại diện tròn", "type": "media" }
+      ]
+    }
+  ]
+}

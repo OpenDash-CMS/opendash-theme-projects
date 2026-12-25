@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "gio-long/favorite-spotlight",
+  "title": "Khối sản phẩm yêu thích nổi bật",
+  "category": "marketing",
+  "icon": "star",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "eyebrow",
+      "label": "Nhãn đầu mục",
+      "type": "text",
+      "default": "SẢN PHẨM YÊU THÍCH"
+    },
+    {
+      "key": "heading_line_1",
+      "label": "Tiêu đề dòng 1",
+      "type": "text",
+      "default": "Lựa chọn hoàn hảo"
+    },
+    {
+      "key": "heading_line_2",
+      "label": "Tiêu đề dòng 2",
+      "type": "text",
+      "default": "Cho không gian mát mẻ"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả",
+      "type": "textarea",
+      "default": "Khám phá những mẫu quạt cây được yêu thích nhất với thiết kế hiện đại, vận hành êm ái và tiết kiệm điện."
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút CTA",
+      "type": "text",
+      "default": "Xem tất cả quạt cây"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn nút CTA",
+      "type": "url",
+      "default": "/product-category/quat-cay"
+    },
+    {
+      "key": "query",
+      "label": "Truy vấn sản phẩm nổi bật",
+      "use_field_set": "core/product_query",
+      "defaults": {
+        "query_mode": "dynamic",
+        "sort": "best_selling",
+        "limit": 3
+      }
+    },
+    {
+      "key": "slides",
+      "label": "Ảnh không gian nền theo lượt",
+      "type": "repeater",
+      "button_label": "Thêm ảnh nền",
+      "item_label_field": "alt",
+      "min_items": 1,
+      "max_items": 5,
+      "default": [
+        { "alt": "Không gian phòng khách với quạt cây", "image": null },
+        { "alt": "Không gian phòng ngủ thư thái", "image": null },
+        { "alt": "Không gian căn hộ quạt trần gỗ", "image": null }
+      ],
+      "fields": [
+        { "key": "alt", "label": "Mô tả ảnh nền", "type": "text", "default": "Không gian sống Gió Lộng" },
+        { "key": "image", "label": "Ảnh nền lifestyle", "type": "media", "default": null }
+      ]
+    }
+  ]
+}

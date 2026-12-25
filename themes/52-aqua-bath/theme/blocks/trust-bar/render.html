@@ -1,0 +1,11 @@
+<div class="ab-trust-grid">
+  {% for item in items %}
+  <div class="ab-trust-item">
+    <span class="ab-trust-icon" aria-hidden="true">{{ od_icon(item.icon | default("shield-check"), class="w-6 h-6") }}</span>
+    <div class="ab-trust-text">
+      <strong>{{ item.title }}</strong>
+      <span>{{ item.desc }}</span>
+    </div>
+  </div>
+  {% endfor %}
+</div>

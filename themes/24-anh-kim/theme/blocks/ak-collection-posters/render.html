@@ -1,0 +1,16 @@
+<div class="ak-posters-wrap">
+  <div class="ak-inner">
+    <h2 class="ak-sec-heading ak-sec-heading-center">{{ heading | default("BỘ SƯU TẬP MỚI", true) }}</h2>
+    <div class="ak-posters-grid">
+      {% for p in posters | default([], true) %}
+      <a href="{{ p.url | default('/shop', true) }}" class="ak-poster-card" aria-label="{{ p.title }}">
+        {% if p.image is mapping and p.image.url %}
+        {{ od_image(p.image, alt=p.title, loading="eager") }}
+        {% else %}
+        <div class="ak-poster-empty" aria-hidden="true"><span>{{ p.title }}</span></div>
+        {% endif %}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>

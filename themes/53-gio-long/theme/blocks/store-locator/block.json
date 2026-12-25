@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "gio-long/store-locator",
+  "title": "Hệ thống showroom Gió Lộng",
+  "category": "marketing",
+  "icon": "map-pin",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề danh sách",
+      "type": "text",
+      "default": "Danh sách cửa hàng trưng bày"
+    },
+    {
+      "key": "filter_label",
+      "label": "Nhãn chọn khu vực",
+      "type": "text",
+      "default": "Chọn tỉnh / thành phố"
+    },
+    {
+      "key": "all_label",
+      "label": "Nhãn tất cả khu vực",
+      "type": "text",
+      "default": "Tất cả tỉnh thành"
+    },
+    {
+      "key": "empty_message",
+      "label": "Thông báo khi không có cửa hàng",
+      "type": "text",
+      "default": "Hiện chưa có showroom tại khu vực này. Vui lòng gọi 1900 0053 để được tư vấn giao nhanh."
+    },
+    {
+      "key": "banner_title",
+      "label": "Tiêu đề khung trưng bày",
+      "type": "text",
+      "default": "Trải nghiệm sản phẩm thực tế tại showroom"
+    },
+    {
+      "key": "banner_desc",
+      "label": "Mô tả khung trưng bày",
+      "type": "textarea",
+      "default": "Đội ngũ kỹ thuật viên Gió Lộng sẵn sàng tư vấn lắp đặt quạt trần, đo lưu lượng gió và hỗ trợ bảo hành trực tiếp."
+    },
+    {
+      "key": "banner_image",
+      "label": "Ảnh không gian showroom",
+      "type": "media",
+      "default": null
+    },
+    {
+      "key": "items",
+      "label": "Danh sách showroom",
+      "type": "repeater",
+      "button_label": "Thêm showroom",
+      "item_label_field": "name",
+      "min_items": 1,
+      "max_items": 12,
+      "default": [
+        {
+          "city": "TP. Hồ Chí Minh",
+          "name": "Gió Lộng Sài Gòn — Quận 3",
+          "address": "128 Nguyễn Thị Minh Khai, Phường 6, Quận 3, TP. Hồ Chí Minh",
+          "phone": "1900 0053",
+          "hours": "08:00 – 22:00 (Thứ 2 – Chủ nhật)"
+        },
+        {
+          "city": "Hà Nội",
+          "name": "Gió Lộng Hà Nội — Đống Đa",
+          "address": "86 Hoàng Cầu, Phường Ô Chợ Dừa, Quận Đống Đa, Hà Nội",
+          "phone": "1900 0053",
+          "hours": "08:00 – 21:30 (Thứ 2 – Chủ nhật)"
+        },
+        {
+          "city": "Đà Nẵng",
+          "name": "Gió Lộng Đà Nẵng — Hải Châu",
+          "address": "45 Nguyễn Văn Linh, Phường Nam Dương, Quận Hải Châu, Đà Nẵng",
+          "phone": "1900 0053",
+          "hours": "08:30 – 21:00 (Thứ 2 – Chủ nhật)"
+        },
+        {
+          "city": "Cần Thơ",
+          "name": "Gió Lộng Cần Thơ — Ninh Kiều",
+          "address": "112 Đại lộ Hòa Bình, Quận Ninh Kiều, TP. Cần Thơ",
+          "phone": "1900 0053",
+          "hours": "08:30 – 21:00 (Thứ 2 – Chủ nhật)"
+        }
+      ],
+      "fields": [
+        { "key": "city", "label": "Tỉnh / Thành phố", "type": "text", "default": "TP. Hồ Chí Minh", "required": true },
+        { "key": "name", "label": "Tên showroom", "type": "text", "default": "Gió Lộng Showroom", "required": true },
+        { "key": "address", "label": "Địa chỉ chi tiết", "type": "text", "default": "128 Nguyễn Thị Minh Khai, Quận 3", "required": true },
+        { "key": "phone", "label": "Số điện thoại", "type": "text", "default": "1900 0053" },
+        { "key": "hours", "label": "Giờ mở cửa", "type": "text", "default": "08:00 – 22:00" }
+      ]
+    }
+  ]
+}

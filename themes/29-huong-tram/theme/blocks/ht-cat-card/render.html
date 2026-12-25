@@ -1,0 +1,5 @@
+<a class="ht-cat-card" href="{{ url | default('/shop') }}">
+  <span class="ht-cat-card-num">{{ number | default('01') }}</span>
+  {% if img_url %}<img src="{{ img_url.url | default('') }}" alt="{{ title }}">{% endif %}
+  <span class="ht-cat-card-title">{{ title }}</span>
+</a>

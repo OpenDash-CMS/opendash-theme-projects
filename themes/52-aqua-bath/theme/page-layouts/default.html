@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ab-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="ab-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ab-def-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"md"}} -->
+    <!-- od:core/row {"id":"ab-def-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"ab-def-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ab-def-stack","props":{"direction":"column","gap":20}} -->
+    <!-- od:core/breadcrumbs {"id":"ab-def-crumbs","props":{"separator":"chevron","show_home_icon":true,"hide_on_home":true,"align":"left"}} /-->
+    <!-- od:core/entry-title {"id":"ab-def-title","props":{"tag":"h1","size":"3xl"}} /-->
+    <!-- od:core/entry-content {"id":"ab-def-content","props":{"prose_style":"none","fallback_to_fields":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

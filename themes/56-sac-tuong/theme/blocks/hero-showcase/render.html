@@ -1,0 +1,45 @@
+<section class="st-hero-section">
+  <div class="st-hero-media">
+    {% if bg_image and bg_image.url %}
+      {{ od_image(bg_image, sizes="100vw", class="st-hero-img", alt=heading | default("Sắc Tường", true), loading="eager") }}
+    {% else %}
+      <div class="st-img-placeholder st-hero-img" aria-hidden="true"></div>
+    {% endif %}
+    <div class="st-hero-scrim" aria-hidden="true"></div>
+  </div>
+  <div class="st-hero-container">
+    <div class="st-hero-content">
+      {% if eyebrow %}
+      <span class="st-hero-pill">
+        {{ od_icon("st-icon-hero-eco", "st-hero-pill-ico") }}
+        <span>{{ eyebrow }}</span>
+      </span>
+      {% endif %}
+      <h1 class="st-hero-h1">{{ heading | nl2br }}</h1>
+      {% if subtitle %}<p class="st-hero-sub">{{ subtitle }}</p>{% endif %}
+      <div class="st-hero-actions">
+        {% if cta_primary_label %}<a href="{{ cta_primary_url | default('/bang-mau', true) }}" class="st-btn st-btn-primary">{{ cta_primary_label }}</a>{% endif %}
+        {% if cta_secondary_label %}<a href="{{ cta_secondary_url | default('/tu-van-mau', true) }}" class="st-btn st-btn-outline">{{ cta_secondary_label }}</a>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% if trust_items and trust_items|length > 0 %}
+  <div class="st-hero-trust-wrap">
+    <div class="st-hero-trust-bar">
+      {% for item in trust_items %}
+      {% set raw_ico = item.icon_file | default('icon-hero-warranty.svg', true) | replace('.svg', '') %}
+      {% set ico_name = raw_ico if raw_ico[:3] == 'st-' else ('st-' ~ raw_ico) %}
+      <div class="st-hero-trust-item">
+        <span class="st-hero-trust-ico">
+          {{ od_icon(ico_name, "st-hero-trust-svg") }}
+        </span>
+        <div class="st-hero-trust-txt">
+          <strong>{{ item.title }}</strong>
+          <span>{{ item.subtitle }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</section>

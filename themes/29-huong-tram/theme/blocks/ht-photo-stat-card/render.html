@@ -1,0 +1,12 @@
+<div class="{% if variant == 'story' %}ht-about-story-card{% else %}ht-stat-photo-card{% endif %}">
+  {% if bg_url %}<img class="ht-bg-img" src="{{ bg_url.url | default('') }}" alt="{{ heading }}">{% endif %}
+  <div>
+    <div style="font-family:var(--od-font-display);font-size:{% if variant == 'story' %}26px{% else %}32px{% endif %};font-weight:700;margin-bottom:6px;">{{ heading }}</div>
+    {% if subheading %}<div style="font-weight:600;margin-bottom:10px;">{{ subheading }}</div>{% endif %}
+    <p style="font-size:13.5px;line-height:1.65;color:rgba(255,255,255,0.92);">{{ description }}</p>
+  </div>
+  <div>
+    {% if footer_stat %}<div style="font-family:var(--od-font-display);font-size:32px;font-weight:700;margin-bottom:14px;">{{ footer_stat }}</div>{% endif %}
+    <a class="ht-pill-cta" href="{{ cta_url | default('/gioi-thieu') }}">{{ cta_label | default('Tìm hiểu thêm') }} <span class="ht-pill-cta-dot">→</span></a>
+  </div>
+</div>

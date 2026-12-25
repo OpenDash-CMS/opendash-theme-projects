@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="bg-od-surface text-od-text ht-blog-page">
+{{ od_part("header") }}
+<main id="main-content" class="pb-10">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ht-arch-head-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":28}},"meta":{"class_name":"ht-page-banner"}} -->
+<!-- od:core/row {"id":"ht-arch-head-row","props":{"columns":1,"layout_mode":"equal","gap":8}} -->
+<!-- od:core/column {"id":"ht-arch-head-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"ht-arch-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/archive-title {"id":"ht-arch-title","props":{"size":"4xl"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-arch-loop-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":24,"bottom":16}}} -->
+<!-- od:core/row {"id":"ht-arch-loop-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ht-arch-loop-col","props":{"span":12}} -->
+<!-- od:core/archive-loop {"id":"ht-arch-loop","props":{"columns":{"desktop":4,"tablet":2,"mobile":1},"gap":{"desktop":20,"tablet":16,"mobile":14}}} -->
+<!-- od:core/loop-item {"id":"ht-arch-item","props":{"surface":"bordered"},"meta":{"class_name":"ht-blog-card"}} -->
+<!-- od:core/entry-featured-image {"id":"ht-arch-img","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ht-arch-item-title","props":{"tag":"h2","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"ht-arch-item-excerpt","props":{"max_chars":110,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-arch-pag-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":24}}} -->
+<!-- od:core/row {"id":"ht-arch-pag-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ht-arch-pag-col","props":{"span":12}} -->
+<!-- od:core/archive-pagination {"id":"ht-arch-pag","props":{"pagination_mode":"numbers","appearance":"plain"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-arch-cats-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":16}}} -->
+<!-- od:core/row {"id":"ht-arch-cats-row","props":{"columns":1,"layout_mode":"equal","gap":14}} -->
+<!-- od:core/column {"id":"ht-arch-cats-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"ht-arch-cats-h","props":{"level":"h2","text":"CHUYÊN MỤC NỔI BẬT","size":"2xl"},"meta":{"class_name":"ht-section-heading ht-heading-center"}} /-->
+<!-- od:core/product-categories {"id":"ht-arch-cats","props":{"limit":6,"hide_empty":true}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ht-arch-prod-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":16,"bottom":28}}} -->
+<!-- od:core/row {"id":"ht-arch-prod-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ht-arch-prod-col","props":{"span":12}} -->
+<!-- od:core/heading {"id":"ht-arch-prod-h","props":{"level":"h2","text":"SẢN PHẨM ĐƯỢC QUAN TÂM","size":"2xl"},"meta":{"class_name":"ht-section-heading ht-heading-center"}} /-->
+<!-- od:core/product-list {"id":"ht-arch-prods","props":{"query_mode":"dynamic","limit":5,"show_pagination":false,"layout":"grid","columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":10},"aspect_ratio":"1_1","card_surface":"bordered","show_quick_add":true,"show_badges":true,"show_rating":true,"show_category":true}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

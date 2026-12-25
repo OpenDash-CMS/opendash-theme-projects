@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "id": "aqua-bath/shoppable-look",
+  "title": "Khối Mua sắm qua ảnh (Hotspot)",
+  "category": "marketing",
+  "icon": "map-pin",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "eyebrow",
+      "label": "Nhãn đầu mục",
+      "type": "text",
+      "default": "SHOPPABLE IMAGE"
+    },
+    {
+      "key": "heading",
+      "label": "Tiêu đề mục",
+      "type": "text",
+      "default": "Mua sắm qua ảnh"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả hướng dẫn",
+      "type": "textarea",
+      "default": "Khám phá những thiết bị phòng tắm cao cấp trong không gian sống thực tế.\nChỉ cần chạm vào điểm nhấn, bạn có thể xem thông tin sản phẩm và mua sắm dễ dàng."
+    },
+    {
+      "key": "room_image",
+      "label": "Ảnh không gian phòng tắm",
+      "type": "media",
+      "default": null
+    },
+    {
+      "key": "hotspots",
+      "label": "Danh sách điểm chạm sản phẩm",
+      "type": "repeater",
+      "default": [
+        {
+          "x_desk": 78,
+          "y_desk": 30,
+          "product_slug": "bo-tu-chau-lavabo-guong-led-nk03",
+          "product_title": "Bộ tủ chậu lavabo gương LED nhà tắm Aqua Bath NK03",
+          "product_price": "10.600.000₫",
+          "product_url": "/product/bo-tu-chau-lavabo-guong-led-nk03",
+          "product_image": null
+        },
+        {
+          "x_desk": 25,
+          "y_desk": 65,
+          "product_slug": "bon-tam-ban-nguyet-acrylic-bn01",
+          "product_title": "Bồn tắm bán nguyệt nhựa Acrylic Aqua Bath BN01",
+          "product_price": "20.990.000₫",
+          "product_url": "/product/bon-tam-ban-nguyet-acrylic-bn01",
+          "product_image": null
+        },
+        {
+          "x_desk": 40,
+          "y_desk": 37,
+          "product_slug": "sen-cay-tam-cao-cap-tx",
+          "product_title": "Sen cây tắm cao cấp Aqua Bath TX",
+          "product_price": "9.700.000₫",
+          "product_url": "/product/sen-cay-tam-cao-cap-tx",
+          "product_image": null
+        },
+        {
+          "x_desk": 60,
+          "y_desk": 58,
+          "product_slug": "bon-cau-trung-aqua-bath-ev",
+          "product_title": "Bồn cầu trứng Aqua Bath EV",
+          "product_price": "7.300.000₫",
+          "product_url": "/product/bon-cau-trung-aqua-bath-ev",
+          "product_image": null
+        }
+      ],
+      "fields": [
+        { "key": "x_desk", "label": "Vị trí ngang (%)", "type": "number", "default": 50 },
+        { "key": "y_desk", "label": "Vị trí dọc (%)", "type": "number", "default": 50 },
+        { "key": "product_slug", "label": "Slug sản phẩm", "type": "text", "default": "" },
+        { "key": "product_title", "label": "Tên sản phẩm (dự phòng)", "type": "text", "default": "Sản phẩm Aqua Bath" },
+        { "key": "product_price", "label": "Giá (dự phòng)", "type": "text", "default": "7.300.000₫" },
+        { "key": "product_url", "label": "Đường dẫn (dự phòng)", "type": "text", "default": "/shop" },
+        { "key": "product_image", "label": "Ảnh sản phẩm (dự phòng)", "type": "media", "default": null }
+      ]
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút khám phá",
+      "type": "text",
+      "default": "KHÁM PHÁ BỘ SƯU TẬP"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn bộ sưu tập",
+      "type": "text",
+      "default": "/bo-suu-tap"
+    }
+  ]
+}

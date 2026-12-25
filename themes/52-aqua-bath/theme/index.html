@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ od_head() }}
+</head>
+<body class="ab-body bg-od-surface text-od-text">
+  {{ od_part("header") }}
+  <main id="main-content" class="ab-main">
+    <!-- od:layout {"key":"main"} -->
+    <!-- od:core/section {"id":"ab-idx-sec","props":{"tag":"section","content_width":"boxed","spacing_y":"lg"}} -->
+    <!-- od:core/row {"id":"ab-idx-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+    <!-- od:core/column {"id":"ab-idx-col","props":{"span":12}} -->
+    <!-- od:core/stack {"id":"ab-idx-stack","props":{"direction":"column","gap":24}} -->
+    <!-- od:core/heading {"id":"ab-idx-h1","props":{"level":"h1","text":"Aqua Bath — Thiết bị vệ sinh & phòng tắm cao cấp","size":"4xl"}} /-->
+    <!-- od:core/archive-loop {"id":"ab-idx-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":{"desktop":24,"tablet":20,"mobile":16},"empty_message":"Chưa có nội dung được xuất bản."}} -->
+    <!-- od:core/loop-item {"id":"ab-idx-item","props":{"surface":"bordered"}} -->
+    <!-- od:core/stack {"id":"ab-idx-item-stack","props":{"direction":"column","gap":10}} -->
+    <!-- od:core/entry-featured-image {"id":"ab-idx-img","props":{"aspect_ratio":"4_3","link_to_entry":true,"hide_if_empty":true}} /-->
+    <!-- od:core/entry-title {"id":"ab-idx-title","props":{"tag":"h2","size":"xl","link_to_entry":true}} /-->
+    <!-- od:core/entry-excerpt {"id":"ab-idx-excerpt","props":{"max_chars":140,"font_size":"sm","hide_if_empty":true}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/loop-item -->
+    <!-- /od:core/archive-loop -->
+    <!-- od:core/archive-pagination {"id":"ab-idx-pag","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau","appearance":"outlined"}} /-->
+    <!-- /od:core/stack -->
+    <!-- /od:core/column -->
+    <!-- /od:core/row -->
+    <!-- /od:core/section -->
+    <!-- /od:layout -->
+  </main>
+  {{ od_part("footer") }}
+  {{ od_footer() }}
+</body>
+</html>

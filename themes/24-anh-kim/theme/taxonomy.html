@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ak-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ak-main ak-tax-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ak-tax-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":8,"left":0,"right":0}},"meta":{"class_name":"ak-crumbs-sec"}} -->
+<!-- od:core/row {"id":"ak-tax-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ak-tax-crumbs-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ak-tax-crumbs-stack","props":{"direction":"column","gap":8}} -->
+<!-- od:core/breadcrumbs {"id":"ak-tax-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/archive-title {"id":"ak-tax-title","props":{"tag":"h1","size":"3xl","weight":"bold"}} /-->
+<!-- od:core/archive-description {"id":"ak-tax-desc","props":{"font_size":"base","hide_if_empty":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ak-tax-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":12,"bottom":48,"left":0,"right":0}}} -->
+<!-- od:core/row {"id":"ak-tax-body-row","props":{"columns":1,"layout_mode":"equal","gap":24}} -->
+<!-- od:core/column {"id":"ak-tax-body-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ak-tax-body-stack","props":{"direction":"column","gap":24}} -->
+<!-- od:core/archive-loop {"id":"ak-tax-loop","props":{"columns":{"desktop":3,"tablet":2,"mobile":1},"gap":20,"empty_message":"Chưa có mục nào trong chuyên mục này."}} -->
+<!-- od:core/loop-item {"id":"ak-tax-item","props":{"surface":"bordered","card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"ak-tax-item-img","props":{"aspect_ratio":"16_9","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"ak-tax-item-title","props":{"tag":"h2","size":"lg","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"ak-tax-item-exc","props":{"max_chars":130,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/archive-loop -->
+<!-- od:core/archive-pagination {"id":"ak-tax-pag","props":{"pagination_mode":"numbers","prev_label":"Trước","next_label":"Sau","align":"center","appearance":"outlined"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

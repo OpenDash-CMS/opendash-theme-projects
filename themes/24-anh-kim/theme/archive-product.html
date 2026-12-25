@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}" data-theme-locale="{{ locale.code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="ak-body bg-od-surface text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="ak-main ak-shop-main">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"ak-shop-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":14,"bottom":8,"left":0,"right":0}},"meta":{"class_name":"ak-crumbs-sec"}} -->
+<!-- od:core/row {"id":"ak-shop-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ak-shop-crumbs-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ak-shop-crumbs-stack","props":{"direction":"column","gap":8}} -->
+<!-- od:core/breadcrumbs {"id":"ak-shop-crumbs","props":{"separator":"chevron","show_home_icon":false,"hide_on_home":true,"align":"left"}} /-->
+<!-- od:core/archive-title {"id":"ak-shop-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ak-shop-banner-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":16,"left":0,"right":0}},"meta":{"class_name":"ak-shop-banner-sec"}} -->
+<!-- od:core/row {"id":"ak-shop-banner-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ak-shop-banner-col","props":{"span":12}} -->
+<!-- od:core/spacer {"id":"ak-shop-banner-visual","props":{"height":195}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ak-shop-body-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":4,"bottom":48,"left":0,"right":0}},"meta":{"class_name":"ak-shop-body-sec","name":"Danh sách sản phẩm"}} -->
+<!-- od:core/row {"id":"ak-shop-body-row","props":{"columns":1,"layout_mode":"equal","gap":16}} -->
+<!-- od:core/column {"id":"ak-shop-main-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"ak-shop-main-stack","props":{"direction":"column","gap":18}} -->
+<!-- od:core/row {"id":"ak-shop-toolbar-row","props":{"layout_mode":"grid_12","gap":{"desktop":16,"tablet":12,"mobile":10}},"meta":{"class_name":"ak-shop-toolbar-row"}} -->
+<!-- od:core/column {"id":"ak-shop-filter-col","props":{"span":{"desktop":9,"mobile":12}},"meta":{"class_name":"ak-shop-filter-bar"}} -->
+<!-- od:core/stack {"id":"ak-shop-filter-stack","props":{"direction":"column","gap":8}} -->
+<!-- od:core/product-filters {"id":"ak-shop-filters","props":{"label":"Bộ lọc sản phẩm"}} /-->
+<!-- od:core/product-active-filters {"id":"ak-shop-active-filters","props":{"label":"Bộ lọc đang chọn"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"ak-shop-sort-col","props":{"span":{"desktop":3,"mobile":12}},"meta":{"class_name":"ak-shop-sort-col"}} -->
+<!-- od:core/product-sort {"id":"ak-shop-sort","props":{"label":"Sắp xếp theo:"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/product-list {"id":"ak-shop-grid","props":{"query_mode":"main_catalog","sort":"newest","limit":12,"show_pagination":true,"layout":"grid","columns":{"desktop":4,"tablet":2,"mobile":2},"gap":{"desktop":20,"tablet":16,"mobile":12},"aspect_ratio":"1_1","card_surface":"flat","show_quick_add":true,"show_badges":true,"show_rating":false,"show_category":false,"empty_message":"Chưa có sản phẩm phù hợp với bộ lọc."}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"ak-shop-brands-sec","props":{"tag":"section","content_width":"full","bleed":true,"padding":{"top":0,"bottom":0,"left":0,"right":0}},"meta":{"class_name":"ak-subpage-brands-sec"}} -->
+<!-- od:core/row {"id":"ak-shop-brands-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"ak-shop-brands-col","props":{"span":12}} -->
+<!-- od:anh-kim/ak-brand-strip {"id":"ak-shop-brands","props":{}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

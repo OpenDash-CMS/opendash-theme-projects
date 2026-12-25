@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="{{ locale.language_tag }}" dir="{{ locale.direction }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{ od_head() }}
+</head>
+<body class="gl-body bg-od-canvas text-od-text">
+{{ od_part("header") }}
+<main id="main-content" class="gl-main-product py-6">
+<!-- od:layout {"key":"main"} -->
+<!-- od:core/section {"id":"gl-prod-crumbs-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":8,"bottom":12}},"meta":{"name":"Đường dẫn"}} -->
+<!-- od:core/row {"id":"gl-prod-crumbs-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"gl-prod-crumbs-col","props":{"span":12}} -->
+<!-- od:core/breadcrumbs {"id":"gl-prod-crumbs","props":{"separator":"chevron","show_home_icon":true,"hide_on_home":true,"align":"left"}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"gl-prod-main-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":20}},"meta":{"class_name":"gl-prod-main-sec","name":"Chi tiết sản phẩm"}} -->
+<!-- od:core/row {"id":"gl-prod-main-row","props":{"layout_mode":"grid_12","gap":{"desktop":28,"tablet":24,"mobile":16},"v_align":"start"},"meta":{"class_name":"gl-panel gl-prod-detail-panel"}} -->
+<!-- od:core/column {"id":"gl-prod-gallery-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/stack {"id":"gl-prod-gallery-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/product-gallery {"id":"gl-prod-gallery","props":{"source_mode":"current","show_thumbnails":true,"enable_lightbox":true,"aspect_ratio":"1_1","radius":"lg"}} /-->
+<!-- od:core/social-share {"id":"gl-prod-share","props":{"heading":"Chia sẻ:","display_style":"icon_only"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"gl-prod-buy-col","props":{"span":{"desktop":6,"mobile":12}}} -->
+<!-- od:core/stack {"id":"gl-prod-buy-stack","props":{"direction":"column","gap":14}} -->
+<!-- od:core/entry-title {"id":"gl-prod-title","props":{"tag":"h1","size":"2xl","weight":"bold"}} /-->
+<!-- od:core/product-buy-box {"id":"gl-prod-buy-box","props":{"show_sku":true,"show_stock":true,"show_buy_now":true,"button_label":"Thêm vào giỏ hàng","buy_now_label":"Mua ngay","sticky_mobile":false}} /-->
+<!-- od:core/feature-list {"id":"gl-prod-promises","props":{"columns":2,"variant":"cards","items":[{"icon":"truck","title":"Miễn phí vận chuyển","description":"Giao hàng tận nơi toàn quốc"},{"icon":"shield-check","title":"Cam kết chính hãng","description":"Bảo hành uy tín theo quy định"},{"icon":"refresh-cw","title":"Đổi trả dễ dàng","description":"Trong vòng 30 ngày nếu có lỗi"},{"icon":"headphones","title":"Hỗ trợ 24/7","description":"Sẵn sàng giải đáp mọi thắc mắc"}]}} /-->
+<!-- od:core/stack {"id":"gl-prod-promo-box","props":{"direction":"column","gap":8,"padding":{"top":14,"right":16,"bottom":14,"left":16},"radius":"lg"},"meta":{"class_name":"gl-prod-promo-box"}} -->
+<!-- od:core/badge {"id":"gl-prod-promo-badge","props":{"text":"KHUYẾN MÃI HÔM NAY","variant":"solid","tone":"primary"}} /-->
+<!-- od:core/text {"id":"gl-prod-promo-list","props":{"content":"<ul><li><strong>1.</strong> Tặng phiếu mua hàng <strong>500.000₫</strong> áp dụng cho đơn hàng tiếp theo.</li><li><strong>2.</strong> Giảm thêm <strong>5%</strong> khi thanh toán chuyển khoản nhanh.</li><li><strong>3.</strong> Miễn phí vận chuyển cho đơn hàng từ <strong>300.000₫</strong>.</li><li><strong>4.</strong> Đổi trả dễ dàng trong <strong>30 ngày</strong> nếu phát sinh lỗi kỹ thuật.</li></ul>","font_size":"sm"}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"gl-prod-mid-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":20}},"meta":{"name":"Banner ưu đãi sản phẩm"}} -->
+<!-- od:core/row {"id":"gl-prod-mid-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"gl-prod-mid-col","props":{"span":12}} -->
+<!-- od:core/banner {"id":"gl-prod-mid-banner","props":{"bg_color":"#eef6f0","text_scheme":"dark","min_height":220,"content_layout":"stacked","v_align":"center","h_align":"start","radius":"xl","padding":{"top":28,"right":32,"bottom":28,"left":32}},"meta":{"class_name":"gl-promo-banner gl-prod-mid-banner"}} -->
+<!-- od:core/stack {"id":"gl-prod-mid-stack","props":{"direction":"column","gap":10,"max_width":"lg"}} -->
+<!-- od:core/badge {"id":"gl-prod-mid-badge","props":{"text":"ƯU ĐÃI ĐẾN 30% OFF","variant":"solid","tone":"primary"}} /-->
+<!-- od:core/heading {"id":"gl-prod-mid-h2","props":{"level":"h2","text":"Khuyến mãi quạt mát cho ngày hè","size":"2xl","weight":"bold"}} /-->
+<!-- od:core/text {"id":"gl-prod-mid-txt","props":{"content":"<p>Gió mạnh tức thì · Vận hành êm ái · Tiết kiệm điện năng · Bảo hành chính hãng 24 tháng.</p>","font_size":"sm"}} /-->
+<!-- od:core/button {"id":"gl-prod-mid-cta","props":{"link_source":"custom","variant":"primary","size":"sm","radius":"full","cta":{"url":"/product-category/khuyen-mai","label":"Mua ngay","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/banner -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"gl-prod-editorial-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":24}},"meta":{"name":"Mô tả và Tin khuyến mãi"}} -->
+<!-- od:core/row {"id":"gl-prod-editorial-row","props":{"layout_mode":"grid_12","gap":{"desktop":24,"tablet":20,"mobile":16},"v_align":"start"}} -->
+<!-- od:core/column {"id":"gl-prod-desc-col","props":{"span":{"desktop":8,"mobile":12}}} -->
+<!-- od:core/stack {"id":"gl-prod-desc-stack","props":{"direction":"column","gap":20}} -->
+<!-- od:core/stack {"id":"gl-prod-acc-box","props":{"direction":"column","gap":12,"surface":"flat","radius":"xl","padding":{"top":20,"right":24,"bottom":24,"left":24}},"meta":{"class_name":"gl-panel"}} -->
+<!-- od:core/accordion {"id":"gl-prod-accordion","props":{"style":"separated","allow_multiple":true,"open_first":true}} -->
+<!-- od:core/accordion-item {"id":"gl-prod-acc-desc","props":{"title":"Mô tả sản phẩm","open_by_default":true}} -->
+<!-- od:core/entry-content {"id":"gl-prod-content","props":{"prose_style":"none"}} /-->
+<!-- /od:core/accordion-item -->
+<!-- od:core/accordion-item {"id":"gl-prod-acc-faq","props":{"title":"Câu hỏi thường gặp","open_by_default":false}} -->
+<!-- od:core/text {"id":"gl-prod-faq-txt","props":{"content":"<p><strong>Trần thạch cao hoặc trần thấp có lắp được quạt trần không?</strong> Hoàn toàn lắp được bằng ty ngắn chuyên dụng và mặt bích cố định vào trần bê tông chịu lực.</p><p><strong>Thời gian bảo hành sản phẩm bao lâu?</strong> Động cơ được bảo hành chính hãng 24 tháng, đổi mới 30 ngày nếu phát sinh lỗi kỹ thuật từ nhà sản xuất.</p>","font_size":"sm"}} /-->
+<!-- /od:core/accordion-item -->
+<!-- od:core/accordion-item {"id":"gl-prod-acc-ship","props":{"title":"Giao hàng & Đổi trả","open_by_default":false}} -->
+<!-- od:core/text {"id":"gl-prod-ship-txt","props":{"content":"<p>Miễn phí vận chuyển toàn quốc cho đơn hàng từ 300.000₫. Nội thành TP.HCM và Hà Nội giao nhanh trong 2–4 giờ làm việc.</p>","font_size":"sm"}} /-->
+<!-- /od:core/accordion-item -->
+<!-- /od:core/accordion -->
+<!-- /od:core/stack -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"gl-prod-news-col","props":{"span":{"desktop":4,"mobile":12}},"meta":{"class_name":"gl-prod-news-sidebar"}} -->
+<!-- od:core/stack {"id":"gl-prod-news-box","props":{"direction":"column","gap":14,"surface":"flat","radius":"xl","padding":{"top":20,"right":20,"bottom":20,"left":20}},"meta":{"class_name":"gl-panel"}} -->
+<!-- od:core/row {"id":"gl-prod-news-head","props":{"layout_mode":"grid_12","gap":8,"v_align":"center"}} -->
+<!-- od:core/column {"id":"gl-prod-news-hl","props":{"span":8}} -->
+<!-- od:core/heading {"id":"gl-prod-news-h2","props":{"level":"h2","text":"Tin khuyến mãi","size":"xl","weight":"semibold"}} /-->
+<!-- /od:core/column -->
+<!-- od:core/column {"id":"gl-prod-news-hr","props":{"span":4}} -->
+<!-- od:core/button {"id":"gl-prod-news-all","props":{"link_source":"custom","variant":"link","size":"sm","cta":{"url":"/tin-tuc","label":"Xem tất cả →","new_tab":false,"nofollow":false}}} /-->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- od:core/list {"id":"gl-prod-news-list","props":{"type_key":"post","query_mode":"dynamic","limit":4,"columns":1,"gap":12,"pagination_mode":"none","show_excerpt":true,"excerpt_lines":"2","show_taxonomy":false,"show_date":false,"readmore_label":"Xem chi tiết","empty_state":{"hide_if_empty":true}}} -->
+<!-- od:core/loop-item {"id":"gl-prod-news-item","props":{"layout":"horizontal","surface":"none","padding":{"top":6,"right":0,"bottom":6,"left":0},"card_link_to_entry":true}} -->
+<!-- od:core/entry-featured-image {"id":"gl-prod-news-img","props":{"aspect_ratio":"4_3","radius":"md","link_to_entry":true,"hide_if_empty":true}} /-->
+<!-- od:core/entry-title {"id":"gl-prod-news-title","props":{"tag":"h3","size":"sm","link_to_entry":true}} /-->
+<!-- od:core/entry-excerpt {"id":"gl-prod-news-excerpt","props":{"max_chars":80,"font_size":"sm"}} /-->
+<!-- /od:core/loop-item -->
+<!-- /od:core/list -->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"gl-prod-reviews-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":24}},"meta":{"class_name":"gl-prod-reviews-sec","name":"Đánh giá sản phẩm"}} -->
+<!-- od:core/row {"id":"gl-prod-reviews-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"gl-prod-reviews-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"gl-prod-reviews-box","props":{"direction":"column","gap":12,"surface":"flat","radius":"xl","padding":{"top":22,"right":24,"bottom":22,"left":24}},"meta":{"class_name":"gl-panel gl-prod-reviews-panel"}} -->
+<!-- od:core/product-reviews {"id":"gl-prod-reviews","props":{"heading":"Đánh giá sản phẩm","limit":10,"show_form":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- od:core/section {"id":"gl-prod-rel-sec","props":{"tag":"section","content_width":"boxed","padding":{"top":0,"bottom":32}},"meta":{"class_name":"gl-prod-rel-sec","name":"Sản phẩm tương tự"}} -->
+<!-- od:core/row {"id":"gl-prod-rel-row","props":{"columns":1,"layout_mode":"equal","gap":0}} -->
+<!-- od:core/column {"id":"gl-prod-rel-col","props":{"span":12}} -->
+<!-- od:core/stack {"id":"gl-prod-rel-box","props":{"direction":"column","gap":14,"surface":"none","padding":{"top":4,"right":0,"bottom":4,"left":0}},"meta":{"class_name":"gl-prod-rel-box"}} -->
+<!-- od:core/related-products {"id":"gl-prod-related","props":{"source_mode":"current","limit":5,"columns":{"desktop":5,"tablet":3,"mobile":2},"gap":{"desktop":16,"tablet":14,"mobile":12},"aspect_ratio":"1_1","show_quick_add":true,"show_badges":true,"show_rating":true}} /-->
+<!-- /od:core/stack -->
+<!-- /od:core/column -->
+<!-- /od:core/row -->
+<!-- /od:core/section -->
+<!-- /od:layout -->
+</main>
+{{ od_part("footer") }}
+{{ od_footer() }}
+</body>
+</html>

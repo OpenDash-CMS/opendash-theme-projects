@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "id": "anh-kim/ak-feedback-grid",
+  "title": "Cảm nhận khách hàng (Feedback)",
+  "category": "marketing",
+  "icon": "users",
+  "render": "render.html",
+  "fields": [
+    {
+      "key": "heading",
+      "label": "Tiêu đề phần Feedback",
+      "type": "text",
+      "default": "FEEDBACK"
+    },
+    {
+      "key": "heading_tag",
+      "label": "Thẻ tiêu đề (h1/h2)",
+      "type": "text",
+      "default": "h2"
+    },
+    {
+      "key": "heading_url",
+      "label": "Đường dẫn tiêu đề",
+      "type": "url",
+      "default": "/feedback"
+    },
+    {
+      "key": "columns",
+      "label": "Số cột hiển thị trên Desktop",
+      "type": "number",
+      "default": 5
+    },
+    {
+      "key": "cta_label",
+      "label": "Nhãn nút xem thêm",
+      "type": "text",
+      "default": "Xem thêm"
+    },
+    {
+      "key": "cta_url",
+      "label": "Đường dẫn nút xem thêm",
+      "type": "url",
+      "default": "/feedback"
+    },
+    {
+      "key": "items",
+      "label": "Danh sách hình ảnh khách hàng",
+      "type": "repeater",
+      "default": [
+        { "name": "Minh Thư", "quote": "Nhẫn rất tinh xảo và vừa tay" },
+        { "name": "Lan Anh", "quote": "Đóng gói sang trọng, giao nhanh" },
+        { "name": "Ngọc Hân", "quote": "Ánh sáng đá CZ lấp lánh tự nhiên" },
+        { "name": "Khánh Linh", "quote": "Tư vấn nhiệt tình tại showroom" },
+        { "name": "Bảo Ngọc", "quote": "Quà kỷ niệm ưng ý tuyệt đối" }
+      ],
+      "fields": [
+        { "key": "name", "label": "Tên khách hàng", "type": "text", "default": "Minh Thư" },
+        { "key": "quote", "label": "Cảm nhận ngắn", "type": "text", "default": "Thiết kế tinh tế" },
+        { "key": "photo", "label": "Ảnh chân dung khách hàng", "type": "media" }
+      ]
+    }
+  ]
+}

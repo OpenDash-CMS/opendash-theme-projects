@@ -1,0 +1,67 @@
+<div class="ab-sig-wrap" data-ab-sig-root>
+  <div class="ab-sig-track">
+    {% for slide in slides %}
+    {% set p = od_product(slide.product_slug) if slide.product_slug else none %}
+    {% set p_title = p.title if p else slide.product_title %}
+    {% set p_url = (p.url if p and p.url else slide.product_url) | default('/shop') %}
+    {% set p_price = p.price_formatted if p else slide.product_price %}
+    {% set p_cmp = p.compare_at_formatted if p else slide.product_compare_price %}
+    {% set p_img = p.thumbnail_url if p and p.thumbnail_url else none %}
+    <div class="ab-sig-slide" data-ab-sig-slide {% if not loop.first %}hidden aria-hidden="true"{% else %}aria-hidden="false"{% endif %}>
+      <div class="ab-sig-grid">
+        <div class="ab-sig-media">
+          {% if slide.feature_image and slide.feature_image.url %}
+            {{ od_image(slide.feature_image, sizes="(max-width:767px) 100vw, 50vw", class="ab-sig-hero-img", alt=p_title, loading="eager") }}
+          {% else %}
+            <img class="ab-sig-hero-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 900'%3E%3Crect width='800' height='900' fill='%23d6cec2'/%3E%3C/svg%3E" alt="{{ p_title }}">
+          {% endif %}
+        </div>
+        <div class="ab-sig-content">
+          <div class="ab-sig-head">
+            <p class="ab-eyebrow-line"><span>{{ eyebrow | default("SIGNATURE SELECTION") }}</span></p>
+            <h2 class="ab-sec-title">{{ heading | default("Sản phẩm yêu thích") }}</h2>
+            <p class="ab-sec-desc">{{ description }}</p>
+          </div>
+          <article class="ab-sig-card">
+            <a href="{{ p_url }}" class="ab-sig-thumb-link">
+              {% if slide.product_image and slide.product_image.url %}
+                {{ od_image(slide.product_image, sizes="180px", class="ab-sig-thumb", alt=p_title, loading="eager") }}
+              {% elif p_img %}
+                <img class="ab-sig-thumb" src="{{ p_img }}" alt="{{ p_title }}" loading="eager">
+              {% else %}
+                <img class="ab-sig-thumb" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect width='400' height='400' fill='%23eef1f4'/%3E%3C/svg%3E" alt="{{ p_title }}">
+              {% endif %}
+            </a>
+            <div class="ab-sig-card-info">
+              <p class="ab-sig-brand">{{ slide.product_brand | default("AQUA BATH") }}</p>
+              <h3 class="ab-sig-card-title"><a href="{{ p_url }}">{{ p_title }}</a></h3>
+              <p class="ab-sig-card-desc">{{ slide.product_summary }}</p>
+              <div class="ab-sig-price-row">
+                <span class="ab-price-now">{{ p_price }}</span>
+                {% if p_cmp %}<span class="ab-price-old">{{ p_cmp }}</span>{% endif %}
+              </div>
+              <a href="{{ p_url }}" class="ab-dark-btn">
+                <span>XEM CHI TIẾT</span>
+                <span aria-hidden="true">{{ od_icon("arrow-right", class="w-3.5 h-3.5") }}</span>
+              </a>
+            </div>
+          </article>
+          <div class="ab-sig-cta-row">
+            <a href="{{ p_url }}" class="ab-pill-dark">
+              <span>{{ slide.cta_label | default("KHÁM PHÁ SẢN PHẨM") }}</span>
+              <span class="ab-pill-circle-light" aria-hidden="true">{{ od_icon("arrow-right", class="w-3.5 h-3.5") }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% if slides | length > 1 %}
+  <div class="ab-sig-dots">
+    {% for slide in slides %}
+    <button type="button" class="ab-sig-dot {% if loop.first %}is-active{% endif %}" data-ab-sig-dot aria-label="Slide {{ loop.index }}" aria-pressed="{% if loop.first %}true{% else %}false{% endif %}"></button>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>

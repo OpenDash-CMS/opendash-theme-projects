@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "gio-long/space-cards",
+  "title": "Thẻ bộ sưu tập không gian sống",
+  "category": "marketing",
+  "icon": "layers",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "variant",
+      "label": "Kiểu hiển thị",
+      "type": "select",
+      "default": "compact",
+      "options": [
+        { "label": "Gọn (Trang chủ)", "value": "compact" },
+        { "label": "Chi tiết (Bộ sưu tập)", "value": "detailed" }
+      ]
+    },
+    {
+      "key": "items",
+      "label": "Danh sách không gian",
+      "type": "repeater",
+      "button_label": "Thêm không gian",
+      "item_label_field": "title",
+      "min_items": 1,
+      "max_items": 6,
+      "default": [
+        { "eyebrow": "BỘ SƯU TẬP", "title": "Quạt Phòng Khách", "description": "", "cta_label": "", "url": "/bo-suu-tap", "image": null },
+        { "eyebrow": "BỘ SƯU TẬP", "title": "Quạt Phòng Ngủ", "description": "", "cta_label": "", "url": "/bo-suu-tap", "image": null },
+        { "eyebrow": "BỘ SƯU TẬP", "title": "Quạt Công Nghiệp", "description": "", "cta_label": "", "url": "/bo-suu-tap", "image": null }
+      ],
+      "fields": [
+        { "key": "eyebrow", "label": "Nhãn phụ", "type": "text", "default": "BỘ SƯU TẬP" },
+        { "key": "title", "label": "Tên bộ sưu tập", "type": "text", "default": "Quạt Phòng Khách", "required": true },
+        { "key": "description", "label": "Mô tả ngắn", "type": "textarea", "default": "" },
+        { "key": "cta_label", "label": "Nhãn nút hành động", "type": "text", "default": "" },
+        { "key": "url", "label": "Đường dẫn", "type": "url", "default": "/bo-suu-tap" },
+        { "key": "image", "label": "Ảnh nền thẻ", "type": "media", "default": null }
+      ]
+    }
+  ]
+}

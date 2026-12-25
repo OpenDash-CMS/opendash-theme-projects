@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "gio-long/video-reels",
+  "title": "Bộ sưu tập Video đánh giá 9:16",
+  "category": "media",
+  "icon": "play",
+  "render": "render.html",
+  "allowed_contexts": ["*", "!loop_item"],
+  "fields": [
+    {
+      "key": "eyebrow",
+      "label": "Nhãn đầu mục",
+      "type": "text",
+      "default": "BỘ SƯU TẬP VIDEO"
+    },
+    {
+      "key": "heading_line_1",
+      "label": "Tiêu đề dòng 1",
+      "type": "text",
+      "default": "Gió mát tự nhiên"
+    },
+    {
+      "key": "heading_line_2",
+      "label": "Tiêu đề dòng 2",
+      "type": "text",
+      "default": "Cho không gian sống"
+    },
+    {
+      "key": "subtitle",
+      "label": "Mô tả ngắn",
+      "type": "textarea",
+      "default": "Thiết kế hiện đại – Hiệu suất mạnh mẽ. Mang đến luồng gió tự nhiên, êm ái và tiết kiệm điện."
+    },
+    {
+      "key": "items",
+      "label": "Danh sách Video đánh giá",
+      "type": "repeater",
+      "button_label": "Thêm video",
+      "item_label_field": "title",
+      "min_items": 1,
+      "max_items": 8,
+      "default": [
+        { "title": "Đánh giá chi tiết quạt tuần hoàn Gió Lộng AirFlow Pro", "channel": "Gió Lộng Review", "views": "12.4K lượt xem", "duration": "2:28", "summary": "Trải nghiệm thực tế độ ồn 28dB và khả năng lưu thông gió đa hướng.", "url": "/shop", "image": null },
+        { "title": "Quạt đứng động cơ DC siêu êm: Có đáng đầu tư cho phòng ngủ?", "channel": "Gió Lộng Review", "views": "7.9K lượt xem", "duration": "11:27", "summary": "Đo mức tiêu thụ điện thực tế và kiểm tra 12 cấp độ gió tự nhiên.", "url": "/shop", "image": null },
+        { "title": "So sánh quạt đứng 7 cánh vs 5 cánh tiết kiệm điện", "channel": "Gió Lộng Review", "views": "13.9K lượt xem", "duration": "0:29", "summary": "Kiểm tra tầm thổi xa và sự êm ái khi chạy qua đêm.", "url": "/shop", "image": null },
+        { "title": "Hướng dẫn chọn quạt trần 6 cánh vân gỗ cho phòng khách", "channel": "Gió Lộng Home", "views": "4.9K lượt xem", "duration": "9:00", "summary": "Tư vấn chiều cao trần, sải cánh 1.5m và đèn LED 3 chế độ màu.", "url": "/product-category/quat-tran", "image": null },
+        { "title": "Mở hộp quạt đứng bạc đạn bền bỉ cho văn phòng", "channel": "Gió Lộng Review", "views": "7.9K lượt xem", "duration": "5:07", "summary": "Lắp ráp nhanh trong 5 phút, động cơ đồng nguyên chất chạy mát cả ngày.", "url": "/product-category/quat-cay", "image": null }
+      ],
+      "fields": [
+        { "key": "title", "label": "Tiêu đề video", "type": "text", "default": "Đánh giá quạt Gió Lộng", "required": true },
+        { "key": "channel", "label": "Kênh / Tác giả", "type": "text", "default": "Gió Lộng Review" },
+        { "key": "views", "label": "Lượt xem hiển thị", "type": "text", "default": "8.2K lượt xem" },
+        { "key": "duration", "label": "Thời lượng", "type": "text", "default": "03:45" },
+        { "key": "summary", "label": "Tóm tắt nội dung video", "type": "textarea", "default": "Video trải nghiệm thực tế lưu lượng gió và độ ồn." },
+        { "key": "url", "label": "Đường dẫn sản phẩm liên quan", "type": "url", "default": "/shop" },
+        { "key": "image", "label": "Ảnh poster video (9:16)", "type": "media", "default": null }
+      ]
+    }
+  ]
+}
